@@ -20,6 +20,17 @@ const styleFiles = findFilesRecursive(
 const componentFiles = findFilesRecursive(
   path.join(workspaceRoot, 'packages/angular/src/lib/components'),
   /\.scss$/,
+  12,
+);
+const showcaseFiles = findFilesRecursive(
+  path.join(workspaceRoot, 'apps'),
+  /\.scss$/,
+  12,
+);
+const storyFiles = findFilesRecursive(
+  path.join(workspaceRoot, 'packages/angular/src/lib'),
+  /\.stories\.ts$/,
+  12,
 );
 
 const globalTokens = new Set();
@@ -82,6 +93,17 @@ for (const file of styleFiles) {
 }
 
 for (const file of componentFiles) {
+  const content = readFileSafe(file);
+  const defs = extractTokenDefs(content);
+  for (const def of defs) componentTokens.add(def);
+  const refs = extractTokenRefs(content);
+  for (const ref of refs) {
+    if (!referencedTokens.has(ref)) referencedTokens.set(ref, new Set());
+    referencedTokens.get(ref).add(file);
+  }
+}
+
+for (const file of [...showcaseFiles, ...storyFiles]) {
   const content = readFileSafe(file);
   const defs = extractTokenDefs(content);
   for (const def of defs) componentTokens.add(def);

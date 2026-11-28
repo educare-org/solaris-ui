@@ -29,6 +29,18 @@
       "pattern": "z-index\\s*:\\s*\\d+",
       "reason": "Use a z-index scale token instead of hardcoded z-index",
       "exceptionComment": "SOLARIS_TOKEN_EXCEPTION"
+    },
+    {
+      "property": "border-radius",
+      "pattern": "border-radius\\s*:([^;{}]*\\s|^)(0|50%|\\d+(\\.\\d+)?px|\\d+(\\.\\d+)?rem|\\d+(\\.\\d+)?em)([\\s;,)]|$)",
+      "reason": "Use a radius token instead of hardcoded border-radius",
+      "exceptionComment": "SOLARIS_TOKEN_EXCEPTION"
+    },
+    {
+      "property": "letter-spacing",
+      "pattern": "letter-spacing\\s*:\\s*(?!\\s*(var\\(--solaris-letter-spacing-|inherit\\b))",
+      "reason": "Use a letter-spacing token instead of hardcoded letter-spacing",
+      "exceptionComment": "SOLARIS_TOKEN_EXCEPTION"
     }
   ]
 }
