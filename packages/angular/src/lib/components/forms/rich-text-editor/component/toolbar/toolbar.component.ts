@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   HostListener,
   booleanAttribute,
   computed,
@@ -46,6 +47,7 @@ import type {
   SolarisRichTextInlineTag,
   SolarisRichTextToolbarContrast,
   SolarisRichTextLinkDraft,
+  SolarisRichTextToolbarPreset,
 } from '../../model/rich-text-editor.types';
 import type {
   SolarisRichTextBlockTag,
@@ -53,6 +55,10 @@ import type {
   SolarisRichTextColor,
   SolarisRichTextHighlight,
 } from '../../functions/rich-text-editor.utils';
+import {
+  SOLARIS_RICH_TEXT_NARROW_MAX_WIDTH_PX,
+  SOLARIS_RICH_TEXT_VERY_NARROW_MAX_WIDTH_PX,
+} from '../../model/rich-text-editor.defaults';
 
 @Component({
   selector: 'solaris-rich-text-toolbar',
@@ -84,6 +90,12 @@ import type {
 })
 export class SolarisRichTextToolbarComponent {
   private readonly translateService = inject(SolarisTranslateService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  constructor() {
+    if (typeof window === 'undefined') return;
+    this.initResponsiveTracking();
+  }
 
   private readonly toolbarTooltips = viewChildren(SolarisTooltipDirective);
   private readonly menuTriggers = viewChildren(
@@ -92,9 +104,18 @@ export class SolarisRichTextToolbarComponent {
   private readonly linkPopoverTrigger = viewChild('linkTrigger', {
     read: SolarisPopoverTriggerDirective,
   });
+  private readonly linkPopoverTriggerCompact = viewChild('linkTriggerCompact', {
+    read: SolarisPopoverTriggerDirective,
+  });
   private readonly imagePopoverTrigger = viewChild('imageTrigger', {
     read: SolarisPopoverTriggerDirective,
   });
+  private readonly imagePopoverTriggerCompact = viewChild(
+    'imageTriggerCompact',
+    {
+      read: SolarisPopoverTriggerDirective,
+    },
+  );
 
   readonly show = input<boolean, boolean | string>(true, {
     transform: booleanAttribute,
@@ -128,6 +149,7 @@ export class SolarisRichTextToolbarComponent {
   });
   readonly canUndo = input<boolean>(false);
   readonly canRedo = input<boolean>(false);
+  readonly preset = input<SolarisRichTextToolbarPreset>();
   readonly paletteColors: readonly SolarisRichTextColor[] = [
     'default',
     'blueLight',
@@ -210,6 +232,21 @@ export class SolarisRichTextToolbarComponent {
   protected readonly imagePreviewUrl = signal<string>('');
   protected readonly imagePreviewError = signal(false);
 
+  protected readonly narrowViewport = signal(false);
+  protected readonly veryNarrowViewport = signal(false);
+
+  protected readonly isCompact = computed(() => {
+    const explicit = this.preset();
+    if (explicit === 'minimal') return true;
+    if (explicit !== undefined) return false;
+    return this.narrowViewport();
+  });
+
+  protected readonly showCompactBlockSelect = computed(() => {
+    if (!this.isCompact() || this.preset() === 'minimal') return false;
+    return !this.veryNarrowViewport();
+  });
+
   protected readonly alignIcon = computed(() => {
     switch (this.align()) {
       case 'center':
@@ -264,9 +301,37 @@ export class SolarisRichTextToolbarComponent {
     }
   }
 
+  private initResponsiveTracking(): void {
+    try {
+      const narrow = window.matchMedia(
+        `(max-width: ${SOLARIS_RICH_TEXT_NARROW_MAX_WIDTH_PX}px)`,
+      );
+      const veryNarrow = window.matchMedia(
+        `(max-width: ${SOLARIS_RICH_TEXT_VERY_NARROW_MAX_WIDTH_PX}px)`,
+      );
+      const sync = (): void => {
+        this.narrowViewport.set(narrow.matches);
+        this.veryNarrowViewport.set(veryNarrow.matches);
+      };
+      sync();
+      narrow.addEventListener?.('change', sync);
+      veryNarrow.addEventListener?.('change', sync);
+      this.destroyRef.onDestroy(() => {
+        narrow.removeEventListener?.('change', sync);
+        veryNarrow.removeEventListener?.('change', sync);
+      });
+    } catch {
+      this.narrowViewport.set(false);
+      this.veryNarrowViewport.set(false);
+    }
+  }
+
   openLinkPanel(): void {
     try {
-      this.linkPopoverTrigger()?.open();
+      const trigger = this.isCompact()
+        ? (this.linkPopoverTriggerCompact() ?? this.linkPopoverTrigger())
+        : (this.linkPopoverTrigger() ?? this.linkPopoverTriggerCompact());
+      trigger?.open();
     } catch {
       if (isDevMode())
         console.warn('[SolarisRichText] Link popover open failed.');
@@ -276,6 +341,7 @@ export class SolarisRichTextToolbarComponent {
   closeLinkPanel(): void {
     try {
       this.linkPopoverTrigger()?.close();
+      this.linkPopoverTriggerCompact()?.close();
     } catch {
       if (isDevMode())
         console.warn('[SolarisRichText] Link popover close failed.');
@@ -298,6 +364,7 @@ export class SolarisRichTextToolbarComponent {
   closeImagePanel(): void {
     try {
       this.imagePopoverTrigger()?.close();
+      this.imagePopoverTriggerCompact()?.close();
     } catch {
       if (isDevMode())
         console.warn('[SolarisRichText] Image popover close failed.');

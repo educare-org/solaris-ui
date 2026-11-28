@@ -98,6 +98,7 @@
   "solaris.rich-text.undo": "Undo",
   "solaris.rich-text.redo": "Redo",
   "solaris.rich-text.moreLists": "More list options",
+  "solaris.rich-text.moreOptions": "More options",
   "solaris.rich-text.highlightLabel": "Highlight color",
   "solaris.rich-text.removeHighlight": "Remove highlight",
   "solaris.rich-text.accessibility": "Accessibility",

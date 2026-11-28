@@ -67,6 +67,14 @@ Tables insert as semantic `table/tbody/tr/th(scope=col)/td` (no merge/sort/neste
 
 With `toolbarDisplay="floating"` (default in `composer`), the toolbar positions above the current text selection (`Selection`/`Range` geometry, SSR-guarded) and hides when the selection collapses or when disabled/readonly. In `plain` format it stays reachable with only the format toggle enabled (block style, image and table are disabled), so composer users can always switch back to rich.
 
+## Compact toolbar (narrow viewports)
+
+The previously dead `toolbarPreset` input now drives a compact mode: `full` forces the complete bar, `minimal` forces compact, and the default (`undefined`) selects automatically by viewport width — `minimal` at or below `400px`, `medium` from `401px` to `720px`, full above. `custom` behaves like `full` (reserved for consumer customizations). Width thresholds live as `SOLARIS_RICH_TEXT_NARROW_MAX_WIDTH_PX` / `SOLARIS_RICH_TEXT_VERY_NARROW_MAX_WIDTH_PX` in the model, since media queries cannot read CSS tokens.
+
+Compact keeps one reachable row — `[bold + inline overflow] [bullet list] [link] [image] [+]`, plus the block-style select in `medium` — and moves the rest into a `+` popover (`solaris.rich-text.moreOptions`, `role="dialog"`): block-style buttons (minimal only), lists, alignment, undo/redo, format toggle, table and the color panels. Link and image live only in the row, never duplicated in the panel (no nested popovers — the framework explicitly forbids them in v1, and cross-view template refs do not compile, so the compact branch is fully self-contained). The `+` panel stays open while toggling formats (palette behavior) and closes via outside click or `Esc`. Explicit `Ctrl/Cmd+K` still opens the link popover through the compact link button. A vertical scrollbar leaking into the compact row (horizontal scrolling implies vertical `auto`) is clipped with `overflow-clip-margin` so focus rings survive.
+
+On touch devices (`pointer: coarse`) the floating toolbar is disabled and degrades to a docked single-row scrollable bar, since selection geometry is unstable behind the virtual keyboard. The default submit trigger also switches from `enter` to `none` (explicit `submitTrigger` always wins), so `Enter` inserts a newline and sending happens through an internal send button (`data-action="send"`, labelled by `solaris.rich-text.send`, disabled while empty). The editing area uses the `sm` font token (16px, preventing iOS auto-zoom) and a token-based composer cap, and hover-only block grips are hidden (block reordering stays available via keyboard).
+
 ## CSS Variables
 
 | Token                              | Purpose                    |

@@ -3,6 +3,35 @@
   margin-inline: calc(-1 * var(--solaris-form-field-control-padding-x));
 }
 
+.solaris-rich-text-toolbar--compact .solaris-rich-text-toolbar-group--primary {
+  flex: none;
+  gap: var(--solaris-spacing-2);
+}
+
+.solaris-rich-text-more-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--solaris-spacing-4);
+  padding: var(--solaris-spacing-4);
+  min-width: min(80vw, calc(var(--solaris-spacing-10) * 10));
+  max-height: calc(var(--solaris-spacing-13) * 10);
+  overflow-y: auto;
+  font-family: var(--solaris-font-family-sans), system-ui;
+}
+
+.solaris-rich-text-more-panel-title {
+  font-size: var(--solaris-font-size-2xs);
+  color: var(--solaris-neutral-text-secondary);
+  font-weight: var(--solaris-font-weight-medium);
+}
+
+.solaris-rich-text-more-panel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--solaris-spacing-2);
+}
+
 .solaris-rich-text-toolbar {
   display: flex;
   border: none;
@@ -31,7 +60,9 @@
   margin-block: calc(-1 * var(--solaris-spacing-3));
 }
 
-.solaris-rich-text-toolbar button:not([solaris-button], [solaris-icon-button]) {
+.solaris-rich-text-toolbar button:not([solaris-button], [solaris-icon-button]),
+.solaris-rich-text-more-panel-row
+  button:not([solaris-button], [solaris-icon-button]) {
   border: none;
   color: inherit;
   cursor: pointer;
@@ -47,6 +78,8 @@
 }
 
 .solaris-rich-text-toolbar
+  button:not([solaris-button], [solaris-icon-button])::before,
+.solaris-rich-text-more-panel-row
   button:not([solaris-button], [solaris-icon-button])::before {
   content: '';
   position: absolute;
@@ -54,16 +87,22 @@
 }
 
 .solaris-rich-text-toolbar
+  button:not([solaris-button], [solaris-icon-button]):hover:not([disabled]),
+.solaris-rich-text-more-panel-row
   button:not([solaris-button], [solaris-icon-button]):hover:not([disabled]) {
   background: var(--solaris-neutral-subtle);
 }
 
 .solaris-rich-text-toolbar
+  button:not([solaris-button], [solaris-icon-button])[data-active],
+.solaris-rich-text-more-panel-row
   button:not([solaris-button], [solaris-icon-button])[data-active] {
   background: var(--solaris-primary-soft);
 }
 
 .solaris-rich-text-toolbar
+  button:not([solaris-button], [solaris-icon-button]):focus-visible,
+.solaris-rich-text-more-panel-row
   button:not([solaris-button], [solaris-icon-button]):focus-visible {
   outline-offset: var(--solaris-focus-ring-offset);
   outline: var(--solaris-focus-ring-width) var(--solaris-focus-ring-style)
@@ -71,6 +110,8 @@
 }
 
 .solaris-rich-text-toolbar
+  button:not([solaris-button], [solaris-icon-button])[disabled],
+.solaris-rich-text-more-panel-row
   button:not([solaris-button], [solaris-icon-button])[disabled] {
   cursor: not-allowed;
   opacity: var(--solaris-opacity-40);
@@ -1381,6 +1422,29 @@
 
 .solaris-rich-text-dot--violet {
   background: var(--solaris-violet-solid);
+}
+
+.solaris-rich-text-toolbar.solaris-rich-text-toolbar--compact {
+  flex-wrap: nowrap;
+  align-items: center;
+  overflow: auto clip;
+  overflow-clip-margin: var(--solaris-spacing-4);
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+@media (pointer: coarse) {
+  .solaris-rich-text-toolbar {
+    flex-wrap: nowrap;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  .solaris-rich-text-toolbar-group,
+  .solaris-rich-text-toolbar solaris-divider[data-orientation='vertical'] {
+    flex: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
