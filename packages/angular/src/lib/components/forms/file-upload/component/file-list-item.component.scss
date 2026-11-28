@@ -84,7 +84,7 @@
   border: none;
   display: flex;
   cursor: pointer;
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   background: transparent;
   justify-content: center;
   align-items: center;

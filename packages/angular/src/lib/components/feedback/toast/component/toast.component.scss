@@ -438,7 +438,7 @@
 }
 
 :host([data-media-shape='circle']) .solaris-toast__media {
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
 }
 
 :host([data-media-shape='rounded']) .solaris-toast__media {
@@ -446,7 +446,7 @@
 }
 
 :host([data-media-shape='square']) .solaris-toast__media {
-  border-radius: 0;
+  border-radius: var(--solaris-radius-none);
 }
 
 :host([data-appearance='surface']) {

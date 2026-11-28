@@ -49,7 +49,7 @@
 .solaris-radio__control {
   display: flex;
   flex-shrink: 0;
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   position: relative;
   align-items: center;
   box-sizing: border-box;
@@ -72,7 +72,7 @@
 
 .solaris-radio__dot {
   display: block;
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   box-sizing: border-box;
   width: var(--solaris-radio-dot-size);
   height: var(--solaris-radio-dot-size);
@@ -376,7 +376,7 @@
 
 :host([data-readonly]),
 :host([data-readonly][data-checked]) {
-  --solaris-radio-readonly-opacity: 0.65;
+  --solaris-radio-readonly-opacity: var(--solaris-opacity-70);
   --solaris-radio-dot-color: var(--solaris-neutral-text-secondary);
   --solaris-radio-ring-color: var(--solaris-neutral-text-secondary);
   --solaris-radio-border-color: var(--solaris-neutral-border-subtle);

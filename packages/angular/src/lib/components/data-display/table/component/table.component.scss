@@ -337,7 +337,7 @@
 .solaris-table__head-icon {
   flex-shrink: 0;
   align-self: center;
-  line-height: 1;
+  line-height: var(--solaris-line-height-none);
   font-size: var(--solaris-font-size-sm);
 }
 

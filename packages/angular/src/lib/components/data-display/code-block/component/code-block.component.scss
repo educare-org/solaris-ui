@@ -163,7 +163,7 @@
 :host([data-layout='inline']) .solaris-code-block__icon-button {
   border: 0;
   height: auto;
-  border-radius: 0;
+  border-radius: var(--solaris-radius-none);
   background: transparent;
 }
 
@@ -196,7 +196,7 @@
 }
 
 .solaris-code-block__badge {
-  letter-spacing: 0.04em;
+  letter-spacing: var(--solaris-letter-spacing-wide);
   font-size: var(--solaris-font-size-xs);
   font-weight: var(--solaris-font-weight-bold);
 }

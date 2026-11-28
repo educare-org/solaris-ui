@@ -306,7 +306,7 @@
   width: 100vw;
   height: 100dvh;
   max-width: 100vw;
-  border-radius: 0;
+  border-radius: var(--solaris-radius-none);
   max-height: 100dvh;
   animation: solaris-motion-backdrop-enter var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-decelerate) both;

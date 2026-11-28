@@ -110,7 +110,7 @@
   width: 100%;
   height: 100%;
   display: flex;
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   align-items: center;
   box-sizing: border-box;
   background: transparent;
@@ -124,7 +124,7 @@
 }
 
 .solaris-dropdown-menu-item__radio-dot {
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   width: var(--solaris-spacing-5);
   height: var(--solaris-spacing-5);
   background: var(--solaris-neutral-text-body);

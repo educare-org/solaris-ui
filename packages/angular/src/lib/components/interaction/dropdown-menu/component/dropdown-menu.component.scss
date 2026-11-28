@@ -50,7 +50,7 @@
   cursor: default;
   user-select: none;
   align-items: center;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--solaris-letter-spacing-wide);
   text-transform: uppercase;
   color: var(--solaris-neutral-text-secondary);
   font-weight: var(--solaris-font-weight-semibold);

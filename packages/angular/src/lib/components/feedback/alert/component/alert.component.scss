@@ -1,6 +1,6 @@
 :host {
   --solaris-alert-icon-offset: calc(var(--solaris-border-width-sm) * -1);
-  --solaris-alert-close-offset: 0px;
+  --solaris-alert-close-offset: var(--solaris-spacing-0);
   --solaris-alert-close-background: transparent;
   --solaris-alert-gap: var(--solaris-density-gap-md);
   --solaris-alert-color: var(--solaris-info-foreground);
@@ -38,8 +38,8 @@
 }
 
 :host([data-has-title]) {
-  --solaris-alert-icon-offset: 0px;
-  --solaris-alert-close-offset: 0px;
+  --solaris-alert-icon-offset: var(--solaris-spacing-0);
+  --solaris-alert-close-offset: var(--solaris-spacing-0);
   --solaris-alert-first-line-height: var(--solaris-line-height-sm);
   --solaris-alert-first-line-font-size: var(--solaris-alert-title-font-size);
 }
@@ -135,8 +135,8 @@
   position: absolute;
   inset-block-start: 50%;
   inset-inline-start: 50%;
-  width: 44px;
-  height: 44px;
+  width: var(--solaris-control-height-normal-lg);
+  height: var(--solaris-control-height-normal-lg);
   transform: translate(-50%, -50%);
 }
 
@@ -171,7 +171,7 @@
 }
 
 :host([data-radius='none']) {
-  --solaris-alert-radius: 0;
+  --solaris-alert-radius: var(--solaris-radius-none);
 }
 
 :host([data-radius='sm']) {

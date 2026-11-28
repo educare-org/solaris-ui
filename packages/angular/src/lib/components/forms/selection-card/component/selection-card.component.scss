@@ -120,7 +120,7 @@
 .solaris-selection-card__control {
   display: flex;
   flex-shrink: 0;
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   align-items: center;
   box-sizing: border-box;
   justify-content: center;
@@ -176,7 +176,7 @@
 .solaris-selection-card__switch-thumb {
   display: block;
   position: absolute;
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   top: 50%;
   transform: translateY(-50%);
   left: var(--solaris-selection-card-switch-thumb-offset);
@@ -197,7 +197,7 @@
 
 .solaris-selection-card__dot {
   display: block;
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   width: var(--solaris-selection-card-indicator-dot-size);
   height: var(--solaris-selection-card-indicator-dot-size);
   background: var(--solaris-selection-card-indicator-dot-color);

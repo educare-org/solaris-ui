@@ -19,7 +19,7 @@
 
 .solaris-option-group__label {
   user-select: none;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--solaris-letter-spacing-wide);
   text-transform: uppercase;
   color: var(--solaris-option-group-label-color);
   font-size: var(--solaris-option-group-label-font-size);

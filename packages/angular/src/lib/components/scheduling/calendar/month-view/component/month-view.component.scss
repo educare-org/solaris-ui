@@ -5,7 +5,7 @@
 .solaris-calendar-month-view__grid {
   --solaris-calendar-month-view-border: var(--solaris-neutral-border-subtle);
   --solaris-calendar-month-view-day-size: var(--solaris-spacing-9);
-  --solaris-calendar-month-view-chip-font-size: 12px;
+  --solaris-calendar-month-view-chip-font-size: var(--solaris-font-size-2xs);
   --solaris-calendar-month-view-transition:
     background-color var(--solaris-motion-duration-normal)
       var(--solaris-motion-easing-standard),
@@ -141,7 +141,7 @@
 
 :host([data-size='sm']) .solaris-calendar-month-view__grid {
   --solaris-calendar-month-view-day-size: var(--solaris-spacing-8);
-  --solaris-calendar-month-view-chip-font-size: 11px;
+  --solaris-calendar-month-view-chip-font-size: var(--solaris-font-size-2xs);
 }
 
 :host([data-size='lg']) .solaris-calendar-month-view__grid {

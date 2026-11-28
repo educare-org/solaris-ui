@@ -72,7 +72,7 @@
 
 .solaris-switch__thumb {
   top: 50%;
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   position: absolute;
   align-items: center;
   display: inline-flex;

@@ -22,7 +22,7 @@ export const InConstrainedContainer: Story = {
   name: 'InConstrainedContainer (320px)',
   render: () => ({
     template: `
-      <div style="width: 320px; max-width: 320px; overflow: hidden; border: 1px dashed var(--solaris-neutral-border-default); padding: 16px; box-sizing: border-box;">
+      <div style="width: 320px; max-width: 320px; overflow: hidden; border: var(--solaris-border-width-sm) dashed var(--solaris-neutral-border-default); padding: var(--solaris-spacing-7); box-sizing: border-box;">
         <solaris-multi-select label="Account type" placeholder="Select account type">
           <solaris-option value="independent" label="Escola independente (unidade própria)" />
           <solaris-option value="network" label="Rede (2 ou mais instituições)" />

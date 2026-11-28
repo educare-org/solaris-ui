@@ -86,7 +86,7 @@
   justify-content: center;
   cursor: pointer;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   background: transparent;
   color: var(--solaris-collapsible-input-color);
   width: var(--solaris-collapsible-input-icon-size);

@@ -36,7 +36,7 @@
   height: calc(var(--solaris-spacing-17) + var(--solaris-spacing-7));
   width: calc(var(--solaris-spacing-18) + var(--solaris-spacing-13));
   bottom: calc(var(--solaris-spacing-10) * -1);
-  opacity: 0.86;
+  opacity: var(--solaris-opacity-90);
   right: calc(var(--solaris-spacing-9) * -1);
   position: absolute;
   filter: blur(var(--solaris-spacing-3));
@@ -45,7 +45,7 @@
 }
 
 .card-showcase__glass-card {
-  z-index: 1;
+  z-index: var(--solaris-z-index-content);
   height: 100%;
   position: relative;
   min-height: calc(var(--solaris-spacing-17) + var(--solaris-spacing-5));

@@ -9,7 +9,7 @@
   position: absolute;
   top: var(--solaris-spacing-2);
   left: var(--solaris-spacing-4);
-  z-index: 100;
+  z-index: var(--solaris-z-index-dropdown);
   width: var(--solaris-border-width-sm);
   height: var(--solaris-border-width-sm);
   overflow: hidden;

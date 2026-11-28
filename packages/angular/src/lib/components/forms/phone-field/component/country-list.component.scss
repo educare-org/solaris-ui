@@ -154,7 +154,7 @@
 
 .solaris-phone-country-list__flag {
   flex-shrink: 0;
-  line-height: 1;
+  line-height: var(--solaris-line-height-none);
   align-items: center;
   display: inline-flex;
   justify-content: center;

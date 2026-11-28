@@ -398,7 +398,7 @@
   overflow: visible;
   width: calc(var(--solaris-form-field-control-height) * 1.5);
   height: calc(var(--solaris-form-field-control-height) * 1.5);
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   background: var(--solaris-primary-soft);
   color: var(--solaris-neutral-text-secondary);
 }
@@ -406,7 +406,7 @@
 .solaris-file-upload__avatar-image {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   object-fit: cover;
 }
 
@@ -424,7 +424,7 @@
   justify-content: center;
   width: var(--solaris-file-upload-avatar-badge-size);
   height: var(--solaris-file-upload-avatar-badge-size);
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   background: var(--solaris-primary-solid);
   color: var(--solaris-primary-on-solid);
 

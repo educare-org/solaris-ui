@@ -105,7 +105,7 @@
   font-weight: var(--solaris-font-weight-medium);
   font-family: var(--solaris-font-family-sans), system-ui;
   font-variant-numeric: tabular-nums;
-  line-height: 1;
+  line-height: var(--solaris-line-height-none);
   cursor: pointer;
 }
 

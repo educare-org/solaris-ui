@@ -170,7 +170,7 @@
 }
 
 :host([data-selection-mode='single']) .solaris-option__check {
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
 }
 
 :host([data-size='sm'][data-density='compact']) {

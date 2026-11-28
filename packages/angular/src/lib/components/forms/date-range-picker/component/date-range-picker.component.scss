@@ -56,7 +56,7 @@
   border: none;
   display: flex;
   cursor: pointer;
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   align-items: center;
   justify-content: center;
   background: transparent;
@@ -256,7 +256,7 @@
   .solaris-date-range-picker__preset {
     flex: 0 0 auto;
     min-height: var(--solaris-spacing-10);
-    border-radius: 0;
+    border-radius: var(--solaris-radius-none);
     scroll-snap-align: start;
     white-space: nowrap;
   }

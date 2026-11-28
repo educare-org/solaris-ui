@@ -35,7 +35,7 @@
 
 :host([data-in-field]) {
   border: none;
-  border-radius: 0;
+  border-radius: var(--solaris-radius-none);
   background: transparent;
 }
 

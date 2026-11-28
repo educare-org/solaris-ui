@@ -213,7 +213,7 @@
   color: inherit;
   cursor: pointer;
   background: none;
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   align-items: center;
   display: inline-flex;
   justify-content: center;
