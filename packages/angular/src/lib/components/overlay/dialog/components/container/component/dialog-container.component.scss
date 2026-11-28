@@ -273,7 +273,7 @@
 .solaris-dialog-container__close::after {
   content: '';
   position: absolute;
-  inset: -10px;
+  inset: calc((var(--solaris-spacing-5) + var(--solaris-spacing-2)) * -1);
 }
 
 .solaris-dialog-container__close:hover {

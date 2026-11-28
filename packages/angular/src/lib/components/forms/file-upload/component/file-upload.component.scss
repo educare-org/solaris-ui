@@ -474,7 +474,7 @@
   width: var(--solaris-spacing-1);
   height: var(--solaris-spacing-1);
   padding: 0;
-  margin: -1px;
+  margin: calc(var(--solaris-spacing-1) * -1);
   clip-path: inset(50%);
   border: 0;
   white-space: nowrap;
@@ -486,7 +486,7 @@
   width: var(--solaris-spacing-1);
   height: var(--solaris-spacing-1);
   padding: 0;
-  margin: -1px;
+  margin: calc(var(--solaris-spacing-1) * -1);
   clip-path: inset(50%);
   border: 0;
   white-space: nowrap;
