@@ -16,6 +16,37 @@ export const SOLARIS_RICH_TEXT_MAX_HISTORY = 50;
 
 export const SOLARIS_RICH_TEXT_HISTORY_IDLE_MS = 1000;
 
+export const SOLARIS_RICH_TEXT_NARROW_MAX_WIDTH_PX = 720;
+
+export const SOLARIS_RICH_TEXT_VERY_NARROW_MAX_WIDTH_PX = 400;
+
+export const SOLARIS_RICH_TEXT_LINE_STOP_TAGS: ReadonlySet<string> = new Set([
+  'P',
+  'H1',
+  'H2',
+  'H3',
+  'H4',
+  'H5',
+  'H6',
+  'DIV',
+  'BLOCKQUOTE',
+  'PRE',
+  'LI',
+  'UL',
+  'OL',
+  'TABLE',
+  'FIGURE',
+  'FIGCAPTION',
+  'THEAD',
+  'TBODY',
+  'TFOOT',
+  'TR',
+  'TD',
+  'TH',
+  'HR',
+  'BR',
+]);
+
 export const SOLARIS_RICH_TEXT_FORMAT_SWITCH_DURATION_MS = 150;
 
 export const SOLARIS_RICH_TEXT_FORMAT_SLIDE_DURATION_MS = 300;

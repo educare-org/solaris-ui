@@ -1,7 +1,9 @@
 import { vi } from 'vitest';
+import { By } from '@angular/platform-browser';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 
 import { SolarisRichTextEditorComponent } from '../component/rich-text-editor.component';
+import { SolarisRichTextToolbarComponent } from '../component/toolbar/toolbar.component';
 import {
   accumulateActiveElement,
   buildBlockHtml,
@@ -393,6 +395,145 @@ describe('SolarisRichTextEditorComponent', () => {
     fixture.detectChanges();
     fixture.componentInstance['updateFloatingPosition']();
     expect(fixture.componentInstance['showFloatingToolbar']()).toBe(false);
+  });
+
+  it('docks the toolbar instead of floating on coarse pointers', () => {
+    create();
+    fixture.componentRef.setInput('variant', 'composer');
+    fixture.componentRef.setInput('toolbarDisplay', 'floating');
+    fixture.componentInstance['isCoarsePointer'].set(true);
+    fixture.componentInstance['floatingVisible'].set(true);
+    fixture.detectChanges();
+    expect(fixture.componentInstance['isFloatingToolbar']()).toBe(false);
+    expect(fixture.componentInstance['showFloatingToolbar']()).toBe(false);
+  });
+
+  it('uses send-button submit instead of Enter on coarse pointers', () => {
+    create();
+    fixture.componentRef.setInput('variant', 'composer');
+    fixture.detectChanges();
+    expect(fixture.componentInstance['effectiveSubmitTrigger']()).toBe('enter');
+    fixture.componentInstance['isCoarsePointer'].set(true);
+    fixture.detectChanges();
+    expect(fixture.componentInstance['effectiveSubmitTrigger']()).toBe('none');
+    fixture.componentRef.setInput('submitTrigger', 'enter');
+    fixture.detectChanges();
+    expect(fixture.componentInstance['effectiveSubmitTrigger']()).toBe('enter');
+  });
+
+  it('shows an internal send button for composer on coarse pointers', () => {
+    create();
+    fixture.componentRef.setInput('variant', 'composer');
+    fixture.componentInstance['isCoarsePointer'].set(true);
+    fixture.detectChanges();
+    expect(fixture.componentInstance['showComposerSend']()).toBe(true);
+    const host = fixture.nativeElement as HTMLElement;
+    const send = host.querySelector(
+      '[data-action="send"]',
+    ) as HTMLButtonElement | null;
+    expect(send).not.toBeNull();
+    expect(send?.disabled).toBe(true);
+    fixture.componentInstance.writeValue('<p>hi</p>');
+    fixture.detectChanges();
+    expect(
+      (host.querySelector('[data-action="send"]') as HTMLButtonElement)
+        .disabled,
+    ).toBe(false);
+  });
+
+  it('hides the composer send button on fine pointers', () => {
+    create();
+    fixture.componentRef.setInput('variant', 'composer');
+    fixture.componentInstance['isCoarsePointer'].set(false);
+    fixture.detectChanges();
+    expect(fixture.componentInstance['showComposerSend']()).toBe(false);
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector(
+        '[data-action="send"]',
+      ),
+    ).toBeNull();
+  });
+
+  it('renders compact basics with "+" when preset is minimal', () => {
+    create();
+    fixture.componentRef.setInput('toolbarPreset', 'minimal');
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.querySelector('[data-action="more"]')).not.toBeNull();
+    expect(host.querySelector('[data-action="bold"]')).not.toBeNull();
+    expect(host.querySelector('[data-action="more-inline"]')).not.toBeNull();
+    expect(host.querySelector('[data-action="bullet-list"]')).not.toBeNull();
+    expect(host.querySelector('[data-action="link"]')).not.toBeNull();
+    expect(host.querySelector('[data-action="image"]')).not.toBeNull();
+    expect(host.querySelector('[data-action="lists-more"]')).toBeNull();
+    expect(host.querySelector('[data-action="inline-more"]')).toBeNull();
+    expect(host.querySelector('solaris-select')).toBeNull();
+  });
+
+  it('keeps the full toolbar when preset is full', () => {
+    create();
+    fixture.componentRef.setInput('toolbarPreset', 'full');
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.querySelector('[data-action="more"]')).toBeNull();
+    expect(host.querySelector('[data-action="inline-more"]')).not.toBeNull();
+  });
+
+  it('emits formatting from compact basics', () => {
+    create();
+    fixture.componentRef.setInput('toolbarPreset', 'minimal');
+    fixture.detectChanges();
+    const toolbarDebug = fixture.debugElement.query(
+      By.directive(SolarisRichTextToolbarComponent),
+    );
+    const toolbar =
+      toolbarDebug.componentInstance as SolarisRichTextToolbarComponent;
+    const emitted: unknown[] = [];
+    toolbar.inline.subscribe((v) => emitted.push(v));
+    const host = fixture.nativeElement as HTMLElement;
+    (host.querySelector('[data-action="bold"]') as HTMLElement).click();
+    expect(emitted).toEqual(['strong']);
+  });
+
+  it('auto-compacts with block select on medium viewports', () => {
+    Object.defineProperty(window, 'matchMedia', {
+      value: (query: string) => ({
+        matches: query.includes('720'),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      }),
+      configurable: true,
+    });
+    try {
+      create();
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+      expect(host.querySelector('[data-action="more"]')).not.toBeNull();
+      expect(host.querySelector('solaris-select')).not.toBeNull();
+    } finally {
+      Reflect.deleteProperty(window, 'matchMedia');
+    }
+  });
+
+  it('keeps explicit minimal at its driest row on medium viewports', () => {
+    Object.defineProperty(window, 'matchMedia', {
+      value: (query: string) => ({
+        matches: query.includes('720'),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      }),
+      configurable: true,
+    });
+    try {
+      create();
+      fixture.componentRef.setInput('toolbarPreset', 'minimal');
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+      expect(host.querySelector('[data-action="more"]')).not.toBeNull();
+      expect(host.querySelector('solaris-select')).toBeNull();
+    } finally {
+      Reflect.deleteProperty(window, 'matchMedia');
+    }
   });
 
   it('hides floating toolbar and blocks table in plain mode', () => {

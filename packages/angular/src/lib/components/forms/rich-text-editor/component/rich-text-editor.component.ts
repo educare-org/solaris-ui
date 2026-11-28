@@ -26,6 +26,8 @@ import { SOLARIS_FORM_FIELD } from '../../form-field';
 import { resolveElementId } from '../../../../core';
 import { SolarisThemeService } from '../../../../services/theme';
 import { SolarisTranslateService } from '../../../../services/translation';
+import { SolarisIconButtonDirective } from '../../../actions/icon-button';
+import { SolarisIconComponent } from '../../../icon';
 import { SolarisRichTextToolbarComponent } from './toolbar/toolbar.component';
 import { SolarisRichTextCodePanelComponent } from './code-panel/code-panel.component';
 import { SolarisRichTextImagePanelComponent } from './image-panel/image-panel.component';
@@ -120,6 +122,7 @@ import {
   SOLARIS_RICH_TEXT_HISTORY_IDLE_MS,
   SOLARIS_RICH_TEXT_IMAGE_PRESET_WIDTHS,
   SOLARIS_RICH_TEXT_INLINE_TAG_SHORTCUTS,
+  SOLARIS_RICH_TEXT_LINE_STOP_TAGS,
   SOLARIS_RICH_TEXT_MAX_HISTORY,
   SOLARIS_RICH_TEXT_QUOTE_CLOSE_MARK_CLASS,
 } from '../model/rich-text-editor.defaults';
@@ -132,6 +135,8 @@ import {
     SolarisRichTextToolbarComponent,
     SolarisRichTextCodePanelComponent,
     SolarisRichTextImagePanelComponent,
+    SolarisIconButtonDirective,
+    SolarisIconComponent,
   ],
   templateUrl: './rich-text-editor.component.html',
   styleUrls: ['./rich-text-editor.component.scss'],
@@ -175,6 +180,7 @@ export class SolarisRichTextEditorComponent
   constructor() {
     super();
     if (typeof window === 'undefined') return;
+    this.initCoarsePointerTracking();
     const repositionFloatingToolbar = (): void => {
       if (this.floatingVisible()) this.updateFloatingPosition();
     };
@@ -273,6 +279,7 @@ export class SolarisRichTextEditorComponent
   protected readonly floatingTop = signal(0);
   protected readonly floatingLeft = signal(0);
   protected readonly floatingVisible = signal(false);
+  protected readonly isCoarsePointer = signal(false);
   protected readonly activeMarks = signal<
     Record<SolarisRichTextActiveMark, boolean>
   >({
@@ -345,7 +352,8 @@ export class SolarisRichTextEditorComponent
     computed<SolarisRichTextSubmitTrigger>(() => {
       const explicit = this.submitTrigger();
       if (explicit) return explicit;
-      return this.variant() === 'composer' ? 'enter' : 'ctrl-enter';
+      if (this.variant() !== 'composer') return 'ctrl-enter';
+      return this.isCoarsePointer() ? 'none' : 'enter';
     });
 
   protected readonly showToolbar = computed(
@@ -354,8 +362,9 @@ export class SolarisRichTextEditorComponent
 
   protected readonly isFloatingToolbar = computed(
     () =>
-      this.effectiveToolbarDisplay() === 'floating' ||
-      this.effectiveToolbarDisplay() === 'both',
+      (this.effectiveToolbarDisplay() === 'floating' ||
+        this.effectiveToolbarDisplay() === 'both') &&
+      !this.isCoarsePointer(),
   );
 
   protected readonly showFloatingToolbar = computed(
@@ -363,6 +372,13 @@ export class SolarisRichTextEditorComponent
       this.isFloatingToolbar() &&
       this.floatingVisible() &&
       !this.isEffectivelyDisabled() &&
+      !this.readonlyInput(),
+  );
+
+  protected readonly showComposerSend = computed(
+    () =>
+      this.variant() === 'composer' &&
+      this.isCoarsePointer() &&
       !this.readonlyInput(),
   );
 
@@ -474,6 +490,20 @@ export class SolarisRichTextEditorComponent
     }
   }
 
+  private initCoarsePointerTracking(): void {
+    try {
+      const query = window.matchMedia('(pointer: coarse)');
+      const sync = (): void => this.isCoarsePointer.set(query.matches);
+      sync();
+      query.addEventListener?.('change', sync);
+      this.destroyRef.onDestroy(() =>
+        query.removeEventListener?.('change', sync),
+      );
+    } catch {
+      this.isCoarsePointer.set(false);
+    }
+  }
+
   // eslint-disable-next-line @typescript-eslint/no-empty-function
   private onChange: (value: SolarisRichTextValue) => void = () => {};
   // eslint-disable-next-line @typescript-eslint/no-empty-function
@@ -519,16 +549,11 @@ export class SolarisRichTextEditorComponent
     if (!host) return;
     this.removeEmptyFigures(host);
     this.normalizeQuoteStructure(host);
-    // Skip the quote-mark sync mid-composition: rebuilding the managed
-    // closing span next to the caret can cancel some IMEs. The final input
-    // after compositionend syncs it back.
     const composing =
       (event as Partial<InputEvent> | undefined)?.isComposing === true;
     if (!composing) this.syncQuoteMarkVisibility(host);
     // SECURITY_EXCEPTION: reading edited HTML requires the native property; same pattern as Angular CDK form controls. Read-only.
     const rawHtml = host.innerHTML ?? '';
-    // Managed quote marks are live chrome, not content: keep them out of
-    // counts, limits and plain-text conversions (commitValue strips them too).
     const rawText = stripHtmlToText(stripQuoteCloseMarks(rawHtml));
     if (this.contentFormat() === 'plain') {
       const text = rawText;
@@ -715,8 +740,7 @@ export class SolarisRichTextEditorComponent
     if (data.length === 0 || typeof document === 'undefined') return;
     try {
       const selection = document.getSelection();
-      const range =
-        selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+      const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
       if (!range) return;
       const text = document.createTextNode(data);
       range.insertNode(text);
@@ -1182,7 +1206,6 @@ export class SolarisRichTextEditorComponent
     const grip = target?.closest?.('.solaris-block-grip') as HTMLElement | null;
     let block = grip?.parentElement ?? null;
     if (grip && block === editor) {
-      // Detached grips (e.g. code <pre>) are siblings of their block.
       const next = grip.nextElementSibling;
       block =
         next instanceof HTMLElement && this.engine.isMovableBlock(next)
@@ -1232,8 +1255,6 @@ export class SolarisRichTextEditorComponent
       pending.active = true;
       pending.block.setAttribute('data-dragging', '');
       if (pending.block.tagName === 'PRE') {
-        // The detached code grip is a sibling at the old position, not a
-        // child that travels with the block — remove it during the drag.
         this.engine.clearBlockGrip();
       }
       this.draggingBlock = pending.block;
@@ -1789,8 +1810,7 @@ export class SolarisRichTextEditorComponent
     const pre = this.selectedCodeBlock();
     if (!pre) return;
     const selection = document.getSelection();
-    const range =
-      selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+    const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
     const offset = range ? this.engine.codeCaretOffset(pre, range) : null;
     const lines = this.engine
       .codeTextContent(pre)
@@ -2152,8 +2172,7 @@ export class SolarisRichTextEditorComponent
     const pre = this.selectedCodeBlock();
     if (!pre || this.engine.isCodeBlockClean(pre)) return;
     const selection = document.getSelection();
-    const range =
-      selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+    const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
     const offset = range ? this.engine.codeCaretOffset(pre, range) : null;
     this.engine.writeCodeLines(
       pre,
@@ -2179,8 +2198,6 @@ export class SolarisRichTextEditorComponent
       this.insertCodeText(code, range, '  ');
       return true;
     }
-    // Enter adds a line within the code group; only Enter on an empty last
-    // line leaves the group. Shift+Enter always stays (plain newline).
     if (!event.shiftKey && this.isLastCodeLineEmpty(code, range)) {
       if (this.isEffectivelyDisabled() || this.readonlyInput()) return true;
       this.exitCodeBlock(code);
@@ -2221,10 +2238,8 @@ export class SolarisRichTextEditorComponent
     const paragraph = document.createElement('p');
     paragraph.append(document.createElement('br'));
     if (this.engine.codeTextContent(pre).trim().length === 0) {
-      // Single empty line: the code group vanishes, replaced by the paragraph.
       pre.replaceWith(paragraph);
     } else {
-      // Drop the empty last line, keep the remaining code lines.
       const lines = this.engine.codeTextContent(pre).split('\n');
       lines.pop();
       this.engine.writeCodeLines(pre, lines.length > 0 ? lines : [''], null);
@@ -2507,66 +2522,54 @@ export class SolarisRichTextEditorComponent
     range: Range,
     editor: HTMLElement,
   ): { nodes: Node[]; anchor: Node; offset: number } | null {
-    const stopTags = new Set([
-      'P',
-      'H1',
-      'H2',
-      'H3',
-      'H4',
-      'H5',
-      'H6',
-      'DIV',
-      'BLOCKQUOTE',
-      'PRE',
-      'LI',
-      'UL',
-      'OL',
-      'TABLE',
-      'FIGURE',
-      'FIGCAPTION',
-      'THEAD',
-      'TBODY',
-      'TFOOT',
-      'TR',
-      'TD',
-      'TH',
-      'HR',
-      'BR',
-    ]);
     const anchor = range.startContainer;
     const offset = range.startOffset;
     const kids = Array.from(editor.childNodes);
-    let start: number;
-    let end: number;
-    if (anchor === editor) {
-      start = Math.max(0, Math.min(offset, kids.length));
-      end = start;
-    } else {
-      let top: Node | null = anchor;
-      while (
-        top !== null &&
-        top.parentNode !== null &&
-        top.parentNode !== editor
-      ) {
-        const parent: Node = top.parentNode;
-        if (parent instanceof Element && stopTags.has(parent.tagName))
-          return null;
-        top = parent;
-      }
-      if (!top || top.parentNode !== editor) return null;
-      if (top instanceof Element && stopTags.has(top.tagName)) return null;
-      const index = kids.indexOf(top as ChildNode);
-      if (index === -1) return null;
-      start = index;
-      end = index + 1;
-    }
-    const isStop = (node: Node): boolean =>
-      node instanceof Element && stopTags.has(node.tagName);
-    while (start > 0 && !isStop(kids[start - 1])) start -= 1;
-    while (end < kids.length && !isStop(kids[end])) end += 1;
+    const index =
+      anchor === editor
+        ? Math.max(0, Math.min(offset, kids.length))
+        : this.topChildIndex(anchor, kids);
+    if (index === null) return null;
+    const [start, end] = this.expandLineRange(kids, index);
     const nodes = kids.slice(start, end);
     if (nodes.length === 0) return null;
     return { nodes, anchor, offset };
+  }
+
+  private topChildIndex(anchor: Node, kids: Node[]): number | null {
+    let top: Node | null = anchor;
+    while (top !== null && !kids.includes(top)) {
+      const parent: Node | null = top.parentNode;
+      if (parent === null) return null;
+      if (
+        parent instanceof Element &&
+        SOLARIS_RICH_TEXT_LINE_STOP_TAGS.has(parent.tagName)
+      )
+        return null;
+      top = parent;
+    }
+    if (
+      top instanceof Element &&
+      SOLARIS_RICH_TEXT_LINE_STOP_TAGS.has(top.tagName)
+    )
+      return null;
+    return top === null ? null : kids.indexOf(top as ChildNode);
+  }
+
+  private expandLineRange(kids: Node[], index: number): [number, number] {
+    let start = index;
+    let end = index;
+    if (index < kids.length && !this.isLineStop(kids[index])) end = index + 1;
+    while (start > 0 && !this.isLineStop(kids[start - 1])) start -= 1;
+    while (end < kids.length && !this.isLineStop(kids[end])) end += 1;
+    return [start, end];
+  }
+
+  private isLineStop(node: Node): boolean {
+    return (
+      node instanceof Element &&
+      SOLARIS_RICH_TEXT_LINE_STOP_TAGS.has(node.tagName)
+    );
   }
 
   private handleTaskListEnter(event: KeyboardEvent): boolean {
@@ -2602,41 +2605,60 @@ export class SolarisRichTextEditorComponent
   }
 
   private handleQuoteEnter(event: KeyboardEvent): boolean {
-    if (event.key !== 'Enter') return false;
+    const context = this.quoteEnterContext(event);
+    if (!context) return false;
+    const { editor, selection, range } = context;
+    const quote = this.resolveQuoteFromRange(range, selection, editor);
+    if (!quote || !editor.contains(quote)) return false;
+    event.preventDefault();
+    if (this.isEffectivelyDisabled() || this.readonlyInput()) return true;
+    if (!selection.isCollapsed) this.clearRangeForExit(range, selection);
+    this.exitQuote(quote as HTMLElement, range);
+    return true;
+  }
+
+  private quoteEnterContext(event: KeyboardEvent): {
+    editor: HTMLElement;
+    selection: Selection;
+    range: Range;
+  } | null {
+    if (event.key !== 'Enter') return null;
     if (event.shiftKey || event.ctrlKey || event.metaKey || event.altKey)
-      return false;
-    if (typeof document === 'undefined') return false;
-    if (this.contentFormat() !== 'rich') return false;
+      return null;
+    if (typeof document === 'undefined') return null;
+    if (this.contentFormat() !== 'rich') return null;
     const editor = this.editorRef()?.nativeElement ?? null;
-    if (!editor) return false;
+    if (!editor) return null;
     const selection = document.getSelection();
-    if (!selection || selection.rangeCount === 0) return false;
+    if (!selection || selection.rangeCount === 0) return null;
     const range = selection.getRangeAt(0);
-    if (!editor.contains(range.commonAncestorContainer)) return false;
+    if (!editor.contains(range.commonAncestorContainer)) return null;
+    return { editor, selection, range };
+  }
+
+  private resolveQuoteFromRange(
+    range: Range,
+    selection: Selection,
+    editor: HTMLElement,
+  ): Element | null {
     let quote = closestTag(range.startContainer, 'BLOCKQUOTE', editor);
     if ((!quote || !editor.contains(quote)) && !selection.isCollapsed) {
       quote =
         closestTag(range.endContainer, 'BLOCKQUOTE', editor) ??
         closestTag(range.commonAncestorContainer, 'BLOCKQUOTE', editor);
     }
-    if (!quote || !editor.contains(quote)) return false;
-    event.preventDefault();
-    if (this.isEffectivelyDisabled() || this.readonlyInput()) return true;
-    if (!selection.isCollapsed) {
-      // A ranged Enter inside a quote exits the group instead of running
-      // the native block split (which would leave two quotes and no
-      // paragraph). Drop the selection first, then split at the caret.
-      try {
-        range.deleteContents();
-        range.collapse(true);
-        selection.removeAllRanges();
-        selection.addRange(range);
-      } catch {
-        if (isDevMode()) console.warn('[SolarisRichText] Quote exit failed.');
-      }
+    return quote;
+  }
+
+  private clearRangeForExit(range: Range, selection: Selection): void {
+    try {
+      range.deleteContents();
+      range.collapse(true);
+      selection.removeAllRanges();
+      selection.addRange(range);
+    } catch {
+      if (isDevMode()) console.warn('[SolarisRichText] Quote exit failed.');
     }
-    this.exitQuote(quote as HTMLElement, range);
-    return true;
   }
 
   private exitQuote(quote: HTMLElement, range: Range): void {
@@ -2649,11 +2671,6 @@ export class SolarisRichTextEditorComponent
       afterRange.setStart(range.startContainer, range.startOffset);
       afterRange.setEndAfter(quote.lastChild ?? quote);
       const fragment = afterRange.extractContents();
-      // The managed closing mark may be the only extracted node (exiting at
-      // the end of the text). It is chrome, not content: drop it so the new
-      // paragraph is not judged visible by the mark alone — otherwise the
-      // paragraph is born without a <br>, renders zero-height on the same
-      // visual line, and typed text falls back into the quote.
       for (const mark of Array.from(
         fragment.querySelectorAll(
           `.${SOLARIS_RICH_TEXT_QUOTE_CLOSE_MARK_CLASS}`,
@@ -2676,9 +2693,6 @@ export class SolarisRichTextEditorComponent
       }
       quote.after(paragraph);
       if (wasEmpty) {
-        // Exiting an empty quote collapses it (parity with single-line
-        // empty code blocks): the stray empty group is dropped and only
-        // the editable paragraph remains.
         quote.remove();
       }
       const selection = document.getSelection();
@@ -2698,54 +2712,18 @@ export class SolarisRichTextEditorComponent
     this.emitFromDom();
   }
 
-  /**
-   * Markdown shortcut for quotes (F8): typing `>␣` at the start of an
-   * empty-ish text block converts it to a `blockquote`. A `Ctrl+Shift+Q`
-   * accelerator was deliberately avoided: it quits Chrome and collides
-   * with browser-reserved chords, while `>`+Space matches Notion/GDocs
-   * muscle memory and needs no modifier.
-   */
   private handleQuoteMarkdownSpace(event: KeyboardEvent): boolean {
-    if (event.key !== ' ') return false;
-    if (event.shiftKey || event.ctrlKey || event.metaKey || event.altKey)
-      return false;
-    if (typeof document === 'undefined') return false;
-    if (this.contentFormat() !== 'rich') return false;
-    const editor = this.editorRef()?.nativeElement ?? null;
-    if (!editor) return false;
-    const selection = document.getSelection();
-    if (!selection || selection.rangeCount === 0 || !selection.isCollapsed)
-      return false;
-    const range = selection.getRangeAt(0);
-    if (!editor.contains(range.commonAncestorContainer)) return false;
-    let el =
-      range.startContainer instanceof Element
-        ? range.startContainer
-        : range.startContainer.parentElement;
-    while (
-      el &&
-      el !== editor &&
-      !/^(P|H1|H2|H3|DIV|BLOCKQUOTE|PRE)$/.test(el.tagName)
-    ) {
-      el = el.parentElement;
-    }
-    if (!el || el === editor || !editor.contains(el)) return false;
-    if (el.tagName === 'BLOCKQUOTE' || el.tagName === 'PRE') return false;
-    if ((el.textContent ?? '').replace(/[\u200b\u00a0]/g, '') !== '>') {
-      return false;
-    }
-    // Caret must sit right after the marker for `>␣` to convert.
-    if (
-      range.startContainer.nodeType === Node.TEXT_NODE &&
-      range.startOffset !== (range.startContainer.textContent ?? '').length
-    ) {
-      return false;
-    }
+    const context = this.markdownKeyContext(event);
+    if (!context) return false;
+    const { editor, selection, range } = context;
+    const block = this.markdownBlockOf(range, editor);
+    if (!block || !this.isLoneMarkdownMarker(block)) return false;
+    if (!this.isCaretAtTextEnd(range)) return false;
     event.preventDefault();
     if (this.isEffectivelyDisabled() || this.readonlyInput()) return true;
     const quote = document.createElement('blockquote');
     quote.append(document.createElement('br'));
-    el.replaceWith(quote);
+    block.replaceWith(quote);
     try {
       const caret = document.createRange();
       caret.selectNodeContents(quote);
@@ -2758,6 +2736,57 @@ export class SolarisRichTextEditorComponent
     }
     this.emitFromDom(insertBlockEntry(this.value().blocks, 'quote', ''));
     return true;
+  }
+
+  private markdownKeyContext(event: KeyboardEvent): {
+    editor: HTMLElement;
+    selection: Selection;
+    range: Range;
+  } | null {
+    if (event.key !== ' ') return null;
+    if (event.shiftKey || event.ctrlKey || event.metaKey || event.altKey)
+      return null;
+    if (typeof document === 'undefined') return null;
+    if (this.contentFormat() !== 'rich') return null;
+    const editor = this.editorRef()?.nativeElement ?? null;
+    if (!editor) return null;
+    const selection = document.getSelection();
+    if (!selection || selection.rangeCount === 0 || !selection.isCollapsed)
+      return null;
+    const range = selection.getRangeAt(0);
+    if (!editor.contains(range.commonAncestorContainer)) return null;
+    return { editor, selection, range };
+  }
+
+  private markdownBlockOf(
+    range: Range,
+    editor: HTMLElement,
+  ): HTMLElement | null {
+    let el =
+      range.startContainer instanceof Element
+        ? range.startContainer
+        : range.startContainer.parentElement;
+    while (
+      el &&
+      el !== editor &&
+      !/^(P|H1|H2|H3|DIV|BLOCKQUOTE|PRE)$/.test(el.tagName)
+    ) {
+      el = el.parentElement;
+    }
+    if (!el || el === editor || !editor.contains(el)) return null;
+    if (el.tagName === 'BLOCKQUOTE' || el.tagName === 'PRE') return null;
+    return el as HTMLElement;
+  }
+
+  private isLoneMarkdownMarker(block: HTMLElement): boolean {
+    return (block.textContent ?? '').replace(/[\u200b\u00a0]/g, '') === '>';
+  }
+
+  private isCaretAtTextEnd(range: Range): boolean {
+    return (
+      range.startContainer.nodeType !== Node.TEXT_NODE ||
+      range.startOffset === (range.startContainer.textContent ?? '').length
+    );
   }
 
   private handleWrapExitEnter(event: KeyboardEvent): boolean {
@@ -2867,11 +2896,6 @@ export class SolarisRichTextEditorComponent
     }
   }
 
-  /**
-   * Finds the exit paragraph after a figure without moving existing content:
-   * reuses a trailing empty paragraph, otherwise appends a new one after the
-   * run of text blocks that follows the figure.
-   */
   private exitTargetAfterFigure(figure: HTMLElement): HTMLElement {
     let last: HTMLElement | null = null;
     let sibling = figure.nextElementSibling;
@@ -3165,8 +3189,7 @@ export class SolarisRichTextEditorComponent
     }
     try {
       const selection = document.getSelection();
-      const range =
-        selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+      const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
       if (
         range &&
         li.contains(range.commonAncestorContainer) &&
@@ -3274,8 +3297,7 @@ export class SolarisRichTextEditorComponent
     this.engine.restoreSelection();
     try {
       const selection = document.getSelection();
-      const range =
-        selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+      const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
       const host = editor.nativeElement;
       if (!range || !host.contains(range.commonAncestorContainer)) return;
       const targets = this.collectAlignTargets(host, range);
@@ -3294,6 +3316,17 @@ export class SolarisRichTextEditorComponent
     this.refocusEditorAfterOverlayClose();
   }
 
+  private intersectsRange(range: Range, candidate: Node): boolean {
+    try {
+      return (
+        typeof range.intersectsNode === 'function' &&
+        range.intersectsNode(candidate)
+      );
+    } catch {
+      return false;
+    }
+  }
+
   private collectAlignTargets(host: HTMLElement, range: Range): HTMLElement[] {
     const selector = 'p,h1,h2,h3,blockquote,pre,li,figure,td,th,div';
     const candidates = Array.from(host.querySelectorAll(selector));
@@ -3301,17 +3334,13 @@ export class SolarisRichTextEditorComponent
     for (const candidate of candidates) {
       if (!(candidate instanceof HTMLElement)) continue;
       if (!host.contains(candidate)) continue;
-      try {
-        if (typeof range.intersectsNode === 'function') {
-          if (range.intersectsNode(candidate)) hits.push(candidate);
-        } else if (
-          range.commonAncestorContainer === candidate ||
-          candidate.contains(range.commonAncestorContainer)
-        ) {
-          hits.push(candidate);
-        }
-      } catch {
-        // Ignore unmeasurable nodes and keep scanning the rest.
+      if (typeof range.intersectsNode === 'function') {
+        if (this.intersectsRange(range, candidate)) hits.push(candidate);
+      } else if (
+        range.commonAncestorContainer === candidate ||
+        candidate.contains(range.commonAncestorContainer)
+      ) {
+        hits.push(candidate);
       }
     }
     if (hits.length > 0) {
@@ -4241,9 +4270,6 @@ export class SolarisRichTextEditorComponent
     probe.style.visibility = 'hidden';
     probe.style.pointerEvents = 'none';
     probe.setAttribute('aria-hidden', 'true');
-    // The probe mutates the live editor DOM while a color popover may be
-    // open: preserve the document selection so appending/removing it can
-    // never shift a caret/range owned by the editor (color-flake source).
     const saved = this.captureDocumentSelection(area);
     area.appendChild(probe);
     try {
@@ -4386,8 +4412,7 @@ export class SolarisRichTextEditorComponent
     if (!host || typeof document === 'undefined') return fallback;
     try {
       const selection = document.getSelection();
-      const range =
-        selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+      const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
       if (!range || !host.contains(range.commonAncestorContainer)) {
         return fallback;
       }
@@ -4411,17 +4436,13 @@ export class SolarisRichTextEditorComponent
     const hits: HTMLElement[] = [];
     for (const candidate of candidates) {
       if (!(candidate instanceof HTMLElement)) continue;
-      try {
-        if (typeof range.intersectsNode === 'function') {
-          if (range.intersectsNode(candidate)) hits.push(candidate);
-        } else if (
-          range.commonAncestorContainer === candidate ||
-          candidate.contains(range.commonAncestorContainer)
-        ) {
-          hits.push(candidate);
-        }
-      } catch {
-        // Ignore unmeasurable nodes and keep scanning the rest.
+      if (typeof range.intersectsNode === 'function') {
+        if (this.intersectsRange(range, candidate)) hits.push(candidate);
+      } else if (
+        range.commonAncestorContainer === candidate ||
+        candidate.contains(range.commonAncestorContainer)
+      ) {
+        hits.push(candidate);
       }
     }
     if (hits.length > 0) {
@@ -4540,40 +4561,49 @@ export class SolarisRichTextEditorComponent
     this.syncQuoteMarkVisibility(editor.nativeElement);
   }
 
-  /**
-   * Repairs quote structures the browser builds natively (F6): pasted or
-   * dropped markup and Delete-merges can nest text blocks (`p/h1-h3/div`)
-   * inside a `blockquote`, or swallow a `blockquote` inside a paragraph.
-   * Text blocks nested in a quote become `<br>`-separated lines (node
-   * identity is preserved, so the caret survives); a quote swallowed by a
-   * paragraph splits it back into `before/quote/after`. Lists, code,
-   * figures and tables are valid quote content and are left alone.
-   */
   private normalizeQuoteStructure(host: HTMLElement): void {
     if (typeof document === 'undefined') return;
+    this.unwrapNestedQuoteBlocks(host);
+    this.splitSwallowedQuotes(host);
+  }
+
+  private unwrapNestedQuoteBlocks(host: HTMLElement): void {
     for (const quote of Array.from(host.querySelectorAll('blockquote'))) {
       if (!(quote instanceof HTMLElement) || !host.contains(quote)) continue;
-      for (const child of Array.from(quote.childNodes)) {
-        if (
-          !(child instanceof HTMLElement) ||
-          !/^(P|H1|H2|H3|DIV)$/.test(child.tagName)
-        ) {
-          continue;
-        }
-        const prev = child.previousSibling;
-        const needsBreak =
-          prev !== null &&
-          prev.nodeName !== 'BR' &&
-          !(
-            prev instanceof Element &&
-            (prev.classList.contains('solaris-block-grip') ||
-              prev.classList.contains(SOLARIS_RICH_TEXT_QUOTE_CLOSE_MARK_CLASS))
-          );
-        if (needsBreak) quote.insertBefore(document.createElement('br'), child);
-        while (child.firstChild) quote.insertBefore(child.firstChild, child);
-        child.remove();
-      }
+      this.unwrapNestedBlocks(quote);
     }
+  }
+
+  private unwrapNestedBlocks(quote: HTMLElement): void {
+    for (const child of Array.from(quote.childNodes)) {
+      if (
+        !(child instanceof HTMLElement) ||
+        !/^(P|H1|H2|H3|DIV)$/.test(child.tagName)
+      ) {
+        continue;
+      }
+      if (this.needsBreakBefore(child)) {
+        quote.insertBefore(document.createElement('br'), child);
+      }
+      while (child.firstChild) quote.insertBefore(child.firstChild, child);
+      child.remove();
+    }
+  }
+
+  private needsBreakBefore(child: HTMLElement): boolean {
+    const prev = child.previousSibling;
+    return (
+      prev !== null &&
+      prev.nodeName !== 'BR' &&
+      !(
+        prev instanceof Element &&
+        (prev.classList.contains('solaris-block-grip') ||
+          prev.classList.contains(SOLARIS_RICH_TEXT_QUOTE_CLOSE_MARK_CLASS))
+      )
+    );
+  }
+
+  private splitSwallowedQuotes(host: HTMLElement): void {
     for (const quote of Array.from(host.querySelectorAll('p > blockquote'))) {
       if (!(quote instanceof HTMLElement)) continue;
       const parent = quote.parentElement;
@@ -4584,41 +4614,47 @@ export class SolarisRichTextEditorComponent
       ) {
         continue;
       }
-      const before = document.createElement('p');
-      const after = document.createElement('p');
-      let node = parent.firstChild;
-      while (node && node !== quote) {
-        const next = node.nextSibling;
-        before.appendChild(node);
-        node = next;
-      }
-      let rest = quote.nextSibling;
-      while (rest) {
-        const next = rest.nextSibling;
-        after.appendChild(rest);
-        rest = next;
-      }
-      const hasVisible = (el: HTMLElement): boolean =>
-        (el.textContent ?? '').replace(/[\u200b\u00a0\s]/g, '').length > 0 ||
-        el.querySelector('img, table, figure, input') !== null;
-      const parts: Node[] = [];
-      if (before.hasChildNodes() && hasVisible(before)) parts.push(before);
-      parts.push(quote);
-      if (after.hasChildNodes() && hasVisible(after)) parts.push(after);
-      if (parts.length === 1) {
-        parent.replaceWith(quote);
-      } else {
-        parent.replaceWith(...parts);
-      }
+      this.splitSwallowedQuote(quote, parent);
     }
   }
 
-  /**
-   * Toggles the quote-mark visibility from the live edge lines. The opening
-   * mark hides on empty first lines; the closing mark is a managed span that
-   * hugs the last content (structural CSS cannot see text nodes). Both are
-   * transient chrome: stripped back out by `cleanCommittedHtml`.
-   */
+  private splitSwallowedQuote(quote: HTMLElement, parent: HTMLElement): void {
+    const before = document.createElement('p');
+    const after = document.createElement('p');
+    let node = parent.firstChild;
+    while (node && node !== quote) {
+      const next = node.nextSibling;
+      before.appendChild(node);
+      node = next;
+    }
+    let rest = quote.nextSibling;
+    while (rest) {
+      const next = rest.nextSibling;
+      after.appendChild(rest);
+      rest = next;
+    }
+    const parts: Node[] = [];
+    if (before.hasChildNodes() && this.hasVisibleContent(before)) {
+      parts.push(before);
+    }
+    parts.push(quote);
+    if (after.hasChildNodes() && this.hasVisibleContent(after)) {
+      parts.push(after);
+    }
+    if (parts.length === 1) {
+      parent.replaceWith(quote);
+    } else {
+      parent.replaceWith(...parts);
+    }
+  }
+
+  private hasVisibleContent(el: HTMLElement): boolean {
+    return (
+      (el.textContent ?? '').replace(/[\u200b\u00a0\s]/g, '').length > 0 ||
+      el.querySelector('img, table, figure, input') !== null
+    );
+  }
+
   private syncQuoteMarkVisibility(host: HTMLElement): void {
     for (const stray of Array.from(
       host.querySelectorAll(`.${SOLARIS_RICH_TEXT_QUOTE_CLOSE_MARK_CLASS}`),

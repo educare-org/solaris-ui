@@ -514,10 +514,6 @@
   content: open-quote;
 }
 
-// The opening mark hides on empty first lines (toggled from the live edge
-// lines — structural CSS cannot see text nodes). The closing mark is a
-// managed span hugging the last content line instead of ::after, so it never
-// dangles on an empty trailing line.
 .solaris-rich-text-editor-area blockquote[data-hide-open]::before {
   content: none;
 }
@@ -527,8 +523,6 @@
 }
 
 .solaris-rich-text-editor-area blockquote > .solaris-block-grip {
-  // The quote border occupies the grip lane; shift the grip further left so
-  // it clears the border line instead of touching it.
   left: calc(
     -1 * var(--solaris-rich-text-grip-gutter) - var(--solaris-border-width-lg)
   );
@@ -879,6 +873,21 @@ solaris-form-field[data-appearance='outline']:has(solaris-rich-text-editor)
 
 .solaris-rich-text-view-content input[data-task-checkbox] {
   pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .solaris-rich-text-editor-area {
+    font-size: var(--solaris-font-size-sm);
+  }
+
+  .solaris-rich-text-editor[data-variant='composer']
+    .solaris-rich-text-editor-area {
+    max-height: calc(var(--solaris-spacing-18) * 2 + var(--solaris-spacing-15));
+  }
+
+  .solaris-block-grip {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

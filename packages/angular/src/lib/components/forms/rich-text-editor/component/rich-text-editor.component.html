@@ -15,6 +15,7 @@
   [readOnly]="readonlyInput()"
   [canUndo]="canUndo()"
   [canRedo]="canRedo()"
+  [preset]="toolbarPreset()"
   [contrast]="colorContrast()"
   [imageAccept]="imageUpload()?.accept ?? 'image/*'"
   [linkUrl]="linkUrl()"
@@ -112,9 +113,9 @@
     (remove)="removeCodeBlock()"
   />
 }
-@if (showCount() || placeholderText()) {
+@if (showCount() || placeholderText() || showComposerSend()) {
   <div class="solaris-rich-text-footer">
-    @if (!showCount()) {
+    @if (!showCount() && placeholderText()) {
       <span class="solaris-rich-text-hint">{{ placeholderText() }}</span>
     }
     @if (showCount()) {
@@ -124,6 +125,21 @@
           <span> / {{ maxLength() }}</span>
         }
       </span>
+    }
+    @if (showComposerSend()) {
+      <button
+        type="button"
+        solaris-icon-button
+        appearance="solid"
+        size="md"
+        class="solaris-rich-text-send"
+        [attr.data-action]="'send'"
+        (click)="submit()"
+        [disabled]="isEmpty() || isEffectivelyDisabled()"
+        ariaLabelKey="solaris.rich-text.send"
+      >
+        <solaris-icon name="send" [size]="18" />
+      </button>
     }
   </div>
 }

@@ -7,44 +7,44 @@
     [attr.data-floating]="floatingActive() ? '' : null"
     role="toolbar"
     [attr.aria-label]="label()"
+    [class.solaris-rich-text-toolbar--compact]="isCompact()"
   >
-    <div class="solaris-rich-text-toolbar-group">
-      <solaris-select
-        size="sm"
-        appearance="minimal"
-        [value]="blockTag()"
-        [triggerMinWidth]="144"
-        (valueChange)="blockSelect.emit($any($event))"
-        [ariaLabel]="'solaris.rich-text.blockStyle' | translate"
-        [disabled]="disabled() || readOnly() || contentFormat() !== 'rich'"
+    @if (isCompact()) {
+      @if (showCompactBlockSelect()) {
+        <div class="solaris-rich-text-toolbar-group">
+          <solaris-select
+            size="sm"
+            appearance="minimal"
+            [value]="blockTag()"
+            [triggerMinWidth]="112"
+            (valueChange)="blockSelect.emit($any($event))"
+            [ariaLabel]="'solaris.rich-text.blockStyle' | translate"
+            [disabled]="disabled() || readOnly() || contentFormat() !== 'rich'"
+          >
+            <solaris-option value="p">{{
+              'solaris.rich-text.paragraph' | translate
+            }}</solaris-option>
+            <solaris-option value="h1">{{
+              'solaris.rich-text.heading1' | translate
+            }}</solaris-option>
+            <solaris-option value="h2">{{
+              'solaris.rich-text.heading2' | translate
+            }}</solaris-option>
+            <solaris-option value="h3">{{
+              'solaris.rich-text.heading3' | translate
+            }}</solaris-option>
+            <solaris-option value="blockquote">{{
+              'solaris.rich-text.quote' | translate
+            }}</solaris-option>
+            <solaris-option value="pre">{{
+              'solaris.rich-text.code' | translate
+            }}</solaris-option>
+          </solaris-select>
+        </div>
+      }
+      <div
+        class="solaris-rich-text-toolbar-group solaris-rich-text-toolbar-group--primary"
       >
-        <solaris-option value="p">{{
-          'solaris.rich-text.paragraph' | translate
-        }}</solaris-option>
-        <solaris-option value="h1">{{
-          'solaris.rich-text.heading1' | translate
-        }}</solaris-option>
-        <solaris-option value="h2">{{
-          'solaris.rich-text.heading2' | translate
-        }}</solaris-option>
-        <solaris-option value="h3">{{
-          'solaris.rich-text.heading3' | translate
-        }}</solaris-option>
-        <solaris-option value="blockquote">{{
-          'solaris.rich-text.quote' | translate
-        }}</solaris-option>
-        <solaris-option value="pre">{{
-          'solaris.rich-text.code' | translate
-        }}</solaris-option>
-      </solaris-select>
-    </div>
-    @if (contentFormat() === 'rich') {
-      <solaris-divider
-        orientation="vertical"
-        spacing="sm"
-        [decorative]="false"
-      />
-      <div class="solaris-rich-text-toolbar-group">
         <solaris-button-group size="sm">
           <button
             solaris-icon-button
@@ -65,9 +65,9 @@
             appearance="ghost"
             size="sm"
             type="button"
-            [attr.data-action]="'inline-more'"
+            [attr.data-action]="'more-inline'"
             solaris-dropdown-menu-trigger
-            [solarisDropdownMenuTriggerFor]="inlineMenu"
+            [solarisDropdownMenuTriggerFor]="inlineMenuCompact"
             [solarisDropdownMenuMinWidth]="240"
             [solarisDropdownMenuMaxWidth]="320"
             [solarisDropdownMenuDisabled]="disabled() || readOnly()"
@@ -80,257 +80,28 @@
           </button>
         </solaris-button-group>
         <button
+          solaris-icon-button
+          appearance="ghost"
           size="sm"
           type="button"
-          appearance="ghost"
-          solaris-icon-button
-          solaris-popover-trigger
-          solarisPopoverPadding="lg"
-          [attr.data-action]="'color'"
+          [attr.data-action]="'bullet-list'"
+          (click)="listInsert.emit('ul')"
+          [pressed]="marks()['bulletList']"
           [disabled]="disabled() || readOnly()"
-          [solarisPopoverTriggerFor]="colorPanel"
-          [solarisPopoverAriaHasPopup]="'dialog'"
-          [solarisTooltipDisabled]="colorPanelOpen()"
-          (solarisPopoverOpened)="colorPanelOpen.set(true)"
-          (solarisPopoverClosed)="colorPanelOpen.set(false)"
-          [pressed]="color() !== 'default' || highlight() !== 'default'"
-          [ariaLabel]="'solaris.rich-text.colorAndHighlight' | translate"
-          [solarisTooltip]="'solaris.rich-text.colorAndHighlight' | translate"
-          [solarisPopoverDisabled]="
-            disabled() || readOnly() || contentFormat() !== 'rich'
-          "
+          [ariaLabel]="'solaris.rich-text.bulletList' | translate"
+          [solarisTooltip]="'solaris.rich-text.bulletList' | translate"
         >
-          <span
-            [attr.data-color]="color()"
-            [attr.data-highlight]="highlight()"
-            class="solaris-rich-text-color-preview"
-            >A</span
-          >
+          <solaris-icon name="list" [size]="16" />
         </button>
-        <solaris-dropdown-menu #inlineMenu>
-          <solaris-dropdown-menu-item
-            icon="letter-b"
-            shortcut="Ctrl+B"
-            labelKey="solaris.rich-text.bold"
-            (itemSelected)="closeMenus(); inline.emit('strong')"
-          />
-          <solaris-dropdown-menu-item
-            icon="italic"
-            shortcut="Ctrl+I"
-            labelKey="solaris.rich-text.italic"
-            (itemSelected)="closeMenus(); inline.emit('em')"
-          />
-          <solaris-dropdown-menu-item
-            icon="underline"
-            shortcut="Ctrl+U"
-            labelKey="solaris.rich-text.underline"
-            (itemSelected)="closeMenus(); inline.emit('u')"
-          />
-          <solaris-dropdown-menu-item
-            icon="strikethrough"
-            shortcut="Ctrl+Shift+5"
-            labelKey="solaris.rich-text.strike"
-            (itemSelected)="closeMenus(); inline.emit('s')"
-          />
-          <solaris-dropdown-menu-item
-            icon="code"
-            shortcut="Ctrl+Shift+9"
-            labelKey="solaris.rich-text.inlineCode"
-            (itemSelected)="closeMenus(); inlineCode.emit()"
-          />
-          <solaris-dropdown-menu-item
-            icon="subscript"
-            shortcut="Ctrl+,"
-            labelKey="solaris.rich-text.subscript"
-            (itemSelected)="closeMenus(); subscript.emit()"
-          />
-          <solaris-dropdown-menu-item
-            icon="superscript"
-            shortcut="Ctrl+."
-            labelKey="solaris.rich-text.superscript"
-            (itemSelected)="closeMenus(); superscript.emit()"
-          />
-          <solaris-dropdown-menu-item
-            shortcut="Ctrl+\"
-            labelKey="solaris.rich-text.clearFormatting"
-            (itemSelected)="closeMenus(); clearFormat.emit()"
-          />
-        </solaris-dropdown-menu>
-      </div>
-      <solaris-divider
-        orientation="vertical"
-        spacing="sm"
-        [decorative]="false"
-      />
-      <div class="solaris-rich-text-toolbar-group">
-        <solaris-button-group size="sm">
-          <button
-            solaris-icon-button
-            appearance="ghost"
-            size="sm"
-            type="button"
-            [attr.data-action]="'bullet-list'"
-            (click)="listInsert.emit('ul')"
-            [pressed]="marks()['bulletList']"
-            [disabled]="disabled() || readOnly()"
-            [ariaLabel]="'solaris.rich-text.bulletList' | translate"
-            [solarisTooltip]="'solaris.rich-text.bulletList' | translate"
-          >
-            <solaris-icon name="list" [size]="16" />
-          </button>
-          <button
-            solaris-icon-button
-            appearance="ghost"
-            size="sm"
-            type="button"
-            [attr.data-action]="'lists-more'"
-            solaris-dropdown-menu-trigger
-            [solarisDropdownMenuTriggerFor]="listsMenu"
-            [solarisDropdownMenuMinWidth]="320"
-            [solarisDropdownMenuMaxWidth]="380"
-            [solarisDropdownMenuAlign]="'end'"
-            [solarisDropdownMenuDisabled]="disabled() || readOnly()"
-            [solarisDropdownMenuRestoreFocus]="false"
-            [disabled]="disabled() || readOnly()"
-            [ariaLabel]="'solaris.rich-text.moreLists' | translate"
-            [solarisTooltip]="'solaris.rich-text.moreLists' | translate"
-          >
-            <solaris-icon name="chevron-down" [size]="16" />
-          </button>
-        </solaris-button-group>
-        <solaris-dropdown-menu #listsMenu>
-          <solaris-dropdown-menu-item
-            icon="list"
-            shortcut="Ctrl+Shift+8"
-            labelKey="solaris.rich-text.bulletList"
-            (itemSelected)="closeMenus(); listInsert.emit('ul')"
-          />
-          <solaris-dropdown-menu-item
-            icon="list-ordered"
-            shortcut="Ctrl+Shift+7"
-            labelKey="solaris.rich-text.orderedList"
-            (itemSelected)="closeMenus(); listInsert.emit('ol')"
-          />
-          <solaris-dropdown-menu-item
-            icon="list-todo"
-            shortcut="Ctrl+Shift+6"
-            labelKey="solaris.rich-text.taskList"
-            (itemSelected)="closeMenus(); taskList.emit()"
-          />
-        </solaris-dropdown-menu>
-        <solaris-button-group size="sm">
-          <button
-            solaris-icon-button
-            appearance="ghost"
-            size="sm"
-            type="button"
-            [attr.data-action]="'align-current'"
-            (click)="alignChange.emit(alignValue())"
-            [pressed]="align() !== 'mixed'"
-            [disabled]="disabled() || readOnly()"
-            [ariaLabel]="alignLabelKey() | translate"
-            [solarisTooltip]="alignLabelKey() | translate"
-          >
-            <solaris-icon [name]="alignIcon()" [size]="16" />
-          </button>
-          <button
-            solaris-icon-button
-            appearance="ghost"
-            size="sm"
-            type="button"
-            [attr.data-action]="'align-more'"
-            solaris-dropdown-menu-trigger
-            [solarisDropdownMenuTriggerFor]="alignMenu"
-            [solarisDropdownMenuDisabled]="disabled() || readOnly()"
-            [solarisDropdownMenuRestoreFocus]="false"
-            [disabled]="disabled() || readOnly()"
-            [ariaLabel]="'solaris.rich-text.alignLabel' | translate"
-            [solarisTooltip]="'solaris.rich-text.alignLabel' | translate"
-          >
-            <solaris-icon name="chevron-down" [size]="16" />
-          </button>
-        </solaris-button-group>
-        <solaris-dropdown-menu #alignMenu>
-          <solaris-dropdown-menu-item
-            type="radio"
-            labelKey="solaris.rich-text.alignLeft"
-            shortcut="Ctrl+Shift+L"
-            [checked]="align() === 'left'"
-            (itemSelected)="closeMenus(); alignChange.emit('left')"
-          />
-          <solaris-dropdown-menu-item
-            type="radio"
-            labelKey="solaris.rich-text.alignCenter"
-            shortcut="Ctrl+Shift+C"
-            [checked]="align() === 'center'"
-            (itemSelected)="closeMenus(); alignChange.emit('center')"
-          />
-          <solaris-dropdown-menu-item
-            type="radio"
-            labelKey="solaris.rich-text.alignRight"
-            shortcut="Ctrl+Shift+R"
-            [checked]="align() === 'right'"
-            (itemSelected)="closeMenus(); alignChange.emit('right')"
-          />
-          <solaris-dropdown-menu-item
-            type="radio"
-            labelKey="solaris.rich-text.alignJustify"
-            shortcut="Ctrl+Shift+J"
-            [checked]="align() === 'justify'"
-            (itemSelected)="closeMenus(); alignChange.emit('justify')"
-          />
-        </solaris-dropdown-menu>
-      </div>
-      <solaris-divider
-        orientation="vertical"
-        spacing="sm"
-        [decorative]="false"
-      />
-      <div class="solaris-rich-text-toolbar-group">
-        <solaris-button-group size="sm">
-          <button
-            solaris-icon-button
-            appearance="ghost"
-            size="sm"
-            type="button"
-            [attr.data-action]="'undo'"
-            (click)="undo.emit()"
-            [disabled]="disabled() || readOnly() || !canUndo()"
-            [ariaLabel]="'solaris.rich-text.undo' | translate"
-            [solarisTooltip]="'solaris.rich-text.undo' | translate"
-          >
-            <solaris-icon name="undo-2" [size]="16" />
-          </button>
-          <button
-            solaris-icon-button
-            appearance="ghost"
-            size="sm"
-            type="button"
-            [attr.data-action]="'redo'"
-            (click)="redo.emit()"
-            [disabled]="disabled() || readOnly() || !canRedo()"
-            [ariaLabel]="'solaris.rich-text.redo' | translate"
-            [solarisTooltip]="'solaris.rich-text.redo' | translate"
-          >
-            <solaris-icon name="redo-2" [size]="16" />
-          </button>
-        </solaris-button-group>
-      </div>
-      <solaris-divider
-        orientation="vertical"
-        spacing="sm"
-        [decorative]="false"
-      />
-      <div class="solaris-rich-text-toolbar-group">
         <button
           type="button"
           [attr.data-action]="'link'"
-          #linkTrigger
+          #linkTriggerCompact
           solaris-icon-button
           appearance="ghost"
           size="sm"
           solaris-popover-trigger
-          [solarisPopoverTriggerFor]="linkPanel"
+          [solarisPopoverTriggerFor]="linkPanelCompact"
           [solarisPopoverDisabled]="
             disabled() || readOnly() || contentFormat() !== 'rich'
           "
@@ -346,362 +117,1284 @@
         >
           <solaris-icon name="link" [size]="16" />
         </button>
-      </div>
-    }
-    <ng-template #linkPanel="solarisPopover" solaris-popover>
-      <div class="solaris-rich-text-link-panel">
-        <solaris-form-field [label]="'solaris.rich-text.linkUrl' | translate">
-          <input
-            solaris-input
-            type="url"
-            placeholder="https://"
-            [value]="linkUrl()"
-            (input)="linkUrlChange.emit($any($event.target).value)"
-            (keydown.enter)="applyLinkFromPanel()"
-            [attr.aria-label]="'solaris.rich-text.linkUrl' | translate"
-          />
-        </solaris-form-field>
-        <solaris-form-field [label]="'solaris.rich-text.linkText' | translate">
-          <input
-            solaris-input
-            type="text"
-            [value]="linkText()"
-            (input)="linkTextChange.emit($any($event.target).value)"
-            (keydown.enter)="applyLinkFromPanel()"
-            [attr.aria-label]="'solaris.rich-text.linkText' | translate"
-          />
-        </solaris-form-field>
-        <div class="solaris-rich-text-link-panel-actions">
-          <button
-            solaris-button
-            size="sm"
-            type="button"
-            [attr.data-action]="'apply-link'"
-            (click)="applyLinkFromPanel()"
-            [disabled]="disabled() || readOnly()"
-            [attr.aria-label]="'solaris.rich-text.apply' | translate"
-          >
-            {{ 'solaris.rich-text.apply' | translate }}
-          </button>
-        </div>
-      </div>
-    </ng-template>
-    <ng-template #colorPanel="solarisPopover" solaris-popover>
-      <div class="solaris-rich-text-color-panel">
-        <span class="solaris-rich-text-color-panel-title">{{
-          'solaris.rich-text.colorLabel' | translate
-        }}</span>
-        <div
-          class="solaris-rich-text-color-grid solaris-rich-text-color-grid--text"
-          role="group"
-          [attr.aria-label]="'solaris.rich-text.colorLabel' | translate"
-        >
-          @for (swatch of paletteColors; track swatch) {
-            <button
-              type="button"
-              class="solaris-rich-text-swatch"
-              [attr.data-color]="swatch"
-              [attr.data-active]="color() === swatch ? '' : null"
-              [attr.aria-pressed]="color() === swatch"
-              [attr.aria-label]="colorSwatchLabel(swatch)"
-              [solarisTooltip]="colorSwatchLabel(swatch)"
-              (click)="colorPick.emit(swatch)"
-            >
-              <span
-                class="solaris-rich-text-swatch-dot"
-                [attr.data-color]="swatch"
-              >
-                @if (color() === swatch) {
-                  <solaris-icon
-                    class="solaris-rich-text-swatch-check"
-                    name="check"
-                    [size]="14"
-                  />
-                }
-              </span>
-            </button>
-          }
-        </div>
-        <span class="solaris-rich-text-color-panel-title">{{
-          'solaris.rich-text.highlightLabel' | translate
-        }}</span>
-        <div
-          class="solaris-rich-text-color-grid solaris-rich-text-color-grid--highlight"
-          role="group"
-          [attr.aria-label]="'solaris.rich-text.highlightLabel' | translate"
-        >
-          @for (swatch of highlightColors; track swatch) {
-            <button
-              type="button"
-              class="solaris-rich-text-swatch"
-              [attr.data-highlight]="swatch"
-              [attr.data-active]="highlight() === swatch ? '' : null"
-              [attr.aria-pressed]="highlight() === swatch"
-              [attr.aria-label]="colorSwatchLabel(swatch)"
-              [solarisTooltip]="colorSwatchLabel(swatch)"
-              (click)="highlightPick.emit(swatch)"
-            >
-              <span
-                class="solaris-rich-text-swatch-dot"
-                [attr.data-highlight]="swatch"
-              >
-                @if (highlight() === swatch) {
-                  <solaris-icon
-                    class="solaris-rich-text-swatch-check"
-                    name="check"
-                    [size]="14"
-                  />
-                } @else {
-                  <span
-                    class="solaris-rich-text-swatch-letter"
-                    [attr.data-text-color]="color()"
-                    aria-hidden="true"
-                    >A</span
-                  >
-                }
-              </span>
-            </button>
-          }
-        </div>
-        <div class="solaris-rich-text-color-panel-actions">
-          <button
-            solaris-button
-            size="sm"
-            appearance="outline"
-            [fullWidth]="true"
-            icon="cancel"
-            type="button"
-            [attr.data-action]="'remove-highlight'"
-            (click)="highlightClear.emit()"
-            [disabled]="disabled() || readOnly()"
-            [attr.aria-label]="'solaris.rich-text.removeHighlight' | translate"
-          >
-            {{ 'solaris.rich-text.removeHighlight' | translate }}
-          </button>
-        </div>
-        @if (contrast(); as panelContrast) {
-          <div class="solaris-rich-text-color-panel-accessibility">
-            <span class="solaris-rich-text-color-panel-accessibility-tag">
-              <solaris-icon
-                class="solaris-rich-text-color-panel-accessibility-tag-icon"
-                name="contrast"
-                [size]="14"
-              />
-              <span>{{ 'solaris.rich-text.accessibility' | translate }}</span>
-              <span
-                class="solaris-rich-text-color-panel-accessibility-dot"
-                aria-hidden="true"
-              ></span>
-              <span
-                class="solaris-rich-text-color-panel-accessibility-level"
-                [attr.data-ok]="panelContrast.level === 'ok' ? '' : null"
-                [attr.data-partial]="
-                  panelContrast.level === 'partial' ? '' : null
-                "
-                >{{
-                  panelContrast.level === 'ok'
-                    ? ('solaris.rich-text.accessible' | translate)
-                    : panelContrast.level === 'partial'
-                      ? ('solaris.rich-text.partiallyAccessible' | translate)
-                      : ('solaris.rich-text.inaccessible' | translate)
-                }}</span
-              >
-            </span>
-            <span
-              class="solaris-rich-text-color-panel-accessibility-help"
-              [solarisTooltip]="
-                panelContrast.level === 'ok'
-                  ? ('solaris.rich-text.colorAccessibilityOk' | translate)
-                  : panelContrast.level === 'partial'
-                    ? ('solaris.rich-text.colorAccessibilityPartial'
-                      | translate)
-                    : ('solaris.rich-text.colorAccessibilityFail' | translate)
-              "
-              [attr.aria-label]="
-                panelContrast.level === 'ok'
-                  ? ('solaris.rich-text.colorAccessibilityOk' | translate)
-                  : panelContrast.level === 'partial'
-                    ? ('solaris.rich-text.colorAccessibilityPartial'
-                      | translate)
-                    : ('solaris.rich-text.colorAccessibilityFail' | translate)
-              "
-              ><solaris-icon name="circle-question-mark" [size]="16"
-            /></span>
-          </div>
-        }
-      </div>
-    </ng-template>
-    <div class="solaris-rich-text-toolbar-divider" role="separator"></div>
-    <div class="solaris-rich-text-toolbar-group">
-      <button
-        type="button"
-        [attr.data-action]="'format'"
-        solaris-icon-button
-        appearance="ghost"
-        size="sm"
-        (click)="formatToggle.emit()"
-        [disabled]="disabled() || readOnly()"
-        [attr.aria-label]="'solaris.rich-text.plainMode' | translate"
-        [solarisTooltip]="'solaris.rich-text.plainMode' | translate"
-      >
-        <solaris-icon name="case-sensitive" [size]="16" />
-      </button>
-      <button
-        type="button"
-        [attr.data-action]="'image'"
-        #imageTrigger
-        solaris-icon-button
-        appearance="ghost"
-        size="sm"
-        solaris-popover-trigger
-        [solarisPopoverTriggerFor]="imagePanel"
-        [solarisPopoverDisabled]="disabled() || readOnly()"
-        [solarisPopoverAriaHasPopup]="'dialog'"
-        [solarisPopoverAutoFocus]="'first-tabbable'"
-        solarisPopoverPadding="lg"
-        (click)="prepareImagePanel()"
-        [disabled]="disabled() || readOnly() || contentFormat() !== 'rich'"
-        [attr.aria-label]="'solaris.rich-text.image' | translate"
-        [solarisTooltip]="'solaris.rich-text.image' | translate"
-      >
-        <solaris-icon name="image" [size]="16" />
-      </button>
-      <button
-        type="button"
-        [attr.data-action]="'table'"
-        solaris-icon-button
-        appearance="ghost"
-        size="sm"
-        (click)="tableInsert.emit()"
-        [disabled]="disabled() || readOnly() || contentFormat() !== 'rich'"
-        [attr.aria-label]="'solaris.rich-text.table' | translate"
-        [solarisTooltip]="'solaris.rich-text.table' | translate"
-      >
-        <solaris-icon name="table" [size]="16" />
-      </button>
-    </div>
-    <ng-template #imagePanel="solarisPopover" solaris-popover>
-      <div
-        class="solaris-rich-text-image-dialog"
-        role="dialog"
-        [attr.aria-label]="'solaris.rich-text.image' | translate"
-      >
-        <solaris-tabs
+        <button
+          type="button"
+          [attr.data-action]="'image'"
+          #imageTriggerCompact
+          solaris-icon-button
+          appearance="ghost"
           size="sm"
-          [value]="imageTab()"
-          (valueChange)="setImageTab($any($event))"
-          [ariaLabel]="'solaris.rich-text.image' | translate"
+          solaris-popover-trigger
+          [solarisPopoverTriggerFor]="imagePanelCompact"
+          [solarisPopoverDisabled]="disabled() || readOnly()"
+          [solarisPopoverAriaHasPopup]="'dialog'"
+          [solarisPopoverAutoFocus]="'first-tabbable'"
+          solarisPopoverPadding="lg"
+          (click)="prepareImagePanel()"
+          [disabled]="disabled() || readOnly() || contentFormat() !== 'rich'"
+          [attr.aria-label]="'solaris.rich-text.image' | translate"
+          [solarisTooltip]="'solaris.rich-text.image' | translate"
         >
-          <solaris-tab value="file">{{
-            'solaris.rich-text.imageFileTab' | translate
-          }}</solaris-tab>
-          <solaris-tab value="link">{{
-            'solaris.rich-text.imageLinkTab' | translate
-          }}</solaris-tab>
-          <solaris-tab-panel value="file">
-            <div class="solaris-rich-text-image-file">
-              <button
-                solaris-button
-                appearance="outline"
-                size="md"
-                type="button"
-                [fullWidth]="true"
-                [attr.data-action]="'image-upload'"
-                (click)="imageInput.click()"
-                [disabled]="disabled() || readOnly()"
-              >
-                <solaris-icon name="upload" [size]="16" />
-                {{ 'solaris.rich-text.imageUpload' | translate }}
-              </button>
-              <input
-                #imageInput
-                type="file"
-                class="solaris-rich-text-file-input"
-                [accept]="imageAccept()"
-                (change)="imageFile.emit($event); closeImagePanel()"
-                hidden
-              />
-              <p class="solaris-rich-text-image-hint">
-                {{ 'solaris.rich-text.imageFileHint' | translate }}
-              </p>
-            </div>
-          </solaris-tab-panel>
-          <solaris-tab-panel value="link">
-            <div class="solaris-rich-text-image-link">
-              <solaris-form-field
-                [label]="'solaris.rich-text.imageLinkLabel' | translate"
-              >
+          <solaris-icon name="image" [size]="16" />
+        </button>
+        <button
+          type="button"
+          [attr.data-action]="'more'"
+          solaris-icon-button
+          appearance="ghost"
+          size="sm"
+          solaris-popover-trigger
+          [solarisPopoverTriggerFor]="morePanel"
+          [solarisPopoverDisabled]="disabled() || readOnly()"
+          [solarisPopoverAriaHasPopup]="'dialog'"
+          [solarisPopoverAutoFocus]="'first-tabbable'"
+          solarisPopoverPadding="lg"
+          [disabled]="disabled() || readOnly()"
+          [attr.aria-label]="'solaris.rich-text.moreOptions' | translate"
+          [solarisTooltip]="'solaris.rich-text.moreOptions' | translate"
+        >
+          <solaris-icon name="plus" [size]="16" />
+        </button>
+      </div>
+      <solaris-dropdown-menu #inlineMenuCompact>
+        <solaris-dropdown-menu-item
+          icon="letter-b"
+          shortcut="Ctrl+B"
+          labelKey="solaris.rich-text.bold"
+          (itemSelected)="closeMenus(); inline.emit('strong')"
+        />
+        <solaris-dropdown-menu-item
+          icon="italic"
+          shortcut="Ctrl+I"
+          labelKey="solaris.rich-text.italic"
+          (itemSelected)="closeMenus(); inline.emit('em')"
+        />
+        <solaris-dropdown-menu-item
+          icon="underline"
+          shortcut="Ctrl+U"
+          labelKey="solaris.rich-text.underline"
+          (itemSelected)="closeMenus(); inline.emit('u')"
+        />
+        <solaris-dropdown-menu-item
+          icon="strikethrough"
+          shortcut="Ctrl+Shift+5"
+          labelKey="solaris.rich-text.strike"
+          (itemSelected)="closeMenus(); inline.emit('s')"
+        />
+        <solaris-dropdown-menu-item
+          icon="code"
+          shortcut="Ctrl+Shift+9"
+          labelKey="solaris.rich-text.inlineCode"
+          (itemSelected)="closeMenus(); inlineCode.emit()"
+        />
+        <solaris-dropdown-menu-item
+          icon="subscript"
+          shortcut="Ctrl+,"
+          labelKey="solaris.rich-text.subscript"
+          (itemSelected)="closeMenus(); subscript.emit()"
+        />
+        <solaris-dropdown-menu-item
+          icon="superscript"
+          shortcut="Ctrl+."
+          labelKey="solaris.rich-text.superscript"
+          (itemSelected)="closeMenus(); superscript.emit()"
+        />
+        <solaris-dropdown-menu-item
+          shortcut="Ctrl+\"
+          labelKey="solaris.rich-text.clearFormatting"
+          (itemSelected)="closeMenus(); clearFormat.emit()"
+        />
+      </solaris-dropdown-menu>
+      <ng-template #linkPanelCompact="solarisPopover" solaris-popover>
+        <div class="solaris-rich-text-link-panel">
+          <solaris-form-field [label]="'solaris.rich-text.linkUrl' | translate">
+            <input
+              solaris-input
+              type="url"
+              placeholder="https://"
+              [value]="linkUrl()"
+              (input)="linkUrlChange.emit($any($event.target).value)"
+              (keydown.enter)="applyLinkFromPanel()"
+              [attr.aria-label]="'solaris.rich-text.linkUrl' | translate"
+            />
+          </solaris-form-field>
+          <solaris-form-field
+            [label]="'solaris.rich-text.linkText' | translate"
+          >
+            <input
+              solaris-input
+              type="text"
+              [value]="linkText()"
+              (input)="linkTextChange.emit($any($event.target).value)"
+              (keydown.enter)="applyLinkFromPanel()"
+              [attr.aria-label]="'solaris.rich-text.linkText' | translate"
+            />
+          </solaris-form-field>
+          <div class="solaris-rich-text-link-panel-actions">
+            <button
+              solaris-button
+              size="sm"
+              type="button"
+              [attr.data-action]="'apply-link'"
+              (click)="applyLinkFromPanel()"
+              [disabled]="disabled() || readOnly()"
+              [attr.aria-label]="'solaris.rich-text.apply' | translate"
+            >
+              {{ 'solaris.rich-text.apply' | translate }}
+            </button>
+          </div>
+        </div>
+      </ng-template>
+      <ng-template #imagePanelCompact="solarisPopover" solaris-popover>
+        <div
+          class="solaris-rich-text-image-dialog"
+          role="dialog"
+          [attr.aria-label]="'solaris.rich-text.image' | translate"
+        >
+          <solaris-tabs
+            size="sm"
+            [value]="imageTab()"
+            (valueChange)="setImageTab($any($event))"
+            [ariaLabel]="'solaris.rich-text.image' | translate"
+          >
+            <solaris-tab value="file">{{
+              'solaris.rich-text.imageFileTab' | translate
+            }}</solaris-tab>
+            <solaris-tab value="link">{{
+              'solaris.rich-text.imageLinkTab' | translate
+            }}</solaris-tab>
+            <solaris-tab-panel value="file">
+              <div class="solaris-rich-text-image-file">
+                <button
+                  solaris-button
+                  appearance="outline"
+                  size="md"
+                  type="button"
+                  [fullWidth]="true"
+                  [attr.data-action]="'image-upload'"
+                  (click)="imageInputCompact.click()"
+                  [disabled]="disabled() || readOnly()"
+                >
+                  <solaris-icon name="upload" [size]="16" />
+                  {{ 'solaris.rich-text.imageUpload' | translate }}
+                </button>
                 <input
-                  solaris-input
-                  type="url"
-                  placeholder="https://"
-                  [value]="imageLinkUrl()"
-                  (input)="imageLinkUrlChange.emit($any($event.target).value)"
-                  (keydown.enter)="loadImagePreview()"
-                  [attr.aria-label]="
-                    'solaris.rich-text.imageLinkLabel' | translate
-                  "
+                  #imageInputCompact
+                  type="file"
+                  class="solaris-rich-text-file-input"
+                  [accept]="imageAccept()"
+                  (change)="imageFile.emit($event); closeImagePanel()"
+                  hidden
                 />
-              </solaris-form-field>
-              <div
-                class="solaris-rich-text-image-preview"
-                [attr.data-empty]="
-                  !imagePreviewUrl() || imagePreviewError() ? '' : null
-                "
-              >
-                @if (imagePreviewUrl() && !imagePreviewError()) {
-                  <img
-                    [src]="imagePreviewUrl()"
-                    alt=""
-                    (error)="onImagePreviewError()"
+                <p class="solaris-rich-text-image-hint">
+                  {{ 'solaris.rich-text.imageFileHint' | translate }}
+                </p>
+              </div>
+            </solaris-tab-panel>
+            <solaris-tab-panel value="link">
+              <div class="solaris-rich-text-image-link">
+                <solaris-form-field
+                  [label]="'solaris.rich-text.imageLinkLabel' | translate"
+                >
+                  <input
+                    solaris-input
+                    type="url"
+                    placeholder="https://"
+                    [value]="imageLinkUrl()"
+                    (input)="imageLinkUrlChange.emit($any($event.target).value)"
+                    (keydown.enter)="loadImagePreview()"
+                    [attr.aria-label]="
+                      'solaris.rich-text.imageLinkLabel' | translate
+                    "
                   />
-                } @else {
+                </solaris-form-field>
+                <div
+                  class="solaris-rich-text-image-preview"
+                  [attr.data-empty]="
+                    !imagePreviewUrl() || imagePreviewError() ? '' : null
+                  "
+                >
+                  @if (imagePreviewUrl() && !imagePreviewError()) {
+                    <img
+                      [src]="imagePreviewUrl()"
+                      alt=""
+                      (error)="onImagePreviewError()"
+                    />
+                  } @else {
+                    <button
+                      solaris-button
+                      appearance="ghost"
+                      size="sm"
+                      type="button"
+                      [attr.data-action]="'image-preview'"
+                      (click)="loadImagePreview()"
+                      [disabled]="!imageLinkUrl()"
+                    >
+                      <solaris-icon name="expand" [size]="16" />
+                      {{ 'solaris.rich-text.imageLoadPreview' | translate }}
+                    </button>
+                    @if (imagePreviewError()) {
+                      <p class="solaris-rich-text-image-error" role="alert">
+                        {{ 'solaris.rich-text.imagePreviewError' | translate }}
+                      </p>
+                    }
+                  }
+                </div>
+                <div class="solaris-rich-text-image-dialog-actions">
                   <button
                     solaris-button
                     appearance="ghost"
                     size="sm"
                     type="button"
-                    [attr.data-action]="'image-preview'"
-                    (click)="loadImagePreview()"
-                    [disabled]="!imageLinkUrl()"
+                    [attr.data-action]="'image-cancel'"
+                    (click)="clearImagePanel(); closeImagePanel()"
                   >
-                    <solaris-icon name="expand" [size]="16" />
-                    {{ 'solaris.rich-text.imageLoadPreview' | translate }}
+                    {{ 'solaris.rich-text.imageCancel' | translate }}
                   </button>
-                  @if (imagePreviewError()) {
-                    <p class="solaris-rich-text-image-error" role="alert">
-                      {{ 'solaris.rich-text.imagePreviewError' | translate }}
-                    </p>
+                  <button
+                    solaris-button
+                    appearance="solid"
+                    size="sm"
+                    type="button"
+                    [attr.data-action]="'image-insert'"
+                    (click)="applyImageLinkFromPanel()"
+                    [disabled]="!imagePreviewUrl() || imagePreviewError()"
+                  >
+                    {{ 'solaris.rich-text.imageInsert' | translate }}
+                  </button>
+                </div>
+              </div>
+            </solaris-tab-panel>
+          </solaris-tabs>
+        </div>
+      </ng-template>
+      <ng-template #morePanel="solarisPopover" solaris-popover>
+        <div
+          class="solaris-rich-text-more-panel"
+          role="dialog"
+          [attr.aria-label]="'solaris.rich-text.moreOptions' | translate"
+        >
+          <span class="solaris-rich-text-more-panel-title">{{
+            'solaris.rich-text.blockStyle' | translate
+          }}</span>
+          <div class="solaris-rich-text-more-panel-row" role="group">
+            <button
+              type="button"
+              [attr.data-action]="'more-block-p'"
+              (click)="blockSelect.emit('p')"
+              [disabled]="
+                disabled() || readOnly() || contentFormat() !== 'rich'
+              "
+              [attr.aria-pressed]="blockTag() === 'p'"
+              [attr.data-active]="blockTag() === 'p' ? '' : null"
+            >
+              {{ 'solaris.rich-text.paragraph' | translate }}
+            </button>
+            <button
+              type="button"
+              [attr.data-action]="'more-block-h1'"
+              (click)="blockSelect.emit('h1')"
+              [disabled]="
+                disabled() || readOnly() || contentFormat() !== 'rich'
+              "
+              [attr.aria-pressed]="blockTag() === 'h1'"
+              [attr.data-active]="blockTag() === 'h1' ? '' : null"
+            >
+              {{ 'solaris.rich-text.heading1' | translate }}
+            </button>
+            <button
+              type="button"
+              [attr.data-action]="'more-block-h2'"
+              (click)="blockSelect.emit('h2')"
+              [disabled]="
+                disabled() || readOnly() || contentFormat() !== 'rich'
+              "
+              [attr.aria-pressed]="blockTag() === 'h2'"
+              [attr.data-active]="blockTag() === 'h2' ? '' : null"
+            >
+              {{ 'solaris.rich-text.heading2' | translate }}
+            </button>
+            <button
+              type="button"
+              [attr.data-action]="'more-block-h3'"
+              (click)="blockSelect.emit('h3')"
+              [disabled]="
+                disabled() || readOnly() || contentFormat() !== 'rich'
+              "
+              [attr.aria-pressed]="blockTag() === 'h3'"
+              [attr.data-active]="blockTag() === 'h3' ? '' : null"
+            >
+              {{ 'solaris.rich-text.heading3' | translate }}
+            </button>
+            <button
+              type="button"
+              [attr.data-action]="'more-block-quote'"
+              (click)="blockSelect.emit('blockquote')"
+              [disabled]="
+                disabled() || readOnly() || contentFormat() !== 'rich'
+              "
+              [attr.aria-pressed]="blockTag() === 'blockquote'"
+              [attr.data-active]="blockTag() === 'blockquote' ? '' : null"
+            >
+              {{ 'solaris.rich-text.quote' | translate }}
+            </button>
+            <button
+              type="button"
+              [attr.data-action]="'more-block-code'"
+              (click)="blockSelect.emit('pre')"
+              [disabled]="
+                disabled() || readOnly() || contentFormat() !== 'rich'
+              "
+              [attr.aria-pressed]="blockTag() === 'pre'"
+              [attr.data-active]="blockTag() === 'pre' ? '' : null"
+            >
+              {{ 'solaris.rich-text.code' | translate }}
+            </button>
+          </div>
+          <div class="solaris-rich-text-more-panel-row" role="group">
+            <button
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              type="button"
+              [attr.data-action]="'more-ordered'"
+              (click)="listInsert.emit('ol')"
+              [pressed]="marks()['orderedList']"
+              [disabled]="disabled() || readOnly()"
+              [ariaLabel]="'solaris.rich-text.orderedList' | translate"
+              [solarisTooltip]="'solaris.rich-text.orderedList' | translate"
+            >
+              <solaris-icon name="list-ordered" [size]="16" />
+            </button>
+            <button
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              type="button"
+              [attr.data-action]="'more-task'"
+              (click)="taskList.emit()"
+              [disabled]="disabled() || readOnly()"
+              [ariaLabel]="'solaris.rich-text.taskList' | translate"
+              [solarisTooltip]="'solaris.rich-text.taskList' | translate"
+            >
+              <solaris-icon name="list-todo" [size]="16" />
+            </button>
+          </div>
+          <span class="solaris-rich-text-more-panel-title">{{
+            'solaris.rich-text.alignLabel' | translate
+          }}</span>
+          <div class="solaris-rich-text-more-panel-row" role="group">
+            <button
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              type="button"
+              [attr.data-action]="'more-align-left'"
+              (click)="alignChange.emit('left')"
+              [pressed]="align() === 'left'"
+              [disabled]="disabled() || readOnly()"
+              [ariaLabel]="'solaris.rich-text.alignLeft' | translate"
+              [solarisTooltip]="'solaris.rich-text.alignLeft' | translate"
+            >
+              <solaris-icon name="text-align-start" [size]="16" />
+            </button>
+            <button
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              type="button"
+              [attr.data-action]="'more-align-center'"
+              (click)="alignChange.emit('center')"
+              [pressed]="align() === 'center'"
+              [disabled]="disabled() || readOnly()"
+              [ariaLabel]="'solaris.rich-text.alignCenter' | translate"
+              [solarisTooltip]="'solaris.rich-text.alignCenter' | translate"
+            >
+              <solaris-icon name="text-align-center" [size]="16" />
+            </button>
+            <button
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              type="button"
+              [attr.data-action]="'more-align-right'"
+              (click)="alignChange.emit('right')"
+              [pressed]="align() === 'right'"
+              [disabled]="disabled() || readOnly()"
+              [ariaLabel]="'solaris.rich-text.alignRight' | translate"
+              [solarisTooltip]="'solaris.rich-text.alignRight' | translate"
+            >
+              <solaris-icon name="text-align-end" [size]="16" />
+            </button>
+            <button
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              type="button"
+              [attr.data-action]="'more-align-justify'"
+              (click)="alignChange.emit('justify')"
+              [pressed]="align() === 'justify'"
+              [disabled]="disabled() || readOnly()"
+              [ariaLabel]="'solaris.rich-text.alignJustify' | translate"
+              [solarisTooltip]="'solaris.rich-text.alignJustify' | translate"
+            >
+              <solaris-icon name="text-align-justify" [size]="16" />
+            </button>
+          </div>
+          <span class="solaris-rich-text-more-panel-title">{{
+            'solaris.rich-text.moreOptions' | translate
+          }}</span>
+          <div class="solaris-rich-text-more-panel-row" role="group">
+            <button
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              type="button"
+              [attr.data-action]="'undo'"
+              (click)="undo.emit()"
+              [disabled]="disabled() || readOnly() || !canUndo()"
+              [ariaLabel]="'solaris.rich-text.undo' | translate"
+              [solarisTooltip]="'solaris.rich-text.undo' | translate"
+            >
+              <solaris-icon name="undo-2" [size]="16" />
+            </button>
+            <button
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              type="button"
+              [attr.data-action]="'redo'"
+              (click)="redo.emit()"
+              [disabled]="disabled() || readOnly() || !canRedo()"
+              [ariaLabel]="'solaris.rich-text.redo' | translate"
+              [solarisTooltip]="'solaris.rich-text.redo' | translate"
+            >
+              <solaris-icon name="redo-2" [size]="16" />
+            </button>
+            <button
+              type="button"
+              [attr.data-action]="'format'"
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              (click)="formatToggle.emit()"
+              [disabled]="disabled() || readOnly()"
+              [attr.aria-label]="'solaris.rich-text.plainMode' | translate"
+              [solarisTooltip]="'solaris.rich-text.plainMode' | translate"
+            >
+              <solaris-icon name="case-sensitive" [size]="16" />
+            </button>
+            <button
+              type="button"
+              [attr.data-action]="'table'"
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              (click)="tableInsert.emit()"
+              [disabled]="
+                disabled() || readOnly() || contentFormat() !== 'rich'
+              "
+              [attr.aria-label]="'solaris.rich-text.table' | translate"
+              [solarisTooltip]="'solaris.rich-text.table' | translate"
+            >
+              <solaris-icon name="table" [size]="16" />
+            </button>
+          </div>
+          <span class="solaris-rich-text-more-panel-title">{{
+            'solaris.rich-text.colorLabel' | translate
+          }}</span>
+          <div
+            class="solaris-rich-text-color-grid solaris-rich-text-color-grid--text"
+            role="group"
+            [attr.aria-label]="'solaris.rich-text.colorLabel' | translate"
+          >
+            @for (swatch of paletteColors; track swatch) {
+              <button
+                type="button"
+                class="solaris-rich-text-swatch"
+                [attr.data-color]="swatch"
+                [attr.data-active]="color() === swatch ? '' : null"
+                [attr.aria-pressed]="color() === swatch"
+                [attr.aria-label]="colorSwatchLabel(swatch)"
+                [solarisTooltip]="colorSwatchLabel(swatch)"
+                (click)="colorPick.emit(swatch)"
+              >
+                <span
+                  class="solaris-rich-text-swatch-dot"
+                  [attr.data-color]="swatch"
+                >
+                  @if (color() === swatch) {
+                    <solaris-icon
+                      class="solaris-rich-text-swatch-check"
+                      name="check"
+                      [size]="14"
+                    />
                   }
-                }
-              </div>
-              <div class="solaris-rich-text-image-dialog-actions">
-                <button
-                  solaris-button
-                  appearance="ghost"
-                  size="sm"
-                  type="button"
-                  [attr.data-action]="'image-cancel'"
-                  (click)="clearImagePanel(); closeImagePanel()"
+                </span>
+              </button>
+            }
+          </div>
+          <span class="solaris-rich-text-more-panel-title">{{
+            'solaris.rich-text.highlightLabel' | translate
+          }}</span>
+          <div
+            class="solaris-rich-text-color-grid solaris-rich-text-color-grid--highlight"
+            role="group"
+            [attr.aria-label]="'solaris.rich-text.highlightLabel' | translate"
+          >
+            @for (swatch of highlightColors; track swatch) {
+              <button
+                type="button"
+                class="solaris-rich-text-swatch"
+                [attr.data-highlight]="swatch"
+                [attr.data-active]="highlight() === swatch ? '' : null"
+                [attr.aria-pressed]="highlight() === swatch"
+                [attr.aria-label]="colorSwatchLabel(swatch)"
+                [solarisTooltip]="colorSwatchLabel(swatch)"
+                (click)="highlightPick.emit(swatch)"
+              >
+                <span
+                  class="solaris-rich-text-swatch-dot"
+                  [attr.data-highlight]="swatch"
                 >
-                  {{ 'solaris.rich-text.imageCancel' | translate }}
-                </button>
-                <button
-                  solaris-button
-                  appearance="solid"
-                  size="sm"
-                  type="button"
-                  [attr.data-action]="'image-insert'"
-                  (click)="applyImageLinkFromPanel()"
-                  [disabled]="!imagePreviewUrl() || imagePreviewError()"
-                >
-                  {{ 'solaris.rich-text.imageInsert' | translate }}
-                </button>
-              </div>
-            </div>
-          </solaris-tab-panel>
-        </solaris-tabs>
+                  @if (highlight() === swatch) {
+                    <solaris-icon
+                      class="solaris-rich-text-swatch-check"
+                      name="check"
+                      [size]="14"
+                    />
+                  } @else {
+                    <span
+                      class="solaris-rich-text-swatch-letter"
+                      [attr.data-text-color]="color()"
+                      aria-hidden="true"
+                      >A</span
+                    >
+                  }
+                </span>
+              </button>
+            }
+          </div>
+          <div class="solaris-rich-text-color-panel-actions">
+            <button
+              solaris-button
+              size="sm"
+              appearance="outline"
+              [fullWidth]="true"
+              icon="cancel"
+              type="button"
+              [attr.data-action]="'remove-highlight'"
+              (click)="highlightClear.emit()"
+              [disabled]="disabled() || readOnly()"
+              [attr.aria-label]="
+                'solaris.rich-text.removeHighlight' | translate
+              "
+            >
+              {{ 'solaris.rich-text.removeHighlight' | translate }}
+            </button>
+          </div>
+        </div>
+      </ng-template>
+    } @else {
+      <div class="solaris-rich-text-toolbar-group">
+        <solaris-select
+          size="sm"
+          appearance="minimal"
+          [value]="blockTag()"
+          [triggerMinWidth]="144"
+          (valueChange)="blockSelect.emit($any($event))"
+          [ariaLabel]="'solaris.rich-text.blockStyle' | translate"
+          [disabled]="disabled() || readOnly() || contentFormat() !== 'rich'"
+        >
+          <solaris-option value="p">{{
+            'solaris.rich-text.paragraph' | translate
+          }}</solaris-option>
+          <solaris-option value="h1">{{
+            'solaris.rich-text.heading1' | translate
+          }}</solaris-option>
+          <solaris-option value="h2">{{
+            'solaris.rich-text.heading2' | translate
+          }}</solaris-option>
+          <solaris-option value="h3">{{
+            'solaris.rich-text.heading3' | translate
+          }}</solaris-option>
+          <solaris-option value="blockquote">{{
+            'solaris.rich-text.quote' | translate
+          }}</solaris-option>
+          <solaris-option value="pre">{{
+            'solaris.rich-text.code' | translate
+          }}</solaris-option>
+        </solaris-select>
       </div>
-    </ng-template>
+      @if (contentFormat() === 'rich') {
+        <solaris-divider
+          orientation="vertical"
+          spacing="sm"
+          [decorative]="false"
+        />
+        <div class="solaris-rich-text-toolbar-group">
+          <solaris-button-group size="sm">
+            <button
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              type="button"
+              [attr.data-action]="'bold'"
+              (click)="inline.emit('strong')"
+              [pressed]="marks()['bold']"
+              [disabled]="disabled() || readOnly()"
+              [ariaLabel]="'solaris.rich-text.bold' | translate"
+              [solarisTooltip]="'solaris.rich-text.bold' | translate"
+            >
+              <solaris-icon name="letter-b" [size]="16" />
+            </button>
+            <button
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              type="button"
+              [attr.data-action]="'inline-more'"
+              solaris-dropdown-menu-trigger
+              [solarisDropdownMenuTriggerFor]="inlineMenu"
+              [solarisDropdownMenuMinWidth]="240"
+              [solarisDropdownMenuMaxWidth]="320"
+              [solarisDropdownMenuDisabled]="disabled() || readOnly()"
+              [solarisDropdownMenuRestoreFocus]="false"
+              [disabled]="disabled() || readOnly()"
+              [ariaLabel]="'solaris.rich-text.moreFormatting' | translate"
+              [solarisTooltip]="'solaris.rich-text.moreFormatting' | translate"
+            >
+              <solaris-icon name="chevron-down" [size]="16" />
+            </button>
+          </solaris-button-group>
+          <button
+            size="sm"
+            type="button"
+            appearance="ghost"
+            solaris-icon-button
+            solaris-popover-trigger
+            solarisPopoverPadding="lg"
+            [attr.data-action]="'color'"
+            [disabled]="disabled() || readOnly()"
+            [solarisPopoverTriggerFor]="colorPanel"
+            [solarisPopoverAriaHasPopup]="'dialog'"
+            [solarisTooltipDisabled]="colorPanelOpen()"
+            (solarisPopoverOpened)="colorPanelOpen.set(true)"
+            (solarisPopoverClosed)="colorPanelOpen.set(false)"
+            [pressed]="color() !== 'default' || highlight() !== 'default'"
+            [ariaLabel]="'solaris.rich-text.colorAndHighlight' | translate"
+            [solarisTooltip]="'solaris.rich-text.colorAndHighlight' | translate"
+            [solarisPopoverDisabled]="
+              disabled() || readOnly() || contentFormat() !== 'rich'
+            "
+          >
+            <span
+              [attr.data-color]="color()"
+              [attr.data-highlight]="highlight()"
+              class="solaris-rich-text-color-preview"
+              >A</span
+            >
+          </button>
+          <solaris-dropdown-menu #inlineMenu>
+            <solaris-dropdown-menu-item
+              icon="letter-b"
+              shortcut="Ctrl+B"
+              labelKey="solaris.rich-text.bold"
+              (itemSelected)="closeMenus(); inline.emit('strong')"
+            />
+            <solaris-dropdown-menu-item
+              icon="italic"
+              shortcut="Ctrl+I"
+              labelKey="solaris.rich-text.italic"
+              (itemSelected)="closeMenus(); inline.emit('em')"
+            />
+            <solaris-dropdown-menu-item
+              icon="underline"
+              shortcut="Ctrl+U"
+              labelKey="solaris.rich-text.underline"
+              (itemSelected)="closeMenus(); inline.emit('u')"
+            />
+            <solaris-dropdown-menu-item
+              icon="strikethrough"
+              shortcut="Ctrl+Shift+5"
+              labelKey="solaris.rich-text.strike"
+              (itemSelected)="closeMenus(); inline.emit('s')"
+            />
+            <solaris-dropdown-menu-item
+              icon="code"
+              shortcut="Ctrl+Shift+9"
+              labelKey="solaris.rich-text.inlineCode"
+              (itemSelected)="closeMenus(); inlineCode.emit()"
+            />
+            <solaris-dropdown-menu-item
+              icon="subscript"
+              shortcut="Ctrl+,"
+              labelKey="solaris.rich-text.subscript"
+              (itemSelected)="closeMenus(); subscript.emit()"
+            />
+            <solaris-dropdown-menu-item
+              icon="superscript"
+              shortcut="Ctrl+."
+              labelKey="solaris.rich-text.superscript"
+              (itemSelected)="closeMenus(); superscript.emit()"
+            />
+            <solaris-dropdown-menu-item
+              shortcut="Ctrl+\"
+              labelKey="solaris.rich-text.clearFormatting"
+              (itemSelected)="closeMenus(); clearFormat.emit()"
+            />
+          </solaris-dropdown-menu>
+        </div>
+        <solaris-divider
+          orientation="vertical"
+          spacing="sm"
+          [decorative]="false"
+        />
+        <div class="solaris-rich-text-toolbar-group">
+          <solaris-button-group size="sm">
+            <button
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              type="button"
+              [attr.data-action]="'bullet-list'"
+              (click)="listInsert.emit('ul')"
+              [pressed]="marks()['bulletList']"
+              [disabled]="disabled() || readOnly()"
+              [ariaLabel]="'solaris.rich-text.bulletList' | translate"
+              [solarisTooltip]="'solaris.rich-text.bulletList' | translate"
+            >
+              <solaris-icon name="list" [size]="16" />
+            </button>
+            <button
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              type="button"
+              [attr.data-action]="'lists-more'"
+              solaris-dropdown-menu-trigger
+              [solarisDropdownMenuTriggerFor]="listsMenu"
+              [solarisDropdownMenuMinWidth]="320"
+              [solarisDropdownMenuMaxWidth]="380"
+              [solarisDropdownMenuAlign]="'end'"
+              [solarisDropdownMenuDisabled]="disabled() || readOnly()"
+              [solarisDropdownMenuRestoreFocus]="false"
+              [disabled]="disabled() || readOnly()"
+              [ariaLabel]="'solaris.rich-text.moreLists' | translate"
+              [solarisTooltip]="'solaris.rich-text.moreLists' | translate"
+            >
+              <solaris-icon name="chevron-down" [size]="16" />
+            </button>
+          </solaris-button-group>
+          <solaris-dropdown-menu #listsMenu>
+            <solaris-dropdown-menu-item
+              icon="list"
+              shortcut="Ctrl+Shift+8"
+              labelKey="solaris.rich-text.bulletList"
+              (itemSelected)="closeMenus(); listInsert.emit('ul')"
+            />
+            <solaris-dropdown-menu-item
+              icon="list-ordered"
+              shortcut="Ctrl+Shift+7"
+              labelKey="solaris.rich-text.orderedList"
+              (itemSelected)="closeMenus(); listInsert.emit('ol')"
+            />
+            <solaris-dropdown-menu-item
+              icon="list-todo"
+              shortcut="Ctrl+Shift+6"
+              labelKey="solaris.rich-text.taskList"
+              (itemSelected)="closeMenus(); taskList.emit()"
+            />
+          </solaris-dropdown-menu>
+          <solaris-button-group size="sm">
+            <button
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              type="button"
+              [attr.data-action]="'align-current'"
+              (click)="alignChange.emit(alignValue())"
+              [pressed]="align() !== 'mixed'"
+              [disabled]="disabled() || readOnly()"
+              [ariaLabel]="alignLabelKey() | translate"
+              [solarisTooltip]="alignLabelKey() | translate"
+            >
+              <solaris-icon [name]="alignIcon()" [size]="16" />
+            </button>
+            <button
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              type="button"
+              [attr.data-action]="'align-more'"
+              solaris-dropdown-menu-trigger
+              [solarisDropdownMenuTriggerFor]="alignMenu"
+              [solarisDropdownMenuDisabled]="disabled() || readOnly()"
+              [solarisDropdownMenuRestoreFocus]="false"
+              [disabled]="disabled() || readOnly()"
+              [ariaLabel]="'solaris.rich-text.alignLabel' | translate"
+              [solarisTooltip]="'solaris.rich-text.alignLabel' | translate"
+            >
+              <solaris-icon name="chevron-down" [size]="16" />
+            </button>
+          </solaris-button-group>
+          <solaris-dropdown-menu #alignMenu>
+            <solaris-dropdown-menu-item
+              type="radio"
+              labelKey="solaris.rich-text.alignLeft"
+              shortcut="Ctrl+Shift+L"
+              [checked]="align() === 'left'"
+              (itemSelected)="closeMenus(); alignChange.emit('left')"
+            />
+            <solaris-dropdown-menu-item
+              type="radio"
+              labelKey="solaris.rich-text.alignCenter"
+              shortcut="Ctrl+Shift+C"
+              [checked]="align() === 'center'"
+              (itemSelected)="closeMenus(); alignChange.emit('center')"
+            />
+            <solaris-dropdown-menu-item
+              type="radio"
+              labelKey="solaris.rich-text.alignRight"
+              shortcut="Ctrl+Shift+R"
+              [checked]="align() === 'right'"
+              (itemSelected)="closeMenus(); alignChange.emit('right')"
+            />
+            <solaris-dropdown-menu-item
+              type="radio"
+              labelKey="solaris.rich-text.alignJustify"
+              shortcut="Ctrl+Shift+J"
+              [checked]="align() === 'justify'"
+              (itemSelected)="closeMenus(); alignChange.emit('justify')"
+            />
+          </solaris-dropdown-menu>
+        </div>
+        <solaris-divider
+          orientation="vertical"
+          spacing="sm"
+          [decorative]="false"
+        />
+        <div class="solaris-rich-text-toolbar-group">
+          <solaris-button-group size="sm">
+            <button
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              type="button"
+              [attr.data-action]="'undo'"
+              (click)="undo.emit()"
+              [disabled]="disabled() || readOnly() || !canUndo()"
+              [ariaLabel]="'solaris.rich-text.undo' | translate"
+              [solarisTooltip]="'solaris.rich-text.undo' | translate"
+            >
+              <solaris-icon name="undo-2" [size]="16" />
+            </button>
+            <button
+              solaris-icon-button
+              appearance="ghost"
+              size="sm"
+              type="button"
+              [attr.data-action]="'redo'"
+              (click)="redo.emit()"
+              [disabled]="disabled() || readOnly() || !canRedo()"
+              [ariaLabel]="'solaris.rich-text.redo' | translate"
+              [solarisTooltip]="'solaris.rich-text.redo' | translate"
+            >
+              <solaris-icon name="redo-2" [size]="16" />
+            </button>
+          </solaris-button-group>
+        </div>
+        <solaris-divider
+          orientation="vertical"
+          spacing="sm"
+          [decorative]="false"
+        />
+        <div class="solaris-rich-text-toolbar-group">
+          <button
+            type="button"
+            [attr.data-action]="'link'"
+            #linkTrigger
+            solaris-icon-button
+            appearance="ghost"
+            size="sm"
+            solaris-popover-trigger
+            [solarisPopoverTriggerFor]="linkPanel"
+            [solarisPopoverDisabled]="
+              disabled() || readOnly() || contentFormat() !== 'rich'
+            "
+            [solarisPopoverAriaHasPopup]="'dialog'"
+            [solarisPopoverAutoFocus]="'first-tabbable'"
+            solarisPopoverPadding="lg"
+            (click)="linkPrepare.emit()"
+            [disabled]="disabled() || readOnly()"
+            [attr.aria-pressed]="marks()['link']"
+            [attr.data-active]="marks()['link'] ? '' : null"
+            [attr.aria-label]="'solaris.rich-text.link' | translate"
+            [solarisTooltip]="'solaris.rich-text.link' | translate"
+          >
+            <solaris-icon name="link" [size]="16" />
+          </button>
+        </div>
+      }
+      <ng-template #linkPanel="solarisPopover" solaris-popover>
+        <div class="solaris-rich-text-link-panel">
+          <solaris-form-field [label]="'solaris.rich-text.linkUrl' | translate">
+            <input
+              solaris-input
+              type="url"
+              placeholder="https://"
+              [value]="linkUrl()"
+              (input)="linkUrlChange.emit($any($event.target).value)"
+              (keydown.enter)="applyLinkFromPanel()"
+              [attr.aria-label]="'solaris.rich-text.linkUrl' | translate"
+            />
+          </solaris-form-field>
+          <solaris-form-field
+            [label]="'solaris.rich-text.linkText' | translate"
+          >
+            <input
+              solaris-input
+              type="text"
+              [value]="linkText()"
+              (input)="linkTextChange.emit($any($event.target).value)"
+              (keydown.enter)="applyLinkFromPanel()"
+              [attr.aria-label]="'solaris.rich-text.linkText' | translate"
+            />
+          </solaris-form-field>
+          <div class="solaris-rich-text-link-panel-actions">
+            <button
+              solaris-button
+              size="sm"
+              type="button"
+              [attr.data-action]="'apply-link'"
+              (click)="applyLinkFromPanel()"
+              [disabled]="disabled() || readOnly()"
+              [attr.aria-label]="'solaris.rich-text.apply' | translate"
+            >
+              {{ 'solaris.rich-text.apply' | translate }}
+            </button>
+          </div>
+        </div>
+      </ng-template>
+      <ng-template #colorPanel="solarisPopover" solaris-popover>
+        <div class="solaris-rich-text-color-panel">
+          <span class="solaris-rich-text-color-panel-title">{{
+            'solaris.rich-text.colorLabel' | translate
+          }}</span>
+          <div
+            class="solaris-rich-text-color-grid solaris-rich-text-color-grid--text"
+            role="group"
+            [attr.aria-label]="'solaris.rich-text.colorLabel' | translate"
+          >
+            @for (swatch of paletteColors; track swatch) {
+              <button
+                type="button"
+                class="solaris-rich-text-swatch"
+                [attr.data-color]="swatch"
+                [attr.data-active]="color() === swatch ? '' : null"
+                [attr.aria-pressed]="color() === swatch"
+                [attr.aria-label]="colorSwatchLabel(swatch)"
+                [solarisTooltip]="colorSwatchLabel(swatch)"
+                (click)="colorPick.emit(swatch)"
+              >
+                <span
+                  class="solaris-rich-text-swatch-dot"
+                  [attr.data-color]="swatch"
+                >
+                  @if (color() === swatch) {
+                    <solaris-icon
+                      class="solaris-rich-text-swatch-check"
+                      name="check"
+                      [size]="14"
+                    />
+                  }
+                </span>
+              </button>
+            }
+          </div>
+          <span class="solaris-rich-text-color-panel-title">{{
+            'solaris.rich-text.highlightLabel' | translate
+          }}</span>
+          <div
+            class="solaris-rich-text-color-grid solaris-rich-text-color-grid--highlight"
+            role="group"
+            [attr.aria-label]="'solaris.rich-text.highlightLabel' | translate"
+          >
+            @for (swatch of highlightColors; track swatch) {
+              <button
+                type="button"
+                class="solaris-rich-text-swatch"
+                [attr.data-highlight]="swatch"
+                [attr.data-active]="highlight() === swatch ? '' : null"
+                [attr.aria-pressed]="highlight() === swatch"
+                [attr.aria-label]="colorSwatchLabel(swatch)"
+                [solarisTooltip]="colorSwatchLabel(swatch)"
+                (click)="highlightPick.emit(swatch)"
+              >
+                <span
+                  class="solaris-rich-text-swatch-dot"
+                  [attr.data-highlight]="swatch"
+                >
+                  @if (highlight() === swatch) {
+                    <solaris-icon
+                      class="solaris-rich-text-swatch-check"
+                      name="check"
+                      [size]="14"
+                    />
+                  } @else {
+                    <span
+                      class="solaris-rich-text-swatch-letter"
+                      [attr.data-text-color]="color()"
+                      aria-hidden="true"
+                      >A</span
+                    >
+                  }
+                </span>
+              </button>
+            }
+          </div>
+          <div class="solaris-rich-text-color-panel-actions">
+            <button
+              solaris-button
+              size="sm"
+              appearance="outline"
+              [fullWidth]="true"
+              icon="cancel"
+              type="button"
+              [attr.data-action]="'remove-highlight'"
+              (click)="highlightClear.emit()"
+              [disabled]="disabled() || readOnly()"
+              [attr.aria-label]="
+                'solaris.rich-text.removeHighlight' | translate
+              "
+            >
+              {{ 'solaris.rich-text.removeHighlight' | translate }}
+            </button>
+          </div>
+          @if (contrast(); as panelContrast) {
+            <div class="solaris-rich-text-color-panel-accessibility">
+              <span class="solaris-rich-text-color-panel-accessibility-tag">
+                <solaris-icon
+                  class="solaris-rich-text-color-panel-accessibility-tag-icon"
+                  name="contrast"
+                  [size]="14"
+                />
+                <span>{{ 'solaris.rich-text.accessibility' | translate }}</span>
+                <span
+                  class="solaris-rich-text-color-panel-accessibility-dot"
+                  aria-hidden="true"
+                ></span>
+                <span
+                  class="solaris-rich-text-color-panel-accessibility-level"
+                  [attr.data-ok]="panelContrast.level === 'ok' ? '' : null"
+                  [attr.data-partial]="
+                    panelContrast.level === 'partial' ? '' : null
+                  "
+                  >{{
+                    panelContrast.level === 'ok'
+                      ? ('solaris.rich-text.accessible' | translate)
+                      : panelContrast.level === 'partial'
+                        ? ('solaris.rich-text.partiallyAccessible' | translate)
+                        : ('solaris.rich-text.inaccessible' | translate)
+                  }}</span
+                >
+              </span>
+              <span
+                class="solaris-rich-text-color-panel-accessibility-help"
+                [solarisTooltip]="
+                  panelContrast.level === 'ok'
+                    ? ('solaris.rich-text.colorAccessibilityOk' | translate)
+                    : panelContrast.level === 'partial'
+                      ? ('solaris.rich-text.colorAccessibilityPartial'
+                        | translate)
+                      : ('solaris.rich-text.colorAccessibilityFail' | translate)
+                "
+                [attr.aria-label]="
+                  panelContrast.level === 'ok'
+                    ? ('solaris.rich-text.colorAccessibilityOk' | translate)
+                    : panelContrast.level === 'partial'
+                      ? ('solaris.rich-text.colorAccessibilityPartial'
+                        | translate)
+                      : ('solaris.rich-text.colorAccessibilityFail' | translate)
+                "
+                ><solaris-icon name="circle-question-mark" [size]="16"
+              /></span>
+            </div>
+          }
+        </div>
+      </ng-template>
+      <div class="solaris-rich-text-toolbar-divider" role="separator"></div>
+      <div class="solaris-rich-text-toolbar-group">
+        <button
+          type="button"
+          [attr.data-action]="'format'"
+          solaris-icon-button
+          appearance="ghost"
+          size="sm"
+          (click)="formatToggle.emit()"
+          [disabled]="disabled() || readOnly()"
+          [attr.aria-label]="'solaris.rich-text.plainMode' | translate"
+          [solarisTooltip]="'solaris.rich-text.plainMode' | translate"
+        >
+          <solaris-icon name="case-sensitive" [size]="16" />
+        </button>
+        <button
+          type="button"
+          [attr.data-action]="'image'"
+          #imageTrigger
+          solaris-icon-button
+          appearance="ghost"
+          size="sm"
+          solaris-popover-trigger
+          [solarisPopoverTriggerFor]="imagePanel"
+          [solarisPopoverDisabled]="disabled() || readOnly()"
+          [solarisPopoverAriaHasPopup]="'dialog'"
+          [solarisPopoverAutoFocus]="'first-tabbable'"
+          solarisPopoverPadding="lg"
+          (click)="prepareImagePanel()"
+          [disabled]="disabled() || readOnly() || contentFormat() !== 'rich'"
+          [attr.aria-label]="'solaris.rich-text.image' | translate"
+          [solarisTooltip]="'solaris.rich-text.image' | translate"
+        >
+          <solaris-icon name="image" [size]="16" />
+        </button>
+        <button
+          type="button"
+          [attr.data-action]="'table'"
+          solaris-icon-button
+          appearance="ghost"
+          size="sm"
+          (click)="tableInsert.emit()"
+          [disabled]="disabled() || readOnly() || contentFormat() !== 'rich'"
+          [attr.aria-label]="'solaris.rich-text.table' | translate"
+          [solarisTooltip]="'solaris.rich-text.table' | translate"
+        >
+          <solaris-icon name="table" [size]="16" />
+        </button>
+      </div>
+      <ng-template #imagePanel="solarisPopover" solaris-popover>
+        <div
+          class="solaris-rich-text-image-dialog"
+          role="dialog"
+          [attr.aria-label]="'solaris.rich-text.image' | translate"
+        >
+          <solaris-tabs
+            size="sm"
+            [value]="imageTab()"
+            (valueChange)="setImageTab($any($event))"
+            [ariaLabel]="'solaris.rich-text.image' | translate"
+          >
+            <solaris-tab value="file">{{
+              'solaris.rich-text.imageFileTab' | translate
+            }}</solaris-tab>
+            <solaris-tab value="link">{{
+              'solaris.rich-text.imageLinkTab' | translate
+            }}</solaris-tab>
+            <solaris-tab-panel value="file">
+              <div class="solaris-rich-text-image-file">
+                <button
+                  solaris-button
+                  appearance="outline"
+                  size="md"
+                  type="button"
+                  [fullWidth]="true"
+                  [attr.data-action]="'image-upload'"
+                  (click)="imageInput.click()"
+                  [disabled]="disabled() || readOnly()"
+                >
+                  <solaris-icon name="upload" [size]="16" />
+                  {{ 'solaris.rich-text.imageUpload' | translate }}
+                </button>
+                <input
+                  #imageInput
+                  type="file"
+                  class="solaris-rich-text-file-input"
+                  [accept]="imageAccept()"
+                  (change)="imageFile.emit($event); closeImagePanel()"
+                  hidden
+                />
+                <p class="solaris-rich-text-image-hint">
+                  {{ 'solaris.rich-text.imageFileHint' | translate }}
+                </p>
+              </div>
+            </solaris-tab-panel>
+            <solaris-tab-panel value="link">
+              <div class="solaris-rich-text-image-link">
+                <solaris-form-field
+                  [label]="'solaris.rich-text.imageLinkLabel' | translate"
+                >
+                  <input
+                    solaris-input
+                    type="url"
+                    placeholder="https://"
+                    [value]="imageLinkUrl()"
+                    (input)="imageLinkUrlChange.emit($any($event.target).value)"
+                    (keydown.enter)="loadImagePreview()"
+                    [attr.aria-label]="
+                      'solaris.rich-text.imageLinkLabel' | translate
+                    "
+                  />
+                </solaris-form-field>
+                <div
+                  class="solaris-rich-text-image-preview"
+                  [attr.data-empty]="
+                    !imagePreviewUrl() || imagePreviewError() ? '' : null
+                  "
+                >
+                  @if (imagePreviewUrl() && !imagePreviewError()) {
+                    <img
+                      [src]="imagePreviewUrl()"
+                      alt=""
+                      (error)="onImagePreviewError()"
+                    />
+                  } @else {
+                    <button
+                      solaris-button
+                      appearance="ghost"
+                      size="sm"
+                      type="button"
+                      [attr.data-action]="'image-preview'"
+                      (click)="loadImagePreview()"
+                      [disabled]="!imageLinkUrl()"
+                    >
+                      <solaris-icon name="expand" [size]="16" />
+                      {{ 'solaris.rich-text.imageLoadPreview' | translate }}
+                    </button>
+                    @if (imagePreviewError()) {
+                      <p class="solaris-rich-text-image-error" role="alert">
+                        {{ 'solaris.rich-text.imagePreviewError' | translate }}
+                      </p>
+                    }
+                  }
+                </div>
+                <div class="solaris-rich-text-image-dialog-actions">
+                  <button
+                    solaris-button
+                    appearance="ghost"
+                    size="sm"
+                    type="button"
+                    [attr.data-action]="'image-cancel'"
+                    (click)="clearImagePanel(); closeImagePanel()"
+                  >
+                    {{ 'solaris.rich-text.imageCancel' | translate }}
+                  </button>
+                  <button
+                    solaris-button
+                    appearance="solid"
+                    size="sm"
+                    type="button"
+                    [attr.data-action]="'image-insert'"
+                    (click)="applyImageLinkFromPanel()"
+                    [disabled]="!imagePreviewUrl() || imagePreviewError()"
+                  >
+                    {{ 'solaris.rich-text.imageInsert' | translate }}
+                  </button>
+                </div>
+              </div>
+            </solaris-tab-panel>
+          </solaris-tabs>
+        </div>
+      </ng-template>
+    }
   </div>
 }
