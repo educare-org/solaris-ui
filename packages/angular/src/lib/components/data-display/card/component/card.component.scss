@@ -111,7 +111,7 @@
 }
 
 :host([data-appearance='glass'])::before {
-  // SOLARIS_TOKEN_EXCEPTION: glass ::before uses translucent color overlays for the frosted-glass effect.
+  // Frosted-glass washes in the fixed light tone (translucent by design).
   inset: 0;
   content: '';
   position: absolute;
@@ -119,9 +119,21 @@
   border-radius: inherit;
   z-index: var(--solaris-z-index-decorative);
   background:
-    radial-gradient(circle at 72% 58%, #ffffff1f, transparent 34%),
-    radial-gradient(circle at 22% 16%, #ffffff2e, transparent 30%),
-    linear-gradient(135deg, #ffffff2e, transparent 42%); // SOLARIS_TOKEN_EXCEPTION: glass ::before gradient needs translucent colors
+    radial-gradient(
+      circle at 72% 58%,
+      color-mix(in srgb, var(--solaris-neutral-text-light) 12%, transparent),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 22% 16%,
+      color-mix(in srgb, var(--solaris-neutral-text-light) 18%, transparent),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--solaris-neutral-text-light) 18%, transparent),
+      transparent 42%
+    );
 }
 
 :host([data-appearance='glass'][data-glass-texture='grooves'])::after {

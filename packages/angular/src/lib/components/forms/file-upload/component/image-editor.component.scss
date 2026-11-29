@@ -22,11 +22,16 @@
     (var(--solaris-spacing-3) - var(--solaris-spacing-6)) / 2
   );
 
-  // SOLARIS_TOKEN_EXCEPTION: glyphs over the photo scrim must stay white in every theme. No theme token is fixed-white (neutral-text-inverse is near-black in dark theme) and the scrim is always dark, so only white guarantees contrast over arbitrary photos.
-  --solaris-image-editor-on-scrim: #ffffff;
+  // Overlay content must stay light over arbitrary dark photos in every theme.
+  // --solaris-neutral-text-light is fixed (#f2f5fb, #fff in high-contrast),
+  // unlike neutral-text-inverse which turns near-black in dark theme.
+  --solaris-image-editor-on-scrim: var(--solaris-neutral-text-light);
 
-  // SOLARIS_TOKEN_EXCEPTION: hover wash over the photo scrim must be a white tint for the same reason as above.
-  --solaris-image-editor-on-scrim-hover: rgb(255 255 255 / 16%);
+  --solaris-image-editor-on-scrim-hover: color-mix(
+    in srgb,
+    var(--solaris-neutral-text-light) 16%,
+    transparent
+  );
 
   display: flex;
   flex-direction: column;
@@ -167,8 +172,12 @@
   height: var(--solaris-image-editor-slider-track-height);
   border-radius: var(--solaris-image-editor-slider-track-radius);
 
-  // SOLARIS_TOKEN_EXCEPTION: track wash must read over arbitrary user photos in every theme, like the overlay glyphs.
-  background: rgb(255 255 255 / 35%);
+  // Track wash reads over arbitrary user photos; same fixed light tone.
+  background: color-mix(
+    in srgb,
+    var(--solaris-neutral-text-light) 35%,
+    transparent
+  );
 }
 
 .solaris-image-editor__slider::-webkit-slider-thumb {
@@ -185,8 +194,12 @@
   height: var(--solaris-image-editor-slider-track-height);
   border-radius: var(--solaris-image-editor-slider-track-radius);
 
-  // SOLARIS_TOKEN_EXCEPTION: track wash must read over arbitrary user photos in every theme, like the overlay glyphs.
-  background: rgb(255 255 255 / 35%);
+  // Track wash reads over arbitrary user photos; same fixed light tone.
+  background: color-mix(
+    in srgb,
+    var(--solaris-neutral-text-light) 35%,
+    transparent
+  );
 }
 
 .solaris-image-editor__slider::-moz-range-thumb {
