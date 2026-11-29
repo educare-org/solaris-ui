@@ -7,6 +7,21 @@
   --solaris-phone-country-label-line-height: var(--solaris-line-height-sm);
   --solaris-phone-country-code-font-size: var(--solaris-font-size-xs);
   --solaris-phone-country-code-color: var(--solaris-neutral-text-secondary);
+  --solaris-phone-country-list-gap: var(--solaris-spacing-3);
+  --solaris-phone-country-list-padding: var(--solaris-spacing-3);
+  --solaris-phone-country-list-max-height: calc(
+    var(--solaris-spacing-18) * 2 + var(--solaris-spacing-15)
+  );
+  --solaris-phone-country-list-options-gap: var(--solaris-spacing-2);
+  --solaris-phone-country-search-icon-padding: var(--solaris-spacing-3);
+  --solaris-phone-country-search-padding: var(--solaris-spacing-2)
+    var(--solaris-spacing-3);
+  --solaris-phone-country-scrollbar-width: var(--solaris-spacing-4);
+  --solaris-phone-country-scrollbar-radius: var(--solaris-radius-full);
+  --solaris-phone-country-separator-margin: var(--solaris-spacing-1);
+  --solaris-phone-country-flag-size: var(--solaris-font-size-lg);
+  --solaris-phone-country-flag-margin: var(--solaris-spacing-3);
+  --solaris-phone-country-empty-padding: var(--solaris-spacing-4);
 
   display: block;
   max-width: 100%;
@@ -17,8 +32,8 @@
   display: flex;
   box-sizing: border-box;
   flex-direction: column;
-  gap: var(--solaris-spacing-3);
-  padding: var(--solaris-spacing-3);
+  gap: var(--solaris-phone-country-list-gap);
+  padding: var(--solaris-phone-country-list-padding);
   overscroll-behavior: contain;
   animation: solaris-motion-overlay-enter-top
     var(--solaris-motion-duration-normal)
@@ -40,7 +55,7 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  padding-inline: var(--solaris-spacing-3);
+  padding-inline: var(--solaris-phone-country-search-icon-padding);
   border-inline-end: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-subtle);
   color: var(--solaris-neutral-text-secondary);
@@ -65,7 +80,7 @@
   all: unset;
   min-width: 0;
   box-sizing: border-box;
-  padding: var(--solaris-spacing-2) var(--solaris-spacing-3);
+  padding: var(--solaris-phone-country-search-padding);
   color: var(--solaris-neutral-text-body);
   font-size: var(--solaris-font-size-sm);
   line-height: var(--solaris-line-height-md);
@@ -83,15 +98,15 @@
 .solaris-phone-country-list__list {
   display: flex;
   overflow-y: auto;
-  max-height: calc(var(--solaris-spacing-18) * 2 + var(--solaris-spacing-15));
+  max-height: var(--solaris-phone-country-list-max-height);
   scrollbar-width: thin;
   box-sizing: border-box;
   flex-direction: column;
-  gap: var(--solaris-spacing-2);
+  gap: var(--solaris-phone-country-list-options-gap);
   scrollbar-color: var(--solaris-neutral-border-subtle) transparent;
 
   &::-webkit-scrollbar {
-    width: var(--solaris-spacing-4);
+    width: var(--solaris-phone-country-scrollbar-width);
   }
 
   &::-webkit-scrollbar-track {
@@ -100,7 +115,7 @@
 
   &::-webkit-scrollbar-thumb {
     background: var(--solaris-neutral-border-subtle);
-    border-radius: var(--solaris-radius-full);
+    border-radius: var(--solaris-phone-country-scrollbar-radius);
   }
 
   &::-webkit-scrollbar-thumb:hover {
@@ -111,7 +126,7 @@
 .solaris-phone-country-list__separator {
   flex-shrink: 0;
   height: var(--solaris-border-width-sm);
-  margin-block: var(--solaris-spacing-1);
+  margin-block: var(--solaris-phone-country-separator-margin);
   background: var(--solaris-neutral-border-subtle);
 }
 
@@ -158,8 +173,8 @@
   align-items: center;
   display: inline-flex;
   justify-content: center;
-  width: var(--solaris-font-size-lg);
-  margin-inline-end: var(--solaris-spacing-3);
+  width: var(--solaris-phone-country-flag-size);
+  margin-inline-end: var(--solaris-phone-country-flag-margin);
   font-size: var(--solaris-font-size-md);
 
   svg {
@@ -190,7 +205,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--solaris-spacing-4);
+  padding: var(--solaris-phone-country-empty-padding);
   color: var(--solaris-neutral-text-secondary);
   font-size: var(--solaris-font-size-sm);
   line-height: var(--solaris-line-height-md);

@@ -8,6 +8,9 @@
   --solaris-switch-label-color: var(--solaris-neutral-text-body);
   --solaris-switch-disabled-opacity: var(--solaris-opacity-50);
   --solaris-switch-focus-ring-color: var(--solaris-primary-solid);
+  --solaris-switch-content-gap: var(--solaris-spacing-1);
+  --solaris-switch-required-margin: var(--solaris-spacing-1);
+  --solaris-switch-focus-offset: var(--solaris-spacing-2);
   --solaris-switch-thumb-content-color: var(--solaris-neutral-text-secondary);
   --solaris-switch-track-background: var(--solaris-neutral-sunken);
   --solaris-switch-thumb-background: var(--solaris-neutral-default);
@@ -118,7 +121,7 @@
 .solaris-switch__content {
   display: inline-flex;
   flex-direction: column;
-  gap: var(--solaris-spacing-1);
+  gap: var(--solaris-switch-content-gap);
 }
 
 .solaris-switch__description {
@@ -129,7 +132,7 @@
 
 .solaris-switch__required {
   color: var(--solaris-danger-solid);
-  margin-inline-start: var(--solaris-spacing-1);
+  margin-inline-start: var(--solaris-switch-required-margin);
 }
 
 :host([data-size='sm']) {
@@ -391,7 +394,7 @@
 }
 
 .solaris-switch__input:focus-visible + .solaris-switch__track {
-  outline-offset: var(--solaris-spacing-2);
+  outline-offset: var(--solaris-switch-focus-offset);
   outline: var(--solaris-border-width-sm) solid
     var(--solaris-switch-focus-ring-color);
 }

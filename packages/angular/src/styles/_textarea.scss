@@ -23,9 +23,15 @@ textarea[solaris-textarea] {
   --solaris-textarea-min-height: calc(
     var(--solaris-spacing-8) + var(--solaris-spacing-1)
   );
+  --solaris-textarea-margin: 0;
+  --solaris-textarea-width: 100%;
+  --solaris-textarea-in-field-padding-inline: 0;
+  --solaris-textarea-in-field-radius: 0;
+  --solaris-textarea-in-field-height: auto;
+  --solaris-textarea-in-field-min-height: 0;
 
-  margin: 0;
-  width: 100%;
+  margin: var(--solaris-textarea-margin);
+  width: var(--solaris-textarea-width);
   outline: none;
   box-sizing: border-box;
   color: var(--solaris-textarea-color);
@@ -256,10 +262,10 @@ textarea[solaris-textarea][data-full-width] {
 solaris-form-field textarea[solaris-textarea] {
   // SOLARIS_TOKEN_EXCEPTION: Resetting box-shadow inside form-field context is intentional to inherit from parent.
   border: none;
-  height: auto;
-  min-height: 0;
-  padding-inline: 0;
-  border-radius: 0;
+  height: var(--solaris-textarea-in-field-height);
+  min-height: var(--solaris-textarea-in-field-min-height);
+  padding-inline: var(--solaris-textarea-in-field-padding-inline);
+  border-radius: var(--solaris-textarea-in-field-radius);
   box-shadow: none;
   background: transparent;
 }

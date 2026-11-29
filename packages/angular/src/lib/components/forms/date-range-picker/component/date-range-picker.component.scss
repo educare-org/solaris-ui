@@ -5,6 +5,31 @@
   --solaris-date-range-picker-trigger-line-height: var(
     --solaris-line-height-sm
   );
+  --solaris-date-range-picker-clear-size: var(--solaris-font-size-lg);
+  --solaris-date-range-picker-clear-padding: 0;
+  --solaris-date-range-picker-clear-radius: var(--solaris-radius-full);
+  --solaris-date-range-picker-trigger-padding: 0;
+  --solaris-date-range-picker-inputs-gap: var(--solaris-spacing-2);
+  --solaris-date-range-picker-input-width: calc(
+    var(--solaris-spacing-17) + var(--solaris-spacing-8)
+  );
+  --solaris-date-range-picker-panel-width: fit-content;
+  --solaris-date-range-picker-presets-gap: var(--solaris-spacing-1);
+  --solaris-date-range-picker-presets-min-width: calc(
+    var(--solaris-spacing-17) + var(--solaris-spacing-4)
+  );
+  --solaris-date-range-picker-presets-padding-block: var(--solaris-spacing-3);
+  --solaris-date-range-picker-presets-padding-inline: var(--solaris-spacing-3)
+    var(--solaris-spacing-4);
+  --solaris-date-range-picker-preset-min-height: var(--solaris-spacing-8);
+  --solaris-date-range-picker-preset-padding: 0 var(--solaris-spacing-2);
+  --solaris-date-range-picker-preset-radius: var(--solaris-radius-sm);
+  --solaris-date-range-picker-calendar-margin: var(--solaris-spacing-3);
+  --solaris-date-range-picker-calendar-padding-mobile: 0
+    var(--solaris-spacing-3) var(--solaris-spacing-3);
+  --solaris-date-range-picker-footer-gap: var(--solaris-spacing-4);
+  --solaris-date-range-picker-footer-padding: var(--solaris-spacing-3);
+  --solaris-date-range-picker-actions-gap: var(--solaris-spacing-2);
 }
 
 :host([data-size='sm'][data-density='compact']),
@@ -49,20 +74,20 @@
 
 .solaris-date-range-picker__clear {
   solaris-icon {
-    width: var(--solaris-font-size-lg);
-    height: var(--solaris-font-size-lg);
+    width: var(--solaris-date-range-picker-clear-size);
+    height: var(--solaris-date-range-picker-clear-size);
   }
 
-  padding: 0;
+  padding: var(--solaris-date-range-picker-clear-padding);
   border: none;
   display: flex;
   cursor: pointer;
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-date-range-picker-clear-radius);
   align-items: center;
   justify-content: center;
   background: transparent;
-  width: var(--solaris-font-size-lg);
-  height: var(--solaris-font-size-lg);
+  width: var(--solaris-date-range-picker-clear-size);
+  height: var(--solaris-date-range-picker-clear-size);
   color: var(--solaris-neutral-text-secondary);
   transition: color var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-standard);
@@ -105,7 +130,7 @@
 .solaris-date-range-picker__trigger {
   width: 100%;
   min-width: 0;
-  padding: 0;
+  padding: var(--solaris-date-range-picker-trigger-padding);
   border: 0;
   color: var(--solaris-neutral-text-body);
   text-align: start;
@@ -130,13 +155,13 @@
 }
 
 .solaris-date-range-picker__inputs {
-  gap: var(--solaris-spacing-2);
+  gap: var(--solaris-date-range-picker-inputs-gap);
   min-width: 0;
 }
 
 .solaris-date-range-picker__inputs input {
-  flex: 0 0 calc(var(--solaris-spacing-17) + var(--solaris-spacing-8));
-  width: calc(var(--solaris-spacing-17) + var(--solaris-spacing-8));
+  flex: 0 0 var(--solaris-date-range-picker-input-width);
+  width: var(--solaris-date-range-picker-input-width);
 }
 
 .solaris-date-range-picker__separator {
@@ -145,7 +170,7 @@
 
 .solaris-date-range-picker__panel {
   display: grid;
-  width: fit-content;
+  width: var(--solaris-date-range-picker-panel-width);
   grid-template-columns: auto auto;
   animation: solaris-motion-overlay-enter-top
     var(--solaris-motion-duration-normal)
@@ -155,20 +180,20 @@
 .solaris-date-range-picker__presets {
   display: grid;
   align-content: start;
-  gap: var(--solaris-spacing-1);
-  min-width: calc(var(--solaris-spacing-17) + var(--solaris-spacing-4));
-  padding-block: var(--solaris-spacing-3);
-  padding-inline: var(--solaris-spacing-3) var(--solaris-spacing-4);
+  gap: var(--solaris-date-range-picker-presets-gap);
+  min-width: var(--solaris-date-range-picker-presets-min-width);
+  padding-block: var(--solaris-date-range-picker-presets-padding-block);
+  padding-inline: var(--solaris-date-range-picker-presets-padding-inline);
   border-inline-end: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-subtle);
 }
 
 .solaris-date-range-picker__preset {
   position: relative;
-  min-height: var(--solaris-spacing-8);
-  padding: 0 var(--solaris-spacing-2);
+  min-height: var(--solaris-date-range-picker-preset-min-height);
+  padding: var(--solaris-date-range-picker-preset-padding);
   border: 0;
-  border-radius: var(--solaris-radius-sm);
+  border-radius: var(--solaris-date-range-picker-preset-radius);
   color: var(--solaris-neutral-text-body);
   text-align: start;
   background: transparent;
@@ -202,7 +227,7 @@
 }
 
 .solaris-date-range-picker__calendars solaris-date-calendar {
-  margin: var(--solaris-spacing-3);
+  margin: var(--solaris-date-range-picker-calendar-margin);
 }
 
 .solaris-date-range-picker__calendar-divider {
@@ -213,29 +238,41 @@
 
 .solaris-date-range-picker__footer {
   display: flex;
-  gap: var(--solaris-spacing-4);
+  gap: var(--solaris-date-range-picker-footer-gap);
   align-items: center;
   justify-content: space-between;
-  padding: var(--solaris-spacing-3);
+  padding: var(--solaris-date-range-picker-footer-padding);
   border-block-start: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-subtle);
 }
 
 .solaris-date-range-picker__actions {
-  gap: var(--solaris-spacing-2);
+  gap: var(--solaris-date-range-picker-actions-gap);
 }
 
 @include solaris-breakpoint.solaris-breakpoint-down('md') {
-  .solaris-date-range-picker__panel {
-    box-sizing: border-box;
-    min-width: 0;
-    width: min(
+  :host {
+    --solaris-date-range-picker-panel-width: min(
       100%,
       calc(
         (var(--solaris-spacing-17) * 2) + var(--solaris-spacing-16) +
           (var(--solaris-spacing-3) * 2)
       )
     );
+    --solaris-date-range-picker-presets-padding-inline: var(
+      --solaris-spacing-1
+    );
+    --solaris-date-range-picker-preset-min-height: var(--solaris-spacing-10);
+    --solaris-date-range-picker-preset-radius: var(--solaris-radius-none);
+    --solaris-date-range-picker-calendar-margin: 0;
+    --solaris-date-range-picker-footer-gap: var(--solaris-spacing-2);
+    --solaris-date-range-picker-actions-gap: var(--solaris-spacing-1);
+  }
+
+  .solaris-date-range-picker__panel {
+    box-sizing: border-box;
+    min-width: 0;
+    width: var(--solaris-date-range-picker-panel-width);
     max-width: 100%;
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
@@ -248,7 +285,7 @@
     min-width: 0;
     overflow-x: auto;
     overscroll-behavior-inline: contain;
-    padding-inline: var(--solaris-spacing-1);
+    padding-inline: var(--solaris-date-range-picker-presets-padding-inline);
     border-block-end: var(--solaris-border-width-sm) solid
       var(--solaris-neutral-border-subtle);
     border-inline-end: 0;
@@ -256,8 +293,8 @@
 
   .solaris-date-range-picker__preset {
     flex: 0 0 auto;
-    min-height: var(--solaris-spacing-10);
-    border-radius: var(--solaris-radius-none);
+    min-height: var(--solaris-date-range-picker-preset-min-height);
+    border-radius: var(--solaris-date-range-picker-preset-radius);
     scroll-snap-align: start;
     white-space: nowrap;
   }
@@ -283,13 +320,13 @@
   }
 
   .solaris-date-range-picker__calendars solaris-date-calendar {
-    margin: 0;
+    margin: var(--solaris-date-range-picker-calendar-margin);
   }
 
   .solaris-date-range-picker__calendars ::ng-deep .solaris-date-calendar {
     box-sizing: border-box;
     max-width: 100%;
-    padding: 0 var(--solaris-spacing-3) var(--solaris-spacing-3);
+    padding: var(--solaris-date-range-picker-calendar-padding-mobile);
   }
 
   .solaris-date-range-picker__calendar-divider {
@@ -305,7 +342,7 @@
     width: 100%;
     min-width: 0;
     flex-direction: column;
-    gap: var(--solaris-spacing-2);
+    gap: var(--solaris-date-range-picker-footer-gap);
     align-items: stretch;
   }
 
@@ -320,7 +357,7 @@
     min-width: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--solaris-spacing-1);
+    gap: var(--solaris-date-range-picker-actions-gap);
   }
 
   .solaris-date-range-picker__actions [solaris-button] {

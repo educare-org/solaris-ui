@@ -7,6 +7,13 @@
   --solaris-rich-text-color: var(--solaris-neutral-text-body);
   --solaris-rich-text-border-width: var(--solaris-border-width-sm);
   --solaris-rich-text-border-color: var(--solaris-neutral-border-default);
+  --solaris-rich-text-footer-gap: var(--solaris-spacing-3);
+  --solaris-rich-text-footer-min-height: var(--solaris-spacing-4);
+  --solaris-rich-text-footer-padding-bottom: var(--solaris-spacing-2);
+  --solaris-rich-text-in-field-radius: var(--solaris-radius-none);
+  --solaris-rich-text-in-field-footer-padding-inline: 0;
+  --solaris-rich-text-mentions-margin: var(--solaris-spacing-2)
+    var(--solaris-spacing-3) var(--solaris-spacing-3);
 
   width: 100%;
   display: flex;
@@ -35,21 +42,22 @@
 
 :host([data-in-field]) {
   border: none;
-  border-radius: var(--solaris-radius-none);
+  border-radius: var(--solaris-rich-text-in-field-radius);
   background: transparent;
 }
 
 :host([data-in-field]) .solaris-rich-text-footer {
-  padding-inline: 0;
+  padding-inline: var(--solaris-rich-text-in-field-footer-padding-inline);
 }
 
 @media (pointer: coarse) {
   :host([data-variant='composer']) {
     --solaris-rich-text-radius: var(--solaris-radius-lg);
+    --solaris-rich-text-footer-padding-bottom: var(--solaris-spacing-3);
   }
 
   :host([data-variant='composer']) .solaris-rich-text-footer {
-    padding-bottom: var(--solaris-spacing-3);
+    padding-bottom: var(--solaris-rich-text-footer-padding-bottom);
   }
 }
 
@@ -57,9 +65,10 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--solaris-spacing-3);
-  min-height: var(--solaris-spacing-4);
-  padding: 0 var(--solaris-rich-text-padding-x) var(--solaris-spacing-2);
+  gap: var(--solaris-rich-text-footer-gap);
+  min-height: var(--solaris-rich-text-footer-min-height);
+  padding: 0 var(--solaris-rich-text-padding-x)
+    var(--solaris-rich-text-footer-padding-bottom);
 }
 
 .solaris-rich-text-hint {
@@ -85,8 +94,7 @@
   border-radius: var(--solaris-rich-text-radius);
   border: var(--solaris-rich-text-border-width) solid
     var(--solaris-rich-text-border-color);
-  margin: var(--solaris-spacing-2) var(--solaris-spacing-3)
-    var(--solaris-spacing-3);
+  margin: var(--solaris-rich-text-mentions-margin);
 }
 
 @media (prefers-reduced-motion: reduce) {

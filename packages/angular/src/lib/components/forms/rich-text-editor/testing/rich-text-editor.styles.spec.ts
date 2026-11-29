@@ -27,8 +27,18 @@ describe('rich-text-editor content shell', () => {
   });
 
   it('keeps list gutters symmetric on both sides', () => {
-    expect(shell).toContain('padding-right: var(--solaris-spacing-9)');
-    expect(shell).toContain('padding-right: var(--solaris-spacing-2)');
+    expect(shell).toContain(
+      'padding-right: var(--solaris-rich-text-list-padding-inline)',
+    );
+    expect(shell).toContain(
+      '--solaris-rich-text-list-padding-inline: var(--solaris-spacing-9)',
+    );
+    expect(shell).toContain(
+      'padding-right: var(--solaris-rich-text-task-list-padding)',
+    );
+    expect(shell).toContain(
+      '--solaris-rich-text-task-list-padding: var(--solaris-spacing-2)',
+    );
   });
 
   it('animates the drag grip entrance with motion and opacity tokens', () => {
@@ -85,7 +95,12 @@ describe('rich-text-editor content shell', () => {
     expect(shell).toContain('font-family: var(--solaris-font-family-serif);');
     expect(shell).toContain('font-style: italic;');
     expect(shell).toContain('content: open-quote;');
-    expect(shell).toContain('margin-left: var(--solaris-spacing-6);');
+    expect(shell).toContain(
+      'margin-left: var(--solaris-rich-text-quote-margin)',
+    );
+    expect(shell).toContain(
+      '--solaris-rich-text-quote-margin: var(--solaris-spacing-6)',
+    );
     expect(shell).toContain(
       'border-left: var(--solaris-border-width-lg) solid',
     );

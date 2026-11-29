@@ -9,6 +9,12 @@
   --solaris-file-list-item-meta-font-size: var(--solaris-font-size-2xs);
   --solaris-file-list-item-icon-size: var(--solaris-font-size-2xl);
   --solaris-file-list-item-border-color: var(--solaris-neutral-border-default);
+  --solaris-file-list-item-body-gap: var(--solaris-spacing-1);
+  --solaris-file-list-item-progress-margin: var(--solaris-spacing-1);
+  --solaris-file-list-item-actions-gap: var(--solaris-spacing-1);
+  --solaris-file-list-item-action-padding: 0;
+  --solaris-file-list-item-action-radius: var(--solaris-radius-full);
+  --solaris-file-list-item-action-icon-size: var(--solaris-font-size-md);
 
   display: flex;
   box-sizing: border-box;
@@ -44,7 +50,7 @@
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: var(--solaris-spacing-1);
+  gap: var(--solaris-file-list-item-body-gap);
 }
 
 .solaris-file-list-item__name {
@@ -63,7 +69,7 @@
 }
 
 .solaris-file-list-item__progress {
-  margin-top: var(--solaris-spacing-1);
+  margin-top: var(--solaris-file-list-item-progress-margin);
 }
 
 .solaris-file-list-item__error {
@@ -76,15 +82,15 @@
   flex: none;
   display: flex;
   align-items: center;
-  gap: var(--solaris-spacing-1);
+  gap: var(--solaris-file-list-item-actions-gap);
 }
 
 .solaris-file-list-item__action {
-  padding: 0;
+  padding: var(--solaris-file-list-item-action-padding);
   border: none;
   display: flex;
   cursor: pointer;
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-file-list-item-action-radius);
   background: transparent;
   justify-content: center;
   align-items: center;
@@ -93,8 +99,8 @@
   color: var(--solaris-neutral-text-secondary);
 
   solaris-icon {
-    width: var(--solaris-font-size-md);
-    height: var(--solaris-font-size-md);
+    width: var(--solaris-file-list-item-action-icon-size);
+    height: var(--solaris-file-list-item-action-icon-size);
   }
 }
 

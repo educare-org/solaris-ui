@@ -1,3 +1,7 @@
+solaris-form-field {
+  --solaris-form-field-affix-icon-size: 1em;
+}
+
 solaris-form-field .solaris-form-label {
   cursor: pointer;
   display: inline-block;
@@ -53,8 +57,8 @@ solaris-form-field .solaris-form-prefix solaris-icon,
 solaris-form-field .solaris-form-suffix solaris-icon {
   flex: 0 0 auto;
   color: inherit;
-  block-size: 1em;
-  inline-size: 1em;
+  block-size: var(--solaris-form-field-affix-icon-size);
+  inline-size: var(--solaris-form-field-affix-icon-size);
   font-size: var(--solaris-density-font-size);
   transition: color var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-standard);

@@ -1,34 +1,54 @@
 .solaris-rich-text-image-panel {
-  display: flex;
-  position: absolute;
-  align-items: center;
-  gap: var(--solaris-spacing-2);
-  padding: var(--solaris-spacing-2) var(--solaris-spacing-3);
-  box-shadow: var(--solaris-shadow-md);
-  z-index: var(--solaris-z-index-raised);
-  background: var(--solaris-rich-text-bg);
-  border-radius: var(--solaris-radius-md);
-  border: var(--solaris-rich-text-border-width) solid
-    var(--solaris-rich-text-border-color);
-  max-width: min(
+  --solaris-rich-text-image-panel-bg: var(--solaris-rich-text-bg);
+  --solaris-rich-text-image-panel-radius: var(--solaris-rich-text-radius);
+  --solaris-rich-text-image-panel-border-width: var(
+    --solaris-rich-text-border-width
+  );
+  --solaris-rich-text-image-panel-border-color: var(
+    --solaris-rich-text-border-color
+  );
+  --solaris-rich-text-image-panel-gap: var(--solaris-spacing-2);
+  --solaris-rich-text-image-panel-padding: var(--solaris-spacing-2)
+    var(--solaris-spacing-3);
+  --solaris-rich-text-image-panel-max-width: min(
     var(--solaris-layout-xl),
     calc(100% - var(--solaris-spacing-4))
   );
+  --solaris-rich-text-image-panel-divider-min-height: var(--solaris-spacing-11);
+  --solaris-rich-text-image-panel-divider-margin: calc(
+    -1 * var(--solaris-spacing-2)
+  );
+  --solaris-rich-text-image-panel-info-gap: var(--solaris-spacing-3);
+  --solaris-rich-text-image-panel-info-padding: var(--solaris-spacing-1);
+  --solaris-rich-text-image-panel-dims-gap: var(--solaris-spacing-2);
+
+  display: flex;
+  position: absolute;
+  align-items: center;
+  gap: var(--solaris-rich-text-image-panel-gap);
+  padding: var(--solaris-rich-text-image-panel-padding);
+  box-shadow: var(--solaris-shadow-md);
+  z-index: var(--solaris-z-index-raised);
+  background: var(--solaris-rich-text-image-panel-bg);
+  border-radius: var(--solaris-rich-text-image-panel-radius);
+  border: var(--solaris-rich-text-image-panel-border-width) solid
+    var(--solaris-rich-text-image-panel-border-color);
+  max-width: var(--solaris-rich-text-image-panel-max-width);
   white-space: nowrap;
 }
 
 .solaris-rich-text-image-panel solaris-divider[data-orientation='vertical'] {
   height: auto;
   align-self: stretch;
-  min-height: var(--solaris-spacing-11);
-  margin-block: calc(-1 * var(--solaris-spacing-2));
+  min-height: var(--solaris-rich-text-image-panel-divider-min-height);
+  margin-block: var(--solaris-rich-text-image-panel-divider-margin);
 }
 
 .solaris-rich-text-image-panel-info {
   display: flex;
   align-items: center;
-  gap: var(--solaris-spacing-3);
-  padding-inline: var(--solaris-spacing-1);
+  gap: var(--solaris-rich-text-image-panel-info-gap);
+  padding-inline: var(--solaris-rich-text-image-panel-info-padding);
   font-size: var(--solaris-font-size-xs);
   color: var(--solaris-neutral-text-secondary);
   white-space: nowrap;
@@ -36,5 +56,5 @@
 
 .solaris-rich-text-image-panel-dims {
   display: inline-flex;
-  gap: var(--solaris-spacing-2);
+  gap: var(--solaris-rich-text-image-panel-dims-gap);
 }
