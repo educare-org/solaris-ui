@@ -26,7 +26,7 @@ AI can accelerate development, but it must not define architecture during implem
 - generate Windows-only commands unless explicitly requested and documented;
 - assume Bash, zsh, PowerShell, or CMD as the default shell;
 - use OS-specific path syntax without justification;
-- add explanatory code comments (only `// Exception:` comments are allowed);
+- add explanatory code comments. Only `// Exception:` comments are allowed, in the canonical `// Exception: <rule> — <justification>` form (licenses, attribution, tooling directives, public contract documentation, security notes). Do not mass-delete legacy comments;
 - commit, push, or publish without explicit human validation for each action.
 
 ## Required prompt context

@@ -31,7 +31,7 @@ Dangerous APIs are allowed only with:
 - internal wrapper;
 - tests;
 - review;
-- clear technical comment;
+- clear technical comment in the canonical `// Exception:` form (see `docs/engineering/ai-development-rules.md`);
 - no safer alternative.
 
 ## Browser API policy

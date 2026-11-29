@@ -22,7 +22,7 @@ The following are not allowed without technical justification:
 - unsafe non-null assertions;
 - raw values in component styles;
 - hardcoded internal user-facing text;
-- explanatory code comments (only `// Exception:` comments are allowed);
+- explanatory code comments (only `// Exception:` comments are allowed, in the canonical `// Exception: <rule> — <justification>` form);
 - direct DOM access;
 - direct browser globals;
 - undocumented public APIs;

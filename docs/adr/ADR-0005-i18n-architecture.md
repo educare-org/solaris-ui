@@ -1,8 +1,10 @@
 # ADR-0005: Internationalization Architecture
 
+> **Superseded (in part).** The `translations/en-US.ts` showcase-bundled model below no longer holds: the library ships dictionaries as `translation/<locale>.json` + `index.ts` barrel per component/page (see `docs/standards/i18n-standard.md` and `docs/standards/component-standard.md`). The dual-input contract (`label`/`labelKey`, `*Key` resolver delegation) remains valid.
+
 ## Status
 
-Accepted
+Superseded in part (see note above)
 
 ## Context
 

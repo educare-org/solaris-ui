@@ -60,7 +60,7 @@ Solaris is not:
 - Public API: explicit and controlled.
 - Security: baseline from day zero.
 - Release: SemVer + Changesets.
-- Git: GitHub Flow + Conventional Commits.
+- Git: adapted GitFlow (`main` / `develop` / `feature/*` / `fix/*` / `release/*` / `hotfix/*`) + Conventional Commits (`feature`, never `feat`).
 - Commands: cross-platform by default.
 - AI: allowed only inside approved rules and checklists.
 
@@ -86,6 +86,8 @@ packages/
 
 ## Required reading order
 
+This is the canonical reading order (11 docs). The 5-doc subset in `AGENTS.md` is the minimum coding gate before touching code, not a replacement.
+
 1. `docs/architecture/architecture.md`
 2. `docs/engineering/engineering-principles.md`
 3. `docs/quality-and-validation/cross-platform-commands.md`
@@ -97,6 +99,14 @@ packages/
 9. `docs/engineering/security-baseline.md`
 10. `docs/quality-and-validation/definition-of-done.md`
 11. `docs/engineering/ai-development-rules.md`
+
+## Language
+
+Maintainer communication (plans, reports, reviews, questions, approval requests) is in Brazilian Portuguese (pt-BR).
+
+Permanent repository artifacts stay in English: this documentation, code identifiers, branch names, file names, commits and Changesets.
+
+Product localization contracts are unaffected: `pt-BR` + `en-US` + `es-419` everywhere user-facing text ships.
 
 ## Non-negotiable rule
 

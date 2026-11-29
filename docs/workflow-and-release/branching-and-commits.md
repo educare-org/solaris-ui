@@ -2,7 +2,18 @@
 
 ## Branching model
 
-Solaris uses simplified GitHub Flow.
+Solaris uses adapted GitFlow (approved in the Master Plan 2.0): `main` holds stable history, `develop` integrates approved changes, and work happens on short-lived branches merged via PRs.
+
+| Branch      | Base      | Integration target                                                |
+| ----------- | --------- | ----------------------------------------------------------------- |
+| `main`      | stable    | approved `release/*` and `hotfix/*` only                          |
+| `develop`   | `main`    | approved `feature/*` and `fix/*` via PR                           |
+| `feature/*` | `develop` | PR to `develop`                                                   |
+| `fix/*`     | `develop` | PR to `develop`                                                   |
+| `release/*` | `develop` | stabilize; approved PR to `main`, back-merge to `develop`         |
+| `hotfix/*`  | `main`    | approved PR to `main`, sync to `develop` (and active `release/*`) |
+
+`main` and `develop` are protected and must always be releasable/integrable. Never reset, stash, overwrite or discard user changes. Branch creation or switching with uncommitted work requires explicit human approval first.
 
 ## Main branch
 
