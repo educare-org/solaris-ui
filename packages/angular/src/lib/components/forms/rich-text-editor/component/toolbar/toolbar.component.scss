@@ -7,7 +7,6 @@
   --solaris-rich-text-toolbar-border-color: var(
     --solaris-rich-text-border-color
   );
-  --solaris-rich-text-toolbar-in-field-padding-inline: 0;
   --solaris-rich-text-toolbar-in-field-offset: var(
     --solaris-form-field-control-padding-x
   );
@@ -20,7 +19,6 @@
   --solaris-rich-text-toolbar-divider-margin: calc(
     -1 * var(--solaris-spacing-3)
   );
-  --solaris-rich-text-toolbar-button-padding: 0 var(--solaris-spacing-1);
   --solaris-rich-text-toolbar-button-min-size: var(--solaris-spacing-11);
   --solaris-rich-text-toolbar-button-radius: var(--solaris-radius-sm);
   --solaris-rich-text-toolbar-button-hit-inset: calc(
@@ -43,18 +41,13 @@
   );
   --solaris-rich-text-toolbar-image-dialog-gap: var(--solaris-spacing-4);
   --solaris-rich-text-toolbar-image-dialog-padding: var(--solaris-spacing-4);
-  --solaris-rich-text-toolbar-image-dialog-min-width: min(360px, 80vw);
   --solaris-rich-text-toolbar-image-section-gap: var(--solaris-spacing-3);
   --solaris-rich-text-toolbar-image-section-padding-top: var(
     --solaris-spacing-3
   );
-  --solaris-rich-text-toolbar-image-hint-margin: 0;
-  --solaris-rich-text-toolbar-image-error-margin: 0;
   --solaris-rich-text-toolbar-image-preview-gap: var(--solaris-spacing-2);
-  --solaris-rich-text-toolbar-image-preview-min-height: 120px;
   --solaris-rich-text-toolbar-image-preview-padding: var(--solaris-spacing-4);
   --solaris-rich-text-toolbar-image-preview-radius: var(--solaris-radius-md);
-  --solaris-rich-text-toolbar-image-preview-img-max-height: 200px;
   --solaris-rich-text-toolbar-image-preview-img-radius: var(
     --solaris-radius-sm
   );
@@ -69,7 +62,6 @@
     var(--solaris-spacing-10) * 10 + var(--solaris-spacing-3) * 9
   );
   --solaris-rich-text-toolbar-color-grid-gap: var(--solaris-spacing-3);
-  --solaris-rich-text-toolbar-swatch-padding: 0;
   --solaris-rich-text-toolbar-swatch-min-size: var(--solaris-spacing-10);
   --solaris-rich-text-toolbar-swatch-radius: var(--solaris-radius-md);
   --solaris-rich-text-toolbar-swatch-dot-size: var(--solaris-spacing-9);
@@ -84,7 +76,7 @@
 }
 
 :host-context([data-in-field]) .solaris-rich-text-toolbar {
-  padding-inline: var(--solaris-rich-text-toolbar-in-field-padding-inline);
+  padding-inline: 0;
   margin-inline: calc(-1 * var(--solaris-rich-text-toolbar-in-field-offset));
 }
 
@@ -156,7 +148,7 @@
   display: inline-flex;
   justify-content: center;
   background: transparent;
-  padding: var(--solaris-rich-text-toolbar-button-padding);
+  padding: 0 var(--solaris-spacing-1);
   min-width: var(--solaris-rich-text-toolbar-button-min-size);
   min-height: var(--solaris-rich-text-toolbar-button-min-size);
   border-radius: var(--solaris-rich-text-toolbar-button-radius);
@@ -243,7 +235,7 @@
   flex-direction: column;
   gap: var(--solaris-rich-text-toolbar-image-dialog-gap);
   padding: var(--solaris-rich-text-toolbar-image-dialog-padding);
-  min-width: var(--solaris-rich-text-toolbar-image-dialog-min-width);
+  min-width: min(360px, 80vw);
 }
 
 .solaris-rich-text-image-dialog solaris-tabs {
@@ -260,7 +252,7 @@
 }
 
 .solaris-rich-text-image-hint {
-  margin: var(--solaris-rich-text-toolbar-image-hint-margin);
+  margin: 0;
   font-size: var(--solaris-font-size-xs);
   color: var(--solaris-neutral-text-secondary);
 }
@@ -278,7 +270,7 @@
   flex-direction: column;
   justify-content: center;
   gap: var(--solaris-rich-text-toolbar-image-preview-gap);
-  min-height: var(--solaris-rich-text-toolbar-image-preview-min-height);
+  min-height: 120px;
   padding: var(--solaris-rich-text-toolbar-image-preview-padding);
   border-radius: var(--solaris-rich-text-toolbar-image-preview-radius);
   border: var(--solaris-border-width-sm) dashed
@@ -291,12 +283,12 @@
 
 .solaris-rich-text-image-preview img {
   max-width: 100%;
-  max-height: var(--solaris-rich-text-toolbar-image-preview-img-max-height);
+  max-height: 200px;
   border-radius: var(--solaris-rich-text-toolbar-image-preview-img-radius);
 }
 
 .solaris-rich-text-image-error {
-  margin: var(--solaris-rich-text-toolbar-image-error-margin);
+  margin: 0;
   font-size: var(--solaris-font-size-xs);
   color: var(--solaris-danger-solid);
 }
@@ -698,7 +690,7 @@
 }
 
 .solaris-rich-text-swatch {
-  padding: var(--solaris-rich-text-toolbar-swatch-padding);
+  padding: 0;
   border: none;
   cursor: pointer;
   align-items: center;
