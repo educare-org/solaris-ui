@@ -1,4 +1,5 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   OnInit,
@@ -60,6 +61,7 @@ export interface SolarisColumnManagerSave {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[attr.data-density]': 'effectiveDensity()',
+    '[attr.data-hide-title]': 'hideTitle() || undefined',
   },
 })
 export class SolarisColumnManagerComponent<T = unknown> implements OnInit {
@@ -76,6 +78,7 @@ export class SolarisColumnManagerComponent<T = unknown> implements OnInit {
   readonly density = input<SolarisTableDensity | undefined>(undefined);
   readonly title = input<string | undefined>(undefined);
   readonly titleKey = input<string | undefined>(undefined);
+  readonly hideTitle = input(false, { transform: booleanAttribute });
 
   readonly save = output<SolarisColumnManagerSave>();
   readonly cancelled = output<void>();

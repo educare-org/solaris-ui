@@ -46,6 +46,19 @@
   font-weight: var(--solaris-font-weight-semibold);
 }
 
+:host([data-hide-title]) .solaris-column-manager__header {
+  padding: var(--solaris-spacing-0);
+}
+
+:host([data-hide-title]) .solaris-column-manager__title {
+  position: absolute;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+  width: var(--solaris-spacing-1);
+  height: var(--solaris-spacing-1);
+}
+
 .solaris-column-manager__list {
   display: flex;
   flex-direction: column;
