@@ -16,13 +16,13 @@ export const PIE_CHART_SHOWCASE_BREADCRUMBS: readonly ShowcaseDocsBreadcrumb[] =
   ];
 
 export const PIE_CHART_SHOWCASE_PREV: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.bar-chart',
-  route: '/data-display/charts/bar-chart',
+  labelKey: 'shell.sidebar.item.line-chart',
+  route: '/data-display/charts/line-chart',
 };
 
 export const PIE_CHART_SHOWCASE_NEXT: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.heatmap',
-  route: '/data-display/charts/heatmap',
+  labelKey: 'shell.sidebar.item.radar',
+  route: '/data-display/charts/radar',
 };
 
 export const PIE_CHART_SHOWCASE_TOC_ITEMS: readonly ShowcaseTocItem[] = [

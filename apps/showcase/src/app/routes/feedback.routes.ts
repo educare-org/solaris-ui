@@ -46,10 +46,8 @@ export const feedbackRoutes: Route[] = [
       },
       {
         path: 'toast',
-        loadComponent: () =>
-          import('../pages/feedback/toast/component/toast-showcase').then(
-            (m) => m.ToastShowcasePage,
-          ),
+        redirectTo: '/services/toast',
+        pathMatch: 'full',
       },
     ],
   },

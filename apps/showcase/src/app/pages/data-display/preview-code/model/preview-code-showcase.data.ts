@@ -12,7 +12,7 @@ export const PREVIEW_CODE_TRANSLATION_PREFIX = 'preview-code';
 export const PREVIEW_CODE_SHOWCASE_BREADCRUMBS: readonly ShowcaseDocsBreadcrumb[] =
   [
     { labelKey: 'shell.sidebar.section.components', route: '/introduction' },
-    { labelKey: 'shell.sidebar.group.data-display', route: '/introduction' },
+    { labelKey: 'shell.sidebar.item.code' },
     { labelKey: 'shell.sidebar.item.preview-code' },
   ];
 

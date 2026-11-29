@@ -15,8 +15,8 @@ export const SKELETON_SHOWCASE_BREADCRUMBS: readonly ShowcaseDocsBreadcrumb[] =
   ];
 
 export const SKELETON_SHOWCASE_PREV: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.toast',
-  route: '/feedback/toast',
+  labelKey: 'shell.sidebar.item.alert',
+  route: '/feedback/alert',
 };
 
 export const SKELETON_SHOWCASE_NEXT: ShowcaseDocsPageNav = {

@@ -15,13 +15,13 @@ export const PAGINATION_SHOWCASE_BREADCRUMBS: readonly ShowcaseDocsBreadcrumb[] 
   ];
 
 export const PAGINATION_SHOWCASE_PREV: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.editable-tabs',
-  route: '/navigation/editable-tabs',
+  labelKey: 'shell.sidebar.item.segmented-control',
+  route: '/navigation/segmented-control',
 };
 
 export const PAGINATION_SHOWCASE_NEXT: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.dialog',
-  route: '/overlay/dialog',
+  labelKey: 'shell.sidebar.item.dropdown-menu',
+  route: '/interaction/dropdown-menu',
 };
 
 export const PAGINATION_SHOWCASE_TOC_ITEMS: readonly ShowcaseTocItem[] = [

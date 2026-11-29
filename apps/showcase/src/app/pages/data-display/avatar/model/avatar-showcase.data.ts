@@ -19,8 +19,8 @@ export const AVATAR_SHOWCASE_BREADCRUMBS: readonly ShowcaseDocsBreadcrumb[] = [
 ];
 
 export const AVATAR_SHOWCASE_PREV: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.divider',
-  route: '/content/divider',
+  labelKey: 'shell.sidebar.item.event-editor',
+  route: '/scheduling/event-editor',
 };
 
 export const AVATAR_SHOWCASE_NEXT: ShowcaseDocsPageNav = {

@@ -9,18 +9,18 @@ export const DIVIDER_TRANSLATION_PREFIX = 'divider';
 
 export const DIVIDER_SHOWCASE_BREADCRUMBS: readonly ShowcaseDocsBreadcrumb[] = [
   { labelKey: 'shell.sidebar.section.components', route: '/introduction' },
-  { labelKey: 'shell.sidebar.group.content', route: '/introduction' },
+  { labelKey: 'shell.sidebar.group.data-display', route: '/introduction' },
   { labelKey: 'shell.sidebar.item.divider' },
 ];
 
 export const DIVIDER_SHOWCASE_PREV: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.event-editor',
-  route: '/scheduling/event-editor',
+  labelKey: 'shell.sidebar.item.record-grid',
+  route: '/data-display/tables/record-grid',
 };
 
 export const DIVIDER_SHOWCASE_NEXT: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.avatar',
-  route: '/data-display/avatar',
+  labelKey: 'shell.sidebar.item.alert',
+  route: '/feedback/alert',
 };
 
 export const DIVIDER_SHOWCASE_TOC_ITEMS: readonly ShowcaseTocItem[] = [

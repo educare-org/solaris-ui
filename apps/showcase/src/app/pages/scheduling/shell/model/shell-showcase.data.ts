@@ -11,7 +11,7 @@ export const SHELL_TRANSLATION_PREFIX = 'shell-view';
 
 export const SHELL_SHOWCASE_BREADCRUMBS: readonly ShowcaseDocsBreadcrumb[] = [
   { labelKey: 'shell.sidebar.section.components', route: '/introduction' },
-  { labelKey: 'shell.sidebar.group.calendar', route: '/introduction' },
+  { labelKey: 'shell.sidebar.group.scheduling', route: '/introduction' },
   { labelKey: 'shell.sidebar.item.shell' },
 ];
 

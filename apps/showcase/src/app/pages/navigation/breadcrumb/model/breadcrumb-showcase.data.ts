@@ -15,8 +15,8 @@ export const BREADCRUMB_SHOWCASE_BREADCRUMBS: readonly ShowcaseDocsBreadcrumb[] 
   ];
 
 export const BREADCRUMB_SHOWCASE_PREV: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.tabs',
-  route: '/navigation/tabs',
+  labelKey: 'shell.sidebar.item.editable-tabs',
+  route: '/navigation/editable-tabs',
 };
 
 export const BREADCRUMB_SHOWCASE_NEXT: ShowcaseDocsPageNav = {

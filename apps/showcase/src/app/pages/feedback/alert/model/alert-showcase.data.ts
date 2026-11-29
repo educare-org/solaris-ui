@@ -14,13 +14,13 @@ export const ALERT_SHOWCASE_BREADCRUMBS: readonly ShowcaseDocsBreadcrumb[] = [
 ];
 
 export const ALERT_SHOWCASE_PREV: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.preview-code',
-  route: '/data-display/preview-code',
+  labelKey: 'shell.sidebar.item.divider',
+  route: '/content/divider',
 };
 
 export const ALERT_SHOWCASE_NEXT: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.toast',
-  route: '/feedback/toast',
+  labelKey: 'shell.sidebar.item.skeleton',
+  route: '/feedback/loading/skeleton',
 };
 
 export const ALERT_SHOWCASE_TOC_ITEMS: readonly ShowcaseTocItem[] = [

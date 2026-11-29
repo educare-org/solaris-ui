@@ -7,7 +7,7 @@ test.describe('Dialog', () => {
   let dialog: DialogPageObject;
 
   test.beforeEach(async ({ page }) => {
-    await page.goto('/overlay/dialog');
+    await page.goto('/services/dialog');
     await expect(page.locator('h1')).toBeVisible();
     dialog = new DialogPageObject(page);
   });

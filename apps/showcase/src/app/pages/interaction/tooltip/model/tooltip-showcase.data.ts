@@ -9,7 +9,7 @@ export const TOOLTIP_TRANSLATION_PREFIX = 'tooltip';
 
 export const TOOLTIP_SHOWCASE_BREADCRUMBS: readonly ShowcaseDocsBreadcrumb[] = [
   { labelKey: 'shell.sidebar.section.components', route: '/introduction' },
-  { labelKey: 'shell.sidebar.group.interaction', route: '/introduction' },
+  { labelKey: 'shell.sidebar.group.overlay', route: '/introduction' },
   { labelKey: 'shell.sidebar.item.tooltip' },
 ];
 

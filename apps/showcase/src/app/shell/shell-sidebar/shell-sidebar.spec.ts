@@ -66,15 +66,13 @@ describe('ShowcaseShellSidebar', () => {
       .map((el) => el.nativeElement.textContent.trim());
     expect(labels).toEqual([
       'Actions',
-      'Calendar',
-      'Content',
+      'Scheduling',
       'Data display',
       'Feedback',
       'Forms',
       'Interaction',
       'Navigation',
       'Overlay',
-      'Translation',
     ]);
   });
 

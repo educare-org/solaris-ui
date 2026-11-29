@@ -8,19 +8,18 @@ export const TOAST_SHOWCASE_SLUG = 'toast';
 export const TOAST_TRANSLATION_PREFIX = 'toast';
 
 export const TOAST_SHOWCASE_BREADCRUMBS: readonly ShowcaseDocsBreadcrumb[] = [
-  { labelKey: 'shell.sidebar.section.components', route: '/introduction' },
-  { labelKey: 'shell.sidebar.group.feedback', route: '/introduction' },
+  { labelKey: 'shell.sidebar.section.services', route: '/introduction' },
   { labelKey: 'shell.sidebar.item.toast' },
 ];
 
 export const TOAST_SHOWCASE_PREV: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.alert',
-  route: '/feedback/alert',
+  labelKey: 'shell.sidebar.item.dialog',
+  route: '/services/dialog',
 };
 
 export const TOAST_SHOWCASE_NEXT: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.skeleton',
-  route: '/feedback/loading/skeleton',
+  labelKey: 'shell.sidebar.item.translate',
+  route: '/services/translate',
 };
 
 export const TOAST_SHOWCASE_TOC_ITEMS: readonly ShowcaseTocItem[] = [

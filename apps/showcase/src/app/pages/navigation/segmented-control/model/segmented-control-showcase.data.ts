@@ -20,8 +20,8 @@ export const SEGMENTED_CONTROL_SHOWCASE_PREV: ShowcaseDocsPageNav = {
 };
 
 export const SEGMENTED_CONTROL_SHOWCASE_NEXT: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.editable-tabs',
-  route: '/navigation/editable-tabs',
+  labelKey: 'shell.sidebar.item.pagination',
+  route: '/navigation/pagination',
 };
 
 export const SEGMENTED_CONTROL_SHOWCASE_TOC_ITEMS: readonly ShowcaseTocItem[] =

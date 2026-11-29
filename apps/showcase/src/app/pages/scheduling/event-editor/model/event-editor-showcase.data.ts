@@ -12,7 +12,7 @@ export const EVENT_EDITOR_TRANSLATION_PREFIX = 'event-editor';
 export const EVENT_EDITOR_SHOWCASE_BREADCRUMBS: readonly ShowcaseDocsBreadcrumb[] =
   [
     { labelKey: 'shell.sidebar.section.components', route: '/introduction' },
-    { labelKey: 'shell.sidebar.group.calendar', route: '/introduction' },
+    { labelKey: 'shell.sidebar.group.scheduling', route: '/introduction' },
     { labelKey: 'shell.sidebar.item.event-editor' },
   ];
 
@@ -22,8 +22,8 @@ export const EVENT_EDITOR_SHOWCASE_PREV: ShowcaseDocsPageNav = {
 };
 
 export const EVENT_EDITOR_SHOWCASE_NEXT: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.divider',
-  route: '/content/divider',
+  labelKey: 'shell.sidebar.item.avatar',
+  route: '/data-display/avatar',
 };
 
 export const EVENT_EDITOR_SHOWCASE_TOC_ITEMS: readonly ShowcaseTocItem[] = [

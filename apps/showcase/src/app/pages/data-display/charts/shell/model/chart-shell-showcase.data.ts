@@ -21,8 +21,8 @@ export const CHART_SHELL_SHOWCASE_PREV: ShowcaseDocsPageNav = {
 };
 
 export const CHART_SHELL_SHOWCASE_NEXT: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.line-chart',
-  route: '/data-display/charts/line-chart',
+  labelKey: 'shell.sidebar.item.bar-chart',
+  route: '/data-display/charts/bar-chart',
 };
 
 export const CHART_SHELL_SHOWCASE_TOC_ITEMS: readonly ShowcaseTocItem[] = [

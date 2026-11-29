@@ -33,8 +33,8 @@ export const RECORD_GRID_SHOWCASE_PREV: ShowcaseDocsPageNav = {
 };
 
 export const RECORD_GRID_SHOWCASE_NEXT: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.alert',
-  route: '/feedback/alert',
+  labelKey: 'shell.sidebar.item.divider',
+  route: '/content/divider',
 };
 
 export const RECORD_GRID_SHOWCASE_TOC_ITEMS: readonly ShowcaseTocItem[] = [

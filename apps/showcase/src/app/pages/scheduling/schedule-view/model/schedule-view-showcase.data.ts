@@ -12,7 +12,7 @@ export const SCHEDULE_VIEW_TRANSLATION_PREFIX = 'schedule-view';
 export const SCHEDULE_VIEW_SHOWCASE_BREADCRUMBS: readonly ShowcaseDocsBreadcrumb[] =
   [
     { labelKey: 'shell.sidebar.section.components', route: '/introduction' },
-    { labelKey: 'shell.sidebar.group.calendar', route: '/introduction' },
+    { labelKey: 'shell.sidebar.item.views' },
     { labelKey: 'shell.sidebar.item.schedule-view' },
   ];
 

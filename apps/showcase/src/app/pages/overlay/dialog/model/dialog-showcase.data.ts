@@ -10,19 +10,18 @@ export const DIALOG_SHOWCASE_SLUG = 'dialog';
 export const DIALOG_TRANSLATION_PREFIX = 'dialog';
 
 export const DIALOG_SHOWCASE_BREADCRUMBS: readonly ShowcaseDocsBreadcrumb[] = [
-  { labelKey: 'shell.sidebar.section.components', route: '/introduction' },
-  { labelKey: 'shell.sidebar.group.overlay', route: '/introduction' },
+  { labelKey: 'shell.sidebar.section.services', route: '/introduction' },
   { labelKey: 'shell.sidebar.item.dialog' },
 ];
 
 export const DIALOG_SHOWCASE_PREV: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.pagination',
-  route: '/navigation/pagination',
+  labelKey: 'shell.sidebar.item.tooltip',
+  route: '/interaction/tooltip',
 };
 
 export const DIALOG_SHOWCASE_NEXT: ShowcaseDocsPageNav = {
-  labelKey: 'shell.sidebar.item.introduction',
-  route: '/introduction',
+  labelKey: 'shell.sidebar.item.toast',
+  route: '/services/toast',
 };
 
 export const DIALOG_SHOWCASE_TOC_ITEMS: readonly ShowcaseTocItem[] = [

@@ -28,42 +28,42 @@ export const SHELL_SIDEBAR_SECTIONS: readonly ShowcaseSidebarNavSection[] = [
         labelKey: 'shell.sidebar.group.actions',
         items: [
           {
-            labelKey: 'shell.sidebar.item.buttons',
-            children: [
-              {
-                labelKey: 'shell.sidebar.item.button',
-                route: '/actions/button',
-              },
-              {
-                labelKey: 'shell.sidebar.item.icon-button',
-                route: '/actions/icon-button',
-              },
-              {
-                labelKey: 'shell.sidebar.item.button-group',
-                route: '/actions/button-group',
-              },
-            ],
+            labelKey: 'shell.sidebar.item.button',
+            route: '/actions/button',
+          },
+          {
+            labelKey: 'shell.sidebar.item.icon-button',
+            route: '/actions/icon-button',
+          },
+          {
+            labelKey: 'shell.sidebar.item.button-group',
+            route: '/actions/button-group',
           },
         ],
       },
       {
-        labelKey: 'shell.sidebar.group.calendar',
+        labelKey: 'shell.sidebar.group.scheduling',
         items: [
           {
-            labelKey: 'shell.sidebar.item.month-view',
-            route: '/scheduling/month-view',
-          },
-          {
-            labelKey: 'shell.sidebar.item.week-view',
-            route: '/scheduling/week-view',
-          },
-          {
-            labelKey: 'shell.sidebar.item.year-view',
-            route: '/scheduling/year-view',
-          },
-          {
-            labelKey: 'shell.sidebar.item.schedule-view',
-            route: '/scheduling/schedule-view',
+            labelKey: 'shell.sidebar.item.views',
+            children: [
+              {
+                labelKey: 'shell.sidebar.item.month-view',
+                route: '/scheduling/month-view',
+              },
+              {
+                labelKey: 'shell.sidebar.item.week-view',
+                route: '/scheduling/week-view',
+              },
+              {
+                labelKey: 'shell.sidebar.item.year-view',
+                route: '/scheduling/year-view',
+              },
+              {
+                labelKey: 'shell.sidebar.item.schedule-view',
+                route: '/scheduling/schedule-view',
+              },
+            ],
           },
           {
             labelKey: 'shell.sidebar.item.shell',
@@ -80,15 +80,6 @@ export const SHELL_SIDEBAR_SECTIONS: readonly ShowcaseSidebarNavSection[] = [
           {
             labelKey: 'shell.sidebar.item.event-editor',
             route: '/scheduling/event-editor',
-          },
-        ],
-      },
-      {
-        labelKey: 'shell.sidebar.group.content',
-        items: [
-          {
-            labelKey: 'shell.sidebar.item.divider',
-            route: '/content/divider',
           },
         ],
       },
@@ -115,20 +106,20 @@ export const SHELL_SIDEBAR_SECTIONS: readonly ShowcaseSidebarNavSection[] = [
                 route: '/data-display/charts/shell',
               },
               {
-                labelKey: 'shell.sidebar.item.line-chart',
-                route: '/data-display/charts/line-chart',
-              },
-              {
                 labelKey: 'shell.sidebar.item.bar-chart',
                 route: '/data-display/charts/bar-chart',
               },
               {
-                labelKey: 'shell.sidebar.item.pie-chart',
-                route: '/data-display/charts/pie-chart',
-              },
-              {
                 labelKey: 'shell.sidebar.item.heatmap',
                 route: '/data-display/charts/heatmap',
+              },
+              {
+                labelKey: 'shell.sidebar.item.line-chart',
+                route: '/data-display/charts/line-chart',
+              },
+              {
+                labelKey: 'shell.sidebar.item.pie-chart',
+                route: '/data-display/charts/pie-chart',
               },
               {
                 labelKey: 'shell.sidebar.item.radar',
@@ -145,12 +136,17 @@ export const SHELL_SIDEBAR_SECTIONS: readonly ShowcaseSidebarNavSection[] = [
             ],
           },
           {
-            labelKey: 'shell.sidebar.item.code-block',
-            route: '/data-display/code-block',
-          },
-          {
-            labelKey: 'shell.sidebar.item.preview-code',
-            route: '/data-display/preview-code',
+            labelKey: 'shell.sidebar.item.code',
+            children: [
+              {
+                labelKey: 'shell.sidebar.item.code-block',
+                route: '/data-display/code-block',
+              },
+              {
+                labelKey: 'shell.sidebar.item.preview-code',
+                route: '/data-display/preview-code',
+              },
+            ],
           },
           {
             labelKey: 'shell.sidebar.item.tables',
@@ -169,13 +165,16 @@ export const SHELL_SIDEBAR_SECTIONS: readonly ShowcaseSidebarNavSection[] = [
               },
             ],
           },
+          {
+            labelKey: 'shell.sidebar.item.divider',
+            route: '/content/divider',
+          },
         ],
       },
       {
         labelKey: 'shell.sidebar.group.feedback',
         items: [
           { labelKey: 'shell.sidebar.item.alert', route: '/feedback/alert' },
-          { labelKey: 'shell.sidebar.item.toast', route: '/feedback/toast' },
           {
             labelKey: 'shell.sidebar.item.loading',
             children: [
@@ -202,6 +201,23 @@ export const SHELL_SIDEBAR_SECTIONS: readonly ShowcaseSidebarNavSection[] = [
       {
         labelKey: 'shell.sidebar.group.forms',
         items: [
+          {
+            labelKey: 'shell.sidebar.item.selects',
+            children: [
+              {
+                labelKey: 'shell.sidebar.item.option',
+                route: '/forms/option',
+              },
+              {
+                labelKey: 'shell.sidebar.item.select',
+                route: '/forms/select',
+              },
+              {
+                labelKey: 'shell.sidebar.item.multi-select',
+                route: '/forms/multi-select',
+              },
+            ],
+          },
           {
             labelKey: 'shell.sidebar.item.text-fields',
             children: [
@@ -241,7 +257,7 @@ export const SHELL_SIDEBAR_SECTIONS: readonly ShowcaseSidebarNavSection[] = [
             route: '/forms/file-upload',
           },
           {
-            labelKey: 'shell.sidebar.item.selection-controls',
+            labelKey: 'shell.sidebar.item.choices',
             children: [
               {
                 labelKey: 'shell.sidebar.item.checkboxes',
@@ -302,52 +318,14 @@ export const SHELL_SIDEBAR_SECTIONS: readonly ShowcaseSidebarNavSection[] = [
             ],
           },
           {
-            labelKey: 'shell.sidebar.item.pickers',
-            children: [
-              {
-                labelKey: 'shell.sidebar.item.selects',
-                children: [
-                  {
-                    labelKey: 'shell.sidebar.item.option',
-                    route: '/forms/option',
-                  },
-                  {
-                    labelKey: 'shell.sidebar.item.select',
-                    route: '/forms/select',
-                  },
-                  {
-                    labelKey: 'shell.sidebar.item.multi-select',
-                    route: '/forms/multi-select',
-                  },
-                ],
-              },
-              {
-                labelKey: 'shell.sidebar.item.date-picker',
-                route: '/forms/date-picker',
-              },
-            ],
+            labelKey: 'shell.sidebar.item.date-picker',
+            route: '/forms/date-picker',
           },
         ],
       },
       {
         labelKey: 'shell.sidebar.group.interaction',
         items: [
-          {
-            labelKey: 'shell.sidebar.item.popover',
-            route: '/interaction/popover',
-          },
-          {
-            labelKey: 'shell.sidebar.item.tooltip',
-            route: '/interaction/tooltip',
-          },
-          {
-            labelKey: 'shell.sidebar.item.dropdown-menu',
-            route: '/interaction/dropdown-menu',
-          },
-          {
-            labelKey: 'shell.sidebar.item.collapsible',
-            route: '/interaction/collapsible',
-          },
           {
             labelKey: 'shell.sidebar.item.accordion',
             route: '/interaction/accordion',
@@ -365,12 +343,28 @@ export const SHELL_SIDEBAR_SECTIONS: readonly ShowcaseSidebarNavSection[] = [
               },
             ],
           },
+          {
+            labelKey: 'shell.sidebar.item.collapsible',
+            route: '/interaction/collapsible',
+          },
         ],
       },
       {
         labelKey: 'shell.sidebar.group.navigation',
         items: [
-          { labelKey: 'shell.sidebar.item.tabs', route: '/navigation/tabs' },
+          {
+            labelKey: 'shell.sidebar.item.tabs-group',
+            children: [
+              {
+                labelKey: 'shell.sidebar.item.tabs',
+                route: '/navigation/tabs',
+              },
+              {
+                labelKey: 'shell.sidebar.item.editable-tabs',
+                route: '/navigation/editable-tabs',
+              },
+            ],
+          },
           {
             labelKey: 'shell.sidebar.item.breadcrumb',
             route: '/navigation/breadcrumb',
@@ -388,10 +382,6 @@ export const SHELL_SIDEBAR_SECTIONS: readonly ShowcaseSidebarNavSection[] = [
             route: '/navigation/segmented-control',
           },
           {
-            labelKey: 'shell.sidebar.item.editable-tabs',
-            route: '/navigation/editable-tabs',
-          },
-          {
             labelKey: 'shell.sidebar.item.pagination',
             route: '/navigation/pagination',
           },
@@ -401,8 +391,16 @@ export const SHELL_SIDEBAR_SECTIONS: readonly ShowcaseSidebarNavSection[] = [
         labelKey: 'shell.sidebar.group.overlay',
         items: [
           {
-            labelKey: 'shell.sidebar.item.dialog',
-            route: '/overlay/dialog',
+            labelKey: 'shell.sidebar.item.dropdown-menu',
+            route: '/interaction/dropdown-menu',
+          },
+          {
+            labelKey: 'shell.sidebar.item.popover',
+            route: '/interaction/popover',
+          },
+          {
+            labelKey: 'shell.sidebar.item.tooltip',
+            route: '/interaction/tooltip',
           },
         ],
       },
@@ -410,17 +408,20 @@ export const SHELL_SIDEBAR_SECTIONS: readonly ShowcaseSidebarNavSection[] = [
   },
   {
     labelKey: 'shell.sidebar.section.services',
-    items: [],
-    groups: [
+    items: [
       {
-        labelKey: 'shell.sidebar.group.translation',
-        items: [
-          {
-            labelKey: 'shell.sidebar.item.translate',
-            route: '/services/translate',
-          },
-        ],
+        labelKey: 'shell.sidebar.item.dialog',
+        route: '/services/dialog',
+      },
+      {
+        labelKey: 'shell.sidebar.item.toast',
+        route: '/services/toast',
+      },
+      {
+        labelKey: 'shell.sidebar.item.translate',
+        route: '/services/translate',
       },
     ],
+    groups: [],
   },
 ];
