@@ -6,6 +6,13 @@
   --solaris-pagination-button-size: var(--solaris-spacing-10);
   --solaris-pagination-button-icon-size: var(--solaris-spacing-8);
   --solaris-pagination-button-color: var(--solaris-neutral-text-secondary);
+  --solaris-pagination-controls-gap: var(--solaris-spacing-3);
+  --solaris-pagination-button-radius: var(--solaris-radius-sm);
+  --solaris-pagination-row-gap: var(--solaris-spacing-4);
+  --solaris-pagination-trailing-row-gap: var(--solaris-spacing-3);
+  --solaris-pagination-option-padding-y: var(--solaris-spacing-4);
+  --solaris-pagination-option-padding-x: var(--solaris-spacing-3);
+  --solaris-pagination-option-gap: var(--solaris-spacing-4);
 
   display: block;
   box-sizing: border-box;
@@ -78,7 +85,7 @@
 .solaris-pagination__controls {
   align-items: center;
   display: inline-flex;
-  gap: var(--solaris-spacing-3);
+  gap: var(--solaris-pagination-controls-gap);
 }
 
 .solaris-pagination__button {
@@ -89,7 +96,7 @@
   background: transparent;
   border: var(--solaris-spacing-0);
   padding: var(--solaris-spacing-0);
-  border-radius: var(--solaris-radius-sm);
+  border-radius: var(--solaris-pagination-button-radius);
   width: var(--solaris-pagination-button-size);
   height: var(--solaris-pagination-button-size);
   color: var(--solaris-pagination-button-color);
@@ -139,28 +146,28 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-start;
-    row-gap: var(--solaris-spacing-4);
+    row-gap: var(--solaris-pagination-row-gap);
   }
 
   .solaris-pagination__trailing {
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-start;
-    row-gap: var(--solaris-spacing-3);
+    row-gap: var(--solaris-pagination-trailing-row-gap);
   }
 }
 
 @include solaris-breakpoint.solaris-breakpoint-down('lg') {
   .solaris-pagination__nav {
     justify-content: space-between;
-    row-gap: var(--solaris-spacing-3);
+    row-gap: var(--solaris-pagination-trailing-row-gap);
   }
 }
 
 .solaris-pagination__select solaris-option {
-  --solaris-option-padding-y: var(--solaris-spacing-4);
-  --solaris-option-padding-x: var(--solaris-spacing-3);
-  --solaris-option-gap: var(--solaris-spacing-4);
+  --solaris-option-padding-y: var(--solaris-pagination-option-padding-y);
+  --solaris-option-padding-x: var(--solaris-pagination-option-padding-x);
+  --solaris-option-gap: var(--solaris-pagination-option-gap);
 }
 
 :host([data-narrow]) .solaris-pagination__page-size-label {

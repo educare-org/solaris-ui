@@ -6,6 +6,8 @@
   --solaris-dialog-nav-item-min-height: var(--solaris-density-min-height);
   --solaris-dialog-nav-item-padding: var(--solaris-spacing-2)
     var(--solaris-spacing-3);
+  --solaris-dialog-nav-item-gap: var(--solaris-spacing-3);
+  --solaris-dialog-nav-item-radius: var(--solaris-radius-sm);
   --solaris-dialog-nav-font-size: var(--solaris-font-size-sm);
   --solaris-dialog-nav-icon-size: var(--solaris-font-size-md);
   --solaris-dialog-nav-link-color: var(--solaris-neutral-text-secondary);
@@ -83,8 +85,8 @@
   box-sizing: border-box;
   padding: var(--solaris-dialog-nav-item-padding);
   min-height: var(--solaris-dialog-nav-item-min-height);
-  gap: var(--solaris-spacing-3);
-  border-radius: var(--solaris-radius-sm);
+  gap: var(--solaris-dialog-nav-item-gap);
+  border-radius: var(--solaris-dialog-nav-item-radius);
   color: var(--solaris-dialog-nav-link-color);
   font: var(--solaris-font-weight-regular) var(--solaris-dialog-nav-font-size) /
     var(--solaris-line-height-md) var(--solaris-font-family-sans);

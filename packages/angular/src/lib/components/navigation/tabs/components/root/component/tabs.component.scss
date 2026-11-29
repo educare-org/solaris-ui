@@ -7,6 +7,14 @@
   --solaris-tabs-indicator-color: var(--solaris-primary-solid);
   --solaris-tabs-indicator-size: var(--solaris-border-width-md);
   --solaris-tabs-separator-gap: var(--solaris-spacing-3);
+  --solaris-tabs-indicator-z-index: var(--solaris-z-index-content);
+  --solaris-tabs-indicator-radius: var(--solaris-radius-sm)
+    var(--solaris-radius-sm) var(--solaris-radius-none)
+    var(--solaris-radius-none);
+  --solaris-tabs-indicator-radius-vertical: var(--solaris-radius-sm)
+    var(--solaris-radius-none) var(--solaris-radius-none)
+    var(--solaris-radius-sm);
+  --solaris-tabs-list-padding: var(--solaris-spacing-0);
 
   width: 100%;
   display: block;
@@ -18,7 +26,7 @@
 
 :host([data-orientation='vertical']) {
   display: flex;
-  gap: var(--solaris-spacing-4);
+  gap: var(--solaris-tabs-gap);
 }
 
 .solaris-tabs__tablist {
@@ -26,6 +34,7 @@
   position: relative;
   align-items: stretch;
   gap: var(--solaris-tabs-gap);
+  padding: var(--solaris-tabs-list-padding);
 }
 
 :host([data-orientation='horizontal']) .solaris-tabs__tablist {
@@ -123,19 +132,17 @@
   transition: none;
   position: absolute;
   pointer-events: none;
-  z-index: var(--solaris-z-index-content);
+  z-index: var(--solaris-tabs-indicator-z-index);
   height: var(--solaris-tabs-indicator-size);
   background: var(--solaris-tabs-indicator-color);
-  border-radius: var(--solaris-radius-sm) var(--solaris-radius-sm)
-    var(--solaris-radius-none) var(--solaris-radius-none);
+  border-radius: var(--solaris-tabs-indicator-radius);
 }
 
 .solaris-tabs__indicator--vertical {
   height: 0;
   inset: 0 0 auto auto;
   width: var(--solaris-tabs-indicator-size);
-  border-radius: var(--solaris-radius-sm) var(--solaris-radius-none)
-    var(--solaris-radius-none) var(--solaris-radius-sm);
+  border-radius: var(--solaris-tabs-indicator-radius-vertical);
 }
 
 .solaris-tabs__indicator--animate {

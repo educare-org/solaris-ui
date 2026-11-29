@@ -30,6 +30,9 @@
   --solaris-editable-tabs-drop-indicator-z-index: var(
     --solaris-z-index-content
   );
+  --solaris-editable-tabs-icon-size: var(--solaris-tab-icon-size);
+  --solaris-editable-tabs-drop-indicator-inset: var(--solaris-spacing-1);
+  --solaris-editable-tabs-drop-indicator-size: var(--solaris-border-width-md);
 
   width: 100%;
   display: block;
@@ -78,8 +81,8 @@
   align-items: center;
   display: inline-flex;
   justify-content: center;
-  width: var(--solaris-tab-icon-size);
-  height: var(--solaris-tab-icon-size);
+  width: var(--solaris-editable-tabs-icon-size);
+  height: var(--solaris-editable-tabs-icon-size);
 }
 
 .solaris-editable-tabs__swap-icon {
@@ -98,8 +101,8 @@
   line-height: 0;
 
   solaris-icon {
-    width: var(--solaris-tab-icon-size);
-    height: var(--solaris-tab-icon-size);
+    width: var(--solaris-editable-tabs-icon-size);
+    height: var(--solaris-editable-tabs-icon-size);
   }
 }
 
@@ -197,9 +200,9 @@
   display: inline-flex;
   background: transparent;
   justify-content: center;
-  width: var(--solaris-tab-icon-size);
-  height: var(--solaris-tab-icon-size);
-  font-size: var(--solaris-tab-icon-size);
+  width: var(--solaris-editable-tabs-icon-size);
+  height: var(--solaris-editable-tabs-icon-size);
+  font-size: var(--solaris-editable-tabs-icon-size);
   color: var(--solaris-editable-tabs-action-color);
   border-radius: var(--solaris-editable-tabs-action-radius);
   transition:
@@ -355,21 +358,21 @@
 :host([data-orientation='horizontal'])
   ::ng-deep
   solaris-tab[data-drop-after]::after {
-  top: var(--solaris-spacing-1);
-  bottom: var(--solaris-spacing-1);
-  width: var(--solaris-border-width-md);
+  top: var(--solaris-editable-tabs-drop-indicator-inset);
+  bottom: var(--solaris-editable-tabs-drop-indicator-inset);
+  width: var(--solaris-editable-tabs-drop-indicator-size);
 }
 
 :host([data-orientation='horizontal'])
   ::ng-deep
   solaris-tab[data-drop-before]::before {
-  left: calc(var(--solaris-border-width-md) * -1);
+  left: calc(var(--solaris-editable-tabs-drop-indicator-size) * -1);
 }
 
 :host([data-orientation='horizontal'])
   ::ng-deep
   solaris-tab[data-drop-after]::after {
-  right: calc(var(--solaris-border-width-md) * -1);
+  right: calc(var(--solaris-editable-tabs-drop-indicator-size) * -1);
 }
 
 :host([data-orientation='vertical'])
@@ -378,19 +381,19 @@
 :host([data-orientation='vertical'])
   ::ng-deep
   solaris-tab[data-drop-after]::after {
-  left: var(--solaris-spacing-1);
-  right: var(--solaris-spacing-1);
-  height: var(--solaris-border-width-md);
+  left: var(--solaris-editable-tabs-drop-indicator-inset);
+  right: var(--solaris-editable-tabs-drop-indicator-inset);
+  height: var(--solaris-editable-tabs-drop-indicator-size);
 }
 
 :host([data-orientation='vertical'])
   ::ng-deep
   solaris-tab[data-drop-before]::before {
-  top: calc(var(--solaris-border-width-md) * -1);
+  top: calc(var(--solaris-editable-tabs-drop-indicator-size) * -1);
 }
 
 :host([data-orientation='vertical'])
   ::ng-deep
   solaris-tab[data-drop-after]::after {
-  bottom: calc(var(--solaris-border-width-md) * -1);
+  bottom: calc(var(--solaris-editable-tabs-drop-indicator-size) * -1);
 }

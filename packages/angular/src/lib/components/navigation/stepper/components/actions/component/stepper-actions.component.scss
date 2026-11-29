@@ -1,7 +1,10 @@
 :host {
   display: flex;
-  gap: var(--solaris-spacing-3);
-  padding-top: var(--solaris-spacing-6);
+  gap: var(--solaris-stepper-actions-gap);
+  padding-top: var(--solaris-stepper-actions-padding-top);
+
+  --solaris-stepper-actions-gap: var(--solaris-spacing-3);
+  --solaris-stepper-actions-padding-top: var(--solaris-spacing-6);
 }
 
 :host([data-align='start']) {

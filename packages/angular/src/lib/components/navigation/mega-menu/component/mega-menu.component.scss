@@ -1,11 +1,15 @@
 .solaris-mega-menu {
   display: inline-block;
   box-sizing: border-box;
+
+  --solaris-mega-menu-panel-padding: var(--solaris-spacing-0);
+  --solaris-mega-menu-trigger-gap: 0.5em;
+  --solaris-mega-menu-trigger-icon-size: 1em;
+  --solaris-mega-menu-underline-offset: var(--solaris-border-width-sm);
+  --solaris-mega-menu-underline-z-index: var(--solaris-z-index-raised);
 }
 
 [solaris-mega-menu-trigger] {
-  --solaris-mega-menu-trigger-gap: 0.5em;
-
   display: inline-flex;
   align-items: center;
   gap: var(--solaris-mega-menu-trigger-gap);
@@ -18,8 +22,8 @@
 [solaris-mega-menu-trigger]::after {
   content: '';
   flex: 0 0 auto;
-  width: 1em;
-  height: 1em;
+  width: var(--solaris-mega-menu-trigger-icon-size);
+  height: var(--solaris-mega-menu-trigger-icon-size);
   background: currentcolor;
   transform: rotate(0deg);
   transform-origin: center;
@@ -48,11 +52,11 @@
 }
 
 .solaris-mega-menu-anchor__underline {
-  bottom: var(--solaris-border-width-sm);
+  bottom: var(--solaris-mega-menu-underline-offset);
   height: var(--solaris-border-width-md);
   position: absolute;
   pointer-events: none;
-  z-index: var(--solaris-z-index-raised);
+  z-index: var(--solaris-mega-menu-underline-z-index);
   background: var(--solaris-primary-solid);
   transition:
     left var(--solaris-motion-duration-normal)
@@ -89,6 +93,7 @@
   color: var(--solaris-mega-menu-color);
   box-shadow: var(--solaris-mega-menu-shadow);
   background: var(--solaris-mega-menu-background);
+  padding: var(--solaris-mega-menu-panel-padding);
   animation: solaris-motion-overlay-enter-top
     var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-decelerate) both;
