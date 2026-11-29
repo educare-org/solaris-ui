@@ -10,11 +10,13 @@ Do not optimize for fast local hacks. Optimize for consistent long-term maintena
 
 Read:
 
-1. `START_HERE.md`
-2. `ARCHITECTURE.md`
-3. `COMPONENT_STANDARD.md`
-4. `TESTING_STRATEGY.md`
-5. `DEFINITION_OF_DONE.md`
+1. `docs/overview/start-here.md`
+2. `docs/architecture/architecture.md`
+3. `docs/standards/component-standard.md`
+4. `docs/quality-and-validation/testing-strategy.md`
+5. `docs/quality-and-validation/definition-of-done.md`
+
+Canonical reading order: `docs/overview/start-here.md` (§ Required reading order).
 
 ## Pull requests
 

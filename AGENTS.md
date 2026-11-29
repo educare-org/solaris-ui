@@ -6,7 +6,13 @@ Solaris is an institutional Angular UI framework for critical products.
 It is strict for maintainers and simple for consumers.
 Every component ships with tests, accessibility, documentation, and a stable public API.
 
-**Stack:** Angular 21+, standalone components, signals, SCSS + CSS custom properties, Vitest, Playwright, Storybook.
+**Stack:** Angular 22+, standalone components, signals, SCSS + CSS custom properties, Vitest, Playwright, Storybook.
+
+## Language policy
+
+- Maintainer communication (plans, reports, reviews, questions, approval requests) is in Brazilian Portuguese (pt-BR).
+- Permanent repository artifacts stay in English: documentation, code identifiers, branch names, file names, commits, Changesets.
+- Product i18n contracts are unchanged: every dictionary and showcase page ships `pt-BR` + `en-US` + `es-419`; English proper nouns and market terms stay untranslated.
 
 ## Quick start
 
@@ -18,6 +24,8 @@ pnpm nx e2e showcase-e2e -- --project=chromium
 ```
 
 ## Before coding, read (mandatory)
+
+Canonical reading order: `docs/overview/start-here.md` (§ Required reading order, 11 docs). Minimum coding gate before touching code:
 
 1. `docs/architecture/architecture.md` — modular architecture, folder contract
 2. `docs/standards/component-standard.md` — component API, states, file structure
@@ -58,22 +66,23 @@ Showcase pages mirror the same separation: `component/` (wiring),
 ## Non-negotiable rules
 
 - **Standalone components only** — never create an NgModule
-- **Signal inputs/outputs** — use `input()`, `output()`, `model()`, never decorators
+- **Signal inputs/outputs** — use `input()`, `output()`, `model()`, never decorators in new code. Legacy `@Input()`/`@Output()` may remain per `docs/adr/ADR-0002-signal-inputs.md`; do not mass-refactor.
 - **OnPush change detection** — always
 - **Separate template file** — never inline template in `.ts`
 - **Separate stylesheet** — never inline styles
 - **Folder contract** — `component/` wiring only (no exported types/utils); `model/` data only (no Angular value imports); `functions/` pure logic (no Angular or browser globals). Enforced by `validate-component.mjs` (purity errors block CI; drift in existing code warns until migration completes)
-- **Token-driven colors** — never raw color values; always use `--solaris-*` variables
-- **No CSS fallbacks** — never provide a fallback for a design token
+- **Token-driven values** — never raw values where an approved `--solaris-*` token exists (colors, typography, spacing, sizing, radii); raw `rem` is forbidden unless technically justified. See `docs/standards/styling-and-tokens.md`.
+- **No CSS fallbacks** — never provide a fallback for a design token. Sass-only breakpoint variables/mixins are the explicit exception; `var()` is invalid inside `@media`/`@container` conditions.
+- **No narrative comments** — only `// Exception:` comments in the canonical `// Exception: <rule> — <justification>` form (licenses, attribution, tooling directives, public contract docs, security notes). Do not mass-delete legacy comments. See `docs/engineering/ai-development-rules.md`.
 - **Data attributes for variants** — `data-size`, `data-color`, `data-variant`, not CSS classes
 - **ARIA required** — every interactive element must have appropriate aria attributes
-- **Reduced motion required** — every transition/animation ships the doubled guard; motion is never the only state channel; no flashing loops. Motion beyond that is free
-- **Triple locale required** — every dictionary and showcase page ships `pt-BR` + `en-US` + `es-419`; identical-to-English values allowed for proper nouns and market terms
+- **Reduced motion required** — every transition/animation ships the doubled guard (`@media (prefers-reduced-motion: reduce)` + `:host-context([data-reduced-motion='true'])`); motion is never the only state channel; no flashing loops. Anything beyond the MUST guards follows `docs/standards/motion-standard.md` guidance and must be documented in the component doc — nothing is unconstrained.
+- **Triple locale required** — every dictionary and showcase page ships `pt-BR` + `en-US` + `es-419`. Values identical to `en-US` are allowed only within the 30-character rule plus scoped exceptions in `tools/config/translation-rules.json` (see `docs/standards/i18n-standard.md`). `ariaLabel` must also accept `ariaLabelKey`; the icon `ariaLabelKey` gap is tracked in `docs/guides/icons.md`.
 - **English only** — branch names, docs, file names, and code identifiers are always in English
 - **Spec + docs + changeset required** — never create a component without all three
 - **No autonomous commits** — never commit, push, or publish without explicit human validation for each action
 - **Cross-platform commands** — never bash-only or PowerShell-only syntax in scripts
-- **Commit standard** — Conventional Commits enforced by commitlint. Types: `feature`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`. Use `feature`, never `feat`. Subject in lowercase or camelCase for API names (e.g. `feature(schematics): add provideSolaris setup`). See `docs/workflow-and-release/branching-and-commits.md`.
+- **Commit standard** — Conventional Commits enforced by commitlint. Types: `feature`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`. Use `feature`, never `feat`. Subject in lowercase or camelCase for API names (e.g. `feature(schematics): add provideSolaris setup`). GitFlow adapted: `main` / `develop` / `feature/*` / `fix/*` / `release/*` / `hotfix/*`; PRs target `develop` (release/hotfix target `main` plus back-merge/sync). See `docs/workflow-and-release/branching-and-commits.md`.
 
 ## Reference
 

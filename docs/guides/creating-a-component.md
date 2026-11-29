@@ -2,7 +2,7 @@
 
 ## Before you start
 
-Read the following docs in order:
+Canonical reading order: `docs/overview/start-here.md` (§ Required reading order). Focused subset for component work, in order:
 
 1. `docs/standards/component-standard.md` — component categories, mandatory states, API rules
 2. `docs/standards/accessibility-standard.md` — ARIA, keyboard, focus requirements
@@ -88,7 +88,7 @@ export class SolarisComponentComponent {
 
 **Rules:**
 
-- Use `input` signal, not `@Input()`
+- Use `input` signal, not `@Input()` (legacy `@Input()`/`@Output()` may remain per `docs/adr/ADR-0002-signal-inputs.md`; do not mass-refactor)
 - Use `model` for two-way binding, `output` for events
 - Use `OnPush` change detection
 - Set `standalone: true`
@@ -190,7 +190,7 @@ Describe what was added. The changeset is required for any change in `packages/a
 - [ ] Host class set (`solaris-<name>`)
 - [ ] CSS uses `--solaris-*` tokens only
 - [ ] Variants use `data-*` attributes
-- [ ] Motion: reduced-motion guard on every transition/animation
+- [ ] Motion: doubled reduced-motion guard on every transition/animation (see `docs/standards/motion-standard.md`)
 - [ ] Spec file created with minimum 3 tests
 - [ ] Documentation created with all required sections, in English
 - [ ] Exported in barrel (`index.ts`)

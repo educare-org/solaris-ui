@@ -103,10 +103,11 @@ Layout: `h1` title on the left, button group on the right (wraps on mobile).
 
 - **No `CLI / Manual` tabs.** Single-block installation. The section shows:
   1. `pnpm add @educarehq/solaris-ui` (`command` variant of code-block);
-  2. component import (`import { SolarisXxx } from '@solaris-ui/angular'`);
+  2. component import (`import { SolarisXxx } from '@educarehq/solaris-ui'`);
   3. setup note (`provideSolaris…` / `ng add`) when applicable.
 - There is no per-component installation today (single package
-  `@solaris-ui/angular`). When per-component installation exists, this
+  `@educarehq/solaris-ui`; `@solaris-ui/angular` is the internal workspace
+  alias and is never published). When per-component installation exists, this
   section becomes tabs.
 
 ## 7. Section S3 — Props (MUST anchor, table when available)
@@ -149,7 +150,7 @@ Layout: `h1` title on the left, button group on the right (wraps on mobile).
   `'<page>.section.<anchor>'`, `'<page>.<block>.note'`,
   `docs.page.prev/next`, `docs.page.copy-page`, `docs.page.view-markdown`,
   `docs.page.open-chatgpt`, `docs.page.open-claude`.
-- Files: `pages/<category>/<name>/translations/` with `en-US` + `pt-BR` +
+- Files: `pages/<category>/<name>/translation/` with `en-US` + `pt-BR` +
   `es-419`. All three are required for every page.
 
 ## 12. A11y + styling (MUST)

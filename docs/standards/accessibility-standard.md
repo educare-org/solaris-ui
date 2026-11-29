@@ -149,29 +149,27 @@ All `aria-label` values must be translatable. Components that accept
 
 ## 6. Motion
 
+Authoritative motion rules live in `docs/standards/motion-standard.md`. The summary below is not a substitute.
+
 ### Reduced motion
 
-Solaris respects `prefers-reduced-motion: reduce` at the system level:
-
-```
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --solaris-motion-duration-fast: 0ms;
-    --solaris-motion-duration-normal: 0ms;
-    --solaris-motion-duration-slow: 0ms;
-    --solaris-motion-duration-slower: 0ms;
-  }
-}
-```
-
-Components using `--solaris-motion-duration-*` tokens automatically inherit
-this. Components using `@keyframes` animation must also include:
+Every `transition`/`animation` ships the doubled guard:
 
 ```scss
 @media (prefers-reduced-motion: reduce) {
+  <selector > {
+    animation: none;
+    transition: none;
+  }
+}
+
+:host-context([data-reduced-motion='true']) <selector > {
   animation: none;
+  transition: none;
 }
 ```
+
+Components using `--solaris-motion-duration-*` tokens inherit the system-level zeroing plus the doubled guard above. Keyframe animations are not exempt.
 
 ### Rules
 

@@ -50,8 +50,8 @@ directory) with `npm publish --access public`, creating the git tag
 
 ## Runbook
 
-Release from `main` or a release branch merged into `main`, with a clean
-working directory. `develop` must be reconciled with `main` first.
+Release from `main` or a `release/*` branch merged into `main` (see `docs/workflow-and-release/branching-and-commits.md`), with a clean
+working directory. `develop` must be reconciled with `main` first (release back-merge).
 
 ```bash
 pnpm changeset status --since=main
