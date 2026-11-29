@@ -7,7 +7,7 @@
 ///   @use '@solaris-ui/angular/styles' as solaris;
 ///   @include solaris.core();
 
-@use 'token/motion/motion-keyframes' as motion-keyframes;
+@use 'mixins/motion-keyframes' as motion-keyframes;
 
 @mixin core() {
   @include motion-keyframes.solaris-motion-keyframes;

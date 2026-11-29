@@ -51,7 +51,7 @@ solaris-dropdown-menu-label {
   cursor: default;
   user-select: none;
   align-items: center;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--solaris-letter-spacing-wide);
   text-transform: uppercase;
   font-size: var(--solaris-font-size-xs);
   line-height: var(--solaris-line-height-xs);

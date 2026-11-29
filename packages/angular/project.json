@@ -82,7 +82,10 @@
         "port": 4400,
         "configDir": "packages/angular/.storybook",
         "browserTarget": "angular:build-storybook",
-        "compodoc": false
+        "compodoc": false,
+        "stylePreprocessorOptions": {
+          "includePaths": ["packages/angular/src/styles"]
+        }
       },
       "configurations": {
         "ci": {
@@ -97,7 +100,10 @@
         "outputDir": "dist/storybook/angular",
         "configDir": "packages/angular/.storybook",
         "browserTarget": "angular:build-storybook",
-        "compodoc": false
+        "compodoc": false,
+        "stylePreprocessorOptions": {
+          "includePaths": ["packages/angular/src/styles"]
+        }
       },
       "configurations": {
         "ci": {

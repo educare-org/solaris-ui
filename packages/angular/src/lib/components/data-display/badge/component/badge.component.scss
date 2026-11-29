@@ -298,7 +298,7 @@
 @keyframes solaris-badge-pulse {
   0% {
     transform: scale(0.5);
-    opacity: 0.9;
+    opacity: var(--solaris-opacity-90);
   }
 
   60% {

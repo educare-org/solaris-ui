@@ -218,7 +218,7 @@ describe('Dialog backdrop blur', () => {
 
   it('should blur the backdrop with an overridable variable', () => {
     expect(containerScss).toContain(
-      '--solaris-dialog-backdrop-filter: blur(2px)',
+      '--solaris-dialog-backdrop-filter: blur(var(--solaris-blur-sm))',
     );
     expect(containerScss).toContain(
       'backdrop-filter: var(--solaris-dialog-backdrop-filter)',

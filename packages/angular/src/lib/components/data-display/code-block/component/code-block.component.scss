@@ -1,3 +1,4 @@
+@use 'mixins/breakpoint' as solaris-breakpoint;
 :host {
   --solaris-code-block-collapsed-lines: 8;
   --solaris-code-block-gap: var(--solaris-spacing-4);
@@ -163,7 +164,7 @@
 :host([data-layout='inline']) .solaris-code-block__icon-button {
   border: 0;
   height: auto;
-  border-radius: 0;
+  border-radius: var(--solaris-radius-none);
   background: transparent;
 }
 
@@ -196,7 +197,7 @@
 }
 
 .solaris-code-block__badge {
-  letter-spacing: 0.04em;
+  letter-spacing: var(--solaris-letter-spacing-wide);
   font-size: var(--solaris-font-size-xs);
   font-weight: var(--solaris-font-weight-bold);
 }
@@ -434,7 +435,7 @@
   color: var(--solaris-code-block-muted-text);
 }
 
-@media (width <= 768px) {
+@include solaris-breakpoint.solaris-breakpoint-down('xl') {
   .solaris-code-block__header {
     flex-flow: row wrap;
     align-items: center;

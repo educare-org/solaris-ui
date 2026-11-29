@@ -38,7 +38,7 @@ export const Primary: Story = {
     columns: COLUMNS,
     data: ROWS,
     rowId: 'student',
-  } as Partial<SolarisRecordGridComponent<Record<string, unknown>>>,
+  },
 };
 
 export const Sections: Story = {
@@ -52,7 +52,7 @@ export const Sections: Story = {
     sectionOf: () => 'morning',
     data: ROWS,
     rowId: 'student',
-  } as Partial<SolarisRecordGridComponent<Record<string, unknown>>>,
+  },
   play: async ({ canvas }) => {
     await expect(canvas.getByText(/Morning shift/)).toBeTruthy();
   },
@@ -71,7 +71,7 @@ export const Formulas: Story = {
     ],
     data: ROWS,
     rowId: 'student',
-  } as Partial<SolarisRecordGridComponent<Record<string, unknown>>>,
+  },
   play: async ({ canvas }) => {
     await expect(canvas.getByText('15')).toBeTruthy();
   },

@@ -6,10 +6,10 @@
 }
 
 code {
-  padding: var(--solaris-spacing-025) var(--solaris-spacing-1);
+  padding: var(--solaris-spacing-2) var(--solaris-spacing-1);
   background: var(--solaris-neutral-default);
   border: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-subtle);
   border-radius: var(--solaris-radius-sm);
-  font-size: 0.875em;
+  font-size: var(--solaris-font-size-xs);
 }

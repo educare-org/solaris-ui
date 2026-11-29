@@ -1,3 +1,4 @@
+@use 'mixins/breakpoint' as solaris-breakpoint;
 :host {
   --solaris-pagination-gap: var(--solaris-spacing-6);
   --solaris-pagination-min-height: var(--solaris-spacing-11);
@@ -133,7 +134,7 @@
   --solaris-pagination-button-size: var(--solaris-spacing-11);
 }
 
-@media (width <= 1023px) {
+@include solaris-breakpoint.solaris-breakpoint-down('2xl') {
   .solaris-pagination__nav {
     flex-wrap: wrap;
     align-items: center;
@@ -149,7 +150,7 @@
   }
 }
 
-@media (width <= 720px) {
+@include solaris-breakpoint.solaris-breakpoint-down('lg') {
   .solaris-pagination__nav {
     justify-content: space-between;
     row-gap: var(--solaris-spacing-3);
@@ -172,7 +173,7 @@
   display: none;
 }
 
-@media (width <= 720px) {
+@include solaris-breakpoint.solaris-breakpoint-down('lg') {
   .solaris-pagination__page-size-label {
     display: none;
   }

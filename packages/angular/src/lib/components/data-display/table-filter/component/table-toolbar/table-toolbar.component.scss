@@ -1,8 +1,9 @@
+@use 'mixins/breakpoint' as solaris-breakpoint;
 :host {
   --solaris-table-toolbar-gap: var(--solaris-spacing-5);
   --solaris-table-toolbar-min-height: var(--solaris-spacing-11);
   --solaris-table-toolbar-muted-color: var(--solaris-neutral-text-secondary);
-  --solaris-table-toolbar-panel-width: 480px;
+  --solaris-table-toolbar-panel-width: var(--solaris-layout-lg);
 
   display: block;
   box-sizing: border-box;
@@ -55,7 +56,7 @@
   padding-inline-start: var(--solaris-table-toolbar-gap);
 }
 
-@media (width <= 720px) {
+@include solaris-breakpoint.solaris-breakpoint-down('lg') {
   .solaris-table-toolbar__search {
     flex-basis: 100%;
     max-width: none;
@@ -116,8 +117,8 @@
   display: flex;
   align-items: flex-end;
   gap: var(--solaris-spacing-5);
-  width: 280px;
-  max-width: calc(100vw - 48px);
+  width: var(--solaris-layout-sm);
+  max-width: calc(100vw - var(--solaris-spacing-13));
   padding: var(--solaris-spacing-6);
 }
 
@@ -161,7 +162,7 @@
   flex-direction: column;
   gap: var(--solaris-spacing-5);
   width: var(--solaris-table-toolbar-panel-width);
-  max-width: calc(100vw - 48px);
+  max-width: calc(100vw - var(--solaris-spacing-13));
   padding: var(--solaris-spacing-6);
 }
 

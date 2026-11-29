@@ -100,7 +100,7 @@
 }
 
 .solaris-bar-chart__bar:hover {
-  filter: brightness(1.07);
+  filter: var(--solaris-filter-hover-brighten);
 }
 
 .solaris-bar-chart__bar[data-active] {
@@ -109,7 +109,7 @@
 
 .solaris-bar-chart__bar[data-dimmed] {
   opacity: var(--solaris-opacity-40);
-  filter: brightness(0.72);
+  filter: var(--solaris-filter-active-dim);
 }
 
 :host([data-morphing]) .solaris-bar-chart__bar {

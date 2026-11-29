@@ -39,7 +39,7 @@
   justify-content: center;
   width: var(--solaris-phone-field-flag-size);
   font-size: var(--solaris-phone-field-flag-size);
-  line-height: 1;
+  line-height: var(--solaris-line-height-none);
 
   svg {
     display: block;
@@ -164,7 +164,7 @@
   border: none;
   display: flex;
   cursor: pointer;
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   align-items: center;
   justify-content: center;
   background: transparent;

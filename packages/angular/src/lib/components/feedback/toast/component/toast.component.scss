@@ -1,3 +1,4 @@
+@use 'mixins/breakpoint' as solaris-breakpoint;
 :host {
   --solaris-toast-max-lines: 2;
   --solaris-toast-border-width: 0;
@@ -438,7 +439,7 @@
 }
 
 :host([data-media-shape='circle']) .solaris-toast__media {
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
 }
 
 :host([data-media-shape='rounded']) .solaris-toast__media {
@@ -446,7 +447,7 @@
 }
 
 :host([data-media-shape='square']) .solaris-toast__media {
-  border-radius: 0;
+  border-radius: var(--solaris-radius-none);
 }
 
 :host([data-appearance='surface']) {
@@ -559,7 +560,7 @@
   transition: none;
 }
 
-@media (width <= 640px) {
+@include solaris-breakpoint.solaris-breakpoint-down('md') {
   :host {
     --solaris-toast-width: 100%;
     --solaris-toast-max-width: 100%;

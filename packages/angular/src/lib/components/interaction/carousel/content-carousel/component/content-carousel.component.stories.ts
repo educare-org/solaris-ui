@@ -18,13 +18,13 @@ const LOGIN_SPLIT_TEMPLATE = `
     style="height: 320px; display: block;"
   >
     <ng-template solaris-carousel-slide>
-      <div style="padding: 24px;">
+      <div style="padding: var(--solaris-spacing-9);">
         <h2>Scan to continue</h2>
         <p>Point your banking app at the code to sign in on this device.</p>
       </div>
     </ng-template>
     <ng-template solaris-carousel-slide>
-      <div style="padding: 24px;">
+      <div style="padding: var(--solaris-spacing-9);">
         <h2>Early access is live</h2>
         <p>Invite your team and unlock spend controls today.</p>
       </div>
@@ -63,13 +63,13 @@ export const Promo: Story = {
         style="height: 280px; display: block;"
       >
         <ng-template solaris-carousel-slide>
-          <div style="padding: 24px;">
+          <div style="padding: var(--solaris-spacing-9);">
             <h2>Cashback weekend</h2>
             <p>Earn double points on every card purchase.</p>
           </div>
         </ng-template>
         <ng-template solaris-carousel-slide>
-          <div style="padding: 24px;">
+          <div style="padding: var(--solaris-spacing-9);">
             <h2>Travel perks</h2>
             <p>Lounge access included on premium plans.</p>
           </div>
@@ -96,13 +96,13 @@ export const MegaPanel: Story = {
         style="height: 240px; display: block;"
       >
         <ng-template solaris-carousel-slide>
-          <div style="padding: 24px;">
+          <div style="padding: var(--solaris-spacing-9);">
             <h2>Wellness stipend</h2>
             <p>New perk guide for growing teams.</p>
           </div>
         </ng-template>
         <ng-template solaris-carousel-slide>
-          <div style="padding: 24px;">
+          <div style="padding: var(--solaris-spacing-9);">
             <h2>Founder stories</h2>
             <p>How three startups scaled spend.</p>
           </div>
@@ -131,13 +131,13 @@ export const CenterDividers: Story = {
         style="height: 220px; display: block;"
       >
         <ng-template solaris-carousel-slide>
-          <div style="padding: 24px;">
+          <div style="padding: var(--solaris-spacing-9);">
             <h2>Framed highlight</h2>
             <p>Dividers frame both sides of centered content.</p>
           </div>
         </ng-template>
         <ng-template solaris-carousel-slide>
-          <div style="padding: 24px;">
+          <div style="padding: var(--solaris-spacing-9);">
             <h2>Still framed</h2>
             <p>The divider stays put while slides glide past it.</p>
           </div>
@@ -166,13 +166,13 @@ export const Minimal: Story = {
         style="height: 220px; display: block;"
       >
         <ng-template solaris-carousel-slide>
-          <div style="padding: 24px;">
+          <div style="padding: var(--solaris-spacing-9);">
             <h2>Downtime notice</h2>
             <p>Scheduled maintenance happens Sunday at dawn.</p>
           </div>
         </ng-template>
         <ng-template solaris-carousel-slide>
-          <div style="padding: 24px;">
+          <div style="padding: var(--solaris-spacing-9);">
             <h2>Silent rotation</h2>
             <p>Keyboards move slides even with no visible controls.</p>
           </div>
@@ -203,13 +203,13 @@ export const Progress: Story = {
         style="height: 220px; display: block;"
       >
         <ng-template solaris-carousel-slide>
-          <div style="padding: 24px;">
+          <div style="padding: var(--solaris-spacing-9);">
             <h2>Downtime notice</h2>
             <p>Scheduled maintenance happens Sunday at dawn.</p>
           </div>
         </ng-template>
         <ng-template solaris-carousel-slide>
-          <div style="padding: 24px;">
+          <div style="padding: var(--solaris-spacing-9);">
             <h2>Silent rotation</h2>
             <p>Keyboards move slides even with no visible controls.</p>
           </div>

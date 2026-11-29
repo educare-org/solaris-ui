@@ -78,7 +78,7 @@
 }
 
 :host([data-size='sm']) .solaris-calendar-week-view__grid {
-  --solaris-calendar-week-view-block-font-size: 11px;
+  --solaris-calendar-week-view-block-font-size: var(--solaris-font-size-2xs);
   --solaris-calendar-week-view-day-size: var(--solaris-spacing-8);
   --solaris-calendar-week-view-weekday-font-size: var(--solaris-font-size-2xs);
 }
@@ -266,7 +266,7 @@ span.solaris-calendar-week-view__chip {
 }
 
 button.solaris-calendar-week-view__chip:hover {
-  filter: brightness(0.97);
+  filter: var(--solaris-filter-drag-ghost);
 }
 
 button.solaris-calendar-week-view__chip:focus-visible {
@@ -469,7 +469,7 @@ button.solaris-calendar-week-view__chip:focus-visible {
 }
 
 .solaris-calendar-week-view__block:hover {
-  filter: brightness(0.97);
+  filter: var(--solaris-filter-drag-ghost);
 }
 
 .solaris-calendar-week-view__block:focus-visible {

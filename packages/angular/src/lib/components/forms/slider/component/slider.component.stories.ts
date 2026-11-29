@@ -4,6 +4,10 @@ import { SolarisSliderComponent } from './slider.component';
 const meta: Meta<SolarisSliderComponent> = {
   component: SolarisSliderComponent,
   title: 'SolarisSliderComponent',
+  render: (args) => ({
+    props: args,
+    template: `<solaris-slider [label]="sliderLabel" [value]="value" [min]="min" [max]="max" [orientation]="orientation" [showTicks]="showTicks" [tickStep]="tickStep" [scale]="scale" [tickValues]="tickValues" [zones]="zones" [distribution]="distribution" [showMinMax]="showMinMax" [startIcon]="startIcon" [endIcon]="endIcon" [thumbIcon]="thumbIcon" [valueDisplay]="valueDisplay" />`,
+  }),
 };
 export default meta;
 
@@ -11,14 +15,14 @@ type Story = StoryObj<SolarisSliderComponent>;
 
 export const Single: Story = {
   args: {
-    label: 'Volume',
+    sliderLabel: 'Volume',
     value: 50,
   },
 };
 
 export const Ticks: Story = {
   args: {
-    label: 'Brightness',
+    sliderLabel: 'Brightness',
     value: 50,
     showTicks: true,
     tickStep: 10,
@@ -27,7 +31,7 @@ export const Ticks: Story = {
 
 export const Vertical: Story = {
   args: {
-    label: 'Balance',
+    sliderLabel: 'Balance',
     value: 30,
     orientation: 'vertical',
   },
@@ -35,7 +39,7 @@ export const Vertical: Story = {
 
 export const Icons: Story = {
   args: {
-    label: 'Volume',
+    sliderLabel: 'Volume',
     value: 70,
     startIcon: 'minus',
     endIcon: 'plus',
@@ -45,7 +49,7 @@ export const Icons: Story = {
 
 export const Tooltip: Story = {
   args: {
-    label: 'Opacity',
+    sliderLabel: 'Opacity',
     value: 80,
     valueDisplay: 'tooltip',
   },
@@ -53,7 +57,7 @@ export const Tooltip: Story = {
 
 export const MinMax: Story = {
   args: {
-    label: 'Volume',
+    sliderLabel: 'Volume',
     value: 50,
     showMinMax: true,
   },
@@ -61,7 +65,7 @@ export const MinMax: Story = {
 
 export const Log: Story = {
   args: {
-    label: 'Frequency',
+    sliderLabel: 'Frequency',
     min: 20,
     max: 20000,
     value: 1000,
@@ -73,7 +77,7 @@ export const Log: Story = {
 
 export const Zones: Story = {
   args: {
-    label: 'Risk',
+    sliderLabel: 'Risk',
     value: 70,
     zones: [
       { from: 0, to: 33, color: 'success' },
@@ -85,7 +89,7 @@ export const Zones: Story = {
 
 export const Distribution: Story = {
   args: {
-    label: 'Price',
+    sliderLabel: 'Price',
     value: 50,
     distribution: [2, 5, 9, 7, 3],
   },

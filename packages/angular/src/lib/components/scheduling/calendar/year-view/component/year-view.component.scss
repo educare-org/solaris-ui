@@ -1,3 +1,4 @@
+@use 'mixins/breakpoint' as solaris-breakpoint;
 .solaris-calendar-year-view {
   display: block;
 }
@@ -132,14 +133,14 @@
 
 .solaris-calendar-year-view__dots {
   display: inline-flex;
-  gap: 1px;
-  min-height: 3px;
+  gap: var(--solaris-spacing-1);
+  min-height: var(--solaris-border-width-lg);
   align-items: center;
 }
 
 .solaris-calendar-year-view__dot {
-  width: 3px;
-  height: 3px;
+  width: var(--solaris-border-width-lg);
+  height: var(--solaris-border-width-lg);
   border-radius: var(--solaris-radius-full);
   background: var(--solaris-primary-solid);
 }
@@ -161,7 +162,7 @@
 
 :host([data-size='sm']) .solaris-calendar-year-view__grid {
   --solaris-calendar-year-view-day-size: var(--solaris-spacing-6);
-  --solaris-calendar-year-view-day-font-size: 10px;
+  --solaris-calendar-year-view-day-font-size: var(--solaris-font-size-2xs);
 }
 
 :host([data-size='lg']) .solaris-calendar-year-view__grid {
@@ -175,7 +176,7 @@
   }
 }
 
-@media (width <= 480px) {
+@include solaris-breakpoint.solaris-breakpoint-down('sm') {
   .solaris-calendar-year-view__grid {
     grid-template-columns: 1fr;
     gap: var(--solaris-spacing-2);

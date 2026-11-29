@@ -1,6 +1,6 @@
 .solaris-rich-text-editor-area {
   border: none;
-  border-radius: 0;
+  border-radius: var(--solaris-radius-none);
   background: transparent;
   color: var(--solaris-rich-text-color);
   font-size: var(--solaris-font-size-sm);

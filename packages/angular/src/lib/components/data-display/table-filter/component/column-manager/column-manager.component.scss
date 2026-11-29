@@ -1,5 +1,5 @@
 :host {
-  --solaris-column-manager-width: 320px;
+  --solaris-column-manager-width: var(--solaris-layout-md);
   --solaris-column-manager-gap: var(--solaris-spacing-4);
   --solaris-column-manager-item-height: var(--solaris-spacing-11);
   --solaris-column-manager-muted-color: var(--solaris-neutral-text-secondary);
@@ -40,7 +40,7 @@
   margin: var(--solaris-spacing-0);
   padding: var(--solaris-spacing-0);
   list-style: none;
-  max-height: 320px;
+  max-height: var(--solaris-layout-md);
   overflow: clip auto;
 }
 

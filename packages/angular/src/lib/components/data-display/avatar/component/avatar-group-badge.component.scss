@@ -167,7 +167,7 @@ button.solaris-avatar-group-badge__pill {
   font-size: var(--solaris-font-size-xs);
   font-weight: var(--solaris-font-weight-medium);
   font-variant-numeric: tabular-nums;
-  line-height: 1;
+  line-height: var(--solaris-line-height-none);
 }
 
 .solaris-avatar-group-badge__label {

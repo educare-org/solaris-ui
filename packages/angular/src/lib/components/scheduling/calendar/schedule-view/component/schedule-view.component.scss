@@ -215,7 +215,7 @@ button.solaris-calendar-schedule-view__item {
 }
 
 button.solaris-calendar-schedule-view__item:hover {
-  filter: brightness(0.97);
+  filter: var(--solaris-filter-drag-ghost);
 }
 
 button.solaris-calendar-schedule-view__item:focus-visible {
@@ -270,7 +270,7 @@ button.solaris-calendar-schedule-view__item:focus-visible {
 
 :host([data-size='sm']) .solaris-calendar-schedule-view__list {
   --solaris-calendar-schedule-view-day-size: var(--solaris-spacing-8);
-  --solaris-calendar-schedule-view-item-font-size: 11px;
+  --solaris-calendar-schedule-view-item-font-size: var(--solaris-font-size-2xs);
 }
 
 :host([data-size='lg']) .solaris-calendar-schedule-view__list {

@@ -1,5 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { SolarisAnnouncementComponent } from './announcement.component';
+import type {
+  SolarisAnnouncementAlign,
+  SolarisAnnouncementAppearance,
+  SolarisAnnouncementSize,
+  SolarisAnnouncementVariant,
+} from '../model/announcement.types';
 
 const meta: Meta<SolarisAnnouncementComponent> = {
   component: SolarisAnnouncementComponent,
@@ -24,7 +30,15 @@ const meta: Meta<SolarisAnnouncementComponent> = {
 };
 export default meta;
 
-type AnnouncementStoryArgs = Partial<SolarisAnnouncementComponent>;
+type AnnouncementStoryArgs = {
+  align?: SolarisAnnouncementAlign;
+  size?: SolarisAnnouncementSize;
+  variant?: SolarisAnnouncementVariant;
+  appearance?: SolarisAnnouncementAppearance;
+  sticky?: boolean;
+  closable?: boolean;
+  showIcon?: boolean;
+};
 
 type Story = StoryObj<SolarisAnnouncementComponent>;
 

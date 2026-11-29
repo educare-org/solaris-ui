@@ -261,7 +261,7 @@
   position: absolute;
   width: var(--solaris-slider-tick-size);
   height: var(--solaris-slider-tick-size);
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   background: var(--solaris-slider-tick-color);
 }
 
@@ -281,7 +281,7 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   width: var(--solaris-slider-thumb-size);
   height: var(--solaris-slider-thumb-size);
   color: var(--solaris-slider-value-color);

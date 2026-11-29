@@ -3,6 +3,14 @@ import { SolarisAlertComponent } from './alert.component';
 import { SolarisAlertActionsComponent } from './alert-actions.component';
 import { SolarisAlertTitleDirective } from '../directives/alert-title.directive';
 import { SolarisAlertDescriptionDirective } from '../directives/alert-description.directive';
+import type {
+  SolarisAlertAppearance,
+  SolarisAlertDensity,
+  SolarisAlertRadius,
+  SolarisAlertSize,
+  SolarisAlertTextPosition,
+  SolarisAlertVariant,
+} from '../model/alert.types';
 
 const meta: Meta<SolarisAlertComponent> = {
   component: SolarisAlertComponent,
@@ -35,7 +43,15 @@ const meta: Meta<SolarisAlertComponent> = {
 };
 export default meta;
 
-type AlertStoryArgs = Partial<SolarisAlertComponent> & {
+type AlertStoryArgs = {
+  variant?: SolarisAlertVariant;
+  appearance?: SolarisAlertAppearance;
+  size?: SolarisAlertSize;
+  radius?: SolarisAlertRadius;
+  density?: SolarisAlertDensity;
+  closable?: boolean;
+  showIcon?: boolean;
+  textPosition?: SolarisAlertTextPosition;
   title?: string;
   description?: string;
 };

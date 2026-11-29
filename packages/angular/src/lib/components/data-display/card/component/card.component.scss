@@ -247,7 +247,8 @@
 }
 
 :host ::ng-deep .solaris-card-media:first-child {
-  border-radius: var(--solaris-card-radius) var(--solaris-card-radius) 0 0;
+  border-radius: var(--solaris-card-radius) var(--solaris-card-radius)
+    var(--solaris-radius-none) var(--solaris-radius-none);
 }
 
 :host ::ng-deep .solaris-card-media:not(:first-child) {

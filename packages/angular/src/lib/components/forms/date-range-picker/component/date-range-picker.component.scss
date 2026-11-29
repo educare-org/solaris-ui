@@ -1,3 +1,4 @@
+@use 'mixins/breakpoint' as solaris-breakpoint;
 :host {
   display: block;
   --solaris-date-range-picker-trigger-font-size: var(--solaris-font-size-sm);
@@ -56,7 +57,7 @@
   border: none;
   display: flex;
   cursor: pointer;
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   align-items: center;
   justify-content: center;
   background: transparent;
@@ -224,7 +225,7 @@
   gap: var(--solaris-spacing-2);
 }
 
-@media (width <= 640px) {
+@include solaris-breakpoint.solaris-breakpoint-down('md') {
   .solaris-date-range-picker__panel {
     box-sizing: border-box;
     min-width: 0;
@@ -256,7 +257,7 @@
   .solaris-date-range-picker__preset {
     flex: 0 0 auto;
     min-height: var(--solaris-spacing-10);
-    border-radius: 0;
+    border-radius: var(--solaris-radius-none);
     scroll-snap-align: start;
     white-space: nowrap;
   }

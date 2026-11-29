@@ -161,7 +161,7 @@
 }
 
 .solaris-breadcrumb__label {
-  line-height: 1.2;
+  line-height: var(--solaris-line-height-xs);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;

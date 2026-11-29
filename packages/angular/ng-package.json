@@ -3,7 +3,8 @@
   "dest": "../../dist/packages/angular",
   "allowedNonPeerDependencies": ["libphonenumber-js", "country-flag-icons"],
   "lib": {
-    "entryFile": "src/index.ts"
+    "entryFile": "src/index.ts",
+    "styleIncludePaths": ["src/styles"]
   },
   "assets": [
     {

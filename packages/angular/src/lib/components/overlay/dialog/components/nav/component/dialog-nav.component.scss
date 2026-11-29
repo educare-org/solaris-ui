@@ -1,3 +1,4 @@
+@use 'mixins/breakpoint' as solaris-breakpoint;
 :host {
   --solaris-dialog-nav-width: calc(var(--solaris-spacing-18) * 2);
   --solaris-dialog-nav-gap: var(--solaris-spacing-4);
@@ -177,7 +178,7 @@
   overflow: hidden;
 }
 
-@media (width <= 640px) {
+@include solaris-breakpoint.solaris-breakpoint-down('md') {
   .solaris-dialog-nav__select {
     display: block;
     box-sizing: border-box;

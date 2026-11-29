@@ -211,7 +211,8 @@
   margin-bottom: 0;
   border: var(--solaris-border-width-sm) solid transparent;
   border-bottom: none;
-  border-radius: var(--solaris-radius-sm) var(--solaris-radius-sm) 0 0;
+  border-radius: var(--solaris-radius-sm) var(--solaris-radius-sm)
+    var(--solaris-radius-none) var(--solaris-radius-none);
 }
 
 :host([data-appearance='enclosed'][data-active='true']) {

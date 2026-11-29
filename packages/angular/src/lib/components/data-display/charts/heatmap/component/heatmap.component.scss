@@ -95,7 +95,7 @@
 }
 
 .solaris-heatmap__cell:hover {
-  filter: brightness(1.07);
+  filter: var(--solaris-filter-hover-brighten);
 }
 
 .solaris-heatmap__cell[data-active] {

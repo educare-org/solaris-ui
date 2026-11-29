@@ -1,3 +1,4 @@
+@use 'mixins/breakpoint' as solaris-breakpoint;
 :host {
   --solaris-preview-code-gap: var(--solaris-spacing-6);
   --solaris-preview-code-radius: var(--solaris-radius-md);
@@ -160,7 +161,7 @@
   max-inline-size: 100%;
 }
 
-@media (width <= 768px) {
+@include solaris-breakpoint.solaris-breakpoint-down('xl') {
   :host {
     --solaris-preview-code-padding-block: var(--solaris-spacing-7);
     --solaris-preview-code-padding-inline: var(--solaris-spacing-7);

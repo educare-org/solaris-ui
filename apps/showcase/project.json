@@ -15,6 +15,9 @@
         "browser": "apps/showcase/src/main.ts",
         "tsConfig": "apps/showcase/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
+        "stylePreprocessorOptions": {
+          "includePaths": ["packages/angular/src/styles"]
+        },
         "assets": [
           {
             "glob": "**/*",

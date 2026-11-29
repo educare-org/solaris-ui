@@ -223,7 +223,7 @@
 }
 
 .solaris-rich-text-color-preview {
-  line-height: 1;
+  line-height: var(--solaris-line-height-none);
   align-items: center;
   display: inline-flex;
   justify-content: center;
@@ -642,7 +642,7 @@
 }
 
 .solaris-rich-text-swatch-letter {
-  line-height: 1;
+  line-height: var(--solaris-line-height-none);
   font-size: var(--solaris-font-size-sm);
   font-weight: var(--solaris-font-weight-medium);
 }
@@ -1368,7 +1368,7 @@
 }
 
 .solaris-rich-text-color-panel-accessibility-dot {
-  border-radius: 50%;
+  border-radius: var(--solaris-radius-full);
   background: currentcolor;
   width: var(--solaris-spacing-3);
   height: var(--solaris-spacing-3);

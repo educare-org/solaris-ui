@@ -10,7 +10,10 @@
   border-radius: var(--solaris-radius-md);
   border: var(--solaris-rich-text-border-width) solid
     var(--solaris-rich-text-border-color);
-  max-width: min(640px, calc(100% - var(--solaris-spacing-4)));
+  max-width: min(
+    var(--solaris-layout-xl),
+    calc(100% - var(--solaris-spacing-4))
+  );
   white-space: nowrap;
 }
 

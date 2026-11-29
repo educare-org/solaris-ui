@@ -1,0 +1,48 @@
+/// Solaris UI — Breakpoint mixins (P2).
+///
+/// Max-width scale derived from the widths actually used across lib + showcase:
+/// `xs` 360px (content-carousel), `sm` 480px (calendar, charts), `md` 640px
+/// (dialog, toast, shell), `lg` 720px (table, pagination), `xl` 768px
+/// (code-block, preview-code), `2xl` 1023px (pagination, just below 1024).
+///
+/// NOTE: breakpoints MUST be Sass variables consumed through these mixins —
+/// CSS custom properties (`var(--solaris-*)`) are invalid inside `@media` /
+/// `@container` conditions (media evaluation happens before custom property
+/// substitution), so a `:root` token cannot work here. This file is the
+/// single source of truth instead (same approach as Carbon's `scss/breakpoint`).
+
+@use 'sass:map';
+
+$solaris-breakpoints: (
+  'xs': 360px,
+  'sm': 480px,
+  'md': 640px,
+  'lg': 720px,
+  'xl': 768px,
+  '2xl': 1023px,
+);
+
+@function solaris-breakpoint($name) {
+  $value: map.get($solaris-breakpoints, $name);
+  @if not $value {
+    @error "Unknown Solaris breakpoint '#{$name}'. Available: #{map.keys($solaris-breakpoints)}.";
+  }
+  @return $value;
+}
+
+/// Mobile-first `down` query matching the existing codebase convention
+/// (`@media (width <= Npx)`). Emits byte-identical CSS to the raw queries.
+@mixin solaris-breakpoint-down($name) {
+  @media (width <= #{solaris-breakpoint($name)}) {
+    @content;
+  }
+}
+
+/// Named-container query for container-driven layouts (calendar shell).
+@mixin solaris-container-down($container, $name) {
+  // stylelint-disable-next-line container-name-pattern -- $container is a
+  // caller-provided identifier (e.g. solaris-calendar), not a literal.
+  @container #{$container} (max-width: #{solaris-breakpoint($name)}) {
+    @content;
+  }
+}

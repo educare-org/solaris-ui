@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import {
   createCsvExporter,
   createJsonExporter,
-} from '../../../../services/export';
+} from '../../../../../services/export';
 import { SolarisTableToolbarComponent } from './table-toolbar.component';
 
 const meta: Meta<SolarisTableToolbarComponent> = {
@@ -32,7 +32,7 @@ const COLUMNS = [
 export const Primary: Story = {
   args: {
     columns: COLUMNS,
-  } as Partial<SolarisTableToolbarComponent<Record<string, unknown>>>,
+  },
 };
 
 export const WithExport: Story = {
@@ -40,7 +40,7 @@ export const WithExport: Story = {
     columns: COLUMNS,
     exporters: [createCsvExporter(), createJsonExporter()],
     exportDisplay: 'icon-label',
-  } as Partial<SolarisTableToolbarComponent<Record<string, unknown>>>,
+  },
 };
 
 export const WithViews: Story = {
@@ -71,5 +71,5 @@ export const WithViews: Story = {
       },
     ],
     selectedViewId: 'all',
-  } as Partial<SolarisTableToolbarComponent<Record<string, unknown>>>,
+  },
 };

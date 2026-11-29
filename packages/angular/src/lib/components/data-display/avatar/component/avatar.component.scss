@@ -248,9 +248,9 @@
 }
 
 .solaris-avatar__initials {
-  line-height: 1;
+  line-height: var(--solaris-line-height-none);
   position: relative;
-  letter-spacing: var(--solaris-spacing-0);
+  letter-spacing: var(--solaris-letter-spacing-normal);
   text-shadow:
     0 0 var(--solaris-spacing-2) var(--solaris-avatar-ring-color),
     0 var(--solaris-spacing-1) var(--solaris-spacing-3)
@@ -299,7 +299,7 @@
   color: var(--solaris-avatar-count-color);
   font-size: var(--solaris-avatar-count-font-size);
   font-variant-numeric: tabular-nums;
-  line-height: 1;
+  line-height: var(--solaris-line-height-none);
   transform: translate(35%, -35%);
 
   // SOLARIS_TOKEN_EXCEPTION: box-shadow used as a knockout separator between the count badge and the photo (not elevation), sized by the spacing token.
