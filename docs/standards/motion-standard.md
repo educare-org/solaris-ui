@@ -32,13 +32,16 @@ and easings are allowed when the component documents its intent in its
 
 ## Shared keyframes and mixins
 
-- Keyframes live in `token/motion/_motion-keyframes.scss` and are emitted once
+- Keyframes live in `styles/mixins/_motion-keyframes.scss` and are emitted once
   globally by `core()`. Names: `solaris-motion-overlay-enter/exit[-top]`,
   `solaris-motion-dialog-enter/exit`, `solaris-motion-backdrop-enter/exit`,
   `solaris-motion-tooltip-enter/exit`, `solaris-motion-drawer-enter/exit-left/right`,
   `solaris-motion-pop-in`.
-- Mixins live in `token/motion/_motion-mixins.scss`, re-exported for consumers as
-  `@solaris-ui/angular/styles/motion`.
+- Mixins live in `styles/mixins/` (`_motion-mixins.scss`,
+  `_control-matrix.scss`, `_breakpoint.scss`), re-exported for consumers as
+  `@solaris-ui/angular/styles/motion` (motion) or via
+  `@use '.../styles/mixins'` (all mixins). The old `token/sizing` and
+  `token/motion` index paths still re-forward them (deprecated).
 - TS exit delays mirror the token: `SOLARIS_MOTION_EXIT_MS = 150`
   (see `lib/core/utils/motion-close.ts`). The actual detach uses
   `SOLARIS_MOTION_DETACH_MS` (exit + 60ms frame-skew buffer).

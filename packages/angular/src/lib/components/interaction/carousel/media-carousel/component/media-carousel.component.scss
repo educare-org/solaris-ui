@@ -1,6 +1,6 @@
 :host {
-  --solaris-carousel-preview-video-blur: 2px;
-  --solaris-carousel-progress-duration: 5000ms;
+  --solaris-carousel-preview-video-blur: var(--solaris-blur-sm);
+  --solaris-carousel-progress-duration: var(--solaris-motion-duration-autoplay);
   --solaris-carousel-gap: var(--solaris-spacing-4);
   --solaris-carousel-dots-gap: var(--solaris-spacing-3);
   --solaris-carousel-dot-size: var(--solaris-spacing-5);

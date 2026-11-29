@@ -1,3 +1,4 @@
+@use 'mixins/breakpoint' as solaris-breakpoint;
 .solaris-calendar-month-view {
   display: block;
 }
@@ -226,7 +227,7 @@ span.solaris-calendar-month-view__chip {
 }
 
 button.solaris-calendar-month-view__chip:hover {
-  filter: brightness(0.97);
+  filter: var(--solaris-filter-drag-ghost);
 }
 
 button.solaris-calendar-month-view__chip:focus-visible {
@@ -322,7 +323,7 @@ button.solaris-calendar-month-view__chip:focus-visible {
   max-width: calc(var(--solaris-spacing-18) * 2.25);
 }
 
-@media (width <= 480px) {
+@include solaris-breakpoint.solaris-breakpoint-down('sm') {
   .solaris-calendar-month-view__cell {
     aspect-ratio: auto;
     min-height: var(--solaris-spacing-15);

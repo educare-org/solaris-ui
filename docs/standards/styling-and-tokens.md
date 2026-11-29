@@ -115,6 +115,59 @@ Consumer customization must happen through documented setup contracts.
 - global CSS leakage;
 - color-only state communication.
 
+## Token tiers
+
+Three tiers, following Material 3 (`ref`/`sys`/`comp`), Primer
+(`base`/`functional`/`component`) and Carbon (palette/theme/component-tokens):
+
+- **Primitive** — raw scale values, no intent: `spacing-0…18`, palette
+  swatches, `font-size-*` numeric steps. Never referenced by components.
+- **Semantic** — intent for a use: `density-padding-*`, `primary-solid`,
+  `font-size-display-*`, `layout-*`, `filter-*`, `breakpoint-*` (Sass-only,
+  see below), `blur-*`. Components reference this tier.
+- **Component** — per-component API (`--solaris-<comp>-*`, e.g.
+  `--solaris-column-manager-width`, `--solaris-alert-radius`). Defaults must
+  trace to semantic tokens, never to raw values. These names are public
+  customization API: renaming one is a breaking change for consumers
+  (e.g. Cohort).
+
+## Breakpoints (Sass-only)
+
+`var(--solaris-*)` is invalid inside `@media` / `@container` conditions
+(media evaluation precedes custom property substitution). Breakpoints are
+therefore Sass variables + mixins in `styles/mixins/_breakpoint.scss`
+(`xs` 360, `sm` 480, `md` 640, `lg` 720, `xl` 768, `2xl` 1023), consumed as:
+
+```scss
+@use 'mixins/breakpoint' as solaris-breakpoint;
+
+@include solaris-breakpoint.solaris-breakpoint-down('md') {
+  // ...
+}
+```
+
+`mixins/` is exposed via Sass load paths: `styleIncludePaths: ["src/styles"]`
+in `ng-package.json` (lib), and `stylePreprocessorOptions.includePaths:
+["packages/angular/src/styles"]` in app/storybook builders (showcase,
+storybook). Component styles must use the short `'mixins/...'` form — never a
+relative `../../..` traversal.
+
+## Style file split (directives vs components)
+
+`styles/_*.scss` and `lib/.../*.component.scss` are complementary, not
+duplicated:
+
+- `styles/_*.scss` holds what cannot live in a component stylesheet:
+  directive hosts (`button`, `icon-button`, `input`, `textarea`, `popover`,
+  `tooltip`, `loading-zone` — directives have no `styleUrls`), CDK overlay
+  parts, and projected/prose content that must pierce encapsulation
+  (`form-field` label/prefix, `rich-text-editor` area, `selection-card`
+  slots, `toast` overlay).
+- `lib/.../*.component.scss` holds host chrome only.
+
+`token/` holds values only (`:root`). Mixins, functions and keyframes live
+in `styles/mixins/`. New code must follow this split.
+
 ## Appearance semantics
 
 `outline` has two intentional meanings. Do not mix them in new components:

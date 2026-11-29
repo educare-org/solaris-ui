@@ -1,3 +1,4 @@
+@use 'mixins/breakpoint' as solaris-breakpoint;
 .solaris-calendar-year-view {
   display: block;
 }
@@ -175,7 +176,7 @@
   }
 }
 
-@media (width <= 480px) {
+@include solaris-breakpoint.solaris-breakpoint-down('sm') {
   .solaris-calendar-year-view__grid {
     grid-template-columns: 1fr;
     gap: var(--solaris-spacing-2);

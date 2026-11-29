@@ -1,0 +1,14 @@
+/// Solaris UI — Shared SCSS mixins (logic, not tokens).
+///
+/// `token/` holds values only (`:root` custom properties). Anything that emits
+/// logic — `@mixin`, `@function`, keyframes — lives here so `token/` stays a
+/// pure value layer (see `docs/standards/styling-and-tokens.md` tiers).
+///
+/// Backward compatibility: the old `token/sizing` and `token/motion` index
+/// paths still re-forward these files, so existing
+/// `@use '.../token/sizing'` / `@use '.../token/motion'` imports keep working.
+
+@forward 'control-matrix';
+@forward 'motion-mixins';
+@forward 'motion-keyframes';
+@forward 'breakpoint';

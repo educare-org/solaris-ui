@@ -156,7 +156,7 @@
 }
 
 .solaris-radar__vertex:hover {
-  filter: brightness(1.07);
+  filter: var(--solaris-filter-hover-brighten);
 }
 
 .solaris-radar__vertex[data-active] {

@@ -215,7 +215,7 @@ button.solaris-calendar-schedule-view__item {
 }
 
 button.solaris-calendar-schedule-view__item:hover {
-  filter: brightness(0.97);
+  filter: var(--solaris-filter-drag-ghost);
 }
 
 button.solaris-calendar-schedule-view__item:focus-visible {

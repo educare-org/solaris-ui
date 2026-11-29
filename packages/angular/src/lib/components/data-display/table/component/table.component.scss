@@ -1,3 +1,4 @@
+@use 'mixins/breakpoint' as solaris-breakpoint;
 :host {
   --solaris-table-color: var(--solaris-neutral-text-body);
   --solaris-table-background: var(--solaris-neutral-page);
@@ -1240,7 +1241,7 @@
   }
 }
 
-@media (width <= 720px) {
+@include solaris-breakpoint.solaris-breakpoint-down('lg') {
   :host([data-expandable]) .solaris-table__head-cell[data-priority],
   :host([data-expandable])
     .solaris-table__body

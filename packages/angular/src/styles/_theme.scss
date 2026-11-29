@@ -24,6 +24,8 @@
 @use 'token/opacity';
 @use 'token/focus';
 @use 'token/glass';
+@use 'token/layout';
+@use 'token/filter';
 
 $-default-config: (
   color-scheme: system,
@@ -85,6 +87,8 @@ $-default-config: (
       lg or
       $radius ==
       xl or
+      $radius ==
+      2xl or
       $radius ==
       full
     {

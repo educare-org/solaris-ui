@@ -72,7 +72,7 @@
 }
 
 .solaris-pie-chart__slice:hover {
-  filter: brightness(1.07);
+  filter: var(--solaris-filter-hover-brighten);
 }
 
 .solaris-pie-chart__slice[data-active] {
@@ -80,7 +80,7 @@
 }
 
 .solaris-pie-chart__slice[data-dimmed] {
-  filter: brightness(0.72);
+  filter: var(--solaris-filter-active-dim);
   opacity: var(--solaris-opacity-40);
 }
 

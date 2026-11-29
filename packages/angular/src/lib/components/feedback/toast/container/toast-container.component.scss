@@ -1,3 +1,4 @@
+@use 'mixins/breakpoint' as solaris-breakpoint;
 :host {
   --solaris-toast-z-index: var(--solaris-z-index-toast);
   --solaris-toast-stack-gap: var(--solaris-spacing-6);
@@ -45,7 +46,7 @@
   justify-content: flex-end;
 }
 
-@media (width <= 640px) {
+@include solaris-breakpoint.solaris-breakpoint-down('md') {
   :host {
     padding: var(--solaris-spacing-6);
     max-width: 100vw;

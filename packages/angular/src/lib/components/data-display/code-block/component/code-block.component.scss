@@ -1,3 +1,4 @@
+@use 'mixins/breakpoint' as solaris-breakpoint;
 :host {
   --solaris-code-block-collapsed-lines: 8;
   --solaris-code-block-gap: var(--solaris-spacing-4);
@@ -434,7 +435,7 @@
   color: var(--solaris-code-block-muted-text);
 }
 
-@media (width <= 768px) {
+@include solaris-breakpoint.solaris-breakpoint-down('xl') {
   .solaris-code-block__header {
     flex-flow: row wrap;
     align-items: center;
