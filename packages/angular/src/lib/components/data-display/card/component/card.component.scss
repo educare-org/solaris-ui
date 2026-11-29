@@ -17,6 +17,8 @@
   --solaris-card-footer-border-color: var(--solaris-neutral-border-subtle);
   --solaris-card-header-border-color: var(--solaris-neutral-border-subtle);
   --solaris-card-media-size: var(--solaris-spacing-12);
+  --solaris-card-title-color: var(--solaris-neutral-text-heading);
+  --solaris-card-description-color: var(--solaris-neutral-text-secondary);
 
   gap: var(--solaris-card-gap);
   padding: var(--solaris-card-padding);
@@ -87,9 +89,9 @@
 :host([data-appearance='glass']) {
   --solaris-card-glass-blur: var(--solaris-glass-blur);
   --solaris-card-glass-texture-opacity: var(--solaris-glass-texture-opacity);
-  --solaris-card-color: var(--solaris-neutral-text-inverse);
   --solaris-card-border-width: var(--solaris-border-width-sm);
   --solaris-card-glass-border-color: var(--solaris-glass-border-color);
+  --solaris-card-color: var(--solaris-neutral-text-inverse);
   --solaris-card-shadow: var(--solaris-glass-shadow);
   --solaris-card-glass-background: var(--solaris-glass-background);
 
@@ -179,168 +181,8 @@
     var(--solaris-focus-ring-color);
 }
 
-:host ::ng-deep .solaris-card-header,
-:host ::ng-deep .solaris-card-content,
-:host ::ng-deep .solaris-card-footer {
-  box-sizing: border-box;
-  padding-inline: var(--solaris-card-section-padding);
-}
-
-:host ::ng-deep .solaris-card-header {
-  display: flex;
-  flex-direction: column;
-  padding-block: var(--solaris-card-section-padding) var(--solaris-spacing-0);
-  gap: var(--solaris-card-header-gap);
-}
-
-:host ::ng-deep .solaris-card-header:only-child {
-  padding-block-end: var(--solaris-card-section-padding);
-}
-
-:host ::ng-deep .solaris-card-content {
-  display: block;
-  padding-block: var(--solaris-card-section-padding);
-}
-
-:host ::ng-deep .solaris-card-header + .solaris-card-content {
-  padding-block-start: var(--solaris-card-section-gap);
-}
-
-:host ::ng-deep .solaris-card-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--solaris-card-gap);
-  padding-block: var(--solaris-spacing-0) var(--solaris-card-section-padding);
-}
-
-:host ::ng-deep .solaris-card-footer:only-child {
-  padding-block-start: var(--solaris-card-section-padding);
-}
-
-:host ::ng-deep .solaris-card-header[data-separator] {
-  padding-block-end: var(--solaris-card-section-gap);
-  border-bottom: var(--solaris-border-width-sm) solid
-    var(--solaris-card-header-border-color);
-}
-
-:host ::ng-deep .solaris-card-footer[data-separator] {
-  padding-block-start: var(--solaris-card-section-gap);
-  border-top: var(--solaris-border-width-sm) solid
-    var(--solaris-card-footer-border-color);
-}
-
-:host([data-single-section]) ::ng-deep .solaris-card-header[data-separator] {
-  padding-block-end: var(--solaris-card-section-padding);
-  border-bottom: none;
-}
-
-:host([data-single-section]) ::ng-deep .solaris-card-footer[data-separator] {
-  padding-block-start: var(--solaris-card-section-padding);
-  border-top: none;
-}
-
-:host ::ng-deep .solaris-card-media {
-  margin: 0;
-  display: block;
-  overflow: hidden;
-}
-
-:host ::ng-deep .solaris-card-media:first-child {
-  border-radius: var(--solaris-card-radius) var(--solaris-card-radius)
-    var(--solaris-radius-none) var(--solaris-radius-none);
-}
-
-:host ::ng-deep .solaris-card-media:not(:first-child) {
-  border-radius: var(--solaris-radius-none);
-}
-
-:host ::ng-deep .solaris-card-media img,
-:host ::ng-deep .solaris-card-media video,
-:host ::ng-deep .solaris-card-media picture {
-  width: 100%;
-  display: block;
-}
-
-:host ::ng-deep .solaris-card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--solaris-card-gap);
-}
-
-:host ::ng-deep .solaris-card-title {
-  color: var(--solaris-neutral-text-heading);
-  font-size: var(--solaris-font-size-lg);
-  line-height: var(--solaris-line-height-sm);
-  font-weight: var(--solaris-font-weight-semibold);
-  margin: var(--solaris-spacing-0);
-}
-
-:host ::ng-deep .solaris-card-description {
-  margin: var(--solaris-spacing-0);
-  color: var(--solaris-neutral-text-secondary);
-  font-size: var(--solaris-font-size-sm);
-  line-height: var(--solaris-line-height-md);
-}
-
-:host([data-appearance='glass']) ::ng-deep .solaris-card-description {
-  color: var(--solaris-neutral-text-inverse);
-}
-
-:host ::ng-deep * + .solaris-card-description {
-  margin-top: var(--solaris-spacing-0);
-}
-
 :host([data-media-position='start']) {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: stretch;
-}
-
-:host([data-media-position='start']) ::ng-deep .solaris-card-media {
-  grid-row: 1 / -1;
-  grid-column: 1;
-  align-self: center;
-  width: var(--solaris-card-media-size);
-  height: var(--solaris-card-media-size);
-  border-radius: var(--solaris-radius-md);
-}
-
-:host([data-media-position='start']) ::ng-deep .solaris-card-media img,
-:host([data-media-position='start']) ::ng-deep .solaris-card-media video,
-:host([data-media-position='start']) ::ng-deep .solaris-card-media picture {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-:host([data-media-position='start']) ::ng-deep .solaris-card-header,
-:host([data-media-position='start']) ::ng-deep .solaris-card-content,
-:host([data-media-position='start']) ::ng-deep .solaris-card-footer,
-:host([data-media-position='start']) ::ng-deep .solaris-card-actions {
-  grid-column: 2;
-  min-width: 0;
-}
-
-// SOLARIS_TOKEN_EXCEPTION(print): literal paper/ink colors are intentional
-// below. Cards print as ink-safe paper surfaces on every theme (dark glass
-// and tonal washes would flood the page): background pins to #fff, text to
-// #000, blur/shadows drop, and the action row (screen-only buttons) hides.
-// Screen rendering is untouched.
-@media print {
-  // SOLARIS_TOKEN_EXCEPTION(print): paper/ink card surface for print.
-  :host {
-    overflow: visible;
-    background: #fff;
-    color: #000;
-    border-color: #000;
-    box-shadow: none;
-    backdrop-filter: none;
-    break-inside: avoid;
-  }
-
-  ::ng-deep .solaris-card-actions {
-    display: none;
-  }
 }
