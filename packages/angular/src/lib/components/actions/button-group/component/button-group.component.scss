@@ -1,6 +1,10 @@
 :host {
-  --solaris-button-group-gap: 0;
+  --solaris-button-group-gap: var(--solaris-spacing-0);
   --solaris-button-group-radius: var(--solaris-radius-md);
+  --solaris-button-group-border-width: var(--solaris-border-width-sm);
+  --solaris-button-group-attached-offset: calc(
+    -1 * var(--solaris-button-group-border-width)
+  );
   --solaris-button-disabled-opacity: var(--solaris-opacity-30);
   --solaris-button-group-border-color: var(--solaris-neutral-border-strong);
   --solaris-button-group-inner-radius: calc(
@@ -29,10 +33,10 @@
 
   &[data-orientation='horizontal'][data-attached],
   &[data-orientation='vertical'][data-attached] {
-    border: var(--solaris-border-width-sm) solid
+    border: var(--solaris-button-group-border-width) solid
       var(--solaris-button-group-border-color);
     border-radius: var(--solaris-button-group-radius);
-    margin-block: calc(-1 * var(--solaris-border-width-sm));
+    margin-block: var(--solaris-button-group-attached-offset);
   }
 
   &[data-attached]:has(

@@ -18,8 +18,8 @@
   --solaris-card-header-border-color: var(--solaris-neutral-border-subtle);
   --solaris-card-media-size: var(--solaris-spacing-12);
 
-  gap: 0;
-  padding: 0;
+  gap: var(--solaris-card-gap);
+  padding: var(--solaris-card-padding);
   display: flex;
   overflow: hidden;
   position: relative;
