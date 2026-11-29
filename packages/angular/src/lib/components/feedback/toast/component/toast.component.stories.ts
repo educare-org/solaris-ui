@@ -1,5 +1,21 @@
-import type { StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular';
+import { SolarisToastComponent } from './toast.component';
+import { provideSolarisToast } from '../provider/provide-solaris-toast';
 import type { SolarisToastEntry } from '../model/toast.types';
+
+const meta: Meta<SolarisToastComponent> = {
+  component: SolarisToastComponent,
+  title: 'Feedback/Toast',
+  render: (args: { entry: SolarisToastEntry }) => ({
+    props: args,
+    template: `<solaris-toast [entry]="entry" />`,
+    moduleMetadata: {
+      imports: [SolarisToastComponent],
+      providers: [...provideSolarisToast()],
+    },
+  }),
+};
+export default meta;
 
 function makeEntry(patch: Partial<SolarisToastEntry> = {}): SolarisToastEntry {
   return {

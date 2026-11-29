@@ -33,7 +33,7 @@ export const Primary: Story = {
     columns: COLUMNS,
     data: ROWS,
     rowId: 'name',
-  } as Partial<SolarisGradebookComponent<Record<string, unknown>>>,
+  },
 };
 
 export const Grouped: Story = {
@@ -42,7 +42,7 @@ export const Grouped: Story = {
     headerGroups: [{ id: 's1', header: '1º Semestre' }],
     data: ROWS,
     rowId: 'name',
-  } as Partial<SolarisGradebookComponent<Record<string, unknown>>>,
+  },
   play: async ({ canvas }) => {
     await expect(canvas.getByText(/1º Semestre/)).toBeTruthy();
   },
@@ -61,7 +61,7 @@ export const WithStatus: Story = {
     ],
     data: [{ name: 'Java Advanced', result: 'Aprovado' }],
     rowId: 'name',
-  } as Partial<SolarisGradebookComponent<Record<string, unknown>>>,
+  },
 };
 
 export const StickyLast: Story = {
@@ -70,7 +70,7 @@ export const StickyLast: Story = {
     data: ROWS,
     rowId: 'name',
     stickyLastColumn: true,
-  } as Partial<SolarisGradebookComponent<Record<string, unknown>>>,
+  },
 };
 
 export const Aggregated: Story = {
@@ -78,7 +78,7 @@ export const Aggregated: Story = {
     columns: [{ ...COLUMNS[1], aggregate: 'average' as const }],
     data: ROWS,
     rowId: 'name',
-  } as Partial<SolarisGradebookComponent<Record<string, unknown>>>,
+  },
 };
 
 export const Empty: Story = {
@@ -86,5 +86,5 @@ export const Empty: Story = {
     columns: COLUMNS,
     data: [],
     rowId: 'name',
-  } as Partial<SolarisGradebookComponent<Record<string, unknown>>>,
+  },
 };

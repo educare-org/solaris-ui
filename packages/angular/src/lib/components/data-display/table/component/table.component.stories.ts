@@ -31,7 +31,7 @@ export const Primary: Story = {
     columns: COLUMNS,
     data: ROWS,
     rowId: 'name',
-  } as Partial<SolarisTableComponent<Record<string, unknown>>>,
+  },
 };
 
 export const Empty: Story = {
@@ -39,7 +39,7 @@ export const Empty: Story = {
     columns: COLUMNS,
     data: [],
     rowId: 'name',
-  } as Partial<SolarisTableComponent<Record<string, unknown>>>,
+  },
   play: async ({ canvas }) => {
     await expect(canvas.getByText(/no results found/gi)).toBeTruthy();
   },
@@ -51,7 +51,7 @@ export const Loading: Story = {
     data: [],
     rowId: 'name',
     loading: true,
-  } as Partial<SolarisTableComponent<Record<string, unknown>>>,
+  },
 };
 
 export const Error: Story = {
@@ -60,7 +60,7 @@ export const Error: Story = {
     data: ROWS,
     rowId: 'name',
     error: 'Unable to load data',
-  } as Partial<SolarisTableComponent<Record<string, unknown>>>,
+  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('alert')).toBeTruthy();
     await expect(canvas.getByRole('table')).toBeTruthy();
@@ -75,7 +75,7 @@ export const Appearance: Story = {
     appearance: 'surface',
     striped: true,
     stripedMode: 'even',
-  } as Partial<SolarisTableComponent<Record<string, unknown>>>,
+  },
 };
 
 export const CellExpandable: Story = {
@@ -94,7 +94,7 @@ export const CellExpandable: Story = {
     rowId: 'name',
     expandable: true,
     expandMode: 'cell',
-  } as Partial<SolarisTableComponent<Record<string, unknown>>>,
+  },
 };
 
 export const Grid: Story = {
@@ -103,7 +103,7 @@ export const Grid: Story = {
     data: ROWS,
     rowId: 'name',
     appearance: 'grid',
-  } as Partial<SolarisTableComponent<Record<string, unknown>>>,
+  },
 };
 
 export const Radius: Story = {
@@ -112,7 +112,7 @@ export const Radius: Story = {
     data: ROWS,
     rowId: 'name',
     radius: 'lg',
-  } as Partial<SolarisTableComponent<Record<string, unknown>>>,
+  },
 };
 
 export const IconHeader: Story = {
@@ -130,7 +130,7 @@ export const IconHeader: Story = {
     ],
     data: ROWS,
     rowId: 'name',
-  } as Partial<SolarisTableComponent<Record<string, unknown>>>,
+  },
 };
 
 export const AddRow: Story = {
@@ -139,7 +139,7 @@ export const AddRow: Story = {
     data: ROWS,
     rowId: 'name',
     showAddRow: true,
-  } as Partial<SolarisTableComponent<Record<string, unknown>>>,
+  },
 };
 
 export const Wide: Story = {
@@ -157,7 +157,7 @@ export const Wide: Story = {
     ],
     data: ROWS,
     rowId: 'name',
-  } as Partial<SolarisTableComponent<Record<string, unknown>>>,
+  },
 };
 
 export const StickyColumn: Story = {
@@ -171,7 +171,7 @@ export const StickyColumn: Story = {
     data: ROWS,
     rowId: 'name',
     stickyFirstColumn: true,
-  } as Partial<SolarisTableComponent<Record<string, unknown>>>,
+  },
 };
 
 export const FooterAggregates: Story = {
@@ -194,7 +194,7 @@ export const FooterAggregates: Story = {
     ],
     data: ROWS,
     rowId: 'name',
-  } as Partial<SolarisTableComponent<Record<string, unknown>>>,
+  },
 };
 
 export const HeaderGroups: Story = {
@@ -212,5 +212,5 @@ export const HeaderGroups: Story = {
     headerGroups: [{ id: 'metrics', header: 'Metrics' }],
     data: ROWS,
     rowId: 'name',
-  } as Partial<SolarisTableComponent<Record<string, unknown>>>,
+  },
 };

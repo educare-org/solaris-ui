@@ -14,7 +14,7 @@ export const Primary: Story = {
     name: 'Amelia Davis',
     title: 'Amelia Davis',
     subtitle: 'davis@example.com',
-  } as Partial<SolarisAvatarProfileComponent>,
+  },
 };
 
 export const WithBadge: Story = {
@@ -27,7 +27,7 @@ export const WithBadge: Story = {
     status: 'online',
     showStatus: true,
     verified: true,
-  } as Partial<SolarisAvatarProfileComponent>,
+  },
 };
 
 export const Compact: Story = {
@@ -36,7 +36,7 @@ export const Compact: Story = {
     title: 'Amelia Davis',
     subtitle: 'davis@example.com',
     compact: true,
-  } as Partial<SolarisAvatarProfileComponent>,
+  },
 };
 
 export const WithLink: Story = {
@@ -46,7 +46,7 @@ export const WithLink: Story = {
     subtitle: 'davis@example.com',
     badgeText: 'PRO',
     href: '/users/amelia-davis',
-  } as Partial<SolarisAvatarProfileComponent>,
+  },
 };
 
 export const CompactAction: Story = {
@@ -56,5 +56,5 @@ export const CompactAction: Story = {
     subtitle: 'davis@example.com',
     compact: true,
     actionAriaLabel: 'Open profile',
-  } as Partial<SolarisAvatarProfileComponent>,
+  },
 };

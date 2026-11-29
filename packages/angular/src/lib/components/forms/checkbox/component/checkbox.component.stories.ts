@@ -5,6 +5,10 @@ import { expect } from 'storybook/test';
 const meta: Meta<SolarisCheckboxComponent> = {
   component: SolarisCheckboxComponent,
   title: 'SolarisCheckboxComponent',
+  render: (args) => ({
+    props: args,
+    template: `<solaris-checkbox [label]="checkboxLabel" [indeterminate]="indeterminate" [required]="requiredInput" [size]="size" [density]="density" />`,
+  }),
 };
 export default meta;
 
@@ -22,13 +26,13 @@ export const Heading: Story = {
 };
 
 export const Indeterminate: Story = {
-  args: { label: 'Select all', indeterminate: true },
+  args: { checkboxLabel: 'Select all', indeterminate: true },
 };
 
 export const Required: Story = {
-  args: { label: 'Accept terms', required: true },
+  args: { checkboxLabel: 'Accept terms', requiredInput: true },
 };
 
 export const Sizes: Story = {
-  args: { label: 'Option', size: 'lg', density: 'comfortable' },
+  args: { checkboxLabel: 'Option', size: 'lg', density: 'comfortable' },
 };

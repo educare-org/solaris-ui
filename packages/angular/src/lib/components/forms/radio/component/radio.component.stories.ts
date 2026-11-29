@@ -5,6 +5,10 @@ import { expect } from 'storybook/test';
 const meta: Meta<SolarisRadioComponent> = {
   component: SolarisRadioComponent,
   title: 'SolarisRadioComponent',
+  render: (args) => ({
+    props: args,
+    template: `<solaris-radio [label]="radioLabel" [description]="radioDescription" [labelPosition]="labelPosition" [size]="size" [density]="density" />`,
+  }),
 };
 export default meta;
 
@@ -22,13 +26,13 @@ export const Heading: Story = {
 };
 
 export const WithDescription: Story = {
-  args: { label: 'Pro', description: 'For growing teams.' },
+  args: { radioLabel: 'Pro', radioDescription: 'For growing teams.' },
 };
 
 export const LabelStart: Story = {
-  args: { label: 'Pro', labelPosition: 'start' },
+  args: { radioLabel: 'Pro', labelPosition: 'start' },
 };
 
 export const Sizes: Story = {
-  args: { label: 'Pro', size: 'lg', density: 'comfortable' },
+  args: { radioLabel: 'Pro', size: 'lg', density: 'comfortable' },
 };

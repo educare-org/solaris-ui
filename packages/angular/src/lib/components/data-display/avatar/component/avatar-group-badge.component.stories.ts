@@ -21,7 +21,7 @@ export const Primary: Story = {
   args: {
     users: USERS.slice(0, 2),
     label: 'Amelia, Dominic',
-  } as Partial<SolarisAvatarGroupBadgeComponent>,
+  },
 };
 
 export const Overflow: Story = {
@@ -29,7 +29,7 @@ export const Overflow: Story = {
     users: USERS,
     max: 3,
     label: 'Design team',
-  } as Partial<SolarisAvatarGroupBadgeComponent>,
+  },
 };
 
 export const WithLink: Story = {
@@ -37,5 +37,5 @@ export const WithLink: Story = {
     users: USERS.slice(0, 3),
     label: 'Design team',
     href: '/teams/design',
-  } as Partial<SolarisAvatarGroupBadgeComponent>,
+  },
 };

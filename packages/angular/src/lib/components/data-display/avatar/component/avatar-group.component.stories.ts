@@ -20,14 +20,14 @@ const USERS = [
 export const Primary: Story = {
   args: {
     users: USERS.slice(0, 3),
-  } as Partial<SolarisAvatarGroupComponent>,
+  },
 };
 
 export const Truncated: Story = {
   args: {
     users: USERS,
     max: 4,
-  } as Partial<SolarisAvatarGroupComponent>,
+  },
 };
 
 export const WithStatus: Story = {
@@ -37,5 +37,5 @@ export const WithStatus: Story = {
       { ...USERS[1], status: 'away', showStatus: true },
       { ...USERS[2], status: 'busy', showStatus: true },
     ],
-  } as Partial<SolarisAvatarGroupComponent>,
+  },
 };

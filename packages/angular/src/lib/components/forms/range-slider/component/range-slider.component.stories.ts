@@ -4,6 +4,10 @@ import { SolarisRangeSliderComponent } from './range-slider.component';
 const meta: Meta<SolarisRangeSliderComponent> = {
   component: SolarisRangeSliderComponent,
   title: 'SolarisRangeSliderComponent',
+  render: (args) => ({
+    props: args,
+    template: `<solaris-range-slider [label]="rangeLabel" [values]="values" [min]="min" [max]="max" [orientation]="orientation" [showTicks]="showTicks" [tickStep]="tickStep" [scale]="scale" [tickValues]="tickValues" [zones]="zones" [distribution]="distribution" [showMinMax]="showMinMax" />`,
+  }),
 };
 export default meta;
 
@@ -11,28 +15,28 @@ type Story = StoryObj<SolarisRangeSliderComponent>;
 
 export const Range: Story = {
   args: {
-    label: 'Price',
+    rangeLabel: 'Price',
     values: [25, 75],
   },
 };
 
 export const ThreeThumbs: Story = {
   args: {
-    label: 'Segments',
+    rangeLabel: 'Segments',
     values: [10, 50, 90],
   },
 };
 
 export const FiveThumbs: Story = {
   args: {
-    label: 'Stops',
+    rangeLabel: 'Stops',
     values: [5, 25, 50, 75, 95],
   },
 };
 
 export const Vertical: Story = {
   args: {
-    label: 'Range',
+    rangeLabel: 'Range',
     values: [20, 80],
     orientation: 'vertical',
   },
@@ -40,7 +44,7 @@ export const Vertical: Story = {
 
 export const Ticks: Story = {
   args: {
-    label: 'Brightness range',
+    rangeLabel: 'Brightness range',
     values: [30, 70],
     showTicks: true,
     tickStep: 10,
@@ -49,7 +53,7 @@ export const Ticks: Story = {
 
 export const MinMax: Story = {
   args: {
-    label: 'Price',
+    rangeLabel: 'Price',
     values: [25, 75],
     showMinMax: true,
   },
@@ -57,7 +61,7 @@ export const MinMax: Story = {
 
 export const LogRange: Story = {
   args: {
-    label: 'Frequency range',
+    rangeLabel: 'Frequency range',
     min: 20,
     max: 20000,
     values: [100, 5000],
@@ -69,7 +73,7 @@ export const LogRange: Story = {
 
 export const TimeRange: Story = {
   args: {
-    label: 'Booking window',
+    rangeLabel: 'Booking window',
     min: 1704067200000,
     max: 1735689600000,
     values: [1709251200000, 1725148800000],
@@ -83,7 +87,7 @@ export const TimeRange: Story = {
 
 export const ZonesRange: Story = {
   args: {
-    label: 'Risk band',
+    rangeLabel: 'Risk band',
     values: [10, 70],
     zones: [
       { from: 0, to: 33, color: 'success' },
@@ -95,7 +99,7 @@ export const ZonesRange: Story = {
 
 export const DistributionRange: Story = {
   args: {
-    label: 'Demand band',
+    rangeLabel: 'Demand band',
     values: [25, 75],
     distribution: [2, 5, 9, 7, 3],
   },

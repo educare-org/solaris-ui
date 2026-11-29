@@ -15,7 +15,7 @@ export const Primary: Story = {
     pageIndex: 0,
     pageSize: 10,
     total: 95,
-  } as Partial<SolarisPaginationComponent>,
+  },
 };
 
 export const UnknownTotal: Story = {
@@ -23,7 +23,7 @@ export const UnknownTotal: Story = {
     pageIndex: 2,
     pageSize: 10,
     hasMore: true,
-  } as Partial<SolarisPaginationComponent>,
+  },
   play: async ({ canvas }) => {
     await expect(canvas.getByText(/21–30/gi)).toBeTruthy();
   },
@@ -35,5 +35,5 @@ export const WithDescription: Story = {
     pageSize: 10,
     total: 95,
     description: 'Task management',
-  } as Partial<SolarisPaginationComponent>,
+  },
 };
