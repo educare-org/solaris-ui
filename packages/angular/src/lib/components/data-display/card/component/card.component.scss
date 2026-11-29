@@ -91,10 +91,6 @@
   --solaris-card-glass-texture-opacity: var(--solaris-glass-texture-opacity);
   --solaris-card-border-width: var(--solaris-border-width-sm);
   --solaris-card-glass-border-color: var(--solaris-glass-border-color);
-
-  // Glass text uses the fixed light tone in every theme: the frosted surface
-  // sits over vibrant consumer imagery where the theme-adaptive
-  // heading/inverse tokens turn dark and unreadable.
   --solaris-card-color: var(--solaris-neutral-text-light);
   --solaris-card-title-color: var(--solaris-neutral-text-light);
   --solaris-card-description-color: var(--solaris-neutral-text-light);
@@ -111,7 +107,6 @@
 }
 
 :host([data-appearance='glass'])::before {
-  // Frosted-glass washes in the fixed light tone (translucent by design).
   inset: 0;
   content: '';
   position: absolute;
