@@ -1,4 +1,6 @@
 :host {
+  --solaris-dropdown-menu-group-padding: var(--solaris-spacing-1);
+
   display: flex;
   flex-direction: column;
   padding-block: var(--solaris-dropdown-menu-group-padding);

@@ -12,9 +12,6 @@
   --solaris-select-placeholder-color: var(--solaris-neutral-text-secondary);
   --solaris-select-actions-gap: var(--solaris-spacing-3);
   --solaris-select-trigger-padding: 0;
-  --solaris-select-list-gap: var(--solaris-spacing-3);
-  --solaris-select-list-padding: var(--solaris-spacing-3);
-  --solaris-select-state-padding: var(--solaris-spacing-4);
   --solaris-select-message-margin: 0;
   --solaris-select-loading-reserve: var(--solaris-form-field-affix-size);
   --solaris-select-clear-size: var(--solaris-select-dropdown-icon-size);
@@ -178,6 +175,8 @@
 .solaris-select__loading,
 .solaris-select__no-results,
 .solaris-select__empty {
+  --solaris-select-state-padding: var(--solaris-spacing-4);
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -188,6 +187,9 @@
 }
 
 .solaris-select__options {
+  --solaris-select-list-gap: var(--solaris-spacing-3);
+  --solaris-select-list-padding: var(--solaris-spacing-3);
+
   display: flex;
   flex-direction: column;
   gap: var(--solaris-select-list-gap);

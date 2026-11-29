@@ -1,4 +1,7 @@
 :host {
+  --solaris-dropdown-menu-label-padding: var(--solaris-spacing-2)
+    var(--solaris-spacing-3);
+
   display: flex;
   cursor: default;
   user-select: none;

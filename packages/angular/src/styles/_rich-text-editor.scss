@@ -1,3 +1,62 @@
+// Overlay panel tokens live on :root (not on the toolbar :host): popover
+// panels and dialogs render in a CDK Overlay detached from the toolbar's DOM
+// subtree, so :host tokens would not inherit into them — and var() inside a
+// :root value must resolve at :root scope, so only global tokens are allowed
+// here (editor/form-field tokens would compute invalid and poison inheritance).
+// Inline toolbar tokens stay on the toolbar :host in its own stylesheet,
+// where editor tokens resolve normally. Overlay parts always use these global
+// defaults; per-instance overrides work for inline parts only.
+:root {
+  --solaris-rich-text-toolbar-more-panel-gap: var(--solaris-spacing-4);
+  --solaris-rich-text-toolbar-more-panel-padding: var(--solaris-spacing-4);
+  --solaris-rich-text-toolbar-more-panel-min-width: min(
+    80vw,
+    calc(var(--solaris-spacing-10) * 10)
+  );
+  --solaris-rich-text-toolbar-more-panel-max-height: calc(
+    var(--solaris-spacing-13) * 10
+  );
+  --solaris-rich-text-toolbar-more-panel-row-gap: var(--solaris-spacing-2);
+  --solaris-rich-text-toolbar-link-panel-gap: var(--solaris-spacing-6);
+  --solaris-rich-text-toolbar-link-panel-padding: var(--solaris-spacing-4);
+  --solaris-rich-text-toolbar-link-panel-min-width: calc(
+    var(--solaris-spacing-18) * 2 + var(--solaris-spacing-11)
+  );
+  --solaris-rich-text-toolbar-image-dialog-gap: var(--solaris-spacing-4);
+  --solaris-rich-text-toolbar-image-dialog-padding: var(--solaris-spacing-4);
+  --solaris-rich-text-toolbar-image-section-gap: var(--solaris-spacing-3);
+  --solaris-rich-text-toolbar-image-section-padding-top: var(
+    --solaris-spacing-3
+  );
+  --solaris-rich-text-toolbar-image-preview-gap: var(--solaris-spacing-2);
+  --solaris-rich-text-toolbar-image-preview-padding: var(--solaris-spacing-4);
+  --solaris-rich-text-toolbar-image-preview-radius: var(--solaris-radius-md);
+  --solaris-rich-text-toolbar-image-preview-img-radius: var(
+    --solaris-radius-sm
+  );
+  --solaris-rich-text-toolbar-image-dialog-actions-gap: var(
+    --solaris-spacing-2
+  );
+  --solaris-rich-text-toolbar-color-preview-size: var(--solaris-spacing-9);
+  --solaris-rich-text-toolbar-color-preview-radius: var(--solaris-radius-md);
+  --solaris-rich-text-toolbar-color-panel-gap: var(--solaris-spacing-5);
+  --solaris-rich-text-toolbar-color-panel-padding: var(--solaris-spacing-4);
+  --solaris-rich-text-toolbar-color-panel-min-width: calc(
+    var(--solaris-spacing-10) * 10 + var(--solaris-spacing-3) * 9
+  );
+  --solaris-rich-text-toolbar-color-grid-gap: var(--solaris-spacing-3);
+  --solaris-rich-text-toolbar-swatch-min-size: var(--solaris-spacing-10);
+  --solaris-rich-text-toolbar-swatch-radius: var(--solaris-radius-md);
+  --solaris-rich-text-toolbar-swatch-dot-size: var(--solaris-spacing-9);
+  --solaris-rich-text-toolbar-swatch-dot-radius: var(--solaris-radius-md);
+  --solaris-rich-text-toolbar-accessibility-gap: var(--solaris-spacing-2);
+  --solaris-rich-text-toolbar-accessibility-tag-gap: var(--solaris-spacing-3);
+  --solaris-rich-text-toolbar-accessibility-dot-size: var(--solaris-spacing-3);
+  --solaris-rich-text-toolbar-accessibility-dot-radius: var(
+    --solaris-radius-full
+  );
+}
+
 .solaris-rich-text-editor-area {
   border: none;
   border-radius: var(--solaris-radius-none);
