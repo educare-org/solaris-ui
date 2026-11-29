@@ -52,9 +52,17 @@ describe('TranslateShowcasePage', () => {
     );
   }
 
+  function title(): string {
+    return (
+      fixture.debugElement
+        .query(By.css('h1'))
+        ?.nativeElement.textContent.trim() ?? ''
+    );
+  }
+
   it('creates the page with the English title by default', () => {
     expect(fixture.componentInstance).toBeTruthy();
-    expect(text('page-title')).toBe('Translation service');
+    expect(title()).toBe('Translation service');
     expect(text('greeting')).toContain('Hello, Kaique!');
   });
 
@@ -64,7 +72,7 @@ describe('TranslateShowcasePage', () => {
       .nativeElement.click();
     fixture.detectChanges();
 
-    expect(text('page-title')).toBe('Serviço de translation');
+    expect(title()).toBe('Serviço de translation');
     expect(text('greeting')).toContain('Olá, Kaique!');
   });
 

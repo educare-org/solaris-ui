@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,9 +8,34 @@ import {
 } from '@angular/core';
 
 import {
+  SolarisButtonDirective,
+  SolarisCodeBlockComponent,
+  SolarisPreviewCodeComponent,
   SolarisTranslatePipe,
   SolarisTranslateService,
 } from '@solaris-ui/angular';
+
+import { ShowcaseDocsPageFooter } from '../../../../shell/docs-page-footer/docs-page-footer';
+import { ShowcaseDocsPageHeader } from '../../../../shell/docs-page-header/docs-page-header';
+import { ShowcaseDocsPageLayout } from '../../../../shell/docs-page-layout/docs-page-layout';
+import { ShowcaseDocsSection } from '../../../../shell/docs-section/docs-section';
+
+import { createShowcasePageActions } from '../../../shared/showcase-page-utils';
+import {
+  TRANSLATE_SHOWCASE_BREADCRUMBS,
+  TRANSLATE_SHOWCASE_FALLBACK_CODE,
+  TRANSLATE_SHOWCASE_IMPORT_CODE,
+  TRANSLATE_SHOWCASE_INSTALL_COMMANDS,
+  TRANSLATE_SHOWCASE_INTERPOLATION_CODE,
+  TRANSLATE_SHOWCASE_NEXT,
+  TRANSLATE_SHOWCASE_PREV,
+  TRANSLATE_SHOWCASE_RUNTIME_CODE,
+  TRANSLATE_SHOWCASE_SETUP_CODE,
+  TRANSLATE_SHOWCASE_SLUG,
+  TRANSLATE_SHOWCASE_TEMPLATE_CODE,
+  TRANSLATE_SHOWCASE_TOC_ITEMS,
+  TRANSLATE_TRANSLATION_PREFIX,
+} from '../model/translate-showcase.data';
 
 const FALLBACK_ONLY_KEY = 'translate.demo.onlyEn';
 const CUSTOM_KEY = 'translate.demo.custom';
@@ -22,13 +48,36 @@ const CUSTOM_TEXTS: Record<string, string> = {
 
 @Component({
   standalone: true,
-  imports: [SolarisTranslatePipe],
+  imports: [
+    SolarisButtonDirective,
+    SolarisCodeBlockComponent,
+    SolarisPreviewCodeComponent,
+    SolarisTranslatePipe,
+    ShowcaseDocsPageFooter,
+    ShowcaseDocsPageHeader,
+    ShowcaseDocsPageLayout,
+    ShowcaseDocsSection,
+  ],
   templateUrl: './translate-showcase.html',
   styleUrls: ['./translate-showcase.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TranslateShowcasePage {
   private readonly translateService = inject(SolarisTranslateService);
+  private readonly document = inject(DOCUMENT);
+
+  protected readonly breadcrumbs = TRANSLATE_SHOWCASE_BREADCRUMBS;
+  protected readonly prev = TRANSLATE_SHOWCASE_PREV;
+  protected readonly next = TRANSLATE_SHOWCASE_NEXT;
+  protected readonly tocItems = TRANSLATE_SHOWCASE_TOC_ITEMS;
+
+  protected readonly installCommands = TRANSLATE_SHOWCASE_INSTALL_COMMANDS;
+  protected readonly importCode = TRANSLATE_SHOWCASE_IMPORT_CODE;
+  protected readonly setupCode = TRANSLATE_SHOWCASE_SETUP_CODE;
+  protected readonly templateCode = TRANSLATE_SHOWCASE_TEMPLATE_CODE;
+  protected readonly interpolationCode = TRANSLATE_SHOWCASE_INTERPOLATION_CODE;
+  protected readonly fallbackCode = TRANSLATE_SHOWCASE_FALLBACK_CODE;
+  protected readonly runtimeCode = TRANSLATE_SHOWCASE_RUNTIME_CODE;
 
   readonly name = signal('Kaique');
   readonly count = signal(1);
@@ -60,12 +109,31 @@ export class TranslateShowcasePage {
     this.customRegistered() ? this.translateService.translate(CUSTOM_KEY) : '',
   );
 
-  readonly templateSnippet = `<h1>{{ 'translate.title' | translate }}</h1>`;
+  private readonly pageActions = createShowcasePageActions(
+    this.translateService,
+    this.document,
+    {
+      translationPrefix: TRANSLATE_TRANSLATION_PREFIX,
+      slug: TRANSLATE_SHOWCASE_SLUG,
+      importCode: TRANSLATE_SHOWCASE_IMPORT_CODE,
+    },
+  );
 
-  readonly tsSnippet = `const translate = inject(SolarisTranslateService);
+  protected copyPageAsMarkdown(): void {
+    this.pageActions.copyPageAsMarkdown();
+  }
 
-translate.setLocale('pt-BR');
-translate.translate('translate.demo.greeting', { name: 'Kaique' });`;
+  protected downloadPageAsMarkdown(): void {
+    this.pageActions.downloadPageAsMarkdown();
+  }
+
+  protected openInChatGpt(): void {
+    this.pageActions.openInChatGpt();
+  }
+
+  protected openInClaude(): void {
+    this.pageActions.openInClaude();
+  }
 
   constructor() {
     this.translateService.addTranslations('en-US', {

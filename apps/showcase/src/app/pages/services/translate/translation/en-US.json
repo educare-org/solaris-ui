@@ -10,6 +10,8 @@
       "translate": "Looks up a key with interpolation (alias: instant)."
     },
     "demo": {
+      "countDec": "Decrease count",
+      "countInc": "Increase count",
       "countLabel": "Count",
       "greeting": "Hello, {{name}}!",
       "items": {
@@ -19,12 +21,21 @@
       "nameLabel": "Name"
     },
     "description": "Runtime translation for component text and dynamic content. The active locale is a signal: every template using the translate pipe re-renders with no reload.",
+    "examples": {
+      "note": "Every demo below is live: switch the locale and watch every string on this page re-render with no reload. The snippet shows the minimal pipe usage."
+    },
     "install": {
       "code": "TypeScript",
       "template": "Template"
     },
+    "installation": {
+      "note": "Install the single Solaris UI package and import the translate service."
+    },
     "locale": {
       "current": "Current locale"
+    },
+    "props": {
+      "note": "Full API reference lives in the service documentation."
     },
     "runtime": {
       "addButton": "Register custom key",
@@ -33,6 +44,7 @@
     "section": {
       "api": "API reference",
       "apiDesc": "Public surface of SolarisTranslateService plus the provider configuration.",
+      "examples": "Examples",
       "fallback": "Fallback chain",
       "fallbackDesc": "Missing keys resolve through locale, fallbackLocale, en-US, an optional resolver, then the raw key. The sentence below only exists in en-US, so it renders in English on every locale.",
       "install": "Installation",
@@ -40,6 +52,7 @@
       "interpolationDesc": "Parameters use {{name}} with optional spaces. There is no ICU plural yet: the convention is .singular / .plural keys with {{count}}.",
       "locale": "Live locale switching",
       "localeDesc": "Pick a locale. setLocale() normalizes, persists and notifies every translate pipe.",
+      "props": "Props",
       "runtime": "Runtime extension",
       "runtimeDesc": "Pages can register keys after load, e.g. for lazy content. The button registers translate.demo.custom for the current locale."
     },

@@ -10,6 +10,8 @@
       "translate": "Busca una clave con interpolación (alias: instant)."
     },
     "demo": {
+      "countDec": "Disminuir cantidad",
+      "countInc": "Aumentar cantidad",
       "countLabel": "Cantidad",
       "greeting": "¡Hola, {{name}}!",
       "items": {
@@ -19,12 +21,21 @@
       "nameLabel": "Nombre"
     },
     "description": "Traducción en runtime para textos de componentes y contenido dinámico. El idioma activo es una señal: cada plantilla con el pipe translate se actualiza sin recargar.",
+    "examples": {
+      "note": "Cada demo es en vivo: cambia el idioma y observa cómo todos los textos de esta página se actualizan sin recargar. El fragmento muestra el uso mínimo del pipe."
+    },
     "install": {
       "code": "TypeScript",
       "template": "Plantilla"
     },
+    "installation": {
+      "note": "Instala el paquete único de Solaris UI e importa el servicio de traducción."
+    },
     "locale": {
       "current": "Idioma actual"
+    },
+    "props": {
+      "note": "La referencia completa de la API vive en la documentación del servicio."
     },
     "runtime": {
       "addButton": "Registrar clave personalizada",
@@ -33,6 +44,7 @@
     "section": {
       "api": "Referencia de la API",
       "apiDesc": "Superficie pública de SolarisTranslateService más la configuración del provider.",
+      "examples": "Ejemplos",
       "fallback": "Cadena de fallback",
       "fallbackDesc": "Las claves faltantes se resuelven en idioma, fallbackLocale, en-US, un resolver opcional y luego la clave cruda. La frase siguiente solo existe en en-US, así que se muestra en inglés en todos los idiomas.",
       "install": "Instalación",
@@ -40,6 +52,7 @@
       "interpolationDesc": "Los parámetros usan {{name}} con espacios opcionales. Aún sin plural ICU: la convención es claves .singular / .plural con {{count}}.",
       "locale": "Cambio de idioma en vivo",
       "localeDesc": "Elige un idioma. setLocale() normaliza, persiste y notifica a cada pipe translate.",
+      "props": "Props",
       "runtime": "Extensión en runtime",
       "runtimeDesc": "Las páginas pueden registrar claves tras la carga, p. ej. para contenido diferido. El botón registra translate.demo.custom en el idioma actual."
     },
