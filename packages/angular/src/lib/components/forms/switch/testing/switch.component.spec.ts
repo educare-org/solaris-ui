@@ -586,12 +586,12 @@ describe('SolarisSwitchComponent thumb visual', () => {
     expect(track.contains(thumb)).toBe(true);
   });
 
-  it('should have thumb with border-radius 50% (circular)', () => {
+  it('should have thumb with border-radius radius-full (circular)', () => {
     createFixture();
     const thumb = assertPresent(getThumb(), 'thumb element');
     const borderRadius =
       thumb.style.borderRadius || getComputedStyle(thumb).borderRadius;
-    expect(borderRadius).toBe('50%');
+    expect(borderRadius).toBe('var(--solaris-radius-full)');
   });
 
   it('should have thumb with content z-index', () => {
