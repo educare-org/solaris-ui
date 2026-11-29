@@ -5,6 +5,7 @@
   --solaris-divider-stack-spacing-lg: var(--solaris-spacing-5);
   --solaris-divider-stack-inset-start: var(--solaris-spacing-3);
   --solaris-divider-stack-inset-end: var(--solaris-spacing-3);
+  --solaris-divider-stack-border-width: var(--solaris-border-width-sm);
 
   display: block;
   box-sizing: border-box;
@@ -24,7 +25,7 @@
 }
 
 :host > :not(:first-child) {
-  border-top: var(--solaris-border-width-sm) solid
+  border-top: var(--solaris-divider-stack-border-width) solid
     var(--solaris-neutral-border-default);
   padding-top: var(--solaris-divider-stack-gap);
   margin-top: var(--solaris-divider-stack-gap);

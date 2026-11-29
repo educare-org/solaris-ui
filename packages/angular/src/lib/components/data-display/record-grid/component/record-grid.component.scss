@@ -1,29 +1,33 @@
 :host {
-  --solaris-table-color: var(--solaris-neutral-text-body);
-  --solaris-table-background: var(--solaris-neutral-default);
-  --solaris-table-header-font-size: var(--solaris-font-size-xs);
-  --solaris-table-cell-padding-normal: var(--solaris-spacing-6);
-  --solaris-table-row-height-compact: var(--solaris-spacing-11);
-  --solaris-table-cell-padding-compact: var(--solaris-spacing-5);
-  --solaris-table-min-width: calc(var(--solaris-spacing-13) * 15);
-  --solaris-table-selection-col-width: calc(
+  --solaris-record-grid-color: var(--solaris-neutral-text-body);
+  --solaris-record-grid-background: var(--solaris-neutral-default);
+  --solaris-record-grid-header-font-size: var(--solaris-font-size-xs);
+  --solaris-record-grid-cell-padding-normal: var(--solaris-spacing-6);
+  --solaris-record-grid-row-height-compact: var(--solaris-spacing-11);
+  --solaris-record-grid-cell-padding-compact: var(--solaris-spacing-5);
+  --solaris-record-grid-min-width: calc(var(--solaris-spacing-13) * 15);
+  --solaris-record-grid-selection-col-width: calc(
     var(--solaris-spacing-12) + var(--solaris-spacing-3)
   );
-  --solaris-table-hover-background: var(--solaris-neutral-subtle);
-  --solaris-table-header-background: var(--solaris-neutral-subtle);
-  --solaris-table-selected-background: var(--solaris-primary-soft);
-  --solaris-table-striped-background: var(--solaris-neutral-subtle);
-  --solaris-table-row-height: var(--solaris-table-row-height-normal);
-  --solaris-table-cell-padding-comfortable: var(--solaris-spacing-7);
-  --solaris-table-header-color: var(--solaris-neutral-text-secondary);
-  --solaris-table-border-color: var(--solaris-neutral-border-default);
-  --solaris-table-sort-active-color: var(--solaris-neutral-text-body);
-  --solaris-table-sort-muted-color: var(--solaris-neutral-text-tertiary);
-  --solaris-table-cell-padding-x: var(--solaris-table-cell-padding-normal);
-  --solaris-table-row-height-normal: calc(
+  --solaris-record-grid-hover-background: var(--solaris-neutral-subtle);
+  --solaris-record-grid-header-background: var(--solaris-neutral-subtle);
+  --solaris-record-grid-selected-background: var(--solaris-primary-soft);
+  --solaris-record-grid-striped-background: var(--solaris-neutral-subtle);
+  --solaris-record-grid-row-height: var(
+    --solaris-record-grid-row-height-normal
+  );
+  --solaris-record-grid-cell-padding-comfortable: var(--solaris-spacing-7);
+  --solaris-record-grid-header-color: var(--solaris-neutral-text-secondary);
+  --solaris-record-grid-border-color: var(--solaris-neutral-border-default);
+  --solaris-record-grid-sort-active-color: var(--solaris-neutral-text-body);
+  --solaris-record-grid-sort-muted-color: var(--solaris-neutral-text-tertiary);
+  --solaris-record-grid-cell-padding-x: var(
+    --solaris-record-grid-cell-padding-normal
+  );
+  --solaris-record-grid-row-height-normal: calc(
     var(--solaris-spacing-12) + var(--solaris-spacing-3)
   );
-  --solaris-table-row-height-comfortable: calc(
+  --solaris-record-grid-row-height-comfortable: calc(
     var(--solaris-spacing-13) + var(--solaris-spacing-3)
   );
   --solaris-record-grid-draft-background: var(--solaris-primary-soft);
@@ -31,23 +35,57 @@
   --solaris-record-grid-error-shadow: inset var(--solaris-border-width-md)
     var(--solaris-spacing-0) var(--solaris-spacing-0)
     var(--solaris-record-grid-error-color);
+  --solaris-record-grid-radius: var(--solaris-radius-md);
+  --solaris-record-grid-head-padding-block: var(--solaris-spacing-3);
+  --solaris-record-grid-head-padding: var(--solaris-spacing-3)
+    var(--solaris-record-grid-cell-padding-x);
+  --solaris-record-grid-sort-gap: var(--solaris-spacing-3);
+  --solaris-record-grid-sort-indicator-size: var(--solaris-spacing-7);
+  --solaris-record-grid-cell-padding-block-sm: var(--solaris-spacing-3);
+  --solaris-record-grid-cell-padding-block-md: var(--solaris-spacing-5);
+  --solaris-record-grid-cell-padding-block-lg: var(--solaris-spacing-6);
+  --solaris-record-grid-section-padding-block: var(--solaris-spacing-2);
+  --solaris-record-grid-toolbar-padding-block: var(--solaris-spacing-3);
+  --solaris-record-grid-footer-padding-block: var(--solaris-spacing-3);
+  --solaris-record-grid-draftbar-gap: var(--solaris-spacing-3);
+  --solaris-record-grid-draftbar-padding-block: var(--solaris-spacing-3);
+  --solaris-record-grid-state-gap: var(--solaris-spacing-3);
+  --solaris-record-grid-state-padding-block: var(--solaris-spacing-7);
+  --solaris-record-grid-cards-gap: var(--solaris-spacing-3);
+  --solaris-record-grid-cards-padding: var(--solaris-spacing-3);
+  --solaris-record-grid-card-padding: var(--solaris-spacing-3)
+    var(--solaris-record-grid-cell-padding-x);
+  --solaris-record-grid-card-field-gap: var(--solaris-spacing-3);
+  --solaris-record-grid-card-field-padding-block: var(--solaris-spacing-2);
+  --solaris-record-grid-error-padding: var(--solaris-spacing-1)
+    var(--solaris-spacing-2);
+  --solaris-record-grid-error-margin-top: var(--solaris-spacing-1);
+  --solaris-record-grid-error-radius: var(--solaris-radius-sm);
 
   display: block;
   box-sizing: border-box;
-  color: var(--solaris-table-color);
+  color: var(--solaris-record-grid-color);
   font-size: var(--solaris-font-size-sm);
-  background: var(--solaris-table-background);
+  background: var(--solaris-record-grid-background);
   font-family: var(--solaris-font-family-sans), system-ui;
 }
 
 :host([data-density='compact']) {
-  --solaris-table-row-height: var(--solaris-table-row-height-compact);
-  --solaris-table-cell-padding-x: var(--solaris-table-cell-padding-compact);
+  --solaris-record-grid-row-height: var(
+    --solaris-record-grid-row-height-compact
+  );
+  --solaris-record-grid-cell-padding-x: var(
+    --solaris-record-grid-cell-padding-compact
+  );
 }
 
 :host([data-density='comfortable']) {
-  --solaris-table-row-height: var(--solaris-table-row-height-comfortable);
-  --solaris-table-cell-padding-x: var(--solaris-table-cell-padding-comfortable);
+  --solaris-record-grid-row-height: var(
+    --solaris-record-grid-row-height-comfortable
+  );
+  --solaris-record-grid-cell-padding-x: var(
+    --solaris-record-grid-cell-padding-comfortable
+  );
 }
 
 .solaris-record-grid__announcement,
@@ -62,8 +100,9 @@
 
 .solaris-record-grid__frame {
   overflow: hidden;
-  border-radius: var(--solaris-radius-md);
-  border: var(--solaris-border-width-sm) solid var(--solaris-table-border-color);
+  border-radius: var(--solaris-record-grid-radius);
+  border: var(--solaris-border-width-sm) solid
+    var(--solaris-record-grid-border-color);
 }
 
 :host([data-radius='none']) .solaris-record-grid__frame {
@@ -83,7 +122,7 @@
   .solaris-record-grid__row:nth-child(
     even of :not(.solaris-record-grid__section-row)
   ) {
-  background: var(--solaris-table-striped-background);
+  background: var(--solaris-record-grid-striped-background);
 }
 
 :host([data-striped][data-striped-mode='odd'])
@@ -91,7 +130,7 @@
   .solaris-record-grid__row:nth-child(
     odd of :not(.solaris-record-grid__section-row)
   ) {
-  background: var(--solaris-table-striped-background);
+  background: var(--solaris-record-grid-striped-background);
 }
 
 :host([data-striped][data-striped-mode='odd'])
@@ -119,7 +158,7 @@
 
 .solaris-record-grid__table {
   width: 100%;
-  min-width: var(--solaris-table-min-width);
+  min-width: var(--solaris-record-grid-min-width);
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
@@ -129,14 +168,14 @@
 }
 
 .solaris-record-grid__head-cell {
-  padding: var(--solaris-spacing-3) var(--solaris-table-cell-padding-x);
+  padding: var(--solaris-record-grid-head-padding);
   text-align: start;
-  font-size: var(--solaris-table-header-font-size);
+  font-size: var(--solaris-record-grid-header-font-size);
   font-weight: var(--solaris-font-weight-medium);
-  color: var(--solaris-table-header-color);
-  background: var(--solaris-table-header-background);
+  color: var(--solaris-record-grid-header-color);
+  background: var(--solaris-record-grid-header-background);
   border-bottom: var(--solaris-border-width-sm) solid
-    var(--solaris-table-border-color);
+    var(--solaris-record-grid-border-color);
   white-space: nowrap;
 }
 
@@ -156,7 +195,7 @@
   align-items: center;
   display: inline-flex;
   background: transparent;
-  gap: var(--solaris-spacing-3);
+  gap: var(--solaris-record-grid-sort-gap);
   border: var(--solaris-spacing-0);
   padding: var(--solaris-spacing-0);
   border-radius: var(--solaris-radius-sm);
@@ -174,16 +213,16 @@
   top: var(--solaris-spacing-1);
   align-self: center;
   display: inline-flex;
-  width: var(--solaris-spacing-7);
-  height: var(--solaris-spacing-7);
-  font-size: var(--solaris-spacing-7);
+  width: var(--solaris-record-grid-sort-indicator-size);
+  height: var(--solaris-record-grid-sort-indicator-size);
+  font-size: var(--solaris-record-grid-sort-indicator-size);
 }
 
 .solaris-record-grid__sort-part {
   position: absolute;
   inset: var(--solaris-spacing-0);
   opacity: var(--solaris-opacity-80);
-  color: var(--solaris-table-sort-muted-color);
+  color: var(--solaris-record-grid-sort-muted-color);
   transition:
     transform var(--solaris-motion-duration-normal)
       var(--solaris-motion-easing-standard),
@@ -195,13 +234,13 @@
 
 .solaris-record-grid__sort-part[data-direction='asc'][data-active] {
   opacity: var(--solaris-opacity-100);
-  color: var(--solaris-table-sort-active-color);
+  color: var(--solaris-record-grid-sort-active-color);
   transform: translateY(calc(var(--solaris-spacing-2) * -1)) scale(1.05);
 }
 
 .solaris-record-grid__sort-part[data-direction='desc'][data-active] {
   opacity: var(--solaris-opacity-100);
-  color: var(--solaris-table-sort-active-color);
+  color: var(--solaris-record-grid-sort-active-color);
   transform: translateY(var(--solaris-spacing-2)) scale(1.05);
 }
 
@@ -212,39 +251,39 @@
 }
 
 .solaris-record-grid__row {
-  background: var(--solaris-table-background);
+  background: var(--solaris-record-grid-background);
 }
 
 :host([data-hover]) .solaris-record-grid__row:hover {
-  background: var(--solaris-table-hover-background);
+  background: var(--solaris-record-grid-hover-background);
 }
 
 .solaris-record-grid__row[data-selected] {
-  background: var(--solaris-table-selected-background);
+  background: var(--solaris-record-grid-selected-background);
 }
 
 .solaris-record-grid__cell {
   position: relative;
   vertical-align: middle;
-  height: var(--solaris-table-row-height);
-  padding: var(--solaris-spacing-0) var(--solaris-table-cell-padding-x);
+  height: var(--solaris-record-grid-row-height);
+  padding: var(--solaris-spacing-0) var(--solaris-record-grid-cell-padding-x);
   border-bottom: var(--solaris-border-width-sm) solid
-    var(--solaris-table-border-color);
+    var(--solaris-record-grid-border-color);
 }
 
 :host([data-cell-padding='sm']) .solaris-record-grid__cell {
-  padding-top: var(--solaris-spacing-3);
-  padding-bottom: var(--solaris-spacing-3);
+  padding-top: var(--solaris-record-grid-cell-padding-block-sm);
+  padding-bottom: var(--solaris-record-grid-cell-padding-block-sm);
 }
 
 :host([data-cell-padding='md']) .solaris-record-grid__cell {
-  padding-top: var(--solaris-spacing-5);
-  padding-bottom: var(--solaris-spacing-5);
+  padding-top: var(--solaris-record-grid-cell-padding-block-md);
+  padding-bottom: var(--solaris-record-grid-cell-padding-block-md);
 }
 
 :host([data-cell-padding='lg']) .solaris-record-grid__cell {
-  padding-top: var(--solaris-spacing-6);
-  padding-bottom: var(--solaris-spacing-6);
+  padding-top: var(--solaris-record-grid-cell-padding-block-lg);
+  padding-bottom: var(--solaris-record-grid-cell-padding-block-lg);
 }
 
 .solaris-record-grid__cell[data-align='center'] {
@@ -256,7 +295,7 @@
 }
 
 .solaris-record-grid__cell--selection {
-  width: var(--solaris-table-selection-col-width);
+  width: var(--solaris-record-grid-selection-col-width);
 }
 
 .solaris-record-grid__cell[data-computed] {
@@ -299,7 +338,7 @@
   min-width: 0;
   display: flex;
   align-items: center;
-  padding: var(--solaris-spacing-0) var(--solaris-table-cell-padding-x);
+  padding: var(--solaris-spacing-0) var(--solaris-record-grid-cell-padding-x);
   background: var(--solaris-record-grid-draft-background);
 }
 
@@ -312,7 +351,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--solaris-radius-sm);
+  border-radius: var(--solaris-record-grid-error-radius);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -329,9 +368,9 @@
   top: 100%;
   left: var(--solaris-spacing-0);
   z-index: var(--solaris-z-index-raised);
-  margin-top: var(--solaris-spacing-1);
-  padding: var(--solaris-spacing-1) var(--solaris-spacing-2);
-  border-radius: var(--solaris-radius-sm);
+  margin-top: var(--solaris-record-grid-error-margin-top);
+  padding: var(--solaris-record-grid-error-padding);
+  border-radius: var(--solaris-record-grid-error-radius);
   background: var(--solaris-danger-soft);
   color: var(--solaris-record-grid-error-color);
   font-size: var(--solaris-font-size-xs);
@@ -339,21 +378,22 @@
 }
 
 .solaris-record-grid__section-row {
-  background: var(--solaris-table-header-background);
+  background: var(--solaris-record-grid-header-background);
 }
 
 .solaris-record-grid__section-cell {
-  padding: var(--solaris-spacing-2) var(--solaris-table-cell-padding-x);
+  padding: var(--solaris-record-grid-section-padding-block)
+    var(--solaris-record-grid-cell-padding-x);
   text-align: start;
   font-size: var(--solaris-font-size-xs);
   font-weight: var(--solaris-font-weight-medium);
-  color: var(--solaris-table-header-color);
+  color: var(--solaris-record-grid-header-color);
   border-bottom: var(--solaris-border-width-sm) solid
-    var(--solaris-table-border-color);
+    var(--solaris-record-grid-border-color);
 }
 
 .solaris-record-grid__foot-row {
-  background: var(--solaris-table-header-background);
+  background: var(--solaris-record-grid-header-background);
   font-weight: var(--solaris-font-weight-medium);
 }
 
@@ -365,7 +405,7 @@
 
 .solaris-record-grid__foot .solaris-record-grid__cell {
   border-top: var(--solaris-border-width-sm) solid
-    var(--solaris-table-border-color);
+    var(--solaris-record-grid-border-color);
 }
 
 .solaris-record-grid__foot-row:last-child .solaris-record-grid__cell {
@@ -374,55 +414,60 @@
 
 .solaris-record-grid__toolbar,
 .solaris-record-grid__footer {
-  padding: var(--solaris-spacing-3) var(--solaris-table-cell-padding-x);
+  padding: var(--solaris-record-grid-toolbar-padding-block)
+    var(--solaris-record-grid-cell-padding-x);
 }
 
 .solaris-record-grid__footer {
   border-top: var(--solaris-border-width-sm) solid
-    var(--solaris-table-border-color);
+    var(--solaris-record-grid-border-color);
 }
 
 .solaris-record-grid__draftbar {
   display: flex;
   justify-content: flex-end;
-  gap: var(--solaris-spacing-3);
-  padding: var(--solaris-spacing-3) var(--solaris-table-cell-padding-x);
+  gap: var(--solaris-record-grid-draftbar-gap);
+  padding: var(--solaris-record-grid-draftbar-padding-block)
+    var(--solaris-record-grid-cell-padding-x);
   border-top: var(--solaris-border-width-sm) solid
-    var(--solaris-table-border-color);
+    var(--solaris-record-grid-border-color);
 }
 
 .solaris-record-grid__state {
   display: flex;
   flex-direction: column;
-  gap: var(--solaris-spacing-3);
-  padding: var(--solaris-spacing-7) var(--solaris-table-cell-padding-x);
+  gap: var(--solaris-record-grid-state-gap);
+  padding: var(--solaris-record-grid-state-padding-block)
+    var(--solaris-record-grid-cell-padding-x);
 }
 
 .solaris-record-grid__cards {
   display: flex;
   flex-direction: column;
-  gap: var(--solaris-spacing-3);
+  gap: var(--solaris-record-grid-cards-gap);
   margin: var(--solaris-spacing-0);
-  padding: var(--solaris-spacing-3);
+  padding: var(--solaris-record-grid-cards-padding);
   list-style: none;
 }
 
 .solaris-record-grid__card {
-  padding: var(--solaris-spacing-3) var(--solaris-table-cell-padding-x);
-  border: var(--solaris-border-width-sm) solid var(--solaris-table-border-color);
-  border-radius: var(--solaris-radius-md);
-  background: var(--solaris-table-background);
+  padding: var(--solaris-record-grid-card-padding);
+  border: var(--solaris-border-width-sm) solid
+    var(--solaris-record-grid-border-color);
+  border-radius: var(--solaris-record-grid-radius);
+  background: var(--solaris-record-grid-background);
 }
 
 .solaris-record-grid__card-field {
   display: flex;
   justify-content: space-between;
-  gap: var(--solaris-spacing-3);
-  padding: var(--solaris-spacing-2) var(--solaris-spacing-0);
+  gap: var(--solaris-record-grid-card-field-gap);
+  padding: var(--solaris-record-grid-card-field-padding-block)
+    var(--solaris-spacing-0);
 }
 
 .solaris-record-grid__card-term {
-  color: var(--solaris-table-header-color);
+  color: var(--solaris-record-grid-header-color);
   font-size: var(--solaris-font-size-xs);
 }
 
@@ -448,9 +493,9 @@
   .solaris-record-grid__body
   .solaris-record-grid__cell[data-sticky='start'] {
   z-index: var(--solaris-z-index-content);
-  background: var(--solaris-table-background);
+  background: var(--solaris-record-grid-background);
   border-inline-end: var(--solaris-border-width-sm) solid
-    var(--solaris-table-border-color);
+    var(--solaris-record-grid-border-color);
 }
 
 // SOLARIS_TOKEN_EXCEPTION(print): literal paper/ink colors are intentional

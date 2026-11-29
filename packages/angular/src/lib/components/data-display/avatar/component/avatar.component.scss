@@ -17,6 +17,9 @@
   --solaris-avatar-organization-size: var(--solaris-spacing-7);
   --solaris-avatar-status-color: var(--solaris-neutral-text-secondary);
   --solaris-avatar-ring-width: var(--solaris-border-width-lg);
+  --solaris-avatar-initials-shadow-blur: var(--solaris-spacing-2);
+  --solaris-avatar-initials-shadow-offset: var(--solaris-spacing-1);
+  --solaris-avatar-initials-shadow-spread: var(--solaris-spacing-3);
 
   flex-shrink: 0;
   user-select: none;
@@ -252,8 +255,10 @@
   position: relative;
   letter-spacing: var(--solaris-letter-spacing-normal);
   text-shadow:
-    0 0 var(--solaris-spacing-2) var(--solaris-avatar-ring-color),
-    0 var(--solaris-spacing-1) var(--solaris-spacing-3)
+    0 0 var(--solaris-avatar-initials-shadow-blur)
+      var(--solaris-avatar-ring-color),
+    0 var(--solaris-avatar-initials-shadow-offset)
+      var(--solaris-avatar-initials-shadow-spread)
       var(--solaris-avatar-ring-color);
 }
 

@@ -10,6 +10,7 @@
   --solaris-preview-code-preview-background: var(--solaris-neutral-page);
   --solaris-preview-code-muted-text: var(--solaris-neutral-text-secondary);
   --solaris-preview-code-border-color: var(--solaris-neutral-border-subtle);
+  --solaris-preview-code-preview-gap: var(--solaris-spacing-3);
 
   display: grid;
   min-inline-size: 0;
@@ -127,7 +128,7 @@
   max-inline-size: 100%;
   box-sizing: border-box;
   justify-content: center;
-  gap: var(--solaris-spacing-3);
+  gap: var(--solaris-preview-code-preview-gap);
   color: var(--solaris-preview-code-text);
   border-radius: var(--solaris-preview-code-radius);
   min-block-size: var(--solaris-preview-code-min-height);

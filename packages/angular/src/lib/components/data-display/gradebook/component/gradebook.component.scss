@@ -1,4 +1,11 @@
 :host {
+  --solaris-gradebook-editor-radius: var(--solaris-radius-sm);
+  --solaris-gradebook-cell-gap: var(--solaris-spacing-4);
+  --solaris-gradebook-value-min-width: var(--solaris-spacing-8);
+  --solaris-gradebook-status-dot-size: var(--solaris-spacing-5);
+  --solaris-gradebook-status-dot-radius: var(--solaris-radius-full);
+  --solaris-gradebook-hint-underline-offset: var(--solaris-spacing-1);
+
   display: block;
   width: 100%;
 }
@@ -12,7 +19,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--solaris-radius-sm);
+  border-radius: var(--solaris-gradebook-editor-radius);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -41,12 +48,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--solaris-spacing-4);
+  gap: var(--solaris-gradebook-cell-gap);
   font-variant-numeric: tabular-nums;
 }
 
 .solaris-gradebook__value {
-  min-width: var(--solaris-spacing-8);
+  min-width: var(--solaris-gradebook-value-min-width);
 }
 
 .solaris-gradebook__sr-only {
@@ -59,10 +66,10 @@
 }
 
 .solaris-gradebook__status-dot {
-  width: var(--solaris-spacing-5);
-  height: var(--solaris-spacing-5);
+  width: var(--solaris-gradebook-status-dot-size);
+  height: var(--solaris-gradebook-status-dot-size);
   flex-shrink: 0;
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-gradebook-status-dot-radius);
   background: var(--solaris-neutral-text-tertiary);
 }
 
@@ -80,7 +87,7 @@
 
 .solaris-gradebook__head-hint {
   text-decoration: underline dotted;
-  text-underline-offset: var(--solaris-spacing-1);
+  text-underline-offset: var(--solaris-gradebook-hint-underline-offset);
 }
 
 // SOLARIS_TOKEN_EXCEPTION(print): literal paper/ink colors are intentional

@@ -9,6 +9,22 @@
   --solaris-radar-legend-color: var(--solaris-neutral-text-body);
   --solaris-radar-tooltip-background: var(--solaris-neutral-default);
   --solaris-radar-tooltip-border-color: var(--solaris-neutral-border-default);
+  --solaris-radar-tooltip-gap: var(--solaris-spacing-3);
+  --solaris-radar-tooltip-padding: var(--solaris-spacing-4)
+    var(--solaris-spacing-5);
+  --solaris-radar-tooltip-min-width: var(--solaris-spacing-16);
+  --solaris-radar-tooltip-max-width: calc(100% - var(--solaris-spacing-7));
+  --solaris-radar-empty-gap: var(--solaris-spacing-2);
+  --solaris-radar-empty-padding: var(--solaris-spacing-6)
+    var(--solaris-spacing-5);
+  --solaris-radar-empty-min-height: calc(var(--solaris-spacing-12) * 4);
+  --solaris-radar-canvas-max-width: calc(var(--solaris-spacing-12) * 10);
+  --solaris-radar-legend-gap: var(--solaris-spacing-4);
+  --solaris-radar-legend-margin-bottom: var(--solaris-spacing-4);
+  --solaris-radar-legend-item-gap: var(--solaris-spacing-3);
+  --solaris-radar-legend-item-padding: var(--solaris-spacing-3)
+    var(--solaris-spacing-4);
+  --solaris-radar-polygon-width: 2;
 
   display: block;
 }
@@ -24,11 +40,11 @@
 }
 
 :host([data-density='compact']) .solaris-radar__empty {
-  min-height: calc(var(--solaris-spacing-12) * 3);
+  --solaris-radar-empty-min-height: calc(var(--solaris-spacing-12) * 3);
 }
 
 :host([data-density='comfortable']) .solaris-radar__empty {
-  min-height: calc(var(--solaris-spacing-12) * 5);
+  --solaris-radar-empty-min-height: calc(var(--solaris-spacing-12) * 5);
 }
 
 .solaris-radar__frame {
@@ -39,8 +55,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--solaris-spacing-4);
-  margin-bottom: var(--solaris-spacing-4);
+  gap: var(--solaris-radar-legend-gap);
+  margin-bottom: var(--solaris-radar-legend-margin-bottom);
 }
 
 .solaris-radar__legend-title {
@@ -52,8 +68,8 @@
 .solaris-radar__legend-item {
   display: inline-flex;
   align-items: center;
-  gap: var(--solaris-spacing-3);
-  padding: var(--solaris-spacing-3) var(--solaris-spacing-4);
+  gap: var(--solaris-radar-legend-item-gap);
+  padding: var(--solaris-radar-legend-item-padding);
   border-radius: var(--solaris-radius-md);
   border: var(--solaris-border-width-sm) solid transparent;
   background: transparent;
@@ -102,7 +118,7 @@
 .solaris-radar__canvas {
   position: relative;
   margin-inline: auto;
-  max-width: calc(var(--solaris-spacing-12) * 10);
+  max-width: var(--solaris-radar-canvas-max-width);
 }
 
 .solaris-radar__svg {
@@ -132,7 +148,7 @@
 }
 
 .solaris-radar__polygon {
-  stroke-width: 2;
+  stroke-width: var(--solaris-radar-polygon-width);
   stroke-linejoin: round;
   transition:
     opacity var(--solaris-motion-duration-normal)
@@ -180,7 +196,7 @@
   pointer-events: none;
   transform: translate(-50%, -50%);
   z-index: var(--solaris-z-index-content);
-  max-width: calc(100% - var(--solaris-spacing-7));
+  max-width: var(--solaris-radar-tooltip-max-width);
 }
 
 .solaris-radar__tooltip[data-side='top'] {
@@ -204,14 +220,14 @@
   max-width: 100%;
   width: max-content;
   flex-direction: column;
-  gap: var(--solaris-spacing-3);
-  min-width: var(--solaris-spacing-16);
+  gap: var(--solaris-radar-tooltip-gap);
+  min-width: var(--solaris-radar-tooltip-min-width);
   color: var(--solaris-radar-tooltip-color);
   font-size: var(--solaris-radar-label-size);
   box-shadow: var(--solaris-radar-tooltip-shadow);
   border-radius: var(--solaris-radar-tooltip-radius);
   background: var(--solaris-radar-tooltip-background);
-  padding: var(--solaris-spacing-4) var(--solaris-spacing-5);
+  padding: var(--solaris-radar-tooltip-padding);
   border: var(--solaris-border-width-sm) solid
     var(--solaris-radar-tooltip-border-color);
   animation: solaris-motion-tooltip-enter var(--solaris-motion-duration-normal)
@@ -233,9 +249,9 @@
   align-items: center;
   flex-direction: column;
   justify-content: center;
-  gap: var(--solaris-spacing-2);
-  min-height: calc(var(--solaris-spacing-12) * 4);
-  padding: var(--solaris-spacing-6) var(--solaris-spacing-5);
+  gap: var(--solaris-radar-empty-gap);
+  min-height: var(--solaris-radar-empty-min-height);
+  padding: var(--solaris-radar-empty-padding);
 }
 
 .solaris-radar__empty-title {

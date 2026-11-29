@@ -7,6 +7,8 @@
   --solaris-avatar-group-font-size: var(--solaris-font-size-sm);
   --solaris-avatar-group-hover-lift: var(--solaris-spacing-3);
   --solaris-avatar-group-dim-opacity: var(--solaris-opacity-60);
+  --solaris-avatar-group-overflow-padding-x: var(--solaris-spacing-4);
+  --solaris-avatar-group-separator-width: var(--solaris-spacing-3);
 
   display: inline-flex;
   align-items: center;
@@ -46,7 +48,7 @@
   position: relative;
 
   // SOLARIS_TOKEN_EXCEPTION: box-shadow used as a separator ring between overlapped avatars (not elevation), sized by the spacing token.
-  box-shadow: 0 0 0 var(--solaris-spacing-3)
+  box-shadow: 0 0 0 var(--solaris-avatar-group-separator-width)
     var(--solaris-avatar-group-overflow-border-color);
   transition:
     transform var(--solaris-motion-duration-normal)
@@ -94,8 +96,8 @@
   box-sizing: border-box;
   min-width: var(--solaris-avatar-group-size);
   height: var(--solaris-avatar-group-size);
-  padding-right: var(--solaris-spacing-4);
-  padding-left: var(--solaris-spacing-4);
+  padding-right: var(--solaris-avatar-group-overflow-padding-x);
+  padding-left: var(--solaris-avatar-group-overflow-padding-x);
   border: var(--solaris-border-width-sm) solid
     var(--solaris-avatar-group-overflow-border-color);
   border-radius: var(--solaris-radius-full);

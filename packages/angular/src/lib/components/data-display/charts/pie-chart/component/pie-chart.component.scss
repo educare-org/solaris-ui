@@ -10,6 +10,20 @@
   --solaris-pie-chart-tooltip-border-color: var(
     --solaris-neutral-border-default
   );
+  --solaris-pie-chart-tooltip-gap: var(--solaris-spacing-3);
+  --solaris-pie-chart-tooltip-padding: var(--solaris-spacing-4)
+    var(--solaris-spacing-5);
+  --solaris-pie-chart-tooltip-min-width: var(--solaris-spacing-16);
+  --solaris-pie-chart-tooltip-max-width: calc(100% - var(--solaris-spacing-7));
+  --solaris-pie-chart-tooltip-row-gap: var(--solaris-spacing-4);
+  --solaris-pie-chart-tooltip-header-gap: var(--solaris-spacing-5);
+  --solaris-pie-chart-empty-gap: var(--solaris-spacing-2);
+  --solaris-pie-chart-empty-padding: var(--solaris-spacing-6)
+    var(--solaris-spacing-5);
+  --solaris-pie-chart-empty-min-height: calc(var(--solaris-spacing-12) * 4);
+  --solaris-pie-chart-canvas-max-width: calc(var(--solaris-spacing-12) * 10);
+  --solaris-pie-chart-gauge-width: 16;
+  --solaris-pie-chart-gauge-target-width: 3;
 
   display: block;
 }
@@ -25,11 +39,11 @@
 }
 
 :host([data-density='compact']) .solaris-pie-chart__empty {
-  min-height: calc(var(--solaris-spacing-12) * 3);
+  --solaris-pie-chart-empty-min-height: calc(var(--solaris-spacing-12) * 3);
 }
 
 :host([data-density='comfortable']) .solaris-pie-chart__empty {
-  min-height: calc(var(--solaris-spacing-12) * 5);
+  --solaris-pie-chart-empty-min-height: calc(var(--solaris-spacing-12) * 5);
 }
 
 .solaris-pie-chart__frame {
@@ -39,7 +53,7 @@
 .solaris-pie-chart__canvas {
   position: relative;
   margin-inline: auto;
-  max-width: calc(var(--solaris-spacing-12) * 10);
+  max-width: var(--solaris-pie-chart-canvas-max-width);
 }
 
 .solaris-pie-chart__svg {
@@ -86,7 +100,7 @@
 
 .solaris-pie-chart__gauge-value {
   cursor: pointer;
-  stroke-width: 16;
+  stroke-width: var(--solaris-pie-chart-gauge-width);
   stroke-linecap: round;
   transition:
     opacity var(--solaris-motion-duration-normal)
@@ -102,7 +116,7 @@
 }
 
 .solaris-pie-chart__gauge-track {
-  stroke-width: 16;
+  stroke-width: var(--solaris-pie-chart-gauge-width);
   stroke-linecap: round;
   stroke: var(--solaris-pie-chart-grid-color);
   animation: solaris-pie-chart-fade-enter var(--solaris-motion-duration-normal)
@@ -110,7 +124,7 @@
 }
 
 .solaris-pie-chart__gauge-target {
-  stroke-width: 3;
+  stroke-width: var(--solaris-pie-chart-gauge-target-width);
   stroke: var(--solaris-danger-solid);
   animation: solaris-pie-chart-fade-enter var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-decelerate) both;
@@ -164,7 +178,7 @@
   pointer-events: none;
   transform: translate(-50%, -50%);
   z-index: var(--solaris-z-index-content);
-  max-width: calc(100% - var(--solaris-spacing-7));
+  max-width: var(--solaris-pie-chart-tooltip-max-width);
 }
 
 .solaris-pie-chart__tooltip[data-side='top'] {
@@ -188,14 +202,14 @@
   max-width: 100%;
   width: max-content;
   flex-direction: column;
-  gap: var(--solaris-spacing-3);
-  min-width: var(--solaris-spacing-16);
+  gap: var(--solaris-pie-chart-tooltip-gap);
+  min-width: var(--solaris-pie-chart-tooltip-min-width);
   color: var(--solaris-pie-chart-tooltip-color);
   font-size: var(--solaris-pie-chart-label-size);
   box-shadow: var(--solaris-pie-chart-tooltip-shadow);
   border-radius: var(--solaris-pie-chart-tooltip-radius);
   background: var(--solaris-pie-chart-tooltip-background);
-  padding: var(--solaris-spacing-4) var(--solaris-spacing-5);
+  padding: var(--solaris-pie-chart-tooltip-padding);
   border: var(--solaris-border-width-sm) solid
     var(--solaris-pie-chart-tooltip-border-color);
   animation: solaris-motion-tooltip-enter var(--solaris-motion-duration-normal)
@@ -206,7 +220,7 @@
   display: flex;
   align-items: center;
   white-space: nowrap;
-  gap: var(--solaris-spacing-4);
+  gap: var(--solaris-pie-chart-tooltip-row-gap);
 }
 
 .solaris-pie-chart__tooltip-heading {
@@ -217,7 +231,7 @@
 .solaris-pie-chart__tooltip-header {
   display: flex;
   align-items: baseline;
-  gap: var(--solaris-spacing-5);
+  gap: var(--solaris-pie-chart-tooltip-header-gap);
   justify-content: space-between;
 }
 
@@ -229,7 +243,7 @@
   display: flex;
   align-items: center;
   white-space: nowrap;
-  gap: var(--solaris-spacing-4);
+  gap: var(--solaris-pie-chart-tooltip-row-gap);
   color: var(--solaris-neutral-text-heading);
   font-weight: var(--solaris-font-weight-bold);
 }
@@ -245,9 +259,9 @@
   align-items: center;
   flex-direction: column;
   justify-content: center;
-  gap: var(--solaris-spacing-2);
-  min-height: calc(var(--solaris-spacing-12) * 4);
-  padding: var(--solaris-spacing-6) var(--solaris-spacing-5);
+  gap: var(--solaris-pie-chart-empty-gap);
+  min-height: var(--solaris-pie-chart-empty-min-height);
+  padding: var(--solaris-pie-chart-empty-padding);
 }
 
 .solaris-pie-chart__empty-title {
