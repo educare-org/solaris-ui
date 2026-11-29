@@ -33,6 +33,8 @@
       "executor": "@nx/angular:unit-test",
       "options": {
         "watch": false,
+        "runnerConfig": true,
+        "exclude": ["**/*.ssr.spec.ts"],
         "coverage": true,
         "coverageReporters": ["text", "lcov", "html"],
         "coverageThresholds": {

@@ -59,21 +59,21 @@ runCommand('pnpm run doctor', 'node tools/scripts/doctor.mjs', true);
 console.log('\n--- Check Suite ---');
 runCommand('pnpm check', 'pnpm check', true);
 
-console.log('\n--- Extended Checks ---');
-if (fileExists('dist/packages/angular')) {
-  runTooling('size-limit');
-} else {
-  warnings.push(
-    'dist/packages/angular not found — size-limit skipped (run pnpm build first)',
-  );
-  console.log('  ⚠ size-limit skipped — dist/ not found');
-}
-
 console.log('\n--- Tooling ---');
 runTooling('format:check');
 runTooling('test');
 runTooling('build');
 runTooling('build:schematics');
+
+console.log('\n--- Bundle Size (needs dist/) ---');
+if (fileExists('dist/packages/angular')) {
+  runTooling('size-limit');
+} else {
+  errors.push(
+    'dist/packages/angular not found after build — size-limit FAILED (mandatory artifact missing)',
+  );
+  console.log('  ✗ size-limit FAILED — dist/ not found after build');
+}
 
 console.log('\n--- Bundle Evaluation (needs dist/) ---');
 runCommand(
@@ -81,7 +81,7 @@ runCommand(
   'node tools/scripts/check-bundle-import.mjs',
   true,
 );
-runCommand('package:check', 'node tools/scripts/check-package.mjs', false);
+runCommand('package:check', 'node tools/scripts/check-package.mjs', true);
 
 console.log('\n═══════════════════════════════════════');
 const result = printSummary('Verification Complete', errors, warnings);
