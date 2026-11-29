@@ -7,6 +7,18 @@
   --solaris-calendar-month-view-border: var(--solaris-neutral-border-subtle);
   --solaris-calendar-month-view-day-size: var(--solaris-spacing-9);
   --solaris-calendar-month-view-chip-font-size: var(--solaris-font-size-2xs);
+  --solaris-calendar-month-view-cell-gap: var(--solaris-spacing-3);
+  --solaris-calendar-month-view-cell-padding: var(--solaris-spacing-2)
+    var(--solaris-spacing-3);
+  --solaris-calendar-month-view-cell-padding-compact: var(--solaris-spacing-1)
+    var(--solaris-spacing-2);
+  --solaris-calendar-month-view-items-gap: var(--solaris-spacing-2);
+  --solaris-calendar-month-view-chip-padding: var(--solaris-spacing-2)
+    var(--solaris-spacing-3);
+  --solaris-calendar-month-view-panel-gap: var(--solaris-spacing-4);
+  --solaris-calendar-month-view-panel-padding: var(--solaris-spacing-4);
+  --solaris-calendar-month-view-day-padding: var(--solaris-spacing-0);
+  --solaris-calendar-month-view-check-size: var(--solaris-spacing-3);
   --solaris-calendar-month-view-transition:
     background-color var(--solaris-motion-duration-normal)
       var(--solaris-motion-easing-standard),
@@ -63,9 +75,9 @@
   aspect-ratio: 1;
   align-items: stretch;
   flex-direction: column;
-  gap: var(--solaris-spacing-3);
+  gap: var(--solaris-calendar-month-view-cell-gap);
   overflow: hidden;
-  padding: var(--solaris-spacing-2) var(--solaris-spacing-3);
+  padding: var(--solaris-calendar-month-view-cell-padding);
   border-left: var(--solaris-border-width-sm) solid
     var(--solaris-calendar-month-view-border);
 }
@@ -75,8 +87,8 @@
 }
 
 :host([data-density='compact']) .solaris-calendar-month-view__cell {
-  gap: var(--solaris-spacing-2);
-  padding: var(--solaris-spacing-1) var(--solaris-spacing-2);
+  gap: var(--solaris-calendar-month-view-items-gap);
+  padding: var(--solaris-calendar-month-view-cell-padding-compact);
 }
 
 :host([data-density='compact']) .solaris-calendar-month-view__items {
@@ -112,7 +124,7 @@
   width: var(--solaris-calendar-month-view-day-size);
   min-width: var(--solaris-calendar-month-view-day-size);
   height: var(--solaris-calendar-month-view-day-size);
-  padding: 0;
+  padding: var(--solaris-calendar-month-view-day-padding);
   border-radius: var(--solaris-radius-full);
   color: var(--solaris-neutral-text-body);
   font: var(--solaris-font-weight-medium) var(--solaris-font-size-2xs) /
@@ -158,7 +170,7 @@
   flex: 1 1 auto;
   align-items: stretch;
   flex-direction: column;
-  gap: var(--solaris-spacing-2);
+  gap: var(--solaris-calendar-month-view-items-gap);
   overflow: hidden;
 }
 
@@ -180,7 +192,7 @@
   background: var(--solaris-info-soft);
   color: var(--solaris-info-foreground);
   border-radius: var(--solaris-radius-md);
-  padding: var(--solaris-spacing-2) var(--solaris-spacing-3);
+  padding: var(--solaris-calendar-month-view-chip-padding);
   font: var(--solaris-font-weight-regular)
     var(--solaris-calendar-month-view-chip-font-size) /
     var(--solaris-line-height-sm) var(--solaris-font-family-sans);
@@ -262,8 +274,8 @@ button.solaris-calendar-month-view__chip:focus-visible {
 
 .solaris-calendar-month-view__check {
   flex: none;
-  width: var(--solaris-spacing-3);
-  height: var(--solaris-spacing-3);
+  width: var(--solaris-calendar-month-view-check-size);
+  height: var(--solaris-calendar-month-view-check-size);
   border-radius: var(--solaris-radius-sm);
   border: var(--solaris-border-width-sm) solid currentcolor;
   display: inline-flex;
@@ -296,7 +308,7 @@ button.solaris-calendar-month-view__chip:focus-visible {
   min-height: var(--solaris-spacing-6);
   color: var(--solaris-neutral-text-secondary);
   border-radius: var(--solaris-radius-md);
-  padding: var(--solaris-spacing-2) var(--solaris-spacing-3);
+  padding: var(--solaris-calendar-month-view-chip-padding);
   font: var(--solaris-font-weight-medium)
     var(--solaris-calendar-month-view-chip-font-size) /
     var(--solaris-line-height-sm) var(--solaris-font-family-sans);
@@ -317,8 +329,8 @@ button.solaris-calendar-month-view__chip:focus-visible {
 .solaris-calendar-month-view__panel {
   display: flex;
   flex-direction: column;
-  gap: var(--solaris-spacing-4);
-  padding: var(--solaris-spacing-4);
+  gap: var(--solaris-calendar-month-view-panel-gap);
+  padding: var(--solaris-calendar-month-view-panel-padding);
   min-width: calc(var(--solaris-spacing-18) * 1.5);
   max-width: calc(var(--solaris-spacing-18) * 2.25);
 }
@@ -327,7 +339,8 @@ button.solaris-calendar-month-view__chip:focus-visible {
   .solaris-calendar-month-view__cell {
     aspect-ratio: auto;
     min-height: var(--solaris-spacing-15);
-    padding: 0 var(--solaris-spacing-1) var(--solaris-spacing-1);
+    padding: var(--solaris-calendar-month-view-day-padding)
+      var(--solaris-spacing-1) var(--solaris-spacing-1);
   }
 
   .solaris-calendar-month-view__chip-time {
@@ -368,7 +381,7 @@ button.solaris-calendar-month-view__chip:focus-visible {
   background: var(--solaris-primary-soft);
   border-radius: var(--solaris-radius-md);
   color: var(--solaris-primary-foreground);
-  padding: var(--solaris-spacing-2) var(--solaris-spacing-3);
+  padding: var(--solaris-calendar-month-view-chip-padding);
   outline-offset: calc(var(--solaris-focus-ring-offset) * -1);
   border: var(--solaris-border-width-sm) dashed var(--solaris-primary-border);
   outline: var(--solaris-focus-ring-width) var(--solaris-focus-ring-style)

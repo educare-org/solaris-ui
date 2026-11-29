@@ -33,6 +33,9 @@
   --solaris-toast-custom-border-color: var(--solaris-neutral-border-default);
   --solaris-toast-countdown-padding: var(--solaris-spacing-4)
     var(--solaris-spacing-6);
+  --solaris-toast-trailing-gap: var(--solaris-spacing-1);
+  --solaris-toast-close-hit-area: var(--solaris-spacing-12);
+  --solaris-toast-bar-radius: var(--solaris-radius-full);
 
   display: block;
   overflow: hidden;
@@ -86,7 +89,7 @@
   flex-shrink: 0;
   align-self: stretch;
   width: var(--solaris-toast-bar-width);
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-toast-bar-radius);
   background: var(--solaris-toast-icon-color);
 }
 
@@ -155,7 +158,7 @@
   display: flex;
   flex-shrink: 0;
   align-self: flex-start;
-  gap: var(--solaris-spacing-1);
+  gap: var(--solaris-toast-trailing-gap);
 }
 
 .solaris-toast__trailing-btn {
@@ -197,8 +200,8 @@
   inset-block-start: 50%;
   inset-inline-start: 50%;
   transform: translate(-50%, -50%);
-  width: var(--solaris-spacing-12);
-  height: var(--solaris-spacing-12);
+  width: var(--solaris-toast-close-hit-area);
+  height: var(--solaris-toast-close-hit-area);
 }
 
 .solaris-toast__expand-icon {

@@ -1,5 +1,7 @@
 .solaris-popover-panel-overlay {
-  z-index: var(--solaris-z-index-popover);
+  --solaris-popover-z-index: var(--solaris-z-index-popover);
+
+  z-index: var(--solaris-popover-z-index);
 }
 
 .solaris-popover-panel {
@@ -54,21 +56,21 @@
 }
 
 .solaris-popover-panel__container[data-radius='none'] {
-  border-radius: var(--solaris-radius-none);
+  --solaris-popover-radius: var(--solaris-radius-none);
 }
 
 .solaris-popover-panel__container[data-radius='sm'] {
-  border-radius: var(--solaris-radius-sm);
+  --solaris-popover-radius: var(--solaris-radius-sm);
 }
 
 .solaris-popover-panel__container[data-radius='md'] {
-  border-radius: var(--solaris-radius-md);
+  --solaris-popover-radius: var(--solaris-radius-md);
 }
 
 .solaris-popover-panel__container[data-radius='lg'] {
-  border-radius: var(--solaris-radius-lg);
+  --solaris-popover-radius: var(--solaris-radius-lg);
 }
 
 .solaris-popover-panel__container[data-radius='xl'] {
-  border-radius: var(--solaris-radius-xl);
+  --solaris-popover-radius: var(--solaris-radius-xl);
 }

@@ -1,5 +1,6 @@
 :host {
   --solaris-accordion-gap: var(--solaris-density-gap-md);
+  --solaris-accordion-lined-gap: var(--solaris-spacing-0);
 
   display: block;
   box-sizing: border-box;
@@ -20,5 +21,5 @@
 }
 
 :host([data-appearance='lined']) .solaris-accordion__inner {
-  gap: 0;
+  gap: var(--solaris-accordion-lined-gap);
 }

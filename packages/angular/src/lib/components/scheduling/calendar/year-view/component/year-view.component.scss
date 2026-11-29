@@ -10,6 +10,14 @@
   --solaris-calendar-year-view-month-min: calc(
     var(--solaris-spacing-18) + var(--solaris-spacing-9)
   );
+  --solaris-calendar-year-view-grid-gap: var(--solaris-spacing-4);
+  --solaris-calendar-year-view-grid-padding: var(--solaris-spacing-4);
+  --solaris-calendar-year-view-grid-gap-compact: var(--solaris-spacing-2);
+  --solaris-calendar-year-view-grid-padding-compact: var(--solaris-spacing-2);
+  --solaris-calendar-year-view-month-gap: var(--solaris-spacing-1);
+  --solaris-calendar-year-view-month-padding: var(--solaris-spacing-3);
+  --solaris-calendar-year-view-day-gap: var(--solaris-spacing-2);
+  --solaris-calendar-year-view-day-padding: var(--solaris-spacing-2);
   --solaris-calendar-year-view-transition:
     background-color var(--solaris-motion-duration-normal)
       var(--solaris-motion-easing-standard),
@@ -19,7 +27,7 @@
       var(--solaris-motion-easing-standard);
 
   display: grid;
-  gap: var(--solaris-spacing-4);
+  gap: var(--solaris-calendar-year-view-grid-gap);
   grid-template-columns: repeat(
     auto-fill,
     minmax(var(--solaris-calendar-year-view-month-min), 1fr)
@@ -30,7 +38,7 @@
     var(--solaris-calendar-year-view-border);
   border-radius: var(--solaris-radius-md);
   background: var(--solaris-neutral-default);
-  padding: var(--solaris-spacing-4);
+  padding: var(--solaris-calendar-year-view-grid-padding);
 }
 
 .solaris-calendar-year-view__grid:focus-visible {
@@ -43,11 +51,11 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--solaris-spacing-1);
+  gap: var(--solaris-calendar-year-view-month-gap);
   border: var(--solaris-border-width-sm) solid
     var(--solaris-calendar-year-view-border);
   border-radius: var(--solaris-radius-md);
-  padding: var(--solaris-spacing-3);
+  padding: var(--solaris-calendar-year-view-month-padding);
 }
 
 .solaris-calendar-year-view__title {
@@ -95,8 +103,8 @@
   flex-direction: column;
   background: transparent;
   justify-content: flex-start;
-  gap: var(--solaris-spacing-2);
-  padding: var(--solaris-spacing-2);
+  gap: var(--solaris-calendar-year-view-day-gap);
+  padding: var(--solaris-calendar-year-view-day-padding);
   border-radius: var(--solaris-radius-sm);
   color: var(--solaris-neutral-text-body);
   width: var(--solaris-calendar-year-view-day-size);
@@ -151,13 +159,13 @@
 }
 
 :host([data-density='compact']) .solaris-calendar-year-view__grid {
-  gap: var(--solaris-spacing-2);
-  padding: var(--solaris-spacing-2);
+  gap: var(--solaris-calendar-year-view-grid-gap-compact);
+  padding: var(--solaris-calendar-year-view-grid-padding-compact);
 }
 
 :host([data-density='compact']) .solaris-calendar-year-view__month {
   gap: 0;
-  padding: var(--solaris-spacing-2);
+  padding: var(--solaris-calendar-year-view-grid-padding-compact);
 }
 
 :host([data-size='sm']) .solaris-calendar-year-view__grid {
@@ -179,13 +187,13 @@
 @include solaris-breakpoint.solaris-breakpoint-down('sm') {
   .solaris-calendar-year-view__grid {
     grid-template-columns: 1fr;
-    gap: var(--solaris-spacing-2);
-    padding: var(--solaris-spacing-2);
+    gap: var(--solaris-calendar-year-view-grid-gap-compact);
+    padding: var(--solaris-calendar-year-view-grid-padding-compact);
   }
 
   .solaris-calendar-year-view__month {
     min-width: 0;
-    padding: var(--solaris-spacing-2);
+    padding: var(--solaris-calendar-year-view-grid-padding-compact);
   }
 
   .solaris-calendar-year-view__month > * {

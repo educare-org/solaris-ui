@@ -14,6 +14,9 @@
 .solaris-dropdown-menu__wrapper {
   --solaris-dropdown-menu-gap: var(--solaris-spacing-3);
   --solaris-dropdown-menu-padding: var(--solaris-spacing-6);
+  --solaris-dropdown-menu-group-padding: var(--solaris-spacing-1);
+  --solaris-dropdown-menu-label-padding: var(--solaris-spacing-2)
+    var(--solaris-spacing-3);
 
   display: flex;
   outline: none;
@@ -34,7 +37,7 @@
 ::ng-deep solaris-dropdown-menu-group {
   display: flex;
   flex-direction: column;
-  padding-block: var(--solaris-spacing-1);
+  padding-block: var(--solaris-dropdown-menu-group-padding);
 
   &:first-child {
     padding-block-start: 0;
@@ -56,7 +59,7 @@
   font-weight: var(--solaris-font-weight-semibold);
   font-size: var(--solaris-font-size-xs);
   line-height: var(--solaris-line-height-xs);
-  padding: var(--solaris-spacing-2) var(--solaris-spacing-3);
+  padding: var(--solaris-dropdown-menu-label-padding);
 }
 
 [data-size='sm'] .solaris-dropdown-menu__wrapper {

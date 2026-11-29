@@ -22,6 +22,8 @@
   --solaris-alert-description-color: var(--solaris-neutral-text-body);
   --solaris-alert-first-line-height: var(--solaris-line-height-md);
   --solaris-alert-first-line-font-size: var(--solaris-alert-font-size);
+  --solaris-alert-close-hit-area: var(--solaris-control-height-normal-lg);
+  --solaris-alert-space-between-padding: var(--solaris-spacing-4);
 
   display: flex;
   box-sizing: border-box;
@@ -86,7 +88,7 @@
 :host([data-text-position='space-between']) .solaris-alert__content {
   flex-direction: row;
   justify-content: space-between;
-  padding-inline: var(--solaris-spacing-4);
+  padding-inline: var(--solaris-alert-space-between-padding);
 }
 
 :host([data-text-position='space-between']) .solaris-alert-description {
@@ -135,8 +137,8 @@
   position: absolute;
   inset-block-start: 50%;
   inset-inline-start: 50%;
-  width: var(--solaris-control-height-normal-lg);
-  height: var(--solaris-control-height-normal-lg);
+  width: var(--solaris-alert-close-hit-area);
+  height: var(--solaris-alert-close-hit-area);
   transform: translate(-50%, -50%);
 }
 

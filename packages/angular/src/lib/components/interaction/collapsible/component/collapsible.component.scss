@@ -17,6 +17,8 @@
   );
 
   --solaris-collapsible-panel-padding-bottom: 0;
+  --solaris-collapsible-add-action-radius: var(--solaris-radius-sm);
+  --solaris-collapsible-add-action-padding: var(--solaris-spacing-0);
 
   display: block;
   box-sizing: border-box;
@@ -90,13 +92,13 @@
   justify-content: center;
   cursor: pointer;
   border: none;
-  border-radius: var(--solaris-radius-sm);
+  border-radius: var(--solaris-collapsible-add-action-radius);
   background: transparent;
   color: var(--solaris-collapsible-trigger-color);
   width: var(--solaris-collapsible-icon-size);
   height: var(--solaris-collapsible-icon-size);
   font-size: var(--solaris-collapsible-icon-size);
-  padding: 0;
+  padding: var(--solaris-collapsible-add-action-padding);
   transition: color var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-standard);
 }

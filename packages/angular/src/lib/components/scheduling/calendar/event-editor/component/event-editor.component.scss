@@ -6,18 +6,27 @@
 }
 
 .solaris-calendar-event-editor__body {
+  --solaris-calendar-event-editor-body-gap: var(--solaris-spacing-8);
+  --solaris-calendar-event-editor-body-padding: var(--solaris-spacing-8);
+  --solaris-calendar-event-editor-row-gap: var(--solaris-spacing-3);
+  --solaris-calendar-event-editor-chips-gap: var(--solaris-spacing-4);
+  --solaris-calendar-event-editor-chip-padding: var(--solaris-spacing-2)
+    var(--solaris-spacing-3);
+  --solaris-calendar-event-editor-swatch-size: var(--solaris-spacing-4);
+  --solaris-calendar-event-editor-timezone-gap: var(--solaris-spacing-3);
+
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--solaris-spacing-8);
-  padding: var(--solaris-spacing-8);
+  gap: var(--solaris-calendar-event-editor-body-gap);
+  padding: var(--solaris-calendar-event-editor-body-padding);
 }
 
 .solaris-calendar-event-editor__row {
   display: flex;
   min-width: 0;
   flex-wrap: wrap;
-  gap: var(--solaris-spacing-3);
+  gap: var(--solaris-calendar-event-editor-row-gap);
 }
 
 .solaris-calendar-event-editor__row > .solaris-calendar-event-editor__field {
@@ -36,13 +45,13 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--solaris-spacing-3);
+  gap: var(--solaris-calendar-event-editor-row-gap);
 }
 
 .solaris-calendar-event-editor__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--solaris-spacing-4);
+  gap: var(--solaris-calendar-event-editor-chips-gap);
 }
 
 .solaris-calendar-event-editor__chip {
@@ -52,7 +61,7 @@
   color: var(--solaris-neutral-text-body);
   border-radius: var(--solaris-radius-full);
   background: var(--solaris-neutral-subtle);
-  padding: var(--solaris-spacing-2) var(--solaris-spacing-3);
+  padding: var(--solaris-calendar-event-editor-chip-padding);
   font: var(--solaris-font-weight-medium) var(--solaris-font-size-xs) /
     var(--solaris-line-height-sm) var(--solaris-font-family-sans);
 }
@@ -78,7 +87,8 @@
   min-width: 0;
   align-items: center;
   justify-content: space-between;
-  gap: var(--solaris-spacing-2) var(--solaris-spacing-4);
+  gap: var(--solaris-calendar-event-editor-row-gap)
+    var(--solaris-calendar-event-editor-chips-gap);
 }
 
 .solaris-calendar-event-editor__reminder-list {
@@ -111,8 +121,8 @@
 }
 
 .solaris-calendar-event-editor__swatch {
-  width: var(--solaris-spacing-4);
-  height: var(--solaris-spacing-4);
+  width: var(--solaris-calendar-event-editor-swatch-size);
+  height: var(--solaris-calendar-event-editor-swatch-size);
   flex: 0 0 auto;
   border-radius: var(--solaris-radius-full);
   background: var(--solaris-info-solid);
@@ -163,15 +173,15 @@
 }
 
 :host([data-size='sm']) .solaris-calendar-event-editor__body {
-  gap: var(--solaris-spacing-3);
-  padding: var(--solaris-spacing-3);
+  --solaris-calendar-event-editor-body-gap: var(--solaris-spacing-3);
+  --solaris-calendar-event-editor-body-padding: var(--solaris-spacing-3);
 }
 
 :host([data-size='lg']) .solaris-calendar-event-editor__body {
-  gap: var(--solaris-spacing-5);
-  padding: var(--solaris-spacing-5);
+  --solaris-calendar-event-editor-body-gap: var(--solaris-spacing-5);
+  --solaris-calendar-event-editor-body-padding: var(--solaris-spacing-5);
 }
 
 :host([data-density='compact']) .solaris-calendar-event-editor__body {
-  gap: var(--solaris-spacing-2);
+  --solaris-calendar-event-editor-body-gap: var(--solaris-spacing-2);
 }

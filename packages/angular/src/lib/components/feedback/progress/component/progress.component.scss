@@ -11,6 +11,9 @@
   --solaris-progress-label-font-size: var(--solaris-font-size-sm);
   --solaris-progress-gap: var(--solaris-spacing-3);
   --solaris-progress-animation-duration: var(--solaris-motion-duration-slower);
+  --solaris-progress-indeterminate-width: 40%;
+  --solaris-progress-stripe-size: var(--solaris-spacing-6);
+  --solaris-progress-stripe-width: var(--solaris-spacing-7);
 
   display: flex;
   align-items: center;
@@ -46,7 +49,7 @@
 }
 
 .solaris-progress__fill--indeterminate {
-  width: 40%;
+  width: var(--solaris-progress-indeterminate-width);
   animation: solaris-progress-slide var(--solaris-progress-animation-duration)
     var(--solaris-motion-easing-standard) infinite;
 }
@@ -65,9 +68,9 @@
 .solaris-progress__fill--striped {
   background-image: repeating-linear-gradient(
     -55deg,
-    transparent 0 var(--solaris-spacing-6),
-    var(--solaris-progress-stripe-color) var(--solaris-spacing-6)
-      var(--solaris-spacing-7)
+    transparent 0 var(--solaris-progress-stripe-size),
+    var(--solaris-progress-stripe-color) var(--solaris-progress-stripe-size)
+      var(--solaris-progress-stripe-width)
   );
 }
 

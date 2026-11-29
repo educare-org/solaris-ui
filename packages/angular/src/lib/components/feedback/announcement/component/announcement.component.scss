@@ -10,6 +10,9 @@
 }
 
 :host {
+  --solaris-announcement-content-row-gap: var(--solaris-spacing-1);
+  --solaris-announcement-actions-gap: var(--solaris-spacing-2);
+
   display: block;
   position: relative;
   box-sizing: border-box;
@@ -31,7 +34,7 @@ solaris-alert {
 :host ::ng-deep .solaris-alert__content {
   flex-flow: row wrap;
   align-items: center;
-  row-gap: var(--solaris-spacing-1);
+  row-gap: var(--solaris-announcement-content-row-gap);
 }
 
 :host([data-align='left']) ::ng-deep .solaris-alert__content {
@@ -65,7 +68,7 @@ solaris-alert {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--solaris-spacing-2);
+  gap: var(--solaris-announcement-actions-gap);
 }
 
 @media (prefers-reduced-motion: reduce) {
