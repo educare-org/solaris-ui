@@ -14,10 +14,14 @@
   --solaris-switch-thumb-border-color: var(--solaris-neutral-border-subtle);
   --solaris-switch-track-border-color: var(--solaris-neutral-border-subtle);
   --solaris-switch-track-width: calc(
-    var(--solaris-spacing-8) + var(--solaris-spacing-6)
+    var(--solaris-spacing-8) + var(--solaris-spacing-6) +
+      var(--solaris-spacing-5)
   );
   --solaris-switch-thumb-size: calc(
     var(--solaris-spacing-8) - var(--solaris-spacing-3)
+  );
+  --solaris-switch-thumb-width: calc(
+    var(--solaris-switch-thumb-size) + var(--solaris-spacing-5)
   );
   --solaris-switch-thumb-content-size: calc(
     var(--solaris-switch-thumb-size) * 0.625
@@ -80,7 +84,7 @@
   justify-content: center;
   transform: translateY(-50%);
   z-index: var(--solaris-z-index-content);
-  width: var(--solaris-switch-thumb-size);
+  width: var(--solaris-switch-thumb-width);
   left: var(--solaris-switch-thumb-offset);
   height: var(--solaris-switch-thumb-size);
   box-shadow: var(--solaris-switch-thumb-shadow);
@@ -146,7 +150,8 @@
 :host([data-size='sm'][data-density='compact']) {
   --solaris-switch-track-height: var(--solaris-spacing-7);
   --solaris-switch-track-width: calc(
-    var(--solaris-spacing-7) + var(--solaris-spacing-6)
+    var(--solaris-spacing-7) + var(--solaris-spacing-6) +
+      var(--solaris-spacing-5)
   );
   --solaris-switch-thumb-size: calc(
     var(--solaris-spacing-7) - var(--solaris-spacing-3)
@@ -158,7 +163,8 @@
     var(--solaris-spacing-7) + var(--solaris-spacing-2)
   );
   --solaris-switch-track-width: calc(
-    var(--solaris-spacing-9) + var(--solaris-spacing-4)
+    var(--solaris-spacing-9) + var(--solaris-spacing-4) +
+      var(--solaris-spacing-5)
   );
   --solaris-switch-thumb-size: calc(
     var(--solaris-spacing-7) - var(--solaris-spacing-2)
@@ -168,7 +174,8 @@
 :host([data-size='lg'][data-density='compact']) {
   --solaris-switch-track-height: var(--solaris-spacing-8);
   --solaris-switch-track-width: calc(
-    var(--solaris-spacing-8) + var(--solaris-spacing-6)
+    var(--solaris-spacing-8) + var(--solaris-spacing-6) +
+      var(--solaris-spacing-5)
   );
   --solaris-switch-thumb-size: calc(
     var(--solaris-spacing-8) - var(--solaris-spacing-3)
@@ -180,7 +187,8 @@
     var(--solaris-spacing-7) + var(--solaris-spacing-2)
   );
   --solaris-switch-track-width: calc(
-    var(--solaris-spacing-9) + var(--solaris-spacing-4)
+    var(--solaris-spacing-9) + var(--solaris-spacing-4) +
+      var(--solaris-spacing-5)
   );
   --solaris-switch-thumb-size: calc(
     var(--solaris-spacing-7) - var(--solaris-spacing-2)
@@ -190,7 +198,8 @@
 :host([data-size='md'][data-density='normal']) {
   --solaris-switch-track-height: var(--solaris-spacing-8);
   --solaris-switch-track-width: calc(
-    var(--solaris-spacing-8) + var(--solaris-spacing-6)
+    var(--solaris-spacing-8) + var(--solaris-spacing-6) +
+      var(--solaris-spacing-5)
   );
   --solaris-switch-thumb-size: calc(
     var(--solaris-spacing-8) - var(--solaris-spacing-3)
@@ -202,7 +211,8 @@
     var(--solaris-spacing-8) + var(--solaris-spacing-2)
   );
   --solaris-switch-track-width: calc(
-    var(--solaris-spacing-10) + var(--solaris-spacing-2)
+    var(--solaris-spacing-10) + var(--solaris-spacing-2) +
+      var(--solaris-spacing-5)
   );
   --solaris-switch-thumb-size: calc(
     var(--solaris-spacing-7) + var(--solaris-spacing-2)
@@ -212,7 +222,8 @@
 :host([data-size='sm'][data-density='comfortable']) {
   --solaris-switch-track-height: var(--solaris-spacing-8);
   --solaris-switch-track-width: calc(
-    var(--solaris-spacing-8) + var(--solaris-spacing-6)
+    var(--solaris-spacing-8) + var(--solaris-spacing-6) +
+      var(--solaris-spacing-5)
   );
   --solaris-switch-thumb-size: calc(
     var(--solaris-spacing-8) - var(--solaris-spacing-3)
@@ -224,7 +235,8 @@
     var(--solaris-spacing-8) + var(--solaris-spacing-2)
   );
   --solaris-switch-track-width: calc(
-    var(--solaris-spacing-10) + var(--solaris-spacing-2)
+    var(--solaris-spacing-10) + var(--solaris-spacing-2) +
+      var(--solaris-spacing-5)
   );
   --solaris-switch-thumb-size: calc(
     var(--solaris-spacing-7) + var(--solaris-spacing-2)
@@ -234,7 +246,8 @@
 :host([data-size='lg'][data-density='comfortable']) {
   --solaris-switch-track-height: var(--solaris-spacing-9);
   --solaris-switch-track-width: calc(
-    var(--solaris-spacing-9) + var(--solaris-spacing-6)
+    var(--solaris-spacing-9) + var(--solaris-spacing-6) +
+      var(--solaris-spacing-5)
   );
   --solaris-switch-thumb-size: calc(
     var(--solaris-spacing-9) - var(--solaris-spacing-3)
@@ -243,7 +256,9 @@
 
 :host([data-checked]) .solaris-switch__thumb {
   left: calc(
-    100% - var(--solaris-switch-thumb-size) - var(--solaris-switch-thumb-offset)
+    100% - var(--solaris-switch-thumb-width) - var(
+        --solaris-switch-thumb-offset
+      )
   );
 }
 
