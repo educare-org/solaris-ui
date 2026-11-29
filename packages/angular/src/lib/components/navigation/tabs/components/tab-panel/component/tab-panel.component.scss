@@ -5,6 +5,10 @@
   padding: var(--solaris-tab-panel-padding);
 }
 
+:host([data-active='true']) {
+  animation: var(--solaris-tabs-panel-animation, none);
+}
+
 :host([hidden]) {
   display: none;
 }

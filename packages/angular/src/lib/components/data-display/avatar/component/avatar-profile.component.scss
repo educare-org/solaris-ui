@@ -10,6 +10,9 @@
   --solaris-avatar-profile-max-width: calc(
     var(--solaris-spacing-18) + var(--solaris-spacing-10)
   );
+  --solaris-avatar-profile-radius: var(--solaris-radius-sm);
+  --solaris-avatar-profile-text-gap: var(--solaris-spacing-2);
+  --solaris-avatar-profile-title-gap: var(--solaris-spacing-3);
 
   max-width: 100%;
   align-items: center;
@@ -45,7 +48,7 @@
   padding: var(--solaris-spacing-0);
   min-width: var(--solaris-spacing-0);
   gap: var(--solaris-avatar-profile-gap);
-  border-radius: var(--solaris-radius-sm);
+  border-radius: var(--solaris-avatar-profile-radius);
   border: var(--solaris-border-width-sm) solid transparent;
 }
 
@@ -62,14 +65,14 @@ button.solaris-avatar-profile__identity {
 .solaris-avatar-profile__text {
   display: inline-flex;
   flex-direction: column;
-  gap: var(--solaris-spacing-2);
+  gap: var(--solaris-avatar-profile-text-gap);
   min-width: var(--solaris-spacing-0);
 }
 
 .solaris-avatar-profile__title-row {
   align-items: center;
   display: inline-flex;
-  gap: var(--solaris-spacing-3);
+  gap: var(--solaris-avatar-profile-title-gap);
   min-width: var(--solaris-spacing-0);
 }
 

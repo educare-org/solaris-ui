@@ -12,6 +12,7 @@ import { SolarisTranslateService } from '../../../../services/translation';
   selector: 'solaris-dropdown-menu-label',
   standalone: true,
   templateUrl: './dropdown-menu-label.component.html',
+  styleUrls: ['./dropdown-menu-label.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[id]': 'labelId',

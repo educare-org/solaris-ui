@@ -5,6 +5,7 @@
   --solaris-selection-card-color: var(--solaris-neutral-text-body);
   --solaris-selection-card-background: var(--solaris-neutral-default);
   --solaris-selection-card-indicator-size: var(--solaris-spacing-8);
+  --solaris-selection-card-indicator-radius: var(--solaris-radius-full);
   --solaris-selection-card-border-color: var(--solaris-neutral-border-strong);
   --solaris-selection-card-disabled-opacity: var(--solaris-opacity-50);
   --solaris-selection-card-border-width: var(--solaris-border-width-sm);
@@ -120,7 +121,7 @@
 .solaris-selection-card__control {
   display: flex;
   flex-shrink: 0;
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-selection-card-indicator-radius);
   align-items: center;
   box-sizing: border-box;
   justify-content: center;
@@ -176,7 +177,7 @@
 .solaris-selection-card__switch-thumb {
   display: block;
   position: absolute;
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-selection-card-indicator-radius);
   top: 50%;
   transform: translateY(-50%);
   left: var(--solaris-selection-card-switch-thumb-offset);
@@ -197,7 +198,7 @@
 
 .solaris-selection-card__dot {
   display: block;
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-selection-card-indicator-radius);
   width: var(--solaris-selection-card-indicator-dot-size);
   height: var(--solaris-selection-card-indicator-dot-size);
   background: var(--solaris-selection-card-indicator-dot-color);

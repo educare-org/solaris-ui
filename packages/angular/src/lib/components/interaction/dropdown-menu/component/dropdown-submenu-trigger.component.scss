@@ -19,6 +19,8 @@
   --solaris-dropdown-submenu-trigger-trailing-color: var(
     --solaris-neutral-text-secondary
   );
+  --solaris-dropdown-submenu-trigger-trailing-size: var(--solaris-spacing-6);
+  --solaris-dropdown-submenu-trigger-trailing-offset: var(--solaris-spacing-4);
 
   display: flex;
   outline: none;
@@ -105,9 +107,9 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: var(--solaris-spacing-6);
-  height: var(--solaris-spacing-6);
-  margin-inline-start: var(--solaris-spacing-4);
+  width: var(--solaris-dropdown-submenu-trigger-trailing-size);
+  height: var(--solaris-dropdown-submenu-trigger-trailing-size);
+  margin-inline-start: var(--solaris-dropdown-submenu-trigger-trailing-offset);
   color: var(--solaris-dropdown-submenu-trigger-trailing-color);
 }
 

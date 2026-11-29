@@ -7,6 +7,7 @@
   --solaris-skeleton-highlight: var(--solaris-neutral-default);
   --solaris-skeleton-animation-easing: var(--solaris-motion-easing-standard);
   --solaris-skeleton-animation-duration: var(--solaris-motion-duration-slower);
+  --solaris-skeleton-multiline-radius: var(--solaris-radius-none);
 
   min-width: 0;
   min-height: 0;
@@ -232,7 +233,7 @@
   height: auto;
   animation: none;
   background: none;
-  border-radius: var(--solaris-radius-none);
+  border-radius: var(--solaris-skeleton-multiline-radius);
   overflow: visible;
   position: static;
   flex-direction: column;

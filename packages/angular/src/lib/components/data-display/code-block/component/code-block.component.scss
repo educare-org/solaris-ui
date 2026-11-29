@@ -18,6 +18,16 @@
   --solaris-code-block-inline-padding-block: var(--solaris-spacing-3);
   --solaris-code-block-inline-padding-inline: var(--solaris-spacing-4);
   --solaris-code-block-header-background: var(--solaris-neutral-default);
+  --solaris-code-block-header-gap: var(--solaris-code-block-gap);
+  --solaris-code-block-header-padding: var(--solaris-spacing-4)
+    var(--solaris-spacing-4) var(--solaris-spacing-4)
+    var(--solaris-code-block-padding-inline);
+  --solaris-code-block-identity-gap: var(--solaris-spacing-5);
+  --solaris-code-block-actions-gap: var(--solaris-spacing-5);
+  --solaris-code-block-label-margin-top: var(--solaris-spacing-2);
+  --solaris-code-block-toggle-padding: var(--solaris-spacing-1)
+    var(--solaris-spacing-3);
+  --solaris-code-block-fade-height: var(--solaris-spacing-12);
   --solaris-code-block-collapsed-max-height: calc(
     var(--solaris-code-block-collapsed-lines, 8) *
       var(--solaris-line-height-sm) * var(--solaris-code-block-font-size) +
@@ -107,14 +117,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--solaris-code-block-gap);
+  gap: var(--solaris-code-block-header-gap);
 }
 
 .solaris-code-block__header {
   justify-content: space-between;
   background: var(--solaris-code-block-header-background);
-  padding: var(--solaris-spacing-4) var(--solaris-spacing-4)
-    var(--solaris-spacing-4) var(--solaris-code-block-padding-inline);
+  padding: var(--solaris-code-block-header-padding);
   border-block-end: var(--solaris-border-width-sm) solid
     var(--solaris-code-block-border-color);
 }
@@ -147,7 +156,7 @@
 .solaris-code-block__actions {
   align-items: center;
   display: inline-flex;
-  gap: var(--solaris-spacing-5);
+  gap: var(--solaris-code-block-identity-gap);
   justify-content: space-between;
 }
 
@@ -175,6 +184,7 @@
 
 .solaris-code-block__actions {
   margin-inline-start: auto;
+  gap: var(--solaris-code-block-actions-gap);
 }
 
 .solaris-code-block__selector {
@@ -189,7 +199,7 @@
   text-overflow: ellipsis;
   text-transform: lowercase;
   color: var(--solaris-neutral-text-secondary);
-  margin-top: var(--solaris-spacing-2);
+  margin-top: var(--solaris-code-block-label-margin-top);
   font-size: var(--solaris-font-size-xs);
   line-height: var(--solaris-line-height-none);
   font-family: var(--solaris-font-family-mono);
@@ -370,7 +380,7 @@
   font: inherit;
   font-size: var(--solaris-font-size-xs);
   font-weight: var(--solaris-font-weight-semibold);
-  padding: var(--solaris-spacing-1) var(--solaris-spacing-3);
+  padding: var(--solaris-code-block-toggle-padding);
 }
 
 .solaris-code-block__icon-button:hover,
@@ -395,7 +405,7 @@
   position: absolute;
   inset-inline: 0;
   inset-block-end: 0;
-  height: var(--solaris-spacing-12);
+  height: var(--solaris-code-block-fade-height);
   background: linear-gradient(
     to bottom,
     transparent,

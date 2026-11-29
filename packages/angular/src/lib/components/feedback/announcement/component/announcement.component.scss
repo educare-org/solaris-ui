@@ -10,6 +10,19 @@
 }
 
 :host {
+  --solaris-announcement-content-row-gap: var(--solaris-spacing-1);
+  --solaris-announcement-actions-gap: var(--solaris-spacing-2);
+
+  // Content alignment reaches the inner alert through inherited tokens —
+  // .solaris-alert__content lives in the alert's view, so the announcement's
+  // encapsulated stylesheet cannot target it without ::ng-deep.
+  --solaris-alert-content-direction: row;
+  --solaris-alert-content-wrap: wrap;
+  --solaris-alert-content-align-items: center;
+  --solaris-alert-content-justify: flex-start;
+  --solaris-alert-content-text-align: start;
+  --solaris-alert-content-row-gap: var(--solaris-announcement-content-row-gap);
+
   display: block;
   position: relative;
   box-sizing: border-box;
@@ -28,44 +41,19 @@ solaris-alert {
   width: 100%;
 }
 
-:host ::ng-deep .solaris-alert__content {
-  flex-flow: row wrap;
-  align-items: center;
-  row-gap: var(--solaris-spacing-1);
+:host([data-align='left']) {
+  --solaris-alert-content-justify: flex-start;
+  --solaris-alert-content-text-align: left;
 }
 
-:host([data-align='left']) ::ng-deep .solaris-alert__content {
-  justify-content: flex-start;
-  text-align: left;
+:host([data-align='center']) {
+  --solaris-alert-content-justify: center;
+  --solaris-alert-content-text-align: center;
 }
 
-:host([data-align='center']) ::ng-deep .solaris-alert__content {
-  justify-content: center;
-  text-align: center;
-}
-
-:host([data-align='right']) ::ng-deep .solaris-alert__content {
-  justify-content: flex-end;
-  text-align: right;
-}
-
-::ng-deep .solaris-announcement-media {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-}
-
-::ng-deep .solaris-announcement-media img {
-  display: block;
-  max-width: 100%;
-}
-
-::ng-deep .solaris-announcement-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--solaris-spacing-2);
+:host([data-align='right']) {
+  --solaris-alert-content-justify: flex-end;
+  --solaris-alert-content-text-align: right;
 }
 
 @media (prefers-reduced-motion: reduce) {

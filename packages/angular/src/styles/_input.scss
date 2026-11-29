@@ -19,9 +19,20 @@ input[solaris-input] {
     var(--solaris-input-invalid-border-color);
   --solaris-input-invalid-border-color: var(--solaris-danger-solid);
   --solaris-input-readonly-background: var(--solaris-neutral-sunken);
+  --solaris-input-margin: 0;
+  --solaris-input-width: 100%;
+  --solaris-input-in-field-padding: 0;
+  --solaris-input-in-field-radius: 0;
+  --solaris-input-in-field-height: auto;
+  --solaris-input-in-field-affix-size: var(--solaris-form-field-affix-size);
+  --solaris-input-in-field-control-gap: var(--solaris-form-field-control-gap);
+  --solaris-input-loading-reserve: calc(
+    var(--solaris-input-in-field-affix-size) +
+      var(--solaris-input-in-field-control-gap)
+  );
 
-  margin: 0;
-  width: 100%;
+  margin: var(--solaris-input-margin);
+  width: var(--solaris-input-width);
   outline: none;
   box-sizing: border-box;
   color: var(--solaris-input-color);
@@ -257,9 +268,9 @@ input[solaris-input][data-full-width] {
 solaris-form-field input[solaris-input] {
   // SOLARIS_TOKEN_EXCEPTION: Resetting box-shadow inside form-field context is intentional to inherit from parent.
   border: none;
-  height: auto;
-  padding: 0;
-  border-radius: 0;
+  height: var(--solaris-input-in-field-height);
+  padding: var(--solaris-input-in-field-padding);
+  border-radius: var(--solaris-input-in-field-radius);
   box-shadow: none;
   background: transparent;
 }
@@ -289,9 +300,7 @@ solaris-form-field input[solaris-input][readonly] {
 }
 
 solaris-form-field[data-loading] input[solaris-input] {
-  padding-inline-end: calc(
-    var(--solaris-form-field-affix-size) + var(--solaris-form-field-control-gap)
-  );
+  padding-inline-end: var(--solaris-input-loading-reserve);
 }
 
 solaris-form-field input[solaris-input][type='number'] {

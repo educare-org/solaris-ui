@@ -23,6 +23,8 @@
   --solaris-option-selected-color: var(--solaris-neutral-text-heading);
   --solaris-option-description-line-height: var(--solaris-line-height-md);
   --solaris-option-description-color: var(--solaris-neutral-text-secondary);
+  --solaris-option-content-gap: var(--solaris-spacing-1);
+  --solaris-option-check-radius: var(--solaris-radius-full);
 
   outline: none;
   display: block;
@@ -104,7 +106,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--solaris-spacing-1);
+  gap: var(--solaris-option-content-gap);
 }
 
 .solaris-option__label {
@@ -170,7 +172,7 @@
 }
 
 :host([data-selection-mode='single']) .solaris-option__check {
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-option-check-radius);
 }
 
 :host([data-size='sm'][data-density='compact']) {

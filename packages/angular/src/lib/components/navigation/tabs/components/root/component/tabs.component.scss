@@ -7,6 +7,15 @@
   --solaris-tabs-indicator-color: var(--solaris-primary-solid);
   --solaris-tabs-indicator-size: var(--solaris-border-width-md);
   --solaris-tabs-separator-gap: var(--solaris-spacing-3);
+  --solaris-tabs-indicator-z-index: var(--solaris-z-index-content);
+  --solaris-tabs-indicator-radius: var(--solaris-radius-sm)
+    var(--solaris-radius-sm) var(--solaris-radius-none)
+    var(--solaris-radius-none);
+  --solaris-tabs-indicator-radius-vertical: var(--solaris-radius-sm)
+    var(--solaris-radius-none) var(--solaris-radius-none)
+    var(--solaris-radius-sm);
+  --solaris-tabs-list-padding: var(--solaris-spacing-0);
+  --solaris-tabs-panel-animation: none;
 
   width: 100%;
   display: block;
@@ -16,9 +25,30 @@
   --solaris-tabs-indicator-color: var(--solaris-neutral-text-heading);
 }
 
+// Panel enter animation runs in tab-panel's own stylesheet, driven by this
+// inherited token (projected panels are light-DOM children of the host, so
+// the token reaches them without ::ng-deep).
+:host([data-content-transition='fade']) {
+  --solaris-tabs-panel-animation: solaris-motion-backdrop-enter
+    var(--solaris-motion-duration-normal)
+    var(--solaris-motion-easing-decelerate) both;
+}
+
+:host([data-content-transition='slide']) {
+  --solaris-tabs-panel-animation: solaris-tabs-slide-in-right
+    var(--solaris-motion-duration-normal)
+    var(--solaris-motion-easing-decelerate) both;
+}
+
+:host([data-content-transition='slide'][data-slide-direction='left']) {
+  --solaris-tabs-panel-animation: solaris-tabs-slide-in-left
+    var(--solaris-motion-duration-normal)
+    var(--solaris-motion-easing-decelerate) both;
+}
+
 :host([data-orientation='vertical']) {
   display: flex;
-  gap: var(--solaris-spacing-4);
+  gap: var(--solaris-tabs-gap);
 }
 
 .solaris-tabs__tablist {
@@ -26,6 +56,7 @@
   position: relative;
   align-items: stretch;
   gap: var(--solaris-tabs-gap);
+  padding: var(--solaris-tabs-list-padding);
 }
 
 :host([data-orientation='horizontal']) .solaris-tabs__tablist {
@@ -101,41 +132,23 @@
   min-width: 0;
 }
 
-.solaris-tabs__panels--fade > ::ng-deep solaris-tab-panel[data-active='true'] {
-  animation: solaris-motion-backdrop-enter var(--solaris-motion-duration-normal)
-    var(--solaris-motion-easing-decelerate) both;
-}
-
-.solaris-tabs__panels--slide > ::ng-deep solaris-tab-panel[data-active='true'] {
-  animation: solaris-tabs-slide-in-right var(--solaris-motion-duration-normal)
-    var(--solaris-motion-easing-decelerate) both;
-}
-
-.solaris-tabs__panels--slide-from-left
-  > ::ng-deep
-  solaris-tab-panel[data-active='true'] {
-  animation-name: solaris-tabs-slide-in-left;
-}
-
 .solaris-tabs__indicator {
   left: 0;
   bottom: 0;
   transition: none;
   position: absolute;
   pointer-events: none;
-  z-index: var(--solaris-z-index-content);
+  z-index: var(--solaris-tabs-indicator-z-index);
   height: var(--solaris-tabs-indicator-size);
   background: var(--solaris-tabs-indicator-color);
-  border-radius: var(--solaris-radius-sm) var(--solaris-radius-sm)
-    var(--solaris-radius-none) var(--solaris-radius-none);
+  border-radius: var(--solaris-tabs-indicator-radius);
 }
 
 .solaris-tabs__indicator--vertical {
   height: 0;
   inset: 0 0 auto auto;
   width: var(--solaris-tabs-indicator-size);
-  border-radius: var(--solaris-radius-sm) var(--solaris-radius-none)
-    var(--solaris-radius-none) var(--solaris-radius-sm);
+  border-radius: var(--solaris-tabs-indicator-radius-vertical);
 }
 
 .solaris-tabs__indicator--animate {
@@ -149,11 +162,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .solaris-tabs__panels--fade > ::ng-deep solaris-tab-panel[data-active='true'],
-  .solaris-tabs__panels--slide
-    > ::ng-deep
-    solaris-tab-panel[data-active='true'] {
-    animation: none;
+  :host {
+    --solaris-tabs-panel-animation: none;
   }
   .solaris-tabs__indicator {
     transition: none;
@@ -161,12 +171,8 @@
 }
 
 :host-context([data-reduced-motion='true']) {
-  .solaris-tabs__panels--fade > ::ng-deep solaris-tab-panel[data-active='true'],
-  .solaris-tabs__panels--slide
-    > ::ng-deep
-    solaris-tab-panel[data-active='true'] {
-    animation: none;
-  }
+  --solaris-tabs-panel-animation: none;
+
   .solaris-tabs__indicator {
     transition: none;
   }

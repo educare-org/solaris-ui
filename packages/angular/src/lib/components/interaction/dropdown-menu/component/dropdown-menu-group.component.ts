@@ -13,6 +13,7 @@ let nextGroupId = 0;
   selector: 'solaris-dropdown-menu-group',
   standalone: true,
   templateUrl: './dropdown-menu-group.component.html',
+  styleUrls: ['./dropdown-menu-group.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[attr.role]': 'computedRole()',

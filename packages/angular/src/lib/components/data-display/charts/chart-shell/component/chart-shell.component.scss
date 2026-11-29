@@ -6,6 +6,20 @@
   --solaris-chart-shell-label-size: var(--solaris-font-size-xs);
   --solaris-chart-shell-label-color: var(--solaris-neutral-text-secondary);
   --solaris-chart-shell-dot-size: var(--solaris-spacing-5);
+  --solaris-chart-shell-topbar-gap: var(--solaris-spacing-5);
+  --solaris-chart-shell-heading-gap: var(--solaris-spacing-3);
+  --solaris-chart-shell-hero-gap: var(--solaris-spacing-3);
+  --solaris-chart-shell-toolbar-gap: var(--solaris-spacing-5);
+  --solaris-chart-shell-filters-gap: var(--solaris-spacing-5);
+  --solaris-chart-shell-canvas-min-height: calc(
+    var(--solaris-spacing-12) * 5.5
+  );
+  --solaris-chart-shell-legend-item-gap: var(--solaris-spacing-4);
+  --solaris-chart-shell-legend-item-padding: var(--solaris-spacing-3)
+    var(--solaris-spacing-4);
+  --solaris-chart-shell-state-gap: var(--solaris-spacing-5);
+  --solaris-chart-shell-view-min-width: var(--solaris-spacing-18);
+  --solaris-chart-shell-interval-underline-offset: var(--solaris-spacing-2);
 
   display: block;
 }
@@ -14,7 +28,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: var(--solaris-spacing-5) var(--solaris-chart-shell-gap);
+  gap: var(--solaris-chart-shell-topbar-gap) var(--solaris-chart-shell-gap);
 }
 
 .solaris-chart-shell__heading {
@@ -22,7 +36,7 @@
   flex: 1 1 auto;
   min-width: 0;
   flex-direction: column;
-  gap: var(--solaris-spacing-3);
+  gap: var(--solaris-chart-shell-heading-gap);
 }
 
 .solaris-chart-shell__interval {
@@ -39,7 +53,7 @@
   color: var(--solaris-chart-shell-label-color);
   font-size: var(--solaris-chart-shell-label-size);
   text-decoration: underline transparent;
-  text-underline-offset: var(--solaris-spacing-2);
+  text-underline-offset: var(--solaris-chart-shell-interval-underline-offset);
   transition:
     color var(--solaris-motion-duration-normal)
       var(--solaris-motion-easing-standard),
@@ -62,18 +76,18 @@
   display: flex;
   margin-inline-start: auto;
   align-items: center;
-  gap: var(--solaris-spacing-5);
+  gap: var(--solaris-chart-shell-toolbar-gap);
 }
 
 .solaris-chart-shell__view-select {
-  min-width: var(--solaris-spacing-18);
+  min-width: var(--solaris-chart-shell-view-min-width);
 }
 
 .solaris-chart-shell__hero {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--solaris-spacing-3);
+  gap: var(--solaris-chart-shell-hero-gap);
 }
 
 .solaris-chart-shell__hero-value {
@@ -96,7 +110,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--solaris-spacing-5);
+  gap: var(--solaris-chart-shell-filters-gap);
   margin-block: var(--solaris-chart-shell-gap);
 }
 
@@ -142,7 +156,7 @@
 }
 
 .solaris-chart-shell__canvas {
-  min-height: calc(var(--solaris-spacing-12) * 5.5);
+  min-height: var(--solaris-chart-shell-canvas-min-height);
   margin-block-start: var(--solaris-chart-shell-gap);
 }
 
@@ -165,10 +179,10 @@
   align-items: center;
   display: inline-flex;
   background: transparent;
-  gap: var(--solaris-spacing-4);
+  gap: var(--solaris-chart-shell-legend-item-gap);
   border-radius: var(--solaris-radius-md);
   border: var(--solaris-border-width-sm) solid transparent;
-  padding: var(--solaris-spacing-3) var(--solaris-spacing-4);
+  padding: var(--solaris-chart-shell-legend-item-padding);
   color: var(--solaris-neutral-text-body);
   font-size: var(--solaris-chart-shell-label-size);
   transition:
@@ -213,8 +227,8 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: var(--solaris-spacing-5);
-  min-height: calc(var(--solaris-spacing-12) * 5.5);
+  gap: var(--solaris-chart-shell-state-gap);
+  min-height: var(--solaris-chart-shell-canvas-min-height);
 }
 
 .solaris-chart-shell__error-title,

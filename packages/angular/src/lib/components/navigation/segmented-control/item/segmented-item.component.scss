@@ -42,8 +42,8 @@
   }
 
   &.solaris-segmented-item--icon-only {
-    --solaris-segmented-item-icon-size: calc(
-      var(--solaris-font-size-md) * 1.075
+    --solaris-segmented-item-icon-size: var(
+      --solaris-segmented-item-icon-only-size
     );
   }
 

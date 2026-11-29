@@ -1,7 +1,7 @@
 @keyframes slide-in-forward {
   from {
     opacity: 0;
-    transform: translateX(var(--solaris-spacing-16));
+    transform: translateX(var(--solaris-dialog-flow-translate));
   }
   to {
     opacity: 1;
@@ -16,14 +16,14 @@
   }
   to {
     opacity: 0;
-    transform: translateX(calc(var(--solaris-spacing-16) * -1));
+    transform: translateX(calc(var(--solaris-dialog-flow-translate) * -1));
   }
 }
 
 @keyframes slide-in-backward {
   from {
     opacity: 0;
-    transform: translateX(calc(var(--solaris-spacing-16) * -1));
+    transform: translateX(calc(var(--solaris-dialog-flow-translate) * -1));
   }
   to {
     opacity: 1;
@@ -38,7 +38,7 @@
   }
   to {
     opacity: 0;
-    transform: translateX(var(--solaris-spacing-16));
+    transform: translateX(var(--solaris-dialog-flow-translate));
   }
 }
 
@@ -47,6 +47,8 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
+
+  --solaris-dialog-flow-translate: var(--solaris-spacing-16);
 }
 
 .solaris-dialog-flow__stage {

@@ -11,6 +11,12 @@
   --solaris-radio-group-hint-line-height: var(--solaris-line-height-sm);
   --solaris-radio-group-error-font-size: var(--solaris-font-size-xs);
   --solaris-radio-group-error-line-height: var(--solaris-line-height-sm);
+  --solaris-radio-group-label-margin: 0 0 var(--solaris-spacing-2);
+  --solaris-radio-group-grid-min: calc(
+    var(--solaris-spacing-18) + var(--solaris-spacing-10)
+  );
+  --solaris-radio-group-hint-margin: var(--solaris-spacing-1) 0 0;
+  --solaris-radio-group-error-margin: var(--solaris-spacing-1) 0 0;
 
   display: block;
   box-sizing: border-box;
@@ -22,7 +28,7 @@
     var(--solaris-radio-group-label-font-size) /
     var(--solaris-radio-group-label-line-height) var(--solaris-font-family-sans);
   color: var(--solaris-radio-group-label-color);
-  margin: 0 0 var(--solaris-spacing-2);
+  margin: var(--solaris-radio-group-label-margin);
 }
 
 .solaris-radio-group__options {
@@ -56,7 +62,7 @@
 :host([data-layout='grid'][data-columns='auto']) .solaris-radio-group__options {
   grid-template-columns: repeat(
     auto-fill,
-    minmax(calc(var(--solaris-spacing-18) + var(--solaris-spacing-10)), 1fr)
+    minmax(var(--solaris-radio-group-grid-min), 1fr)
   );
 }
 
@@ -92,7 +98,7 @@
     var(--solaris-radio-group-hint-font-size) /
     var(--solaris-radio-group-hint-line-height) var(--solaris-font-family-sans);
   color: var(--solaris-radio-group-hint-color);
-  margin: var(--solaris-spacing-1) 0 0;
+  margin: var(--solaris-radio-group-hint-margin);
 }
 
 .solaris-radio-group__error {
@@ -100,5 +106,5 @@
     var(--solaris-radio-group-error-font-size) /
     var(--solaris-radio-group-error-line-height) var(--solaris-font-family-sans);
   color: var(--solaris-radio-group-error-color);
-  margin: var(--solaris-spacing-1) 0 0;
+  margin: var(--solaris-radio-group-error-margin);
 }

@@ -10,6 +10,13 @@
   --solaris-line-chart-tooltip-border-color: var(
     --solaris-neutral-border-default
   );
+  --solaris-line-chart-tooltip-gap: var(--solaris-spacing-3);
+  --solaris-line-chart-tooltip-padding: var(--solaris-spacing-4)
+    var(--solaris-spacing-5);
+  --solaris-line-chart-tooltip-min-width: var(--solaris-spacing-16);
+  --solaris-line-chart-tooltip-max-width: calc(100% - var(--solaris-spacing-7));
+  --solaris-line-chart-tooltip-row-gap: var(--solaris-spacing-4);
+  --solaris-line-chart-tooltip-header-gap: var(--solaris-spacing-5);
 
   display: block;
 }
@@ -125,17 +132,17 @@
   pointer-events: none;
   transform: translateX(-50%);
   z-index: var(--solaris-z-index-content);
-  max-width: calc(100% - var(--solaris-spacing-7));
+  max-width: var(--solaris-line-chart-tooltip-max-width);
 }
 
 .solaris-line-chart__tooltip-card {
   display: flex;
   flex-direction: column;
-  gap: var(--solaris-spacing-3);
-  min-width: var(--solaris-spacing-16);
+  gap: var(--solaris-line-chart-tooltip-gap);
+  min-width: var(--solaris-line-chart-tooltip-min-width);
   width: max-content;
   max-width: 100%;
-  padding: var(--solaris-spacing-4) var(--solaris-spacing-5);
+  padding: var(--solaris-line-chart-tooltip-padding);
   border: var(--solaris-border-width-sm) solid
     var(--solaris-line-chart-tooltip-border-color);
   border-radius: var(--solaris-line-chart-tooltip-radius);
@@ -150,7 +157,7 @@
 .solaris-line-chart__tooltip-row {
   display: flex;
   align-items: center;
-  gap: var(--solaris-spacing-4);
+  gap: var(--solaris-line-chart-tooltip-row-gap);
   white-space: nowrap;
 }
 
@@ -167,7 +174,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--solaris-spacing-5);
+  gap: var(--solaris-line-chart-tooltip-header-gap);
 }
 
 .solaris-line-chart__tooltip-subheading {
@@ -190,7 +197,7 @@
 .solaris-line-chart__tooltip-total {
   display: flex;
   align-items: center;
-  gap: var(--solaris-spacing-4);
+  gap: var(--solaris-line-chart-tooltip-row-gap);
   white-space: nowrap;
   font-weight: var(--solaris-font-weight-bold);
   color: var(--solaris-neutral-text-heading);

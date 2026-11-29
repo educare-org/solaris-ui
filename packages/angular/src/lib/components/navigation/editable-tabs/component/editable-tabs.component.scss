@@ -30,6 +30,9 @@
   --solaris-editable-tabs-drop-indicator-z-index: var(
     --solaris-z-index-content
   );
+  --solaris-editable-tabs-icon-size: var(--solaris-tab-icon-size);
+  --solaris-editable-tabs-drop-indicator-inset: var(--solaris-spacing-1);
+  --solaris-editable-tabs-drop-indicator-size: var(--solaris-border-width-md);
 
   width: 100%;
   display: block;
@@ -57,15 +60,11 @@
   opacity: 1;
 }
 
-:host
-  ::ng-deep
-  solaris-tab[data-editable]:hover
-  .solaris-editable-tabs__action-area {
+:host solaris-tab[data-editable]:hover .solaris-editable-tabs__action-area {
   opacity: 1;
 }
 
 :host
-  ::ng-deep
   solaris-tab[data-editable]:focus-within
   .solaris-editable-tabs__action-area {
   opacity: 1;
@@ -78,8 +77,8 @@
   align-items: center;
   display: inline-flex;
   justify-content: center;
-  width: var(--solaris-tab-icon-size);
-  height: var(--solaris-tab-icon-size);
+  width: var(--solaris-editable-tabs-icon-size);
+  height: var(--solaris-editable-tabs-icon-size);
 }
 
 .solaris-editable-tabs__swap-icon {
@@ -98,8 +97,8 @@
   line-height: 0;
 
   solaris-icon {
-    width: var(--solaris-tab-icon-size);
-    height: var(--solaris-tab-icon-size);
+    width: var(--solaris-editable-tabs-icon-size);
+    height: var(--solaris-editable-tabs-icon-size);
   }
 }
 
@@ -140,16 +139,11 @@
   outline-offset: var(--solaris-border-width-sm);
 }
 
+:host solaris-tab[data-editable]:hover .solaris-editable-tabs__swap-icon--icon,
 :host
-  ::ng-deep
-  solaris-tab[data-editable]:hover
-  .solaris-editable-tabs__swap-icon--icon,
-:host
-  ::ng-deep
   solaris-tab[data-editable]:focus-within
   .solaris-editable-tabs__swap-icon--icon,
 :host
-  ::ng-deep
   solaris-tab[data-editable][data-menu-open]
   .solaris-editable-tabs__swap-icon--icon {
   opacity: 0;
@@ -157,15 +151,12 @@
 }
 
 :host
-  ::ng-deep
   solaris-tab[data-editable]:hover
   .solaris-editable-tabs__swap-icon--action,
 :host
-  ::ng-deep
   solaris-tab[data-editable]:focus-within
   .solaris-editable-tabs__swap-icon--action,
 :host
-  ::ng-deep
   solaris-tab[data-editable][data-menu-open]
   .solaris-editable-tabs__swap-icon--action {
   opacity: 1;
@@ -173,16 +164,12 @@
   transform: translate(-50%, -50%) scale(1);
 }
 
-:host([data-show-actions='always'])
-  ::ng-deep
-  .solaris-editable-tabs__swap-icon--icon {
+:host([data-show-actions='always']) .solaris-editable-tabs__swap-icon--icon {
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.72);
 }
 
-:host([data-show-actions='always'])
-  ::ng-deep
-  .solaris-editable-tabs__swap-icon--action {
+:host([data-show-actions='always']) .solaris-editable-tabs__swap-icon--action {
   opacity: 1;
   pointer-events: auto;
   transform: translate(-50%, -50%) scale(1);
@@ -197,9 +184,9 @@
   display: inline-flex;
   background: transparent;
   justify-content: center;
-  width: var(--solaris-tab-icon-size);
-  height: var(--solaris-tab-icon-size);
-  font-size: var(--solaris-tab-icon-size);
+  width: var(--solaris-editable-tabs-icon-size);
+  height: var(--solaris-editable-tabs-icon-size);
+  font-size: var(--solaris-editable-tabs-icon-size);
   color: var(--solaris-editable-tabs-action-color);
   border-radius: var(--solaris-editable-tabs-action-radius);
   transition:
@@ -326,22 +313,22 @@
   }
 }
 
-:host ::ng-deep solaris-tab[data-draggable='true'] {
+:host solaris-tab[data-draggable='true'] {
   cursor: grab;
 }
 
-:host ::ng-deep solaris-tab[data-dragging='true'] {
+:host solaris-tab[data-dragging='true'] {
   opacity: var(--solaris-opacity-50);
   cursor: grabbing;
 }
 
-:host ::ng-deep solaris-tab[data-drop-before],
-:host ::ng-deep solaris-tab[data-drop-after] {
+:host solaris-tab[data-drop-before],
+:host solaris-tab[data-drop-after] {
   position: relative;
 }
 
-:host ::ng-deep solaris-tab[data-drop-before]::before,
-:host ::ng-deep solaris-tab[data-drop-after]::after {
+:host solaris-tab[data-drop-before]::before,
+:host solaris-tab[data-drop-after]::after {
   content: '';
   position: absolute;
   background: var(--solaris-primary-solid);
@@ -349,48 +336,32 @@
   z-index: var(--solaris-editable-tabs-drop-indicator-z-index);
 }
 
-:host([data-orientation='horizontal'])
-  ::ng-deep
-  solaris-tab[data-drop-before]::before,
-:host([data-orientation='horizontal'])
-  ::ng-deep
-  solaris-tab[data-drop-after]::after {
-  top: var(--solaris-spacing-1);
-  bottom: var(--solaris-spacing-1);
-  width: var(--solaris-border-width-md);
+:host([data-orientation='horizontal']) solaris-tab[data-drop-before]::before,
+:host([data-orientation='horizontal']) solaris-tab[data-drop-after]::after {
+  top: var(--solaris-editable-tabs-drop-indicator-inset);
+  bottom: var(--solaris-editable-tabs-drop-indicator-inset);
+  width: var(--solaris-editable-tabs-drop-indicator-size);
 }
 
-:host([data-orientation='horizontal'])
-  ::ng-deep
-  solaris-tab[data-drop-before]::before {
-  left: calc(var(--solaris-border-width-md) * -1);
+:host([data-orientation='horizontal']) solaris-tab[data-drop-before]::before {
+  left: calc(var(--solaris-editable-tabs-drop-indicator-size) * -1);
 }
 
-:host([data-orientation='horizontal'])
-  ::ng-deep
-  solaris-tab[data-drop-after]::after {
-  right: calc(var(--solaris-border-width-md) * -1);
+:host([data-orientation='horizontal']) solaris-tab[data-drop-after]::after {
+  right: calc(var(--solaris-editable-tabs-drop-indicator-size) * -1);
 }
 
-:host([data-orientation='vertical'])
-  ::ng-deep
-  solaris-tab[data-drop-before]::before,
-:host([data-orientation='vertical'])
-  ::ng-deep
-  solaris-tab[data-drop-after]::after {
-  left: var(--solaris-spacing-1);
-  right: var(--solaris-spacing-1);
-  height: var(--solaris-border-width-md);
+:host([data-orientation='vertical']) solaris-tab[data-drop-before]::before,
+:host([data-orientation='vertical']) solaris-tab[data-drop-after]::after {
+  left: var(--solaris-editable-tabs-drop-indicator-inset);
+  right: var(--solaris-editable-tabs-drop-indicator-inset);
+  height: var(--solaris-editable-tabs-drop-indicator-size);
 }
 
-:host([data-orientation='vertical'])
-  ::ng-deep
-  solaris-tab[data-drop-before]::before {
-  top: calc(var(--solaris-border-width-md) * -1);
+:host([data-orientation='vertical']) solaris-tab[data-drop-before]::before {
+  top: calc(var(--solaris-editable-tabs-drop-indicator-size) * -1);
 }
 
-:host([data-orientation='vertical'])
-  ::ng-deep
-  solaris-tab[data-drop-after]::after {
-  bottom: calc(var(--solaris-border-width-md) * -1);
+:host([data-orientation='vertical']) solaris-tab[data-drop-after]::after {
+  bottom: calc(var(--solaris-editable-tabs-drop-indicator-size) * -1);
 }

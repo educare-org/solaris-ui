@@ -1,6 +1,9 @@
 .solaris-collapsible-add-dialog__form {
+  --solaris-collapsible-add-dialog-gap: var(--solaris-spacing-4);
+  --solaris-collapsible-add-dialog-padding: var(--solaris-spacing-4);
+
   display: flex;
   flex-direction: column;
-  gap: var(--solaris-spacing-4);
-  padding: var(--solaris-spacing-4);
+  gap: var(--solaris-collapsible-add-dialog-gap);
+  padding: var(--solaris-collapsible-add-dialog-padding);
 }

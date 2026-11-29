@@ -10,19 +10,75 @@
   padding: var(--solaris-rich-text-padding-y) var(--solaris-rich-text-padding-x);
   position: relative;
   --solaris-rich-text-grip-gutter: var(--solaris-spacing-7);
+  --solaris-rich-text-composer-padding-y: var(--solaris-spacing-2);
+  --solaris-rich-text-composer-min-height: var(
+    --solaris-control-height-normal-lg
+  );
+  --solaris-rich-text-composer-max-height: 200px;
+  --solaris-rich-text-composer-max-height-coarse: calc(
+    var(--solaris-spacing-18) * 2 + var(--solaris-spacing-15)
+  );
+  --solaris-rich-text-in-field-padding-inline: 0;
+  --solaris-rich-text-block-margin: 0 0 var(--solaris-spacing-2);
+  --solaris-rich-text-list-padding-inline: var(--solaris-spacing-9);
+  --solaris-rich-text-task-list-padding: var(--solaris-spacing-2);
+  --solaris-rich-text-task-item-padding: calc(
+    var(--solaris-spacing-7) + var(--solaris-spacing-5)
+  );
+  --solaris-rich-text-task-checkbox-margin: 0;
+  --solaris-rich-text-task-checkbox-size: var(--solaris-spacing-7);
+  --solaris-rich-text-task-checkbox-radius: var(--solaris-radius-sm);
+  --solaris-rich-text-task-checkbox-offset: calc(
+    (1.5em - var(--solaris-spacing-7)) / 2
+  );
+  --solaris-rich-text-mention-padding: 0 var(--solaris-spacing-1);
+  --solaris-rich-text-mention-radius: var(--solaris-radius-sm);
+  --solaris-rich-text-quote-margin: var(--solaris-spacing-6);
+  --solaris-rich-text-quote-padding: var(--solaris-spacing-3);
+  --solaris-rich-text-quote-stack-margin: calc(-1 * var(--solaris-spacing-2));
+  --solaris-rich-text-code-padding: var(--solaris-spacing-5);
+  --solaris-rich-text-code-margin: var(--solaris-spacing-2) 0;
+  --solaris-rich-text-code-line-padding: var(--solaris-spacing-9);
+  --solaris-rich-text-code-line-number-width: var(--solaris-spacing-7);
+  --solaris-rich-text-figure-margin: 0 0 var(--solaris-spacing-2);
+  --solaris-rich-text-figure-radius: var(--solaris-radius-sm);
+  --solaris-rich-text-figure-wrap-margin-start: 0 var(--solaris-spacing-4)
+    var(--solaris-spacing-2) 0;
+  --solaris-rich-text-figure-wrap-margin-end: 0 0 var(--solaris-spacing-2)
+    var(--solaris-spacing-4);
+  --solaris-rich-text-resize-handle-width: 5px;
+  --solaris-rich-text-resize-handle-size: var(--solaris-spacing-12);
+  --solaris-rich-text-resize-handle-radius: var(--solaris-radius-full);
+  --solaris-rich-text-resize-handle-offset: calc(-1 * var(--solaris-spacing-2));
+  --solaris-rich-text-size-badge-padding: var(--solaris-spacing-2)
+    var(--solaris-spacing-3);
+  --solaris-rich-text-size-badge-radius: var(--solaris-radius-sm);
+  --solaris-rich-text-snap-guide-width: var(--solaris-spacing-1);
+  --solaris-rich-text-grip-top: var(--solaris-spacing-2);
+  --solaris-rich-text-grip-width: var(--solaris-spacing-7);
+  --solaris-rich-text-grip-height: var(--solaris-spacing-9);
+  --solaris-rich-text-grip-radius: var(--solaris-radius-sm);
+  --solaris-rich-text-grip-icon-size: var(--solaris-spacing-6);
+  --solaris-rich-text-drop-line-height: var(--solaris-spacing-2);
+  --solaris-rich-text-drop-line-radius: var(--solaris-radius-full);
+  --solaris-rich-text-drop-line-margin: calc(-1 * var(--solaris-spacing-1));
+  --solaris-rich-text-table-cell-padding: var(--solaris-spacing-2);
+  --solaris-rich-text-table-cell-min-width: var(
+    --solaris-control-height-normal-lg
+  );
 }
 
 .solaris-rich-text-editor[data-variant='composer']
   .solaris-rich-text-editor-area {
   overflow-y: auto;
-  max-height: 200px;
-  padding-top: var(--solaris-spacing-2);
-  padding-bottom: var(--solaris-spacing-2);
-  min-height: var(--solaris-control-height-normal-lg);
+  max-height: var(--solaris-rich-text-composer-max-height);
+  padding-top: var(--solaris-rich-text-composer-padding-y);
+  padding-bottom: var(--solaris-rich-text-composer-padding-y);
+  min-height: var(--solaris-rich-text-composer-min-height);
 }
 
 .solaris-rich-text-editor[data-in-field] .solaris-rich-text-editor-area {
-  padding-inline: 0;
+  padding-inline: var(--solaris-rich-text-in-field-padding-inline);
 }
 
 .solaris-rich-text-editor-area:empty::before {
@@ -44,7 +100,7 @@
 .solaris-rich-text-editor-area ol,
 .solaris-rich-text-editor-area pre,
 .solaris-rich-text-editor-area figure {
-  margin: 0 0 var(--solaris-spacing-2);
+  margin: var(--solaris-rich-text-block-margin);
 }
 
 .solaris-rich-text-editor-area h1,
@@ -56,8 +112,8 @@
 
 .solaris-rich-text-editor-area ul,
 .solaris-rich-text-editor-area ol {
-  padding-left: var(--solaris-spacing-9);
-  padding-right: var(--solaris-spacing-9);
+  padding-left: var(--solaris-rich-text-list-padding-inline);
+  padding-right: var(--solaris-rich-text-list-padding-inline);
   list-style-position: outside;
 }
 
@@ -81,30 +137,30 @@
 
 .solaris-rich-text-editor-area ul[data-task-list] {
   list-style: none;
-  padding-left: var(--solaris-spacing-2);
-  padding-right: var(--solaris-spacing-2);
+  padding-left: var(--solaris-rich-text-task-list-padding);
+  padding-right: var(--solaris-rich-text-task-list-padding);
 }
 
 .solaris-rich-text-editor-area ul[data-task-list] > li {
   display: block;
   position: relative;
-  padding-left: calc(var(--solaris-spacing-7) + var(--solaris-spacing-5));
+  padding-left: var(--solaris-rich-text-task-item-padding);
 }
 
 .solaris-rich-text-editor-area ul[data-task-list] input[data-task-checkbox] {
   left: 0;
-  margin: 0;
+  margin: var(--solaris-rich-text-task-checkbox-margin);
   cursor: pointer;
   appearance: none;
   position: absolute;
   box-sizing: border-box;
   background: transparent;
-  width: var(--solaris-spacing-7);
-  height: var(--solaris-spacing-7);
+  width: var(--solaris-rich-text-task-checkbox-size);
+  height: var(--solaris-rich-text-task-checkbox-size);
   font-size: var(--solaris-font-size-sm);
-  border-radius: var(--solaris-radius-sm);
+  border-radius: var(--solaris-rich-text-task-checkbox-radius);
   color: var(--solaris-neutral-text-inverse);
-  top: calc((1.5em - var(--solaris-spacing-7)) / 2);
+  top: var(--solaris-rich-text-task-checkbox-offset);
   border: var(--solaris-spacing-1) solid var(--solaris-neutral-border-default);
   transition:
     background-color var(--solaris-motion-duration-normal)
@@ -494,14 +550,14 @@
 
 .solaris-rich-text-editor-area span[data-mention] {
   white-space: nowrap;
-  padding: 0 var(--solaris-spacing-1);
-  border-radius: var(--solaris-radius-sm);
+  padding: var(--solaris-rich-text-mention-padding);
+  border-radius: var(--solaris-rich-text-mention-radius);
   background: var(--solaris-primary-soft);
 }
 
 .solaris-rich-text-editor-area blockquote {
-  margin-left: var(--solaris-spacing-6);
-  padding-left: var(--solaris-spacing-3);
+  margin-left: var(--solaris-rich-text-quote-margin);
+  padding-left: var(--solaris-rich-text-quote-padding);
   border-left: var(--solaris-border-width-lg) solid
     var(--solaris-neutral-text-tertiary);
   color: var(--solaris-neutral-text-tertiary);
@@ -529,13 +585,13 @@
 }
 
 .solaris-rich-text-editor-area blockquote + blockquote {
-  margin-top: calc(-1 * var(--solaris-spacing-2));
+  margin-top: var(--solaris-rich-text-quote-stack-margin);
 }
 
 .solaris-rich-text-editor-area pre {
   overflow-x: auto;
-  padding: var(--solaris-spacing-5);
-  margin: var(--solaris-spacing-2) 0;
+  padding: var(--solaris-rich-text-code-padding);
+  margin: var(--solaris-rich-text-code-margin);
   font-size: var(--solaris-font-size-sm);
   background: var(--solaris-neutral-subtle);
   border-radius: var(--solaris-rich-text-radius);
@@ -555,7 +611,7 @@
   > .solaris-rich-text-code-line {
   position: relative;
   counter-increment: solaris-code-line;
-  padding-left: var(--solaris-spacing-9);
+  padding-left: var(--solaris-rich-text-code-line-padding);
 }
 
 .solaris-rich-text-editor-area
@@ -565,7 +621,7 @@
   user-select: none;
   text-align: right;
   position: absolute;
-  width: var(--solaris-spacing-7);
+  width: var(--solaris-rich-text-code-line-number-width);
   content: counter(solaris-code-line);
   color: var(--solaris-neutral-text-secondary);
 }
@@ -574,8 +630,8 @@
   position: relative;
   width: fit-content;
   max-width: 100%;
-  margin: 0 0 var(--solaris-spacing-2);
-  border-radius: var(--solaris-radius-sm);
+  margin: var(--solaris-rich-text-figure-margin);
+  border-radius: var(--solaris-rich-text-figure-radius);
   transition:
     outline-color var(--solaris-motion-duration-normal)
       var(--solaris-motion-easing-standard),
@@ -620,13 +676,13 @@
 .solaris-rich-text-editor-area figure[data-image][data-align='start-wrap'] {
   float: left;
   clear: left;
-  margin: 0 var(--solaris-spacing-4) var(--solaris-spacing-2) 0;
+  margin: var(--solaris-rich-text-figure-wrap-margin-start);
 }
 
 .solaris-rich-text-editor-area figure[data-image][data-align='end-wrap'] {
   float: right;
   clear: right;
-  margin: 0 0 var(--solaris-spacing-2) var(--solaris-spacing-4);
+  margin: var(--solaris-rich-text-figure-wrap-margin-end);
 }
 
 .solaris-rich-text-editor-area figure[data-image]:hover,
@@ -673,19 +729,19 @@
 .solaris-image-resize-handle--east,
 .solaris-image-resize-handle--west {
   top: 50%;
-  width: 5px;
+  width: var(--solaris-rich-text-resize-handle-width);
   cursor: ew-resize;
   transform: translateY(-50%);
-  height: var(--solaris-spacing-12);
-  border-radius: var(--solaris-radius-full);
+  height: var(--solaris-rich-text-resize-handle-size);
+  border-radius: var(--solaris-rich-text-resize-handle-radius);
 }
 
 .solaris-image-resize-handle--east {
-  right: calc(-1 * var(--solaris-spacing-2));
+  right: var(--solaris-rich-text-resize-handle-offset);
 }
 
 .solaris-image-resize-handle--west {
-  left: calc(-1 * var(--solaris-spacing-2));
+  left: var(--solaris-rich-text-resize-handle-offset);
 }
 
 .solaris-rich-text-editor-area figure[data-image][data-resizing] {
@@ -702,11 +758,11 @@
   transform: translate(100%, -50%);
   z-index: var(--solaris-z-index-raised);
   font-size: var(--solaris-font-size-xs);
-  border-radius: var(--solaris-radius-sm);
+  border-radius: var(--solaris-rich-text-size-badge-radius);
   color: var(--solaris-neutral-text-inverse);
   right: calc(-1 * var(--solaris-spacing-5));
   background: var(--solaris-neutral-text-body);
-  padding: var(--solaris-spacing-2) var(--solaris-spacing-3);
+  padding: var(--solaris-rich-text-size-badge-padding);
   border: var(--solaris-border-width-sm) solid var(--solaris-neutral-text-body);
 }
 
@@ -728,7 +784,7 @@
   bottom: 0;
   opacity: 0.6;
   position: absolute;
-  width: var(--solaris-spacing-1);
+  width: var(--solaris-rich-text-snap-guide-width);
   background: var(--solaris-neutral-border-strong);
 }
 
@@ -783,11 +839,11 @@
   touch-action: none;
   align-items: center;
   justify-content: center;
-  top: var(--solaris-spacing-2);
-  width: var(--solaris-spacing-7);
-  height: var(--solaris-spacing-9);
+  top: var(--solaris-rich-text-grip-top);
+  width: var(--solaris-rich-text-grip-width);
+  height: var(--solaris-rich-text-grip-height);
   z-index: var(--solaris-z-index-content);
-  border-radius: var(--solaris-radius-sm);
+  border-radius: var(--solaris-rich-text-grip-radius);
   background: var(--solaris-rich-text-bg);
   color: var(--solaris-neutral-text-secondary);
   left: calc(-1 * var(--solaris-rich-text-grip-gutter));
@@ -809,18 +865,18 @@
 
 .solaris-block-grip svg {
   display: block;
-  width: var(--solaris-spacing-6);
-  height: var(--solaris-spacing-6);
+  width: var(--solaris-rich-text-grip-icon-size);
+  height: var(--solaris-rich-text-grip-icon-size);
 }
 
 .solaris-block-drop-line {
   position: absolute;
   pointer-events: none;
-  height: var(--solaris-spacing-2);
+  height: var(--solaris-rich-text-drop-line-height);
   z-index: var(--solaris-z-index-content);
   background: var(--solaris-primary-solid);
-  border-radius: var(--solaris-radius-full);
-  margin-top: calc(-1 * var(--solaris-spacing-1));
+  border-radius: var(--solaris-rich-text-drop-line-radius);
+  margin-top: var(--solaris-rich-text-drop-line-margin);
   left: calc(
     var(--solaris-rich-text-padding-x) + var(--solaris-rich-text-grip-gutter)
   );
@@ -845,8 +901,8 @@
 .solaris-rich-text-editor-area td {
   text-align: left;
   vertical-align: top;
-  padding: var(--solaris-spacing-2);
-  min-width: var(--solaris-control-height-normal-lg);
+  padding: var(--solaris-rich-text-table-cell-padding);
+  min-width: var(--solaris-rich-text-table-cell-min-width);
   border: var(--solaris-rich-text-border-width) solid
     var(--solaris-rich-text-border-color);
 }
@@ -882,7 +938,7 @@ solaris-form-field[data-appearance='outline']:has(solaris-rich-text-editor)
 
   .solaris-rich-text-editor[data-variant='composer']
     .solaris-rich-text-editor-area {
-    max-height: calc(var(--solaris-spacing-18) * 2 + var(--solaris-spacing-15));
+    max-height: var(--solaris-rich-text-composer-max-height-coarse);
   }
 
   .solaris-block-grip {

@@ -512,7 +512,16 @@
   }
 </ng-template>
 <ng-template #columnsSheetContent>
-  <ng-container *ngTemplateOutlet="columnsManager" />
+  <solaris-column-manager
+    hideTitle
+    [columns]="columns()"
+    [density]="density()"
+    [order]="filter().columnOrder"
+    (save)="handleColumnSave($event)"
+    (cancelled)="handleColumnsCancelled()"
+    (resetRequest)="handleColumnReset()"
+    [visibility]="filter().columnVisibility"
+  />
 </ng-template>
 <ng-template solaris-popover #createViewPanel="solarisPopover">
   <ng-container *ngTemplateOutlet="createViewForm" />

@@ -4,6 +4,10 @@
   --solaris-dialog-breadcrumb-icon-size: var(--solaris-font-size-sm);
   --solaris-dialog-breadcrumb-separator-size: var(--solaris-font-size-sm);
   --solaris-dialog-breadcrumb-font-size: var(--solaris-font-size-sm);
+  --solaris-dialog-breadcrumb-item-padding-y: var(--solaris-spacing-1);
+  --solaris-dialog-breadcrumb-item-padding-x: var(--solaris-spacing-2);
+  --solaris-dialog-breadcrumb-item-radius: var(--solaris-radius-sm);
+  --solaris-dialog-breadcrumb-item-gap: var(--solaris-spacing-1);
   --solaris-dialog-breadcrumb-link-color: var(--solaris-neutral-text-secondary);
   --solaris-dialog-breadcrumb-current-color: var(
     --solaris-neutral-text-heading
@@ -55,9 +59,10 @@
   display: inline-flex;
   background: transparent;
   box-sizing: border-box;
-  padding: var(--solaris-spacing-1) var(--solaris-spacing-2);
-  gap: var(--solaris-spacing-1);
-  border-radius: var(--solaris-radius-sm);
+  padding: var(--solaris-dialog-breadcrumb-item-padding-y)
+    var(--solaris-dialog-breadcrumb-item-padding-x);
+  gap: var(--solaris-dialog-breadcrumb-item-gap);
+  border-radius: var(--solaris-dialog-breadcrumb-item-radius);
   color: var(--solaris-dialog-breadcrumb-link-color);
   /* Buttons don't inherit font from the UA stylesheet: without this,
      step buttons render at the browser default size instead of the token. */
@@ -80,7 +85,8 @@
   align-items: center;
   display: inline-flex;
   box-sizing: border-box;
-  padding: var(--solaris-spacing-1) var(--solaris-spacing-2);
+  padding: var(--solaris-dialog-breadcrumb-item-padding-y)
+    var(--solaris-dialog-breadcrumb-item-padding-x);
   color: var(--solaris-dialog-breadcrumb-current-color);
 }
 
@@ -89,8 +95,9 @@
   align-items: center;
   display: inline-flex;
   box-sizing: border-box;
-  padding: var(--solaris-spacing-1) var(--solaris-spacing-2);
-  gap: var(--solaris-spacing-1);
+  padding: var(--solaris-dialog-breadcrumb-item-padding-y)
+    var(--solaris-dialog-breadcrumb-item-padding-x);
+  gap: var(--solaris-dialog-breadcrumb-item-gap);
   color: var(--solaris-dialog-breadcrumb-muted-color);
 }
 

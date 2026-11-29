@@ -17,6 +17,9 @@
   --solaris-segmented-indicator-shadow: var(--solaris-shadow-sm);
   --solaris-segmented-indicator-radius: var(--solaris-radius-sm);
   --solaris-segmented-item-icon-size: var(--solaris-font-size-sm);
+  --solaris-segmented-item-icon-only-size: calc(
+    var(--solaris-font-size-md) * 1.075
+  );
   --solaris-segmented-item-font-size: var(--solaris-font-size-sm);
   --solaris-segmented-item-color: var(--solaris-neutral-text-body);
   --solaris-segmented-item-border-radius: var(--solaris-radius-sm);
@@ -191,7 +194,7 @@
     --solaris-segmented-padding-x: var(--solaris-spacing-2);
     --solaris-segmented-item-padding-y: var(--solaris-spacing-2);
     --solaris-segmented-item-padding-x: var(--solaris-spacing-4);
-    --solaris-segmented-indicator-radius: var(--solaris-spacing-0);
+    --solaris-segmented-indicator-radius: var(--solaris-radius-none);
     --solaris-segmented-item-icon-size: var(--solaris-font-size-xs);
     --solaris-segmented-item-font-size: var(--solaris-font-size-xs);
     --solaris-segmented-indicator-position: var(--solaris-spacing-0);

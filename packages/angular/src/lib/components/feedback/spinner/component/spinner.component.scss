@@ -12,6 +12,12 @@
   --solaris-spinner-label-font-size: var(--solaris-font-size-sm);
   --solaris-spinner-percent-font-size: var(--solaris-font-size-md);
   --solaris-spinner-overlay-background: transparent;
+  --solaris-spinner-backdrop-gap: var(--solaris-spacing-4);
+  --solaris-spinner-backdrop-padding: var(--solaris-spacing-6);
+  --solaris-spinner-backdrop-z-index: var(--solaris-z-index-overlay);
+  --solaris-spinner-overlay-gap: var(--solaris-spacing-3);
+  --solaris-spinner-overlay-padding: var(--solaris-spacing-4);
+  --solaris-spinner-overlay-z-index: var(--solaris-z-index-content);
   --solaris-spinner-stacked-opacity-active: var(--solaris-opacity-100);
   --solaris-spinner-stacked-opacity-mid: var(--solaris-opacity-50);
   --solaris-spinner-stacked-opacity-inactive: var(--solaris-opacity-20);
@@ -219,14 +225,14 @@
 :host([data-backdrop]) {
   position: fixed;
   inset: 0;
-  z-index: var(--solaris-z-index-overlay);
+  z-index: var(--solaris-spinner-backdrop-z-index);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--solaris-spacing-4);
+  gap: var(--solaris-spinner-backdrop-gap);
   box-sizing: border-box;
-  padding: var(--solaris-spacing-6);
+  padding: var(--solaris-spinner-backdrop-padding);
   background: var(--solaris-neutral-backdrop);
   text-align: center;
 }
@@ -234,14 +240,14 @@
 :host([data-overlay]) {
   position: absolute;
   inset: 0;
-  z-index: var(--solaris-z-index-content);
+  z-index: var(--solaris-spinner-overlay-z-index);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--solaris-spacing-3);
+  gap: var(--solaris-spinner-overlay-gap);
   box-sizing: border-box;
-  padding: var(--solaris-spacing-4);
+  padding: var(--solaris-spinner-overlay-padding);
   background: var(--solaris-spinner-overlay-background);
   border-radius: inherit;
   text-align: center;

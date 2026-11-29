@@ -15,6 +15,10 @@
   --solaris-dropdown-menu-item-focus-ring-color: var(--solaris-primary-solid);
   --solaris-dropdown-menu-item-hover-background: var(--solaris-neutral-sunken);
   --solaris-dropdown-menu-item-focus-background: var(--solaris-neutral-subtle);
+  --solaris-dropdown-menu-item-min-height: var(--solaris-spacing-8);
+  --solaris-dropdown-menu-item-leading-size: var(--solaris-spacing-8);
+  --solaris-dropdown-menu-item-content-gap: var(--solaris-spacing-2);
+  --solaris-dropdown-menu-item-shortcut-offset: var(--solaris-spacing-4);
 
   display: flex;
   outline: none;
@@ -22,7 +26,7 @@
   align-items: center;
   text-decoration: none;
   box-sizing: border-box;
-  min-height: var(--solaris-spacing-8);
+  min-height: var(--solaris-dropdown-menu-item-min-height);
   font-size: var(--solaris-font-size-sm);
   line-height: var(--solaris-line-height-sm);
   gap: var(--solaris-dropdown-menu-item-gap);
@@ -68,8 +72,8 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: var(--solaris-spacing-8);
-  height: var(--solaris-spacing-8);
+  width: var(--solaris-dropdown-menu-item-leading-size);
+  height: var(--solaris-dropdown-menu-item-leading-size);
   color: var(--solaris-neutral-text-secondary);
 }
 
@@ -134,7 +138,7 @@
   flex: 1;
   min-width: 0;
   display: flex;
-  gap: var(--solaris-spacing-2);
+  gap: var(--solaris-dropdown-menu-item-content-gap);
   flex-direction: column;
 }
 
@@ -157,7 +161,7 @@
   flex-shrink: 0;
   font-size: var(--solaris-font-size-xs);
   line-height: var(--solaris-line-height-xs);
-  margin-inline-start: var(--solaris-spacing-4);
+  margin-inline-start: var(--solaris-dropdown-menu-item-shortcut-offset);
   color: var(--solaris-dropdown-menu-item-shortcut-color);
 }
 

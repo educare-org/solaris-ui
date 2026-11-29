@@ -3,7 +3,12 @@
   --solaris-form-field-control-radius: initial;
   --solaris-form-field-hint-color: var(--solaris-neutral-text-secondary);
   --solaris-form-field-control-gap: var(--solaris-spacing-4);
+  --solaris-form-field-label-gap: var(--solaris-spacing-4);
   --solaris-form-field-action-inset: var(--solaris-spacing-3);
+  --solaris-form-field-action-padding: var(--solaris-spacing-2);
+  --solaris-form-field-suffix-margin: var(--solaris-spacing-5);
+  --solaris-form-field-required-margin: var(--solaris-spacing-1);
+  --solaris-form-field-resize-min-width: var(--solaris-spacing-18);
   --solaris-form-field-error-color: var(--solaris-danger-foreground);
   --solaris-form-field-prefix-color: var(--solaris-neutral-text-secondary);
   --solaris-form-field-suffix-color: var(--solaris-neutral-text-secondary);
@@ -55,7 +60,7 @@
 .solaris-form-field__label-row {
   display: flex;
   align-items: center;
-  gap: var(--solaris-spacing-4);
+  gap: var(--solaris-form-field-label-gap);
   margin-bottom: var(--solaris-form-field-label-margin-bottom);
 }
 
@@ -80,7 +85,7 @@
 
 .solaris-form-field__required {
   color: var(--solaris-form-field-required-color);
-  margin-inline-start: var(--solaris-spacing-1);
+  margin-inline-start: var(--solaris-form-field-required-margin);
 }
 
 .solaris-form-field__character-counter {
@@ -188,7 +193,7 @@
 }
 
 .solaris-form-field__affix--suffix {
-  margin-inline-end: var(--solaris-spacing-5);
+  margin-inline-end: var(--solaris-form-field-suffix-margin);
   color: var(--solaris-form-field-suffix-color);
   block-size: var(--solaris-form-field-affix-size);
   min-inline-size: var(--solaris-form-field-affix-size);
@@ -199,7 +204,7 @@
 .solaris-form-field__affix--suffix[data-variant='action'] {
   block-size: auto;
   min-inline-size: 0;
-  padding-inline: var(--solaris-spacing-2);
+  padding-inline: var(--solaris-form-field-action-padding);
 }
 
 .solaris-form-field__affix--prefix:hover,
@@ -246,7 +251,7 @@
   width: 100%;
   overflow: hidden;
   resize: horizontal;
-  min-width: var(--solaris-spacing-18);
+  min-width: var(--solaris-form-field-resize-min-width);
 }
 
 :host([data-control-type='textarea'][data-control-resize='horizontal'])
@@ -260,7 +265,7 @@
   resize: both;
   overflow: hidden;
   align-items: stretch;
-  min-width: var(--solaris-spacing-18);
+  min-width: var(--solaris-form-field-resize-min-width);
   min-height: var(--solaris-form-field-control-height);
 }
 

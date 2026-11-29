@@ -8,6 +8,8 @@
   --solaris-popover-padding: var(--solaris-spacing-3);
   --solaris-popover-color: var(--solaris-neutral-text-body);
   --solaris-popover-background: var(--solaris-neutral-default);
+  --solaris-popover-z-index: var(--solaris-z-index-popover);
+  --solaris-popover-form-field-radius: var(--solaris-spacing-0);
 
   width: 100%;
   outline: none;
@@ -105,8 +107,8 @@
 .solaris-popover-panel__container[data-connected-side='bottom'][data-form-field] {
   border-top: none;
   box-shadow: none;
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+  border-top-left-radius: var(--solaris-popover-form-field-radius);
+  border-top-right-radius: var(--solaris-popover-form-field-radius);
 }
 
 :host([data-appearance='outline'])
@@ -137,8 +139,8 @@
 .solaris-popover-panel__container[data-connected-side='top'][data-form-field] {
   border-bottom: none;
   box-shadow: none;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
+  border-bottom-left-radius: var(--solaris-popover-form-field-radius);
+  border-bottom-right-radius: var(--solaris-popover-form-field-radius);
 }
 
 @media (prefers-reduced-motion: reduce) {

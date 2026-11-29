@@ -11,12 +11,27 @@
   --solaris-image-editor-canvas-max-height: calc(var(--solaris-spacing-8) * 21);
   --solaris-image-editor-overlay-padding: var(--solaris-spacing-2)
     var(--solaris-spacing-3);
+  --solaris-image-editor-zoom-min-width: var(--solaris-spacing-12);
+  --solaris-image-editor-slider-min-width: var(--solaris-spacing-12);
+  --solaris-image-editor-slider-height: var(--solaris-spacing-7);
+  --solaris-image-editor-slider-track-height: var(--solaris-spacing-3);
+  --solaris-image-editor-slider-track-radius: var(--solaris-radius-full);
+  --solaris-image-editor-slider-thumb-size: var(--solaris-spacing-6);
+  --solaris-image-editor-slider-thumb-radius: var(--solaris-radius-full);
+  --solaris-image-editor-slider-thumb-offset: calc(
+    (var(--solaris-spacing-3) - var(--solaris-spacing-6)) / 2
+  );
 
-  // SOLARIS_TOKEN_EXCEPTION: glyphs over the photo scrim must stay white in every theme. No theme token is fixed-white (neutral-text-inverse is near-black in dark theme) and the scrim is always dark, so only white guarantees contrast over arbitrary photos.
-  --solaris-image-editor-on-scrim: #ffffff;
+  // Overlay content must stay light over arbitrary dark photos in every theme.
+  // --solaris-neutral-text-light is fixed (#f2f5fb, #fff in high-contrast),
+  // unlike neutral-text-inverse which turns near-black in dark theme.
+  --solaris-image-editor-on-scrim: var(--solaris-neutral-text-light);
 
-  // SOLARIS_TOKEN_EXCEPTION: hover wash over the photo scrim must be a white tint for the same reason as above.
-  --solaris-image-editor-on-scrim-hover: rgb(255 255 255 / 16%);
+  --solaris-image-editor-on-scrim-hover: color-mix(
+    in srgb,
+    var(--solaris-neutral-text-light) 16%,
+    transparent
+  );
 
   display: flex;
   flex-direction: column;
@@ -134,7 +149,7 @@
 .solaris-image-editor__zoom {
   text-align: center;
   font-variant-numeric: tabular-nums;
-  min-width: var(--solaris-spacing-12);
+  min-width: var(--solaris-image-editor-zoom-min-width);
   font-size: var(--solaris-font-size-xs);
   color: inherit;
 }
@@ -146,44 +161,52 @@
 
 .solaris-image-editor__slider {
   flex: 0 1 var(--solaris-image-editor-slider-width);
-  min-width: var(--solaris-spacing-12);
-  height: var(--solaris-spacing-7);
+  min-width: var(--solaris-image-editor-slider-min-width);
+  height: var(--solaris-image-editor-slider-height);
   appearance: none;
   background: transparent;
   cursor: pointer;
 }
 
 .solaris-image-editor__slider::-webkit-slider-runnable-track {
-  height: var(--solaris-spacing-3);
-  border-radius: var(--solaris-radius-full);
+  height: var(--solaris-image-editor-slider-track-height);
+  border-radius: var(--solaris-image-editor-slider-track-radius);
 
-  // SOLARIS_TOKEN_EXCEPTION: track wash must read over arbitrary user photos in every theme, like the overlay glyphs.
-  background: rgb(255 255 255 / 35%);
+  // Track wash reads over arbitrary user photos; same fixed light tone.
+  background: color-mix(
+    in srgb,
+    var(--solaris-neutral-text-light) 35%,
+    transparent
+  );
 }
 
 .solaris-image-editor__slider::-webkit-slider-thumb {
   appearance: none;
-  width: var(--solaris-spacing-6);
-  height: var(--solaris-spacing-6);
-  margin-top: calc((var(--solaris-spacing-3) - var(--solaris-spacing-6)) / 2);
+  width: var(--solaris-image-editor-slider-thumb-size);
+  height: var(--solaris-image-editor-slider-thumb-size);
+  margin-top: var(--solaris-image-editor-slider-thumb-offset);
   border: 0;
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-image-editor-slider-thumb-radius);
   background: var(--solaris-image-editor-on-scrim);
 }
 
 .solaris-image-editor__slider::-moz-range-track {
-  height: var(--solaris-spacing-3);
-  border-radius: var(--solaris-radius-full);
+  height: var(--solaris-image-editor-slider-track-height);
+  border-radius: var(--solaris-image-editor-slider-track-radius);
 
-  // SOLARIS_TOKEN_EXCEPTION: track wash must read over arbitrary user photos in every theme, like the overlay glyphs.
-  background: rgb(255 255 255 / 35%);
+  // Track wash reads over arbitrary user photos; same fixed light tone.
+  background: color-mix(
+    in srgb,
+    var(--solaris-neutral-text-light) 35%,
+    transparent
+  );
 }
 
 .solaris-image-editor__slider::-moz-range-thumb {
-  width: var(--solaris-spacing-6);
-  height: var(--solaris-spacing-6);
+  width: var(--solaris-image-editor-slider-thumb-size);
+  height: var(--solaris-image-editor-slider-thumb-size);
   border: 0;
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-image-editor-slider-thumb-radius);
   background: var(--solaris-image-editor-on-scrim);
 }
 

@@ -2,6 +2,8 @@
 :host {
   --solaris-toast-z-index: var(--solaris-z-index-toast);
   --solaris-toast-stack-gap: var(--solaris-spacing-6);
+  --solaris-toast-container-padding: var(--solaris-spacing-8);
+  --solaris-toast-container-padding-mobile: var(--solaris-spacing-6);
 
   inset: 0;
   display: flex;
@@ -12,7 +14,7 @@
   box-sizing: border-box;
   flex-direction: column;
   gap: var(--solaris-toast-stack-gap);
-  padding: var(--solaris-spacing-8);
+  padding: var(--solaris-toast-container-padding);
   z-index: var(--solaris-toast-z-index);
 }
 
@@ -48,7 +50,7 @@
 
 @include solaris-breakpoint.solaris-breakpoint-down('md') {
   :host {
-    padding: var(--solaris-spacing-6);
+    padding: var(--solaris-toast-container-padding-mobile);
     max-width: 100vw;
     width: 100%;
   }

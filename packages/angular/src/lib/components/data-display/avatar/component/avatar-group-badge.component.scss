@@ -15,6 +15,9 @@
     var(--solaris-spacing-18) + var(--solaris-spacing-10)
   );
   --solaris-avatar-group-badge-more-size: var(--solaris-spacing-10);
+  --solaris-avatar-group-badge-more-background: var(--solaris-neutral-default);
+  --solaris-avatar-group-badge-more-font-size: var(--solaris-font-size-xs);
+  --solaris-avatar-group-badge-separator-width: var(--solaris-spacing-3);
 
   display: inline-flex;
   max-width: 100%;
@@ -100,7 +103,7 @@ button.solaris-avatar-group-badge__pill {
   position: relative;
 
   // SOLARIS_TOKEN_EXCEPTION: box-shadow used as a separator ring between overlapped avatars (not elevation), sized by the spacing token.
-  box-shadow: 0 0 0 var(--solaris-spacing-3)
+  box-shadow: 0 0 0 var(--solaris-avatar-group-badge-separator-width)
     var(--solaris-avatar-group-badge-background);
   transition:
     transform var(--solaris-motion-duration-normal)
@@ -162,9 +165,9 @@ button.solaris-avatar-group-badge__pill {
   border: var(--solaris-border-width-sm) solid
     var(--solaris-avatar-group-badge-border-color);
   border-radius: var(--solaris-radius-full);
-  background: var(--solaris-neutral-default);
+  background: var(--solaris-avatar-group-badge-more-background);
   color: var(--solaris-avatar-group-badge-color);
-  font-size: var(--solaris-font-size-xs);
+  font-size: var(--solaris-avatar-group-badge-more-font-size);
   font-weight: var(--solaris-font-weight-medium);
   font-variant-numeric: tabular-nums;
   line-height: var(--solaris-line-height-none);

@@ -1,24 +1,39 @@
 .solaris-rich-text-code-panel {
+  --solaris-rich-text-code-panel-bg: var(--solaris-rich-text-bg);
+  --solaris-rich-text-code-panel-radius: var(--solaris-rich-text-radius);
+  --solaris-rich-text-code-panel-border-width: var(
+    --solaris-rich-text-border-width
+  );
+  --solaris-rich-text-code-panel-border-color: var(
+    --solaris-rich-text-border-color
+  );
+  --solaris-rich-text-code-panel-gap: var(--solaris-spacing-3);
+  --solaris-rich-text-code-panel-padding: var(--solaris-spacing-4);
+  --solaris-rich-text-code-panel-divider-margin: calc(
+    -1 * var(--solaris-spacing-4)
+  );
+  --solaris-rich-text-code-panel-action-margin: var(--solaris-spacing-2);
+
   display: flex;
   flex-wrap: wrap;
   position: absolute;
   align-items: center;
-  gap: var(--solaris-spacing-3);
-  padding: var(--solaris-spacing-4);
+  gap: var(--solaris-rich-text-code-panel-gap);
+  padding: var(--solaris-rich-text-code-panel-padding);
   box-shadow: var(--solaris-shadow-md);
   z-index: var(--solaris-z-index-raised);
-  background: var(--solaris-rich-text-bg);
-  border-radius: var(--solaris-rich-text-radius);
-  border: var(--solaris-rich-text-border-width) solid
-    var(--solaris-rich-text-border-color);
+  background: var(--solaris-rich-text-code-panel-bg);
+  border-radius: var(--solaris-rich-text-code-panel-radius);
+  border: var(--solaris-rich-text-code-panel-border-width) solid
+    var(--solaris-rich-text-code-panel-border-color);
 }
 
 .solaris-rich-text-code-panel solaris-divider[data-orientation='vertical'] {
   align-self: stretch;
   height: auto;
-  margin-block: calc(-1 * var(--solaris-spacing-4));
+  margin-block: var(--solaris-rich-text-code-panel-divider-margin);
 }
 
 .solaris-rich-text-code-panel [data-action='code-format'] {
-  margin-inline-start: var(--solaris-spacing-2);
+  margin-inline-start: var(--solaris-rich-text-code-panel-action-margin);
 }

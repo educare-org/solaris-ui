@@ -1,9 +1,15 @@
 :host {
   display: block;
+  --solaris-date-picker-panel-width: calc(
+    (var(--solaris-spacing-17) * 2) + var(--solaris-spacing-16)
+  );
+  --solaris-date-picker-clear-size: var(--solaris-font-size-lg);
+  --solaris-date-picker-clear-padding: 0;
+  --solaris-date-picker-clear-radius: var(--solaris-radius-full);
 }
 
 .solaris-date-picker__panel {
-  width: calc((var(--solaris-spacing-17) * 2) + var(--solaris-spacing-16));
+  width: var(--solaris-date-picker-panel-width);
   animation: solaris-motion-overlay-enter-top
     var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-decelerate) both;
@@ -30,20 +36,20 @@
 
 .solaris-date-picker__clear {
   solaris-icon {
-    width: var(--solaris-font-size-lg);
-    height: var(--solaris-font-size-lg);
+    width: var(--solaris-date-picker-clear-size);
+    height: var(--solaris-date-picker-clear-size);
   }
 
-  padding: 0;
+  padding: var(--solaris-date-picker-clear-padding);
   border: none;
   display: flex;
   cursor: pointer;
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-date-picker-clear-radius);
   align-items: center;
   justify-content: center;
   background: transparent;
-  width: var(--solaris-font-size-lg);
-  height: var(--solaris-font-size-lg);
+  width: var(--solaris-date-picker-clear-size);
+  height: var(--solaris-date-picker-clear-size);
   color: var(--solaris-neutral-text-secondary);
   transition: color var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-standard);

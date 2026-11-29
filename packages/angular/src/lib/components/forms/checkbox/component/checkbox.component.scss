@@ -14,6 +14,9 @@
   --solaris-checkbox-description-color: var(--solaris-neutral-text-secondary);
   --solaris-checkbox-description-font-size: var(--solaris-font-size-xs);
   --solaris-checkbox-description-line-height: var(--solaris-line-height-sm);
+  --solaris-checkbox-content-gap: var(--solaris-spacing-1);
+  --solaris-checkbox-required-margin: var(--solaris-spacing-1);
+  --solaris-checkbox-focus-offset: var(--solaris-spacing-2);
 
   --solaris-checkbox-custom-control-color: initial;
   --solaris-checkbox-custom-control-background: initial;
@@ -98,7 +101,7 @@
 .solaris-checkbox__content {
   display: inline-flex;
   flex-direction: column;
-  gap: var(--solaris-spacing-1);
+  gap: var(--solaris-checkbox-content-gap);
 }
 
 .solaris-checkbox__label-text:empty {
@@ -120,7 +123,7 @@
 
 .solaris-checkbox__required {
   color: var(--solaris-danger-solid);
-  margin-inline-start: var(--solaris-spacing-1);
+  margin-inline-start: var(--solaris-checkbox-required-margin);
 }
 
 :host([data-size='sm'][data-density='compact']) {
@@ -357,7 +360,7 @@
 }
 
 .solaris-checkbox__input:focus-visible + .solaris-checkbox__control {
-  outline-offset: var(--solaris-spacing-2);
+  outline-offset: var(--solaris-checkbox-focus-offset);
   outline: var(--solaris-border-width-sm) solid
     var(--solaris-checkbox-focus-ring-color);
 }

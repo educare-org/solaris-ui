@@ -22,6 +22,8 @@
   --solaris-alert-description-color: var(--solaris-neutral-text-body);
   --solaris-alert-first-line-height: var(--solaris-line-height-md);
   --solaris-alert-first-line-font-size: var(--solaris-alert-font-size);
+  --solaris-alert-close-hit-area: var(--solaris-control-height-normal-lg);
+  --solaris-alert-space-between-padding: var(--solaris-spacing-4);
 
   display: flex;
   box-sizing: border-box;
@@ -69,8 +71,16 @@
   flex: 1;
   min-width: 0;
   display: flex;
-  flex-direction: column;
+  flex-flow: var(--solaris-alert-content-direction, column)
+    var(--solaris-alert-content-wrap, nowrap);
+  align-items: var(--solaris-alert-content-align-items, stretch);
+  justify-content: var(--solaris-alert-content-justify, flex-start);
+  text-align: var(--solaris-alert-content-text-align, start);
   gap: var(--solaris-alert-content-gap);
+  row-gap: var(
+    --solaris-alert-content-row-gap,
+    var(--solaris-alert-content-gap)
+  );
   font-size: var(--solaris-alert-font-size);
   line-height: var(--solaris-line-height-md);
 }
@@ -86,11 +96,7 @@
 :host([data-text-position='space-between']) .solaris-alert__content {
   flex-direction: row;
   justify-content: space-between;
-  padding-inline: var(--solaris-spacing-4);
-}
-
-:host([data-text-position='space-between']) .solaris-alert-description {
-  flex: 1;
+  padding-inline: var(--solaris-alert-space-between-padding);
 }
 
 .solaris-alert__close {
@@ -135,39 +141,9 @@
   position: absolute;
   inset-block-start: 50%;
   inset-inline-start: 50%;
-  width: var(--solaris-control-height-normal-lg);
-  height: var(--solaris-control-height-normal-lg);
+  width: var(--solaris-alert-close-hit-area);
+  height: var(--solaris-alert-close-hit-area);
   transform: translate(-50%, -50%);
-}
-
-::ng-deep .solaris-alert-title {
-  margin: 0;
-  font-size: var(--solaris-alert-title-font-size);
-  color: var(--solaris-alert-title-color);
-  line-height: var(--solaris-line-height-sm);
-  font-weight: var(--solaris-font-weight-semibold);
-}
-
-::ng-deep .solaris-alert-description {
-  margin: 0;
-  font-size: var(--solaris-alert-font-size);
-  line-height: var(--solaris-line-height-md);
-  color: var(--solaris-alert-description-color);
-}
-
-::ng-deep .solaris-alert-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--solaris-alert-actions-gap);
-  margin-block-start: var(--solaris-spacing-2);
-}
-
-::ng-deep .solaris-alert-title + .solaris-alert-description {
-  margin-block-start: var(--solaris-alert-content-gap);
-}
-
-::ng-deep .solaris-alert__content > :first-child:not(.solaris-alert-title) {
-  margin-block-start: 0;
 }
 
 :host([data-radius='none']) {

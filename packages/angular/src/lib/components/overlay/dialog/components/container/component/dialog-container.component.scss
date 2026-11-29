@@ -14,6 +14,13 @@
   --solaris-dialog-close-icon-size: var(--solaris-font-size-md);
   --solaris-dialog-panel-max-width: calc(100vw - var(--solaris-spacing-8));
   --solaris-dialog-panel-max-height: calc(100dvh - var(--solaris-spacing-8));
+  --solaris-dialog-backdrop-placement-padding: var(--solaris-spacing-6);
+  --solaris-dialog-close-offset: var(--solaris-spacing-3);
+  --solaris-dialog-close-size: var(--solaris-spacing-9);
+  --solaris-dialog-close-padding: var(--solaris-spacing-0);
+  --solaris-dialog-close-hit-area: calc(
+    (var(--solaris-spacing-5) + var(--solaris-spacing-2)) * -1
+  );
 
   inset: 0;
   display: flex;
@@ -111,50 +118,50 @@
 
 :host([data-placement='top']) .solaris-dialog-backdrop {
   align-items: flex-start;
-  padding-top: var(--solaris-spacing-6);
+  padding-top: var(--solaris-dialog-backdrop-placement-padding);
 }
 
 :host([data-placement='bottom']) .solaris-dialog-backdrop {
   align-items: flex-end;
-  padding-bottom: var(--solaris-spacing-6);
+  padding-bottom: var(--solaris-dialog-backdrop-placement-padding);
 }
 
 :host([data-placement='left']) .solaris-dialog-backdrop {
   justify-content: flex-start;
-  padding-left: var(--solaris-spacing-6);
+  padding-left: var(--solaris-dialog-backdrop-placement-padding);
 }
 
 :host([data-placement='right']) .solaris-dialog-backdrop {
   justify-content: flex-end;
-  padding-right: var(--solaris-spacing-6);
+  padding-right: var(--solaris-dialog-backdrop-placement-padding);
 }
 
 :host([data-placement='top-left']) .solaris-dialog-backdrop {
   align-items: flex-start;
   justify-content: flex-start;
-  padding-top: var(--solaris-spacing-6);
-  padding-left: var(--solaris-spacing-6);
+  padding-top: var(--solaris-dialog-backdrop-placement-padding);
+  padding-left: var(--solaris-dialog-backdrop-placement-padding);
 }
 
 :host([data-placement='top-right']) .solaris-dialog-backdrop {
   align-items: flex-start;
   justify-content: flex-end;
-  padding-top: var(--solaris-spacing-6);
-  padding-right: var(--solaris-spacing-6);
+  padding-top: var(--solaris-dialog-backdrop-placement-padding);
+  padding-right: var(--solaris-dialog-backdrop-placement-padding);
 }
 
 :host([data-placement='bottom-left']) .solaris-dialog-backdrop {
   align-items: flex-end;
   justify-content: flex-start;
-  padding-left: var(--solaris-spacing-6);
-  padding-bottom: var(--solaris-spacing-6);
+  padding-left: var(--solaris-dialog-backdrop-placement-padding);
+  padding-bottom: var(--solaris-dialog-backdrop-placement-padding);
 }
 
 :host([data-placement='bottom-right']) .solaris-dialog-backdrop {
   align-items: flex-end;
   justify-content: flex-end;
-  padding-right: var(--solaris-spacing-6);
-  padding-bottom: var(--solaris-spacing-6);
+  padding-right: var(--solaris-dialog-backdrop-placement-padding);
+  padding-bottom: var(--solaris-dialog-backdrop-placement-padding);
 }
 
 :host([data-backdrop='false']) .solaris-dialog-backdrop {
@@ -260,12 +267,12 @@
   position: absolute;
   align-items: center;
   justify-content: center;
-  top: var(--solaris-spacing-3);
-  right: var(--solaris-spacing-3);
-  width: var(--solaris-spacing-9);
-  height: var(--solaris-spacing-9);
+  top: var(--solaris-dialog-close-offset);
+  right: var(--solaris-dialog-close-offset);
+  width: var(--solaris-dialog-close-size);
+  height: var(--solaris-dialog-close-size);
   color: var(--solaris-neutral-text-secondary);
-  padding: var(--solaris-spacing-0);
+  padding: var(--solaris-dialog-close-padding);
   font-size: var(--solaris-font-size-lg);
   transition: color var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-decelerate);
@@ -274,7 +281,7 @@
 .solaris-dialog-container__close::after {
   content: '';
   position: absolute;
-  inset: calc((var(--solaris-spacing-5) + var(--solaris-spacing-2)) * -1);
+  inset: var(--solaris-dialog-close-hit-area);
 }
 
 .solaris-dialog-container__close:hover {

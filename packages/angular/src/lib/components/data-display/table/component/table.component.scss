@@ -18,6 +18,64 @@
   --solaris-table-sort-active-color: var(--solaris-neutral-text-body);
   --solaris-table-sort-muted-color: var(--solaris-neutral-text-tertiary);
   --solaris-table-cell-padding-x: var(--solaris-table-cell-padding-normal);
+  --solaris-table-radius: var(--solaris-radius-md);
+  --solaris-table-toolbar-padding-block: var(--solaris-spacing-5);
+  --solaris-table-footer-padding-block: var(--solaris-spacing-5);
+  --solaris-table-head-label-gap: var(--solaris-spacing-3);
+  --solaris-table-cell-padding-block-sm: var(--solaris-spacing-3);
+  --solaris-table-cell-padding-block-md: var(--solaris-spacing-5);
+  --solaris-table-cell-padding-block-lg: var(--solaris-spacing-6);
+  --solaris-table-state-padding: var(--solaris-spacing-9);
+  --solaris-table-state-min-height: calc(
+    var(--solaris-spacing-18) + var(--solaris-spacing-10)
+  );
+  --solaris-table-state-radius: var(--solaris-radius-md);
+  --solaris-table-cell-main-gap: var(--solaris-spacing-3);
+  --solaris-table-sort-gap: var(--solaris-spacing-3);
+  --solaris-table-sort-indicator-size: var(--solaris-spacing-7);
+  --solaris-table-cell-expand-size: calc(
+    var(--solaris-spacing-7) + var(--solaris-spacing-4)
+  );
+  --solaris-table-expand-size: calc(
+    var(--solaris-spacing-9) + var(--solaris-spacing-3)
+  );
+  --solaris-table-expand-column-width: calc(
+    var(--solaris-spacing-14) + var(--solaris-spacing-3)
+  );
+  --solaris-table-add-row-gap: var(--solaris-spacing-3);
+  --solaris-table-add-row-padding-block: var(--solaris-spacing-5);
+  --solaris-table-add-row-card-margin-top: var(--solaris-spacing-6);
+  --solaris-table-detail-inner-margin-block: var(--solaris-spacing-3);
+  --solaris-table-detail-padding-block: var(--solaris-spacing-6);
+  --solaris-table-detail-item-gap: var(--solaris-spacing-6);
+  --solaris-table-detail-item-padding-block: var(--solaris-spacing-5);
+  --solaris-table-detail-term-min-width: calc(
+    var(--solaris-spacing-18) - var(--solaris-spacing-5)
+  );
+  --solaris-table-card-list-gap: var(--solaris-spacing-6);
+  --solaris-table-card-select-padding: calc(
+      var(--solaris-spacing-3) + var(--solaris-spacing-4)
+    )
+    var(--solaris-spacing-5) var(--solaris-spacing-5);
+  --solaris-table-card-header-padding: var(--solaris-spacing-4)
+    var(--solaris-spacing-6) var(--solaris-spacing-5);
+  --solaris-table-card-field-gap: var(--solaris-spacing-6);
+  --solaris-table-card-field-padding: var(--solaris-spacing-4)
+    var(--solaris-spacing-6);
+  --solaris-table-card-detail-padding: var(--solaris-spacing-4)
+    var(--solaris-spacing-5);
+  --solaris-table-card-expand-padding: var(--solaris-spacing-3)
+    var(--solaris-spacing-6);
+  --solaris-table-card-radius: var(--solaris-radius-md);
+  --solaris-table-card-header-gap: var(--solaris-spacing-5);
+  --solaris-table-card-value-gap: var(--solaris-spacing-3);
+  --solaris-table-card-select-all-gap: var(--solaris-spacing-5);
+  --solaris-table-card-select-all-margin-bottom: var(--solaris-spacing-6);
+  --solaris-table-card-select-all-padding: var(--solaris-spacing-4)
+    var(--solaris-spacing-5);
+  --solaris-table-card-fields-padding-block: var(--solaris-spacing-3);
+  --solaris-table-card-detail-gap: var(--solaris-spacing-2);
+  --solaris-table-card-sort-gap: var(--solaris-spacing-5);
   --solaris-table-row-height-normal: calc(
     var(--solaris-spacing-12) + var(--solaris-spacing-3)
   );
@@ -66,7 +124,7 @@
 
 .solaris-table__frame {
   overflow: hidden;
-  border-radius: var(--solaris-radius-md);
+  border-radius: var(--solaris-table-radius);
   border: var(--solaris-border-width-sm) solid var(--solaris-table-border-color);
 }
 
@@ -163,7 +221,8 @@
 
 .solaris-table__toolbar {
   background: var(--solaris-table-background);
-  padding: var(--solaris-spacing-5) var(--solaris-table-cell-padding-x);
+  padding: var(--solaris-table-toolbar-padding-block)
+    var(--solaris-table-cell-padding-x);
   border-bottom: var(--solaris-border-width-sm) solid
     var(--solaris-table-border-color);
 }
@@ -176,7 +235,8 @@
 
 .solaris-table__footer {
   background: var(--solaris-table-background);
-  padding: var(--solaris-spacing-5) var(--solaris-table-cell-padding-x);
+  padding: var(--solaris-table-footer-padding-block)
+    var(--solaris-table-cell-padding-x);
   border-top: var(--solaris-border-width-sm) solid
     var(--solaris-table-border-color);
 }
@@ -301,7 +361,7 @@
 .solaris-table__head-label {
   align-items: center;
   display: inline-flex;
-  gap: var(--solaris-spacing-3);
+  gap: var(--solaris-table-head-label-gap);
 }
 
 .solaris-table__head-row--group .solaris-table__head-cell {
@@ -382,20 +442,20 @@
 
 :host([data-cell-padding='sm'])
   .solaris-table__cell:not(.solaris-table__cell--detail) {
-  padding-top: var(--solaris-spacing-3);
-  padding-bottom: var(--solaris-spacing-3);
+  padding-top: var(--solaris-table-cell-padding-block-sm);
+  padding-bottom: var(--solaris-table-cell-padding-block-sm);
 }
 
 :host([data-cell-padding='md'])
   .solaris-table__cell:not(.solaris-table__cell--detail) {
-  padding-top: var(--solaris-spacing-5);
-  padding-bottom: var(--solaris-spacing-5);
+  padding-top: var(--solaris-table-cell-padding-block-md);
+  padding-bottom: var(--solaris-table-cell-padding-block-md);
 }
 
 :host([data-cell-padding='lg'])
   .solaris-table__cell:not(.solaris-table__cell--detail) {
-  padding-top: var(--solaris-spacing-6);
-  padding-bottom: var(--solaris-spacing-6);
+  padding-top: var(--solaris-table-cell-padding-block-lg);
+  padding-bottom: var(--solaris-table-cell-padding-block-lg);
 }
 
 .solaris-table__row:last-child .solaris-table__cell {
@@ -472,7 +532,7 @@
   align-items: center;
   display: inline-flex;
   vertical-align: middle;
-  gap: var(--solaris-spacing-3);
+  gap: var(--solaris-table-cell-main-gap);
 }
 
 .solaris-table__cell[data-align='center'] .solaris-table__cell-main {
@@ -494,11 +554,11 @@
   background: transparent;
   border: var(--solaris-spacing-0);
   padding: var(--solaris-spacing-0);
-  font-size: var(--solaris-spacing-7);
+  font-size: var(--solaris-table-sort-indicator-size);
   border-radius: var(--solaris-radius-sm);
   color: var(--solaris-neutral-text-secondary);
-  width: calc(var(--solaris-spacing-7) + var(--solaris-spacing-4));
-  height: calc(var(--solaris-spacing-7) + var(--solaris-spacing-4));
+  width: var(--solaris-table-cell-expand-size);
+  height: var(--solaris-table-cell-expand-size);
   transition: transform var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-standard);
 }
@@ -526,7 +586,7 @@
   align-items: center;
   display: inline-flex;
   background: transparent;
-  gap: var(--solaris-spacing-3);
+  gap: var(--solaris-table-sort-gap);
   border: var(--solaris-spacing-0);
   padding: var(--solaris-spacing-0);
   border-radius: var(--solaris-radius-sm);
@@ -544,9 +604,9 @@
   top: var(--solaris-spacing-1);
   align-self: center;
   display: inline-flex;
-  width: var(--solaris-spacing-7);
-  height: var(--solaris-spacing-7);
-  font-size: var(--solaris-spacing-7);
+  width: var(--solaris-table-sort-indicator-size);
+  height: var(--solaris-table-sort-indicator-size);
+  font-size: var(--solaris-table-sort-indicator-size);
 }
 
 .solaris-table__sort-part {
@@ -584,9 +644,9 @@
 .solaris-table__head-cell--expand,
 .solaris-table__cell--expand {
   text-align: center;
-  width: calc(var(--solaris-spacing-14) + var(--solaris-spacing-3));
-  min-width: calc(var(--solaris-spacing-14) + var(--solaris-spacing-3));
-  max-width: calc(var(--solaris-spacing-14) + var(--solaris-spacing-3));
+  width: var(--solaris-table-expand-column-width);
+  min-width: var(--solaris-table-expand-column-width);
+  max-width: var(--solaris-table-expand-column-width);
 }
 
 .solaris-table__expand-button {
@@ -600,8 +660,8 @@
   padding: var(--solaris-spacing-0);
   font-size: var(--solaris-spacing-8);
   border-radius: var(--solaris-radius-sm);
-  width: calc(var(--solaris-spacing-9) + var(--solaris-spacing-3));
-  height: calc(var(--solaris-spacing-9) + var(--solaris-spacing-3));
+  width: var(--solaris-table-expand-size);
+  height: var(--solaris-table-expand-size);
   transition: transform var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-standard);
 }
@@ -645,11 +705,11 @@
   text-align: center;
   align-items: center;
   justify-content: center;
-  padding: var(--solaris-spacing-9);
+  padding: var(--solaris-table-state-padding);
   color: var(--solaris-neutral-text-secondary);
-  min-height: calc(var(--solaris-spacing-18) + var(--solaris-spacing-10));
+  min-height: var(--solaris-table-state-min-height);
   border: var(--solaris-border-width-sm) solid var(--solaris-table-border-color);
-  border-radius: var(--solaris-radius-md);
+  border-radius: var(--solaris-table-state-radius);
 }
 
 .solaris-table__cell--empty {
@@ -669,9 +729,10 @@
   display: inline-flex;
   justify-content: center;
   background: transparent;
-  gap: var(--solaris-spacing-3);
+  gap: var(--solaris-table-add-row-gap);
   border: var(--solaris-spacing-0);
-  padding: var(--solaris-spacing-5) var(--solaris-table-cell-padding-x);
+  padding: var(--solaris-table-add-row-padding-block)
+    var(--solaris-table-cell-padding-x);
   border-radius: var(--solaris-radius-sm);
   color: var(--solaris-neutral-text-secondary);
   font-weight: var(--solaris-font-weight-medium);
@@ -699,10 +760,10 @@
 }
 
 .solaris-table__add-row--card {
-  margin-top: var(--solaris-spacing-6);
+  margin-top: var(--solaris-table-add-row-card-margin-top);
   border: var(--solaris-border-width-sm) dashed
     var(--solaris-neutral-border-default);
-  border-radius: var(--solaris-radius-md);
+  border-radius: var(--solaris-table-card-radius);
 }
 
 .solaris-table__row--detail .solaris-table__cell--detail {
@@ -715,7 +776,8 @@
 
 .solaris-table__detail-inner solaris-table {
   display: block;
-  margin: var(--solaris-spacing-3) var(--solaris-table-cell-padding-x);
+  margin: var(--solaris-table-detail-inner-margin-block)
+    var(--solaris-table-cell-padding-x);
 }
 
 .solaris-table__detail-inner solaris-table .solaris-table__frame {
@@ -761,8 +823,8 @@
 
 .solaris-table__row--detail[data-open] .solaris-table__detail-inner {
   opacity: 1;
-  padding-top: var(--solaris-spacing-6);
-  padding-bottom: var(--solaris-spacing-6);
+  padding-top: var(--solaris-table-detail-padding-block);
+  padding-bottom: var(--solaris-table-detail-padding-block);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -782,8 +844,9 @@
 .solaris-table__detail-item {
   display: flex;
   align-items: baseline;
-  gap: var(--solaris-spacing-6);
-  padding: var(--solaris-spacing-5) var(--solaris-table-cell-padding-x);
+  gap: var(--solaris-table-detail-item-gap);
+  padding: var(--solaris-table-detail-item-padding-block)
+    var(--solaris-table-cell-padding-x);
 }
 
 .solaris-table__detail-item + .solaris-table__detail-item,
@@ -794,14 +857,15 @@
 }
 
 .solaris-table__detail-free {
-  padding: var(--solaris-spacing-5) var(--solaris-table-cell-padding-x);
+  padding: var(--solaris-table-detail-item-padding-block)
+    var(--solaris-table-cell-padding-x);
 }
 
 .solaris-table__detail-term {
   margin: var(--solaris-spacing-0);
   color: var(--solaris-neutral-text-secondary);
   font-weight: var(--solaris-font-weight-medium);
-  min-width: calc(var(--solaris-spacing-18) - var(--solaris-spacing-5));
+  min-width: var(--solaris-table-detail-term-min-width);
 }
 
 .solaris-table__detail-value {
@@ -813,10 +877,10 @@
 .solaris-table__cards-select-all {
   display: flex;
   align-items: center;
-  gap: var(--solaris-spacing-5);
-  margin-bottom: var(--solaris-spacing-6);
-  padding: var(--solaris-spacing-4) var(--solaris-spacing-5);
-  border-radius: var(--solaris-radius-md);
+  gap: var(--solaris-table-card-select-all-gap);
+  margin-bottom: var(--solaris-table-card-select-all-margin-bottom);
+  padding: var(--solaris-table-card-select-all-padding);
+  border-radius: var(--solaris-table-card-radius);
   background: var(--solaris-table-background);
   border: var(--solaris-border-width-sm) solid var(--solaris-table-border-color);
   cursor: pointer;
@@ -841,11 +905,13 @@
 }
 
 :host([data-density='compact']) .solaris-table__cards-select-all {
-  padding-inline: var(--solaris-spacing-4);
+  --solaris-table-card-select-all-padding: var(--solaris-spacing-4)
+    var(--solaris-spacing-4);
 }
 
 :host([data-density='comfortable']) .solaris-table__cards-select-all {
-  padding-inline: var(--solaris-spacing-6);
+  --solaris-table-card-select-all-padding: var(--solaris-spacing-4)
+    var(--solaris-spacing-6);
 }
 
 .solaris-table__cards {
@@ -860,7 +926,7 @@
   width: 100%;
   list-style: none;
   flex-direction: column;
-  gap: var(--solaris-spacing-6);
+  gap: var(--solaris-table-card-list-gap);
   margin: var(--solaris-spacing-0);
   padding: var(--solaris-spacing-0);
   box-sizing: border-box;
@@ -876,7 +942,7 @@
   min-width: var(--solaris-spacing-0);
   box-sizing: border-box;
   padding: var(--solaris-spacing-0);
-  border-radius: var(--solaris-radius-md);
+  border-radius: var(--solaris-table-card-radius);
   background: var(--solaris-table-background);
   border: var(--solaris-border-width-sm) solid var(--solaris-table-border-color);
   transition: background-color var(--solaris-motion-duration-normal)
@@ -890,19 +956,22 @@
   justify-content: center;
   position: relative;
   z-index: var(--solaris-z-index-content);
-  padding: calc(var(--solaris-spacing-3) + var(--solaris-spacing-4))
-    var(--solaris-spacing-5) var(--solaris-spacing-5);
+  padding: var(--solaris-table-card-select-padding);
   border-inline-end: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-subtle);
 }
 
 :host([data-density='compact']) .solaris-table__card-select {
-  padding: calc(var(--solaris-spacing-3) + var(--solaris-spacing-3))
+  --solaris-table-card-select-padding: calc(
+      var(--solaris-spacing-3) + var(--solaris-spacing-3)
+    )
     var(--solaris-spacing-4) var(--solaris-spacing-4);
 }
 
 :host([data-density='comfortable']) .solaris-table__card-select {
-  padding: calc(var(--solaris-spacing-3) + var(--solaris-spacing-5))
+  --solaris-table-card-select-padding: calc(
+      var(--solaris-spacing-3) + var(--solaris-spacing-5)
+    )
     var(--solaris-spacing-6) var(--solaris-spacing-6);
 }
 
@@ -1039,16 +1108,15 @@
   flex-direction: column;
   min-width: var(--solaris-spacing-0);
   max-width: 100%;
-  padding-block: var(--solaris-spacing-3);
+  padding-block: var(--solaris-table-card-fields-padding-block);
 }
 
 .solaris-table__card-header {
   display: flex;
   align-items: baseline;
-  gap: var(--solaris-spacing-5);
+  gap: var(--solaris-table-card-header-gap);
   justify-content: space-between;
-  padding: var(--solaris-spacing-4) var(--solaris-spacing-6)
-    var(--solaris-spacing-5);
+  padding: var(--solaris-table-card-header-padding);
   border-bottom: var(--solaris-border-width-sm) solid
     var(--solaris-table-border-color);
 }
@@ -1073,10 +1141,10 @@
 .solaris-table__card-field {
   display: flex;
   align-items: center;
-  gap: var(--solaris-spacing-6);
+  gap: var(--solaris-table-card-field-gap);
   justify-content: space-between;
   min-width: var(--solaris-spacing-0);
-  padding: var(--solaris-spacing-4) var(--solaris-spacing-6);
+  padding: var(--solaris-table-card-field-padding);
 }
 
 .solaris-table__card-field + .solaris-table__card-field {
@@ -1085,11 +1153,13 @@
 }
 
 :host([data-density='compact']) .solaris-table__card-field {
-  padding-block: var(--solaris-spacing-3);
+  --solaris-table-card-field-padding: var(--solaris-spacing-3)
+    var(--solaris-spacing-6);
 }
 
 :host([data-density='comfortable']) .solaris-table__card-field {
-  padding-block: var(--solaris-spacing-5);
+  --solaris-table-card-field-padding: var(--solaris-spacing-5)
+    var(--solaris-spacing-6);
 }
 
 .solaris-table__card-label {
@@ -1112,7 +1182,7 @@
   align-items: center;
   display: inline-flex;
   text-overflow: ellipsis;
-  gap: var(--solaris-spacing-3);
+  gap: var(--solaris-table-card-value-gap);
   min-width: var(--solaris-spacing-0);
   font-weight: var(--solaris-font-weight-medium);
 }
@@ -1131,10 +1201,10 @@
   border: var(--solaris-spacing-0);
   border-top: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-subtle);
-  padding: var(--solaris-spacing-3) var(--solaris-spacing-6);
+  padding: var(--solaris-table-card-expand-padding);
   border-radius: var(--solaris-spacing-0);
   color: var(--solaris-neutral-text-secondary);
-  font-size: var(--solaris-spacing-7);
+  font-size: var(--solaris-table-sort-indicator-size);
   transition: transform var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-standard);
 }
@@ -1168,9 +1238,9 @@
 .solaris-table__card-field--detail {
   flex-direction: column;
   align-items: stretch;
-  gap: var(--solaris-spacing-2);
+  gap: var(--solaris-table-card-detail-gap);
   max-width: 100%;
-  padding: var(--solaris-spacing-4) var(--solaris-spacing-6);
+  padding: var(--solaris-table-card-field-padding);
 }
 
 .solaris-table__card-field--detail .solaris-table__card-value {
@@ -1197,7 +1267,7 @@
   border-radius: var(--solaris-spacing-0);
   background: var(--solaris-neutral-default);
   color: var(--solaris-neutral-text-secondary);
-  padding: var(--solaris-spacing-4) var(--solaris-spacing-5);
+  padding: var(--solaris-table-card-detail-padding);
   margin: var(--solaris-spacing-0);
 }
 
@@ -1207,7 +1277,7 @@
   align-items: center;
   display: inline-flex;
   background: transparent;
-  gap: var(--solaris-spacing-5);
+  gap: var(--solaris-table-card-sort-gap);
   border: var(--solaris-spacing-0);
   padding: var(--solaris-spacing-0);
   border-radius: var(--solaris-radius-sm);
@@ -1227,11 +1297,11 @@
   text-align: center;
   align-items: center;
   justify-content: center;
-  padding: var(--solaris-spacing-9);
-  border-radius: var(--solaris-radius-md);
+  padding: var(--solaris-table-state-padding);
+  border-radius: var(--solaris-table-card-radius);
   background: var(--solaris-table-background);
   color: var(--solaris-neutral-text-secondary);
-  min-height: calc(var(--solaris-spacing-18) + var(--solaris-spacing-10));
+  min-height: var(--solaris-table-state-min-height);
   border: var(--solaris-border-width-sm) solid var(--solaris-table-border-color);
 }
 

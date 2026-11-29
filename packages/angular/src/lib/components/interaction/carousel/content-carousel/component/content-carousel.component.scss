@@ -12,6 +12,11 @@
   --solaris-carousel-arrow-background: var(--solaris-neutral-backdrop);
   --solaris-carousel-divider-width: var(--solaris-border-width-sm);
   --solaris-carousel-divider-color: var(--solaris-neutral-border-default);
+  --solaris-carousel-empty-padding: var(--solaris-spacing-8);
+  --solaris-carousel-dot-padding-inline: var(--solaris-spacing-5);
+  --solaris-carousel-play-padding-inline: var(--solaris-spacing-6);
+  --solaris-carousel-arrow-z-index: var(--solaris-z-index-raised);
+  --solaris-carousel-dots-z-index: var(--solaris-z-index-raised);
 
   width: 100%;
   height: 100%;
@@ -31,7 +36,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--solaris-spacing-8);
+  padding: var(--solaris-carousel-empty-padding);
   min-height: var(--solaris-spacing-16);
   font-size: var(--solaris-font-size-md);
   color: var(--solaris-neutral-text-secondary);
@@ -104,7 +109,7 @@
   transform: translateY(-50%);
   border: var(--solaris-spacing-0);
   padding: var(--solaris-spacing-0);
-  z-index: var(--solaris-z-index-raised);
+  z-index: var(--solaris-carousel-arrow-z-index);
   border-radius: var(--solaris-radius-full);
   color: var(--solaris-carousel-arrow-color);
   width: var(--solaris-carousel-control-size);
@@ -151,7 +156,7 @@
   justify-content: center;
   bottom: var(--solaris-carousel-gap);
   gap: var(--solaris-carousel-dots-gap);
-  z-index: var(--solaris-z-index-raised);
+  z-index: var(--solaris-carousel-dots-z-index);
 }
 
 .solaris-content-carousel__dots-group {
@@ -171,7 +176,7 @@
   background: transparent;
   border: var(--solaris-spacing-0);
   padding-block: var(--solaris-spacing-0);
-  padding-inline: var(--solaris-spacing-5);
+  padding-inline: var(--solaris-carousel-dot-padding-inline);
   border-radius: var(--solaris-radius-full);
   height: var(--solaris-carousel-control-size);
 }
@@ -188,7 +193,7 @@
   right: var(--solaris-carousel-gap);
   font-size: var(--solaris-font-size-xs);
   padding-block: var(--solaris-spacing-0);
-  padding-inline: var(--solaris-spacing-6);
+  padding-inline: var(--solaris-carousel-play-padding-inline);
   border-radius: var(--solaris-radius-full);
   color: var(--solaris-carousel-arrow-color);
   line-height: var(--solaris-line-height-none);

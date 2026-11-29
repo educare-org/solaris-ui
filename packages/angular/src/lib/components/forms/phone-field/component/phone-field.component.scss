@@ -4,6 +4,9 @@
   --solaris-phone-field-flag-size: var(--solaris-font-size-xs);
   --solaris-phone-field-chevron-size: var(--solaris-font-size-2xs);
   --solaris-phone-field-country-font-size: var(--solaris-font-size-xs);
+  --solaris-phone-field-clear-size: var(--solaris-font-size-lg);
+  --solaris-phone-field-clear-padding: 0;
+  --solaris-phone-field-clear-radius: var(--solaris-radius-full);
 
   display: block;
   box-sizing: border-box;
@@ -156,20 +159,20 @@
 
 .solaris-phone-field__clear {
   solaris-icon {
-    width: var(--solaris-font-size-lg);
-    height: var(--solaris-font-size-lg);
+    width: var(--solaris-phone-field-clear-size);
+    height: var(--solaris-phone-field-clear-size);
   }
 
-  padding: 0;
+  padding: var(--solaris-phone-field-clear-padding);
   border: none;
   display: flex;
   cursor: pointer;
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-phone-field-clear-radius);
   align-items: center;
   justify-content: center;
   background: transparent;
-  width: var(--solaris-font-size-lg);
-  height: var(--solaris-font-size-lg);
+  width: var(--solaris-phone-field-clear-size);
+  height: var(--solaris-phone-field-clear-size);
   color: var(--solaris-neutral-text-secondary);
   transition: color var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-standard);

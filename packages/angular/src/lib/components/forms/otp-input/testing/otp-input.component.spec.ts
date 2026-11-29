@@ -290,7 +290,7 @@ describe('SolarisOtpInputComponent', () => {
     })
     class RepasseHost {}
 
-    it('forwards size, density, radius and appearance to the inner form field', async () => {
+    it('forwards size, density and radius to the inner form field and keeps its wrapper chromeless', async () => {
       const { fixture } = await setup(RepasseHost);
       const field = fixture.nativeElement.querySelector(
         'solaris-otp-input solaris-form-field',
@@ -298,7 +298,9 @@ describe('SolarisOtpInputComponent', () => {
       expect(field.getAttribute('data-size')).toBe('lg');
       expect(field.getAttribute('data-density')).toBe('compact');
       expect(field.getAttribute('data-radius')).toBe('md');
-      expect(field.getAttribute('data-appearance')).toBe('filled');
+      // The boxes carry the appearance themselves; the wrapper is always
+      // minimal (borderless) so it never double-renders a border.
+      expect(field.getAttribute('data-appearance')).toBe('minimal');
     });
 
     it('keeps default radius md on the host', async () => {

@@ -18,6 +18,23 @@
   --solaris-calendar-week-view-chip-min-height: var(--solaris-spacing-6);
   --solaris-calendar-week-view-allday-rows: 4;
   --solaris-calendar-week-view-block-gap: var(--solaris-spacing-2);
+  --solaris-calendar-week-view-day-padding: var(--solaris-spacing-2);
+  --solaris-calendar-week-view-allday-cell-padding: var(--solaris-spacing-2);
+  --solaris-calendar-week-view-chip-padding: var(--solaris-spacing-1)
+    var(--solaris-spacing-2);
+  --solaris-calendar-week-view-panel-gap: var(--solaris-spacing-4);
+  --solaris-calendar-week-view-panel-padding: var(--solaris-spacing-4);
+  --solaris-calendar-week-view-slot-padding: var(--solaris-spacing-3)
+    var(--solaris-spacing-4);
+  --solaris-calendar-week-view-block-padding: var(--solaris-spacing-1)
+    var(--solaris-spacing-2);
+  --solaris-calendar-week-view-gutter-padding: var(--solaris-spacing-1)
+    var(--solaris-spacing-2);
+  --solaris-calendar-week-view-check-size: var(--solaris-spacing-3);
+  --solaris-calendar-week-view-now-thickness: var(--solaris-border-width-md);
+  --solaris-calendar-week-view-now-dot-size: var(--solaris-spacing-2);
+  --solaris-calendar-week-view-head-z-index: var(--solaris-z-index-raised);
+  --solaris-calendar-week-view-sticky-z-index: var(--solaris-z-index-content);
   --solaris-calendar-week-view-transition:
     background-color var(--solaris-motion-duration-normal)
       var(--solaris-motion-easing-standard),
@@ -104,7 +121,7 @@
 .solaris-calendar-week-view__head {
   position: sticky;
   top: 0;
-  z-index: var(--solaris-z-index-raised);
+  z-index: var(--solaris-calendar-week-view-head-z-index);
   background: var(--solaris-neutral-default);
   border-bottom: var(--solaris-border-width-sm) solid
     var(--solaris-calendar-week-view-border);
@@ -113,7 +130,7 @@
 .solaris-calendar-week-view__corner {
   position: sticky;
   left: 0;
-  z-index: var(--solaris-z-index-content);
+  z-index: var(--solaris-calendar-week-view-sticky-z-index);
   background: var(--solaris-neutral-default);
 }
 
@@ -125,7 +142,7 @@
   align-items: center;
   gap: var(--solaris-spacing-1);
   background: transparent;
-  padding: var(--solaris-spacing-2);
+  padding: var(--solaris-calendar-week-view-day-padding);
   color: var(--solaris-neutral-text-body);
   transition: var(--solaris-calendar-week-view-transition);
 }
@@ -176,9 +193,9 @@
   display: flex;
   position: sticky;
   align-items: center;
-  padding: var(--solaris-spacing-2);
+  padding: var(--solaris-calendar-week-view-day-padding);
   white-space: nowrap;
-  z-index: var(--solaris-z-index-content);
+  z-index: var(--solaris-calendar-week-view-sticky-z-index);
   background: var(--solaris-neutral-default);
   color: var(--solaris-neutral-text-secondary);
   font: var(--solaris-font-weight-medium) var(--solaris-font-size-xs) /
@@ -191,7 +208,7 @@
   overflow-y: auto;
   flex-direction: column;
   gap: var(--solaris-spacing-2);
-  padding: var(--solaris-spacing-2);
+  padding: var(--solaris-calendar-week-view-allday-cell-padding);
   max-height: calc(
     var(--solaris-spacing-6) * var(--solaris-calendar-week-view-allday-rows) +
       var(--solaris-spacing-2) *
@@ -219,7 +236,7 @@
   background: var(--solaris-info-soft);
   color: var(--solaris-info-foreground);
   border-radius: var(--solaris-radius-md);
-  padding: var(--solaris-spacing-1) var(--solaris-spacing-2);
+  padding: var(--solaris-calendar-week-view-chip-padding);
   transition: var(--solaris-calendar-week-view-transition);
   font: var(--solaris-font-weight-regular)
     var(--solaris-calendar-week-view-block-font-size) /
@@ -296,8 +313,8 @@ button.solaris-calendar-week-view__chip:focus-visible {
 
 .solaris-calendar-week-view__check {
   flex: none;
-  width: var(--solaris-spacing-3);
-  height: var(--solaris-spacing-3);
+  width: var(--solaris-calendar-week-view-check-size);
+  height: var(--solaris-calendar-week-view-check-size);
   border-radius: var(--solaris-radius-sm);
   border: var(--solaris-border-width-sm) solid currentcolor;
   display: inline-flex;
@@ -328,7 +345,7 @@ button.solaris-calendar-week-view__chip:focus-visible {
   background: transparent;
   color: var(--solaris-neutral-text-secondary);
   border-radius: var(--solaris-radius-md);
-  padding: var(--solaris-spacing-1) var(--solaris-spacing-2);
+  padding: var(--solaris-calendar-week-view-chip-padding);
   font: var(--solaris-font-weight-medium)
     var(--solaris-calendar-week-view-block-font-size) /
     var(--solaris-line-height-sm) var(--solaris-font-family-sans);
@@ -349,8 +366,8 @@ button.solaris-calendar-week-view__chip:focus-visible {
 .solaris-calendar-week-view__panel {
   display: flex;
   flex-direction: column;
-  gap: var(--solaris-spacing-4);
-  padding: var(--solaris-spacing-4);
+  gap: var(--solaris-calendar-week-view-panel-gap);
+  padding: var(--solaris-calendar-week-view-panel-padding);
   min-width: calc(var(--solaris-spacing-18) * 1.5);
   max-width: calc(var(--solaris-spacing-18) * 2.25);
 }
@@ -369,7 +386,7 @@ button.solaris-calendar-week-view__chip:focus-visible {
   left: 0;
   z-index: var(--solaris-z-index-content);
   background: var(--solaris-neutral-default);
-  padding: var(--solaris-spacing-1) var(--solaris-spacing-2);
+  padding: var(--solaris-calendar-week-view-gutter-padding);
   text-align: right;
   white-space: nowrap;
   color: var(--solaris-neutral-text-secondary);
@@ -393,7 +410,7 @@ button.solaris-calendar-week-view__chip:focus-visible {
   background: transparent;
   height: var(--solaris-calendar-week-view-hour-height);
   transition: var(--solaris-calendar-week-view-transition);
-  padding: var(--solaris-spacing-3) var(--solaris-spacing-4);
+  padding: var(--solaris-calendar-week-view-slot-padding);
 }
 
 .solaris-calendar-week-view__slot:hover {
@@ -425,7 +442,7 @@ button.solaris-calendar-week-view__chip:focus-visible {
   background: var(--solaris-info-soft);
   color: var(--solaris-info-foreground);
   border-radius: var(--solaris-radius-md);
-  padding: var(--solaris-spacing-1) var(--solaris-spacing-2);
+  padding: var(--solaris-calendar-week-view-block-padding);
   pointer-events: auto;
   font: var(--solaris-font-weight-medium)
     var(--solaris-calendar-week-view-block-font-size) /
@@ -476,7 +493,7 @@ button.solaris-calendar-week-view__chip:focus-visible {
   outline: var(--solaris-focus-ring-width) var(--solaris-focus-ring-style)
     var(--solaris-focus-ring-color);
   outline-offset: var(--solaris-focus-ring-offset);
-  z-index: var(--solaris-z-index-content);
+  z-index: var(--solaris-calendar-week-view-sticky-z-index);
 }
 
 .solaris-calendar-week-view__block[data-selected] {
@@ -538,11 +555,11 @@ button.solaris-calendar-week-view__chip:focus-visible {
   pointer-events: none;
   box-sizing: border-box;
   opacity: var(--solaris-opacity-70);
-  z-index: var(--solaris-z-index-content);
+  z-index: var(--solaris-calendar-week-view-sticky-z-index);
   border-radius: var(--solaris-radius-md);
   background: var(--solaris-primary-soft);
   color: var(--solaris-primary-foreground);
-  padding: var(--solaris-spacing-1) var(--solaris-spacing-2);
+  padding: var(--solaris-calendar-week-view-block-padding);
   outline-offset: calc(var(--solaris-focus-ring-offset) * -1);
   border: var(--solaris-border-width-sm) dashed var(--solaris-primary-border);
   outline: var(--solaris-focus-ring-width) var(--solaris-focus-ring-style)
@@ -576,7 +593,7 @@ button.solaris-calendar-week-view__chip:focus-visible {
   position: absolute;
   left: 0;
   right: 0;
-  height: var(--solaris-border-width-md);
+  height: var(--solaris-calendar-week-view-now-thickness);
   background: var(--solaris-danger-solid);
   pointer-events: none;
 }
@@ -586,8 +603,8 @@ button.solaris-calendar-week-view__chip:focus-visible {
   position: absolute;
   left: calc(var(--solaris-spacing-1) * -1);
   top: calc(var(--solaris-spacing-1) * -1 + var(--solaris-border-width-sm));
-  width: var(--solaris-spacing-2);
-  height: var(--solaris-spacing-2);
+  width: var(--solaris-calendar-week-view-now-dot-size);
+  height: var(--solaris-calendar-week-view-now-dot-size);
   border-radius: var(--solaris-radius-full);
   background: var(--solaris-danger-solid);
 }

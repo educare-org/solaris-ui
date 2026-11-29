@@ -169,11 +169,13 @@ apply to the boxes as well.
 
 ## Size, density, radius, and appearance repasse
 
-`size` (default `'md'`), `density` (default: inherited theme density),
-`radius` (default `'md'`), and `appearance` (default `'outline'`) are
-repassed together to the inner `solaris-form-field` and scale the boxes
-through the shared Form Field contract. The host exposes `data-size`,
-`data-density`, `data-appearance`, and `data-radius`.
+`size` (default `'md'`), `density` (default: inherited theme density) and
+`radius` (default `'md'`) are repassed together to the inner
+`solaris-form-field` and scale the boxes through the shared Form Field
+contract. `appearance` (default `'outline'`) styles the boxes on the host
+(`data-appearance`); the inner field always renders `minimal` so the wrapper
+stays borderless and the boxes never double-render a border. The host exposes
+`data-size`, `data-density`, `data-appearance`, and `data-radius`.
 
 There is deliberately **no** `loading` input: OTP boxes render immediately
 and never wait on async date/option resolution, so a skeleton state does not

@@ -1,7 +1,9 @@
 :host {
   display: block;
+
+  --solaris-step-content-padding-top: var(--solaris-spacing-4);
 }
 
 .solaris-step__content-wrapper {
-  padding-top: var(--solaris-spacing-4);
+  padding-top: var(--solaris-step-content-padding-top);
 }

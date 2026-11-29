@@ -12,6 +12,13 @@
   --solaris-checkbox-group-hint-line-height: var(--solaris-line-height-sm);
   --solaris-checkbox-group-error-font-size: var(--solaris-font-size-xs);
   --solaris-checkbox-group-error-line-height: var(--solaris-line-height-sm);
+  --solaris-checkbox-group-label-margin: 0 0 var(--solaris-spacing-2);
+  --solaris-checkbox-group-required-margin: var(--solaris-spacing-1);
+  --solaris-checkbox-group-grid-min: calc(
+    var(--solaris-spacing-18) + var(--solaris-spacing-10)
+  );
+  --solaris-checkbox-group-hint-margin: var(--solaris-spacing-1) 0 0;
+  --solaris-checkbox-group-error-margin: var(--solaris-spacing-1) 0 0;
 
   display: block;
   box-sizing: border-box;
@@ -24,12 +31,12 @@
     var(--solaris-checkbox-group-label-line-height)
     var(--solaris-font-family-sans);
   color: var(--solaris-checkbox-group-label-color);
-  margin: 0 0 var(--solaris-spacing-2);
+  margin: var(--solaris-checkbox-group-label-margin);
 }
 
 .solaris-checkbox-group__required {
   color: var(--solaris-danger-solid);
-  margin-inline-start: var(--solaris-spacing-1);
+  margin-inline-start: var(--solaris-checkbox-group-required-margin);
 }
 
 .solaris-checkbox-group__select-all {
@@ -69,7 +76,7 @@
   .solaris-checkbox-group__options {
   grid-template-columns: repeat(
     auto-fill,
-    minmax(calc(var(--solaris-spacing-18) + var(--solaris-spacing-10)), 1fr)
+    minmax(var(--solaris-checkbox-group-grid-min), 1fr)
   );
 }
 
@@ -109,7 +116,7 @@
     var(--solaris-checkbox-group-hint-line-height)
     var(--solaris-font-family-sans);
   color: var(--solaris-checkbox-group-hint-color);
-  margin: var(--solaris-spacing-1) 0 0;
+  margin: var(--solaris-checkbox-group-hint-margin);
 }
 
 .solaris-checkbox-group__error {
@@ -118,5 +125,5 @@
     var(--solaris-checkbox-group-error-line-height)
     var(--solaris-font-family-sans);
   color: var(--solaris-checkbox-group-error-color);
-  margin: var(--solaris-spacing-1) 0 0;
+  margin: var(--solaris-checkbox-group-error-margin);
 }

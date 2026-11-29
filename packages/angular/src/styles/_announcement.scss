@@ -1,0 +1,24 @@
+// Solaris UI — Announcement projected slots.
+//
+// Media and actions are consumer-projected content (light DOM), so they
+// cannot be styled from the announcement's encapsulated stylesheet. These
+// global rules are the documented styling contract (same pattern as
+// _form-field.scss) — no ::ng-deep needed.
+.solaris-announcement-media {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.solaris-announcement-media img {
+  display: block;
+  max-width: 100%;
+}
+
+.solaris-announcement-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--solaris-announcement-actions-gap);
+}

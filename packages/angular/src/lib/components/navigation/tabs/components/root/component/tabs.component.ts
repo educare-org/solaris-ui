@@ -64,6 +64,7 @@ import { nextIdFor } from '../../../../../../core';
     '[attr.data-scrollable]': 'scrollable() || undefined',
     '[attr.data-show-indicator]': 'showIndicator() || undefined',
     '[attr.data-content-transition]': 'contentTransition()',
+    '[attr.data-slide-direction]': 'slideDirection()',
   },
   providers: [
     {

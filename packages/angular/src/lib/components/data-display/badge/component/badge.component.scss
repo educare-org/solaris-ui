@@ -18,6 +18,8 @@
   --solaris-badge-dot-size: calc(
     var(--solaris-spacing-5) + var(--solaris-spacing-2)
   );
+  --solaris-badge-dot-radius: var(--solaris-radius-full);
+  --solaris-badge-pulse-border-width: var(--solaris-border-width-md);
   --solaris-badge-max-width: calc(
     var(--solaris-spacing-18) + var(--solaris-spacing-10)
   );
@@ -87,7 +89,7 @@
   color: var(--solaris-neutral-text-body);
   width: var(--solaris-badge-dot-size);
   height: var(--solaris-badge-dot-size);
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-badge-dot-radius);
 }
 
 :host([data-size='sm'][data-density='compact']) {
@@ -277,8 +279,8 @@
   content: '';
   position: absolute;
   inset: var(--solaris-spacing-0);
-  border-radius: var(--solaris-radius-full);
-  border: var(--solaris-border-width-md) solid currentcolor;
+  border-radius: var(--solaris-badge-dot-radius);
+  border: var(--solaris-badge-pulse-border-width) solid currentcolor;
   animation: solaris-badge-pulse var(--solaris-motion-duration-slower)
     var(--solaris-motion-easing-standard) infinite;
 }

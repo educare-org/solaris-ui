@@ -23,6 +23,27 @@
   --solaris-multi-select-chip-background: var(--solaris-neutral-subtle);
   --solaris-multi-select-placeholder-opacity: var(--solaris-opacity-70);
   --solaris-multi-select-checkbox-border-width: var(--solaris-spacing-1);
+  --solaris-multi-select-trigger-gap: var(--solaris-spacing-4);
+  --solaris-multi-select-trigger-padding: 0;
+  --solaris-multi-select-trigger-content-gap: var(--solaris-spacing-3);
+  --solaris-multi-select-message-margin: 0;
+  --solaris-multi-select-loading-reserve: var(--solaris-form-field-affix-size);
+  --solaris-multi-select-chip-content-gap: var(--solaris-spacing-1);
+  --solaris-multi-select-chip-remove-padding: 0;
+  --solaris-multi-select-chip-remove-radius: var(--solaris-radius-full);
+  --solaris-multi-select-actions-gap: var(--solaris-spacing-3);
+  --solaris-multi-select-actions-margin-inline-start: auto;
+  --solaris-multi-select-clear-size: var(--solaris-font-size-lg);
+  --solaris-multi-select-clear-radius: var(--solaris-radius-full);
+  --solaris-multi-select-clear-padding: 0;
+  --solaris-multi-select-dropdown-icon-size: var(--solaris-font-size-lg);
+  --solaris-multi-select-state-padding: var(--solaris-spacing-4);
+  --solaris-multi-select-list-gap: var(--solaris-spacing-1);
+  --solaris-multi-select-list-padding: var(--solaris-spacing-1)
+    var(--solaris-spacing-2);
+  --solaris-multi-select-select-all-gap: var(--solaris-spacing-2);
+  --solaris-multi-select-select-all-padding: var(--solaris-spacing-2)
+    var(--solaris-spacing-3);
 
   outline: none;
   cursor: pointer;
@@ -38,7 +59,7 @@
 
 .solaris-multi-select__trigger {
   flex: 1;
-  padding: 0;
+  padding: var(--solaris-multi-select-trigger-padding);
   width: 100%;
   min-width: 0;
   border: none;
@@ -48,31 +69,11 @@
   align-items: center;
   box-sizing: border-box;
   background: transparent;
-  gap: var(--solaris-spacing-4);
+  gap: var(--solaris-multi-select-trigger-gap);
 }
 
-:host ::ng-deep .solaris-form-field__message-row {
-  margin-top: 0;
-}
-
-:host
-  ::ng-deep
-  solaris-form-field[data-loading]
-  .solaris-multi-select__trigger {
-  padding-inline-end: var(--solaris-form-field-affix-size);
-}
-
-:host
-  ::ng-deep
-  .solaris-multi-select--panel-open
-  .solaris-form-field__message-row {
-  display: none;
-}
-
-:host ::ng-deep .solaris-form-field__label,
-:host ::ng-deep .solaris-form-field__hint,
-:host ::ng-deep .solaris-form-field__error {
-  user-select: text;
+:host-context(solaris-form-field[data-loading]) .solaris-multi-select__trigger {
+  padding-inline-end: var(--solaris-multi-select-loading-reserve);
 }
 
 .solaris-multi-select__trigger-content {
@@ -81,7 +82,7 @@
   display: flex;
   overflow: hidden;
   align-items: center;
-  gap: var(--solaris-spacing-3);
+  gap: var(--solaris-multi-select-trigger-content-gap);
 }
 
 .solaris-multi-select__value {
@@ -129,7 +130,7 @@
   align-items: center;
   white-space: nowrap;
   display: inline-flex;
-  gap: var(--solaris-spacing-1);
+  gap: var(--solaris-multi-select-chip-content-gap);
   line-height: var(--solaris-line-height-sm);
   color: var(--solaris-multi-select-chip-color);
   font-size: var(--solaris-multi-select-chip-font-size);
@@ -153,12 +154,12 @@
     height: var(--solaris-multi-select-chip-remove-size);
   }
 
-  padding: 0;
+  padding: var(--solaris-multi-select-chip-remove-padding);
   border: none;
   display: flex;
   flex-shrink: 0;
   cursor: pointer;
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-multi-select-chip-remove-radius);
   align-items: center;
   justify-content: center;
   background: transparent;
@@ -185,26 +186,26 @@
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: var(--solaris-spacing-3);
-  margin-inline-start: auto;
+  gap: var(--solaris-multi-select-actions-gap);
+  margin-inline-start: var(--solaris-multi-select-actions-margin-inline-start);
 }
 
 .solaris-multi-select__clear {
   solaris-icon {
-    width: var(--solaris-font-size-lg);
-    height: var(--solaris-font-size-lg);
+    width: var(--solaris-multi-select-clear-size);
+    height: var(--solaris-multi-select-clear-size);
   }
 
-  padding: 0;
+  padding: var(--solaris-multi-select-clear-padding);
   border: none;
   display: flex;
   cursor: pointer;
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-multi-select-clear-radius);
   align-items: center;
   justify-content: center;
   background: transparent;
-  width: var(--solaris-font-size-lg);
-  height: var(--solaris-font-size-lg);
+  width: var(--solaris-multi-select-clear-size);
+  height: var(--solaris-multi-select-clear-size);
   color: var(--solaris-multi-select-icon-color);
   transition: color var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-standard);
@@ -222,12 +223,12 @@
 
 .solaris-multi-select__dropdown-icon {
   solaris-icon {
-    width: var(--solaris-font-size-lg);
-    height: var(--solaris-font-size-lg);
+    width: var(--solaris-multi-select-dropdown-icon-size);
+    height: var(--solaris-multi-select-dropdown-icon-size);
   }
 
-  width: var(--solaris-font-size-lg);
-  height: var(--solaris-font-size-lg);
+  width: var(--solaris-multi-select-dropdown-icon-size);
+  height: var(--solaris-multi-select-dropdown-icon-size);
   color: var(--solaris-multi-select-icon-color);
   transition: transform var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-standard);
@@ -275,7 +276,7 @@
   align-items: center;
   justify-content: center;
   color: var(--solaris-neutral-text-secondary);
-  padding: var(--solaris-spacing-4);
+  padding: var(--solaris-multi-select-state-padding);
   font-size: var(--solaris-font-size-sm);
   line-height: var(--solaris-line-height-md);
 }
@@ -283,8 +284,8 @@
 .solaris-multi-select__options {
   display: flex;
   flex-direction: column;
-  gap: var(--solaris-spacing-1);
-  padding: var(--solaris-spacing-1) var(--solaris-spacing-2);
+  gap: var(--solaris-multi-select-list-gap);
+  padding: var(--solaris-multi-select-list-padding);
 }
 
 .solaris-multi-select__select-all {
@@ -292,9 +293,9 @@
   cursor: pointer;
   user-select: none;
   align-items: center;
-  gap: var(--solaris-spacing-2);
+  gap: var(--solaris-multi-select-select-all-gap);
   min-height: var(--solaris-multi-select-select-all-height);
-  padding: var(--solaris-spacing-2) var(--solaris-spacing-3);
+  padding: var(--solaris-multi-select-select-all-padding);
   transition: background var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-standard);
 }

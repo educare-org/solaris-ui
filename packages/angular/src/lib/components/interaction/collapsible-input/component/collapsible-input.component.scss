@@ -19,6 +19,9 @@
   );
 
   --solaris-collapsible-input-panel-padding-bottom: 0;
+  --solaris-collapsible-input-action-radius: var(--solaris-radius-full);
+  --solaris-collapsible-input-action-padding: var(--solaris-spacing-0);
+  --solaris-collapsible-input-status-padding: var(--solaris-spacing-2);
 
   display: block;
   box-sizing: border-box;
@@ -86,13 +89,13 @@
   justify-content: center;
   cursor: pointer;
   border: none;
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-collapsible-input-action-radius);
   background: transparent;
   color: var(--solaris-collapsible-input-color);
   width: var(--solaris-collapsible-input-icon-size);
   height: var(--solaris-collapsible-input-icon-size);
   font-size: var(--solaris-collapsible-input-icon-size);
-  padding: 0;
+  padding: var(--solaris-collapsible-input-action-padding);
   transition: color var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-standard);
 }
@@ -118,7 +121,7 @@
   color: var(--solaris-neutral-text-secondary);
   font-size: var(--solaris-collapsible-input-panel-font-size);
   padding: 0 var(--solaris-collapsible-input-panel-padding-x)
-    var(--solaris-spacing-2);
+    var(--solaris-collapsible-input-status-padding);
 }
 
 .solaris-collapsible-input__panel {

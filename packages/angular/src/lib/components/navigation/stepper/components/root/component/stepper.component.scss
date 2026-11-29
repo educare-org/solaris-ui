@@ -12,6 +12,15 @@
   --solaris-stepper-card-border-color: var(--solaris-neutral-border-subtle);
   --solaris-stepper-indicator-background: var(--solaris-neutral-sunken);
   --solaris-stepper-connector-active-color: var(--solaris-primary-solid);
+  --solaris-stepper-content-padding-top: var(--solaris-spacing-6);
+  --solaris-stepper-card-padding: var(--solaris-spacing-4);
+  --solaris-stepper-card-radius: var(--solaris-radius-lg);
+  --solaris-stepper-connector-radius: var(--solaris-radius-full);
+  --solaris-stepper-label-gap: var(--solaris-spacing-1);
+  --solaris-stepper-dashed-thickness: var(--solaris-spacing-2);
+  --solaris-stepper-dashed-length: var(--solaris-spacing-4);
+  --solaris-stepper-focus-ring-offset: var(--solaris-spacing-2);
+  --solaris-stepper-focus-ring-width: var(--solaris-border-width-md);
   --solaris-stepper-dashed-connector-color: var(
     --solaris-neutral-border-subtle
   );
@@ -33,7 +42,7 @@
 .solaris-stepper__connector {
   flex: 1;
   min-width: var(--solaris-spacing-6);
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-stepper-connector-radius);
   height: var(--solaris-stepper-connector-size);
   background: var(--solaris-stepper-connector-color);
   margin-top: calc(
@@ -116,8 +125,9 @@
 }
 
 .solaris-stepper__step-button:focus-visible {
-  outline-offset: var(--solaris-spacing-2);
-  outline: var(--solaris-spacing-2) solid var(--solaris-primary-solid);
+  outline-offset: var(--solaris-stepper-focus-ring-offset);
+  outline: var(--solaris-stepper-focus-ring-width) solid
+    var(--solaris-primary-solid);
 }
 
 .solaris-stepper__step[data-status='active'] .solaris-stepper__indicator {
@@ -159,7 +169,7 @@
   min-width: 0;
   flex-direction: column;
   justify-content: center;
-  gap: var(--solaris-spacing-1);
+  gap: var(--solaris-stepper-label-gap);
   min-height: var(--solaris-stepper-indicator-size);
 }
 
@@ -208,7 +218,7 @@
 }
 
 .solaris-stepper__content-panel {
-  padding-top: var(--solaris-spacing-6);
+  padding-top: var(--solaris-stepper-content-padding-top);
 }
 
 :host([data-orientation='horizontal']) .solaris-stepper__content-panel {
@@ -246,8 +256,8 @@
   text-align: center;
   align-items: center;
   flex-direction: column;
-  padding: var(--solaris-spacing-4);
-  border-radius: var(--solaris-radius-lg);
+  padding: var(--solaris-stepper-card-padding);
+  border-radius: var(--solaris-stepper-card-radius);
   box-shadow: var(--solaris-stepper-card-shadow);
   background: var(--solaris-stepper-card-background);
   border: var(--solaris-border-width-sm) solid
@@ -290,9 +300,9 @@
 
 :host([data-appearance='dashed']) .solaris-stepper__step {
   flex: 1;
-  height: var(--solaris-spacing-2);
-  min-width: var(--solaris-spacing-4);
-  border-radius: var(--solaris-radius-full);
+  height: var(--solaris-stepper-dashed-thickness);
+  min-width: var(--solaris-stepper-dashed-length);
+  border-radius: var(--solaris-stepper-connector-radius);
   background: var(--solaris-stepper-connector-color);
 }
 
@@ -328,8 +338,8 @@
   flex: none;
   height: auto;
   min-width: auto;
-  width: var(--solaris-spacing-2);
-  min-height: var(--solaris-spacing-4);
+  width: var(--solaris-stepper-dashed-thickness);
+  min-height: var(--solaris-stepper-dashed-length);
 }
 
 :host([data-size='sm'][data-density='compact']) {
@@ -357,7 +367,9 @@
 
 :host([data-size='sm'][data-density='compact'])
   .solaris-stepper__content-panel {
-  padding-top: var(--solaris-spacing-4);
+  --solaris-stepper-content-padding-top: var(--solaris-spacing-4);
+
+  padding-top: var(--solaris-stepper-content-padding-top);
 }
 
 :host([data-size='md'][data-density='compact']) {
@@ -385,7 +397,9 @@
 
 :host([data-size='md'][data-density='compact'])
   .solaris-stepper__content-panel {
-  padding-top: var(--solaris-spacing-4);
+  --solaris-stepper-content-padding-top: var(--solaris-spacing-4);
+
+  padding-top: var(--solaris-stepper-content-padding-top);
 }
 
 :host([data-size='lg'][data-density='compact']) {
@@ -413,7 +427,9 @@
 
 :host([data-size='lg'][data-density='compact'])
   .solaris-stepper__content-panel {
-  padding-top: var(--solaris-spacing-4);
+  --solaris-stepper-content-padding-top: var(--solaris-spacing-4);
+
+  padding-top: var(--solaris-stepper-content-padding-top);
 }
 
 :host([data-size='sm'][data-density='normal']) {
@@ -436,7 +452,9 @@
 }
 
 :host([data-size='sm'][data-density='normal']) .solaris-stepper__content-panel {
-  padding-top: var(--solaris-spacing-6);
+  --solaris-stepper-content-padding-top: var(--solaris-spacing-6);
+
+  padding-top: var(--solaris-stepper-content-padding-top);
 }
 
 :host([data-size='md'][data-density='normal']) {
@@ -459,7 +477,9 @@
 }
 
 :host([data-size='md'][data-density='normal']) .solaris-stepper__content-panel {
-  padding-top: var(--solaris-spacing-6);
+  --solaris-stepper-content-padding-top: var(--solaris-spacing-6);
+
+  padding-top: var(--solaris-stepper-content-padding-top);
 }
 
 :host([data-size='lg'][data-density='normal']) {
@@ -482,7 +502,9 @@
 }
 
 :host([data-size='lg'][data-density='normal']) .solaris-stepper__content-panel {
-  padding-top: var(--solaris-spacing-6);
+  --solaris-stepper-content-padding-top: var(--solaris-spacing-6);
+
+  padding-top: var(--solaris-stepper-content-padding-top);
 }
 
 :host([data-size='sm'][data-density='comfortable']) {
@@ -507,7 +529,9 @@
 
 :host([data-size='sm'][data-density='comfortable'])
   .solaris-stepper__content-panel {
-  padding-top: var(--solaris-spacing-8);
+  --solaris-stepper-content-padding-top: var(--solaris-spacing-8);
+
+  padding-top: var(--solaris-stepper-content-padding-top);
 }
 
 :host([data-size='md'][data-density='comfortable']) {
@@ -532,7 +556,9 @@
 
 :host([data-size='md'][data-density='comfortable'])
   .solaris-stepper__content-panel {
-  padding-top: var(--solaris-spacing-8);
+  --solaris-stepper-content-padding-top: var(--solaris-spacing-8);
+
+  padding-top: var(--solaris-stepper-content-padding-top);
 }
 
 :host([data-size='lg'][data-density='comfortable']) {
@@ -557,7 +583,9 @@
 
 :host([data-size='lg'][data-density='comfortable'])
   .solaris-stepper__content-panel {
-  padding-top: var(--solaris-spacing-8);
+  --solaris-stepper-content-padding-top: var(--solaris-spacing-8);
+
+  padding-top: var(--solaris-stepper-content-padding-top);
 }
 
 @media (prefers-reduced-motion: reduce) {

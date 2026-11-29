@@ -1,24 +1,27 @@
 :host {
   display: block;
   box-sizing: border-box;
+  --solaris-email-field-clear-size: var(--solaris-font-size-lg);
+  --solaris-email-field-clear-padding: 0;
+  --solaris-email-field-clear-radius: var(--solaris-radius-full);
 }
 
 .solaris-email-field__clear {
   solaris-icon {
-    width: var(--solaris-font-size-lg);
-    height: var(--solaris-font-size-lg);
+    width: var(--solaris-email-field-clear-size);
+    height: var(--solaris-email-field-clear-size);
   }
 
-  padding: 0;
+  padding: var(--solaris-email-field-clear-padding);
   border: none;
   display: flex;
   cursor: pointer;
-  border-radius: var(--solaris-radius-full);
+  border-radius: var(--solaris-email-field-clear-radius);
   align-items: center;
   justify-content: center;
   background: transparent;
-  width: var(--solaris-font-size-lg);
-  height: var(--solaris-font-size-lg);
+  width: var(--solaris-email-field-clear-size);
+  height: var(--solaris-email-field-clear-size);
   color: var(--solaris-neutral-text-secondary);
   transition: color var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-standard);
