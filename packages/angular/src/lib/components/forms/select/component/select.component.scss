@@ -48,22 +48,8 @@
   gap: var(--solaris-select-trigger-gap);
 }
 
-:host ::ng-deep .solaris-form-field__message-row {
-  margin-top: var(--solaris-select-message-margin);
-}
-
-:host ::ng-deep solaris-form-field[data-loading] .solaris-select__trigger {
+:host-context(solaris-form-field[data-loading]) .solaris-select__trigger {
   padding-inline-end: var(--solaris-select-loading-reserve);
-}
-
-:host ::ng-deep .solaris-select--panel-open .solaris-form-field__message-row {
-  display: none;
-}
-
-:host ::ng-deep .solaris-form-field__label,
-:host ::ng-deep .solaris-form-field__hint,
-:host ::ng-deep .solaris-form-field__error {
-  user-select: text;
 }
 
 .solaris-select__value {

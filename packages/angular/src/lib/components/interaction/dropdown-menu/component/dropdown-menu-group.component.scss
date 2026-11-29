@@ -1,0 +1,13 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--solaris-dropdown-menu-group-padding);
+}
+
+:host(:first-child) {
+  padding-block-start: 0;
+}
+
+:host(:last-child) {
+  padding-block-end: 0;
+}

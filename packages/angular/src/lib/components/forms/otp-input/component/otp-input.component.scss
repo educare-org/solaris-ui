@@ -25,11 +25,6 @@
   box-sizing: border-box;
 }
 
-:host solaris-form-field ::ng-deep .solaris-form-field__control-wrapper {
-  border: 0 transparent;
-  background: transparent;
-}
-
 :host([data-radius='none']) {
   --solaris-otp-input-box-radius: var(--solaris-radius-none);
 }

@@ -317,16 +317,14 @@
     min-width: 0;
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
+    --solaris-date-calendar-max-width: 100%;
+    --solaris-date-calendar-padding: var(
+      --solaris-date-range-picker-calendar-padding-mobile
+    );
   }
 
   .solaris-date-range-picker__calendars solaris-date-calendar {
     margin: var(--solaris-date-range-picker-calendar-margin);
-  }
-
-  .solaris-date-range-picker__calendars ::ng-deep .solaris-date-calendar {
-    box-sizing: border-box;
-    max-width: 100%;
-    padding: var(--solaris-date-range-picker-calendar-padding-mobile);
   }
 
   .solaris-date-range-picker__calendar-divider {

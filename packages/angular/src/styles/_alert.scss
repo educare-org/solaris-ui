@@ -1,0 +1,39 @@
+// Solaris UI — Alert projected slots.
+//
+// Title, description and actions are consumer-projected content (light DOM),
+// so they cannot be styled from the alert's encapsulated stylesheet. These
+// global rules are the documented styling contract (same pattern as
+// _form-field.scss) — no ::ng-deep needed.
+.solaris-alert-title {
+  margin: 0;
+  font-size: var(--solaris-alert-title-font-size);
+  color: var(--solaris-alert-title-color);
+  line-height: var(--solaris-line-height-sm);
+  font-weight: var(--solaris-font-weight-semibold);
+}
+
+.solaris-alert-description {
+  margin: 0;
+  font-size: var(--solaris-alert-font-size);
+  line-height: var(--solaris-line-height-md);
+  color: var(--solaris-alert-description-color);
+}
+
+.solaris-alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--solaris-alert-actions-gap);
+  margin-block-start: var(--solaris-spacing-2);
+}
+
+.solaris-alert-title + .solaris-alert-description {
+  margin-block-start: var(--solaris-alert-content-gap);
+}
+
+.solaris-alert__content > :first-child:not(.solaris-alert-title) {
+  margin-block-start: 0;
+}
+
+solaris-alert[data-text-position='space-between'] .solaris-alert-description {
+  flex: 1;
+}

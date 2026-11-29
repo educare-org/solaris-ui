@@ -118,3 +118,33 @@ solaris-form-field[data-control-type='textarea'][data-control-resize='both']
   display: block;
   flex: 1 1 auto;
 }
+
+// Select / multi-select integration (replaces ::ng-deep in their stylesheets).
+//
+// Select composes its own solaris-form-field (composition, not projection),
+// so plain descendant selectors reach the inner nodes globally. The message
+// tokens resolve against the select subtree, so consumers keep overriding
+// them on the select host (or an ancestor) as before. Defaults (0) match the
+// previous behavior.
+solaris-select solaris-form-field .solaris-form-field__message-row {
+  margin-top: var(--solaris-select-message-margin, 0);
+}
+
+solaris-multi-select solaris-form-field .solaris-form-field__message-row {
+  margin-top: var(--solaris-multi-select-message-margin, 0);
+}
+
+solaris-form-field.solaris-select--panel-open .solaris-form-field__message-row,
+solaris-form-field.solaris-multi-select--panel-open
+  .solaris-form-field__message-row {
+  display: none;
+}
+
+solaris-select solaris-form-field .solaris-form-field__label,
+solaris-select solaris-form-field .solaris-form-field__hint,
+solaris-select solaris-form-field .solaris-form-field__error,
+solaris-multi-select solaris-form-field .solaris-form-field__label,
+solaris-multi-select solaris-form-field .solaris-form-field__hint,
+solaris-multi-select solaris-form-field .solaris-form-field__error {
+  user-select: text;
+}
