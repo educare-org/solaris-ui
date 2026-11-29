@@ -115,10 +115,6 @@ solaris-card * + .solaris-card-description {
   margin-top: var(--solaris-spacing-0);
 }
 
-solaris-card[data-appearance='glass'] .solaris-card-description {
-  color: var(--solaris-neutral-text-inverse);
-}
-
 solaris-card[data-media-position='start'] .solaris-card-media {
   grid-row: 1 / -1;
   grid-column: 1;
