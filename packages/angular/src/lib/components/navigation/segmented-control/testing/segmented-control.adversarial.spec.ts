@@ -37,7 +37,7 @@ describe('SolarisSegmentedControlComponent adversarial', () => {
   describe('repeated activation', () => {
     @Component({
       standalone: true,
-      selector: 'adv-repeat-host',
+      selector: 'solaris-adv-repeat-host',
       imports: [
         SolarisSegmentedControlComponent,
         SolarisSegmentedItemComponent,
@@ -80,7 +80,7 @@ describe('SolarisSegmentedControlComponent adversarial', () => {
   describe('empty group', () => {
     @Component({
       standalone: true,
-      selector: 'adv-empty-host',
+      selector: 'solaris-adv-empty-host',
       imports: [SolarisSegmentedControlComponent],
       template: `<solaris-segmented-control></solaris-segmented-control>`,
     })
@@ -104,7 +104,7 @@ describe('SolarisSegmentedControlComponent adversarial', () => {
   describe('duplicate values', () => {
     @Component({
       standalone: true,
-      selector: 'adv-duplicate-host',
+      selector: 'solaris-adv-duplicate-host',
       imports: [
         SolarisSegmentedControlComponent,
         SolarisSegmentedItemComponent,
@@ -136,7 +136,7 @@ describe('SolarisSegmentedControlComponent adversarial', () => {
   describe('form reset', () => {
     @Component({
       standalone: true,
-      selector: 'adv-reset-host',
+      selector: 'solaris-adv-reset-host',
       imports: [
         SolarisSegmentedControlComponent,
         SolarisSegmentedItemComponent,
@@ -177,7 +177,7 @@ describe('SolarisSegmentedControlComponent adversarial', () => {
   describe('lifecycle with focused item', () => {
     @Component({
       standalone: true,
-      selector: 'adv-focus-host',
+      selector: 'solaris-adv-focus-host',
       imports: [
         SolarisSegmentedControlComponent,
         SolarisSegmentedItemComponent,
