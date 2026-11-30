@@ -8,19 +8,20 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       enabled: true,
-      reportsDirectory: '../../coverage/packages/angular',
-      include: ['src/lib/**'],
+      // All paths below are relative to the workspace root (vitest root = cwd).
+      reportsDirectory: 'coverage/packages/angular',
+      include: ['packages/angular/src/lib/**'],
       exclude: [
-        'src/**/*.spec.ts',
-        'src/**/*.test.ts',
-        'src/**/*.stories.ts',
-        'src/**/*.d.ts',
-        'src/index.ts',
-        'src/lib/**/index.ts',
-        'src/lib/**/*.tokens.ts',
-        'src/lib/**/*.types.ts',
-        'src/lib/**/*.interface.ts',
-        'src/lib/**/testing/**',
+        'packages/angular/src/**/*.spec.ts',
+        'packages/angular/src/**/*.test.ts',
+        'packages/angular/src/**/*.stories.ts',
+        'packages/angular/src/**/*.d.ts',
+        'packages/angular/src/index.ts',
+        'packages/angular/src/lib/**/index.ts',
+        'packages/angular/src/lib/**/*.tokens.ts',
+        'packages/angular/src/lib/**/*.types.ts',
+        'packages/angular/src/lib/**/*.interface.ts',
+        'packages/angular/src/lib/**/testing/**',
       ],
       thresholds: {
         global: {

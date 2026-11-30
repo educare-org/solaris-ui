@@ -32,9 +32,11 @@ describe('Button gradient appearance', () => {
 
   beforeAll(async () => {
     const { readFileSync } = await import('node:fs');
-    const { fileURLToPath } = await import('node:url');
-    const { dirname, resolve } = await import('node:path');
-    const here = dirname(fileURLToPath(import.meta.url));
+    const { resolve } = await import('node:path');
+    const here = resolve(
+      process.cwd(),
+      'packages/angular/src/lib/components/actions/button/testing',
+    );
     const variants = readFileSync(
       resolve(here, '../../../../../styles/_button-variants.scss'),
       'utf8',

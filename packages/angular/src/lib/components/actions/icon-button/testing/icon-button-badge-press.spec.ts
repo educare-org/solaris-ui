@@ -35,8 +35,10 @@ let iconButtonScss = '';
 beforeAll(async () => {
   const fs = await import('node:fs');
   const path = await import('node:path');
-  const url = await import('node:url');
-  const here = path.dirname(url.fileURLToPath(import.meta.url));
+  const here = path.resolve(
+    process.cwd(),
+    'packages/angular/src/lib/components/actions/icon-button/testing',
+  );
   iconButtonScss = fs.readFileSync(
     path.resolve(here, '../../../../../styles/_icon-button.scss'),
     'utf8',

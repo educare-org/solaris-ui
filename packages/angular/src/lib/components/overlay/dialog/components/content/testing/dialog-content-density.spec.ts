@@ -52,9 +52,11 @@ describe('SolarisDialogContentComponent padding variable', () => {
 
   beforeAll(async () => {
     const { readFileSync } = await import('node:fs');
-    const { fileURLToPath } = await import('node:url');
-    const { dirname, resolve } = await import('node:path');
-    const here = dirname(fileURLToPath(import.meta.url));
+    const { resolve } = await import('node:path');
+    const here = resolve(
+      process.cwd(),
+      'packages/angular/src/lib/components/overlay/dialog/components/content/testing',
+    );
     scss = readFileSync(
       resolve(here, '../component/dialog-content.component.scss'),
       'utf8',

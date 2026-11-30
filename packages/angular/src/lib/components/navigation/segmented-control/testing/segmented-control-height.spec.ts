@@ -122,9 +122,11 @@ describe('Segmented control height ladder', () => {
 
   beforeAll(async () => {
     const { readFileSync } = await import('node:fs');
-    const { fileURLToPath } = await import('node:url');
-    const { dirname, resolve } = await import('node:path');
-    const here = dirname(fileURLToPath(import.meta.url));
+    const { resolve } = await import('node:path');
+    const here = resolve(
+      process.cwd(),
+      'packages/angular/src/lib/components/navigation/segmented-control/testing',
+    );
     controlScss = readFileSync(
       resolve(here, '../component/segmented-control.component.scss'),
       'utf8',
