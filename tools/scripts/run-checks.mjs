@@ -25,6 +25,9 @@ const nodeSteps = [
   'check-dependencies',
   'check-token-references',
   'check-translation',
+  'check-token-fallbacks',
+  'check-comments',
+  'check-generated',
 ];
 
 const changesetArgs = base ? ['--base', base] : [];

@@ -1,0 +1,28 @@
+{
+  "sites": [
+    "apps/showcase/src/app/pages/data-display/charts/shell/component/chart-shell-fullscreen-dialog.component.scss :: --solaris-chart-shell-fullscreen-height :: 60vh",
+    "apps/showcase/src/app/pages/icons/component/icon-usage-sheet.scss :: --solaris-font-family-mono :: monospace",
+    "apps/showcase/src/app/pages/icons/component/icons-showcase.scss :: --solaris-font-family-mono :: monospace",
+    "packages/angular/src/lib/components/data-display/code-block/component/code-block.component.scss :: --solaris-code-block-collapsed-lines :: 8",
+    "packages/angular/src/lib/components/data-display/table-filter/component/table-toolbar/table-toolbar.component.scss :: --solaris-table-toolbar-sheet-section-gap :: var(--solaris-spacing-4)",
+    "packages/angular/src/lib/components/feedback/alert/component/alert.component.scss :: --solaris-alert-content-align-items :: stretch",
+    "packages/angular/src/lib/components/feedback/alert/component/alert.component.scss :: --solaris-alert-content-direction :: column",
+    "packages/angular/src/lib/components/feedback/alert/component/alert.component.scss :: --solaris-alert-content-justify :: flex-start",
+    "packages/angular/src/lib/components/feedback/alert/component/alert.component.scss :: --solaris-alert-content-row-gap :: var(--solaris-alert-content-gap)",
+    "packages/angular/src/lib/components/feedback/alert/component/alert.component.scss :: --solaris-alert-content-text-align :: start",
+    "packages/angular/src/lib/components/feedback/alert/component/alert.component.scss :: --solaris-alert-content-wrap :: nowrap",
+    "packages/angular/src/lib/components/feedback/alert/component/alert.component.scss :: --solaris-alert-custom-background :: var(--solaris-neutral-default)",
+    "packages/angular/src/lib/components/feedback/alert/component/alert.component.scss :: --solaris-alert-custom-border-color :: var(--solaris-neutral-border-default)",
+    "packages/angular/src/lib/components/feedback/alert/component/alert.component.scss :: --solaris-alert-custom-color :: var(--solaris-neutral-text-body)",
+    "packages/angular/src/lib/components/feedback/alert/component/alert.component.scss :: --solaris-alert-custom-icon-color :: var(--solaris-neutral-text-secondary)",
+    "packages/angular/src/lib/components/forms/date/component/calendar.component.scss :: --solaris-date-calendar-max-width :: none",
+    "packages/angular/src/lib/components/forms/date/component/calendar.component.scss :: --solaris-date-calendar-padding :: var(--solaris-spacing-0)",
+    "packages/angular/src/lib/components/interaction/popover/component/popover-panel.component.scss :: --solaris-motion-duration-exit :: var(--solaris-motion-duration-fast)",
+    "packages/angular/src/lib/components/navigation/mega-menu/component/mega-menu.component.scss :: --solaris-motion-duration-exit :: var(--solaris-motion-duration-fast)",
+    "packages/angular/src/lib/components/navigation/tabs/components/tab-panel/component/tab-panel.component.scss :: --solaris-tabs-panel-animation :: none",
+    "packages/angular/src/lib/components/overlay/dialog/components/container/component/dialog-container.component.scss :: --solaris-motion-duration-exit :: var(--solaris-motion-duration-fast)",
+    "packages/angular/src/styles/_form-field.scss :: --solaris-multi-select-message-margin :: 0",
+    "packages/angular/src/styles/_form-field.scss :: --solaris-select-message-margin :: 0",
+    "packages/angular/src/styles/mixins/_motion-mixins.scss :: --solaris-motion-duration-exit :: var(--solaris-motion-duration-fast)"
+  ]
+}
