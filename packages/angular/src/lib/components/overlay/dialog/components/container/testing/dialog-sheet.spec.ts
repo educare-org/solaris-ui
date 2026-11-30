@@ -3,9 +3,11 @@ describe('Dialog sheet edges', () => {
 
   beforeAll(async () => {
     const { readFileSync } = await import('node:fs');
-    const { fileURLToPath } = await import('node:url');
-    const { dirname, resolve } = await import('node:path');
-    const here = dirname(fileURLToPath(import.meta.url));
+    const { resolve } = await import('node:path');
+    const here = resolve(
+      process.cwd(),
+      'packages/angular/src/lib/components/overlay/dialog/components/container/testing',
+    );
     containerScss = readFileSync(
       resolve(here, '../component/dialog-container.component.scss'),
       'utf8',

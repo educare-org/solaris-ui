@@ -14,9 +14,11 @@ describe('Button tonal/surface hover backgrounds', () => {
 
   beforeAll(async () => {
     const { readFileSync } = await import('node:fs');
-    const { fileURLToPath } = await import('node:url');
-    const { dirname, resolve } = await import('node:path');
-    const here = dirname(fileURLToPath(import.meta.url));
+    const { resolve } = await import('node:path');
+    const here = resolve(
+      process.cwd(),
+      'packages/angular/src/lib/components/actions/button/testing',
+    );
     const variants = readFileSync(
       resolve(here, '../../../../../styles/_button-variants.scss'),
       'utf8',
@@ -154,9 +156,11 @@ describe('Button surface border transition', () => {
     '%s transitions border-width on the motion-normal step',
     async (host) => {
       const { readFileSync } = await import('node:fs');
-      const { fileURLToPath } = await import('node:url');
-      const { dirname, resolve } = await import('node:path');
-      const here = dirname(fileURLToPath(import.meta.url));
+      const { resolve } = await import('node:path');
+      const here = resolve(
+        process.cwd(),
+        'packages/angular/src/lib/components/actions/button/testing',
+      );
       const file =
         host === 'solaris-button' ? '_button.scss' : '_icon-button.scss';
       const scss = readFileSync(

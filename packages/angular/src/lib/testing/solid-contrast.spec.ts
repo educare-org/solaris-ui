@@ -42,9 +42,8 @@ describe('Solid contrast regression (primary on-solid over primary solid)', () =
 
   beforeAll(async () => {
     const { readFileSync } = await import('node:fs');
-    const { fileURLToPath } = await import('node:url');
-    const { dirname, resolve } = await import('node:path');
-    const here = dirname(fileURLToPath(import.meta.url));
+    const { resolve } = await import('node:path');
+    const here = resolve(process.cwd(), 'packages/angular/src/lib/testing');
     for (const { file } of cases) {
       if (!sources.has(file)) {
         sources.set(file, readFileSync(resolve(here, file), 'utf8'));
