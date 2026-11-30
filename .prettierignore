@@ -12,3 +12,7 @@ pnpm-lock.yaml
 packages/angular/src/lib/components/data-display/code-block/component/code-block.component.html
 # Nx generator templates contain EJS tags that formatters corrupt
 tools/generators/**/files
+# Icon outputs are canonical builder output (validated by icons:build +
+# check-generated); formatting churns thousands of lines per icon and has
+# repeatedly interfered with the pre-commit stash cycle
+packages/angular/src/lib/services/icon/icons/generated
