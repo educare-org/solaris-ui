@@ -1,15 +1,6 @@
 import path from 'node:path';
 import { execSync } from 'node:child_process';
-import {
-  workspaceRoot,
-  fileExists,
-  printSummary,
-  findFilesRecursive,
-} from './shared.mjs';
-
-// Content-based freshness (git), never mtime: an input is stale only when its
-// content (committed or dirty) is newer than the generated outputs' content.
-// Regenerate with: pnpm icons:build
+import { workspaceRoot, fileExists, printSummary } from './shared.mjs';
 
 const errors = [];
 const warnings = [];
@@ -39,9 +30,9 @@ const OUTPUTS = [
   'solaris-icons-duotone-svg.ts',
 ];
 
-function git(cmd) {
+function runGit(command) {
   try {
-    return execSync(cmd, { encoding: 'utf-8', shell: true }).trim();
+    return execSync(command, { encoding: 'utf-8', shell: true }).trim();
   } catch {
     return null;
   }
@@ -51,42 +42,44 @@ function rel(p) {
   return path.relative(workspaceRoot, p).split(path.sep).join('/');
 }
 
-let missing = false;
+function quotePaths(paths) {
+  return paths.map((p) => `"${p}"`).join(' ');
+}
+
+function fail() {
+  const result = printSummary('Generated Check', errors, warnings);
+  process.exitCode = result.errorCount > 0 ? 1 : 0;
+  process.exit(process.exitCode);
+}
+
 for (const name of OUTPUTS) {
   if (!fileExists(path.join(OUT_DIR, name))) {
     errors.push(
       `Generated file missing: ${rel(path.join(OUT_DIR, name))} — run "pnpm icons:build".`,
     );
-    missing = true;
   }
 }
-if (missing) {
-  const result = printSummary('Generated Check', errors, warnings);
-  process.exitCode = result.errorCount > 0 ? 1 : 0;
-  process.exit(process.exitCode);
-}
+if (errors.length > 0) fail();
 
-const inputs = [...INPUT_FILES];
+for (const file of INPUT_FILES) {
+  if (!fileExists(file)) {
+    errors.push(`Input not found: ${rel(file)}.`);
+  }
+}
 for (const dir of INPUT_DIRS) {
   if (!fileExists(dir)) {
     errors.push(`Input dir not found: ${rel(dir)}.`);
-  } else {
-    inputs.push(...findFilesRecursive(dir, /\.(svg|json|ts)$/, 12));
   }
 }
-if (errors.length > 0) {
-  const result = printSummary('Generated Check', errors, warnings);
-  process.exitCode = result.errorCount > 0 ? 1 : 0;
-  process.exit(process.exitCode);
-}
+if (errors.length > 0) fail();
 
-const dirty = git('git status --porcelain -- .');
-if (dirty === null) {
+const status = runGit('git status --porcelain -- .');
+if (status === null) {
   warnings.push('git status unavailable — generated check skipped.');
 } else {
-  const dirtyInputs = dirty
+  const dirtyInputs = status
     .split('\n')
-    .map((r) => r.slice(3).trim().replace(/"/g, ''))
+    .map((row) => row.slice(3).trim().replaceAll('"', ''))
     .filter(
       (f) =>
         f.startsWith('tools/icons/src/') ||
@@ -98,23 +91,26 @@ if (dirty === null) {
       `Uncommitted icon inputs require "pnpm icons:build" + review: ${dirtyInputs.join(', ')}.`,
     );
   } else {
-    const since = (paths) => {
-      const out = git(
-        `git log -1 --format=%ct -- ${paths.map((p) => `"${p}"`).join(' ')}`,
-      );
-      if (!out) return null;
-      const n = Number(out.split('\n').pop());
-      return Number.isFinite(n) ? n : null;
-    };
-    const inTs = since([
-      'tools/icons/src',
-      'tools/icons/meta',
-      'tools/icons/build-icons.mjs',
-    ]);
-    const outTs = since([
-      'packages/angular/src/lib/services/icon/icons/generated',
-    ]);
-    if (inTs === null || outTs === null) {
+    const inLog = runGit(
+      'git log -1 --format=%ct -- ' +
+        quotePaths([
+          'tools/icons/src',
+          'tools/icons/meta',
+          'tools/icons/build-icons.mjs',
+        ]),
+    );
+    const outLog = runGit(
+      'git log -1 --format=%ct -- ' +
+        quotePaths(['packages/angular/src/lib/services/icon/icons/generated']),
+    );
+    const inTs = inLog ? Number(inLog) : null;
+    const outTs = outLog ? Number(outLog) : null;
+    if (
+      inTs === null ||
+      outTs === null ||
+      !Number.isFinite(inTs) ||
+      !Number.isFinite(outTs)
+    ) {
       warnings.push(
         'git history unavailable for icon inputs/outputs — generated check skipped.',
       );
