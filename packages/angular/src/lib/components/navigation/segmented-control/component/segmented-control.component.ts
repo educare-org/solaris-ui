@@ -137,7 +137,7 @@ export class SolarisSegmentedControlComponent
   private resizeObserver: ResizeObserver | null = null;
   private contentObserver: MutationObserver | null = null;
 
-  protected readonly isEffectivelyDisabled = computed(() => {
+  readonly isEffectivelyDisabled = computed(() => {
     return this.disabled() || this.internalDisabled();
   });
 
@@ -253,6 +253,7 @@ export class SolarisSegmentedControlComponent
   }
 
   focusItem(item: SolarisSegmentedItemComponent): void {
+    if (this.isEffectivelyDisabled()) return;
     const nativeElement = this.elementRef.nativeElement as HTMLElement;
     const itemElements = nativeElement.querySelectorAll(
       'solaris-segmented-item',

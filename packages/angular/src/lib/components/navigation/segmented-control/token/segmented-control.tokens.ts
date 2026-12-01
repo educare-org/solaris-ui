@@ -18,6 +18,7 @@ export interface SolarisSegmentedControlInterface {
   effectiveDensity: Signal<SolarisSegmentedControlDensity>;
   radius: Signal<SolarisSegmentedControlRadius>;
   disabled: Signal<boolean>;
+  isEffectivelyDisabled: Signal<boolean>;
   readonly: Signal<boolean>;
   invalid: Signal<boolean>;
   fullWidth: Signal<boolean>;
