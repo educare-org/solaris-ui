@@ -52,7 +52,7 @@ describe('SolarisSegmentedControlComponent', () => {
 
     it('renders projected items', () => {
       const items = hostElement.querySelectorAll('solaris-segmented-item');
-      expect(items.length).toBe(2);
+      expect(items).toHaveLength(2);
     });
 
     it('has role radiogroup', () => {
@@ -190,6 +190,74 @@ describe('SolarisSegmentedControlComponent', () => {
       fixture.componentInstance.control.setValue('b');
       fixture.detectChanges();
       expect(items[1].getAttribute('data-selected')).toBe('true');
+    });
+  });
+
+  describe('form-disabled group', () => {
+    @Component({
+      standalone: true,
+      imports: [
+        ReactiveFormsModule,
+        SolarisSegmentedControlComponent,
+        SolarisSegmentedItemComponent,
+      ],
+      template: `
+        <solaris-segmented-control [formControl]="control">
+          <solaris-segmented-item value="a">A</solaris-segmented-item>
+          <solaris-segmented-item value="b">B</solaris-segmented-item>
+        </solaris-segmented-control>
+      `,
+    })
+    class TestHost {
+      readonly control = new FormControl('a');
+    }
+
+    let fixture: ComponentFixture<TestHost>;
+    let hostElement: HTMLElement;
+    let items: NodeListOf<HTMLElement>;
+
+    beforeEach(async () => {
+      await TestBed.configureTestingModule({
+        imports: [TestHost],
+        providers: [
+          ...provideSolarisTesting(),
+          ...provideSolaris({ icons: { extraIcons: SOLARIS_BUILT_IN_ICONS } }),
+        ],
+      }).compileComponents();
+
+      fixture = TestBed.createComponent(TestHost);
+      fixture.componentInstance.control.disable();
+      fixture.detectChanges();
+      hostElement = fixture.nativeElement.querySelector(
+        'solaris-segmented-control',
+      ) as HTMLElement;
+      items = hostElement.querySelectorAll('solaris-segmented-item');
+    });
+
+    it('marks items as disabled', () => {
+      expect(items[0].getAttribute('data-disabled')).toBe('true');
+      expect(items[1].getAttribute('data-disabled')).toBe('true');
+      expect(items[0].getAttribute('aria-disabled')).toBe('true');
+      expect(items[0].getAttribute('tabindex')).toBe('-1');
+      expect(items[1].getAttribute('tabindex')).toBe('-1');
+    });
+
+    it('ArrowRight does not move focus', () => {
+      const event = new KeyboardEvent('keydown', {
+        key: 'ArrowRight',
+      });
+      items[0].dispatchEvent(event);
+      fixture.detectChanges();
+      expect(document.activeElement).not.toBe(items[1]);
+    });
+
+    it('End does not move focus', () => {
+      const event = new KeyboardEvent('keydown', {
+        key: 'End',
+      });
+      items[0].dispatchEvent(event);
+      fixture.detectChanges();
+      expect(document.activeElement).not.toBe(items[1]);
     });
   });
 

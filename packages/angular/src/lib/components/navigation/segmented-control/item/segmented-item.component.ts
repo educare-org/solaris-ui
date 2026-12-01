@@ -70,7 +70,7 @@ export class SolarisSegmentedItemComponent implements AfterContentInit {
   });
 
   readonly isComputedDisabled = computed(() => {
-    return this.disabled() || (this.control?.disabled() ?? false);
+    return this.disabled() || (this.control?.isEffectivelyDisabled() ?? false);
   });
 
   readonly isComputedReadonly = computed(() => {

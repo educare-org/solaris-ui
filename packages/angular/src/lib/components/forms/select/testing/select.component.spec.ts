@@ -1801,6 +1801,75 @@ describe('SolarisSelectComponent', () => {
     });
   });
 
+  describe('focus restore on close', () => {
+    @Component({
+      standalone: true,
+      imports: [SolarisSelectComponent, SolarisOptionComponent],
+      template: `
+        <solaris-select>
+          <solaris-option value="a" label="Apple"></solaris-option>
+          <solaris-option value="b" label="Banana"></solaris-option>
+        </solaris-select>
+      `,
+      providers: [provideSolarisTesting({})],
+    })
+    class FocusHost {}
+
+    function setup() {
+      TestBed.configureTestingModule({});
+      const fixture = TestBed.createComponent(FocusHost);
+      fixture.detectChanges();
+      const select = fixture.debugElement.query(By.css('solaris-select'))
+        .componentInstance as unknown as SelectTestSeam;
+      vi.spyOn(select, 'popoverTrigger').mockReturnValue({
+        close: () => undefined,
+      } as never);
+      return { fixture, select };
+    }
+
+    it('restores trigger focus on Escape', () => {
+      const { select } = setup();
+      select.panelOpen.set(true);
+      const focusSpy = vi.spyOn(select, 'focus');
+      select.onTriggerKeydown(new KeyboardEvent('keydown', { key: 'Escape' }));
+      expect(focusSpy).toHaveBeenCalled();
+    });
+
+    it('restores trigger focus on option selection', () => {
+      const { select } = setup();
+      select.panelOpen.set(true);
+      const focusSpy = vi.spyOn(select, 'focus');
+      select.selectOption(select.options()[1]);
+      expect(select.internalValue()).toBe('b');
+      expect(focusSpy).toHaveBeenCalled();
+    });
+
+    it('restores trigger focus on Tab', () => {
+      const { select } = setup();
+      select.panelOpen.set(true);
+      const focusSpy = vi.spyOn(select, 'focus');
+      select.onTriggerKeydown(new KeyboardEvent('keydown', { key: 'Tab' }));
+      expect(focusSpy).toHaveBeenCalled();
+    });
+
+    it('does not steal focus from external elements', () => {
+      const { select } = setup();
+      select.panelOpen.set(true);
+      const external = document.createElement('button');
+      document.body.appendChild(external);
+      try {
+        external.focus();
+        const focusSpy = vi.spyOn(select, 'focus');
+        select.onTriggerKeydown(
+          new KeyboardEvent('keydown', { key: 'Escape' }),
+        );
+        expect(focusSpy).not.toHaveBeenCalled();
+      } finally {
+        external.remove();
+      }
+    });
+  });
+
   describe('connected side sync', () => {
     @Component({
       standalone: true,

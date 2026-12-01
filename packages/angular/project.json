@@ -36,7 +36,20 @@
         "runnerConfig": true,
         "exclude": ["**/*.ssr.spec.ts"],
         "coverage": true,
-        "coverageReporters": ["text", "lcov", "html"],
+        "coverageReporters": ["text", "lcov", "html", "json"],
+        "coverageInclude": ["packages/angular/src/lib/**/*.ts"],
+        "coverageExclude": [
+          "packages/angular/src/**/*.spec.ts",
+          "packages/angular/src/**/*.test.ts",
+          "packages/angular/src/**/*.stories.ts",
+          "packages/angular/src/**/*.d.ts",
+          "packages/angular/src/index.ts",
+          "packages/angular/src/lib/**/index.ts",
+          "packages/angular/src/lib/**/*.tokens.ts",
+          "packages/angular/src/lib/**/*.types.ts",
+          "packages/angular/src/lib/**/*.interface.ts",
+          "packages/angular/src/lib/**/testing/**"
+        ],
         "coverageThresholds": {
           "statements": 85,
           "branches": 85,

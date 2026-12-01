@@ -688,6 +688,15 @@ export class SolarisSelectComponent
     this.markAsTouched();
   }
 
+  private restoreTriggerFocus(): void {
+    if (typeof document === 'undefined') return;
+    const active = document.activeElement as HTMLElement | null;
+    const host = this.elementRef.nativeElement as HTMLElement | null;
+    if (active && active !== document.body && host && !host.contains(active))
+      return;
+    this.focus();
+  }
+
   protected selectOption(option: SolarisOptionComponent): void {
     if (option.isEffectivelyDisabled()) return;
     const newValue = option.value();
@@ -697,6 +706,7 @@ export class SolarisSelectComponent
     this.selectionChange.emit(option);
     this.setOptionsSelectedState();
     this.popoverTrigger()?.close();
+    this.restoreTriggerFocus();
   }
 
   protected clearValue(): void {
@@ -757,10 +767,12 @@ export class SolarisSelectComponent
     if (event.key === 'Escape') {
       event.preventDefault();
       this.popoverTrigger()?.close();
+      this.restoreTriggerFocus();
       return true;
     }
     if (event.key === 'Tab') {
       this.popoverTrigger()?.close();
+      this.restoreTriggerFocus();
       return true;
     }
     return false;
@@ -820,10 +832,12 @@ export class SolarisSelectComponent
           this.syncActiveStates();
         } else {
           this.popoverTrigger()?.close();
+          this.restoreTriggerFocus();
         }
         break;
       case 'Tab':
         this.popoverTrigger()?.close();
+        this.restoreTriggerFocus();
         break;
     }
   }
@@ -851,6 +865,7 @@ export class SolarisSelectComponent
       case 'Escape':
         event.preventDefault();
         this.popoverTrigger()?.close();
+        this.restoreTriggerFocus();
         break;
       case 'Home':
         event.preventDefault();

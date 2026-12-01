@@ -8,9 +8,8 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       enabled: true,
-      // All paths below are relative to the workspace root (vitest root = cwd).
       reportsDirectory: 'coverage/packages/angular',
-      include: ['packages/angular/src/lib/**'],
+      include: ['packages/angular/src/lib/**/*.ts'],
       exclude: [
         'packages/angular/src/**/*.spec.ts',
         'packages/angular/src/**/*.test.ts',

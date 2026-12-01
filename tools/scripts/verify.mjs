@@ -23,7 +23,7 @@ function runCommand(label, command, required = false) {
   }
 }
 
-function runTooling(label) {
+function runTooling(label, timeoutMs = 300000) {
   const scripts = readJson('package.json').scripts || {};
   const exists = !!scripts[label];
 
@@ -39,7 +39,7 @@ function runTooling(label) {
     execSync(`pnpm ${label}`, {
       stdio: 'inherit',
       shell: true,
-      timeout: 300000,
+      timeout: timeoutMs,
     });
     console.log(`  ✓ ${label} passed`);
     return true;
@@ -62,6 +62,7 @@ runCommand('pnpm check', 'pnpm check', true);
 console.log('\n--- Tooling ---');
 runTooling('format:check');
 runTooling('test');
+runTooling('test:coverage', 600000);
 runTooling('build');
 runTooling('build:schematics');
 
