@@ -45,8 +45,14 @@
 
 ## Commands & results
 
-- `git branch --show-current` → `feature/03-design-foundations`; `git rev-parse --short HEAD` → `8c5621e6`; `git worktree list` → single entry; `git stash list` → 1 pre-existing entry on `main` (untouched).
+- `git branch --show-current` → `feature/03-design-foundations`; HEAD `3f6252d7` (2 local commits on `8c5621e6`); `git worktree list` → single entry; `git stash list` → 1 pre-existing entry on `main` (untracked dialog work, untouched); `git status` clean (board PNGs + phase-03 captures git-ignored, preserved locally).
 - Phase-02 commit hooks: lint-staged prettier + commitlint PASS (no `--no-verify`).
+- `pnpm check` → PASS (only pre-existing drift warnings).
+- `check-token-references` / `check-token-fallbacks` / `check-comments` → PASS.
+- `pnpm verify` → **PASS** (full pipeline: check + test + test:ssr + build + schematics + size-limit 399.79 kB + bundle-import + package checks; `No issues found`).
+- Fresh `angular:test:coverage --skip-nx-cache` → Statements **90.13%** (27086/30050), Branches **83.05%** (17250/20769), Functions **92.82%** (5485/5909), Lines **92.50%** (24743/26747) — identical to baseline (no TS changed; SCSS-only foundations). Thresholds 85/83/85/85 met.
+- Bundle Brotli **399.79 kB** vs budget 420 kB — delta **0** (value-only SCSS + stacks; no binaries/JS).
+- Board captures: `board.1440-light.png` (87,392 B), `board.1440-dark.png` (87,077 B) via Playwright; visually inspected (both themes coherent).
 
 ## Decisions
 
