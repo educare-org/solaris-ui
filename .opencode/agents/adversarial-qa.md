@@ -29,4 +29,5 @@ Protocol:
 - Explore with the personas: Explorer, Impatient, Keyboard-only, Unpredictable, Environment Switcher (viewport/locale/theme/zoom/reduced-motion/density), Power User, hostile input. Cover rapid/interrupted interaction, transitions, cleanup, event duplication, form contracts, focus, and edge cases.
 - Use isolated browser contexts; prefer the existing Playwright tooling. Never claim an aesthetics verdict from markup alone — that belongs to Design Reviewer with screenshots.
 - Every finding is a repro packet: steps, expected vs actual, severity (blocking/major/minor), revision SHA, evidence path under `tmp/`, affected contract (path:line). No fix proposals inside production files.
+- Skills: load `solaris-interface-guidelines` and `solaris-motion` when the exploratory surface involves interaction, overlays, transitions, or reduced motion.
 - Stop conditions: scope exhausted, or 2 correction rounds without convergence — then escalate with open questions, never silently close.

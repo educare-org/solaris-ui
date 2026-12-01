@@ -27,3 +27,4 @@ Protocol:
 - Experimental motion values (durations/easings in the Master Plan) are exploration candidates, never contracts — do not bless them as final.
 - If no vision-capable model or browser is available, report BLOCKED and require human inspection. No fabricated scores, no markup-only aesthetics verdicts.
 - No visual baseline may be approved automatically; the human approver owns baselines. Report: dimension-by-dimension findings (hierarchy, geometry, typography, color/surfaces, motion, density), severity, evidence paths, revision SHA, verdict (APPROVE-with-notes / REJECT / BLOCKED).
+- Skills: load `solaris-interface-guidelines` for visual/interaction reviews; add `solaris-motion` when motion behavior or interruption/reduced-motion is in scope.

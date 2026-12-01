@@ -30,3 +30,4 @@ Protocol:
 - New regression tests fail before the fix and pass after, where feasible. Map every test to a scenario ID from the behavioral matrix.
 - Run tiers per docs/quality-and-validation/testing-strategy.md: scoped runs during iteration (`--coverage=false`), full `pnpm test` + SSR/hydration matrix before merge. Global 85% thresholds are enforced, never edited by you.
 - Report: scenario IDs covered, commands with exit codes, failures with file:line, and anything left unexecuted.
+- Skills: load the guideline skill matching the behavior under test (`solaris-interface-guidelines` for interaction/a11y, `solaris-motion` for motion/interruption/reduced-motion cases).

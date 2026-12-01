@@ -27,6 +27,18 @@ pnpm nx e2e showcase-e2e -- --project=chromium
 
 For any multi-session or phased task, follow `.opencode/skills/solaris-continuity/SKILL.md`: contract in `docs/planning/solaris-2.0/phase-0X/PHASE_SPEC.md`, state in `STATE.md`, decisions in `DECISIONS.md`. File state wins over chat history.
 
+## Agent skills (load contextually, never all at once)
+
+- `solaris-continuity` — startup, checkpoints, handoff, resume, phase close.
+- `solaris-simplification` — before proposing or writing code (Full default; Ultra only on request).
+- `solaris-code-review` — independent review; grants no write access.
+- `solaris-interface-guidelines` — components, layouts, forms, interaction, visual precision, performance.
+- `solaris-motion` — transitions, timing, interruption, reduced motion, validation (references under `references/`).
+
+Skills guide application; normative docs remain sovereign. Agent files declare the contextual loading points.
+
+Start OpenCode sessions at the Solaris root so `.opencode/skills`, `.opencode/agents`, `AGENTS.md`, and `opencode.json` resolve. Prefer native skill loading via the skill tool; keep full `SKILL.md` reading as fallback when native tooling is unavailable. Distinguish structural discovery (filesystem listing) from native discovery (available skills catalog), effective loading (skill tool return), and instruction application (acting on loaded guidance).
+
 ## Before coding, read (mandatory)
 
 Canonical reading order: `docs/overview/start-here.md` (§ Required reading order, 11 docs). Minimum coding gate before touching code:
