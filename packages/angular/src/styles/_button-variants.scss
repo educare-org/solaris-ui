@@ -10,6 +10,13 @@
     --solaris-#{$prefix}-active-color: var(--solaris-neutral-text-inverse);
     --solaris-#{$prefix}-background: var(--solaris-neutral-inverse);
     --solaris-#{$prefix}-focus-ring-color: var(--solaris-neutral-text-body);
+    --solaris-#{$prefix}-border-color: var(--solaris-neutral-inverse-subtle);
+    --solaris-#{$prefix}-hover-border-color: var(
+      --solaris-neutral-inverse-muted
+    );
+    --solaris-#{$prefix}-active-border-color: var(
+      --solaris-neutral-inverse-muted
+    );
     --solaris-#{$prefix}-hover-background: var(
       --solaris-neutral-inverse-subtle
     );

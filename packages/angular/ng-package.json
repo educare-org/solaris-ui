@@ -11,6 +11,11 @@
       "input": "src/styles",
       "glob": "**/*.scss",
       "output": "styles"
+    },
+    {
+      "input": "src/styles/fonts",
+      "glob": "**/*",
+      "output": "styles/fonts"
     }
   ]
 }

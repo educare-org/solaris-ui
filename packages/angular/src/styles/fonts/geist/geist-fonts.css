@@ -1,0 +1,43 @@
+/**
+ * Solaris UI — Geist font faces (variable, local files).
+ *
+ * Shipped with the package under `styles/fonts/geist/` (see `OFL-1.1.txt`,
+ * SIL Open Font License 1.1). URLs are relative to this file on purpose:
+ * the consumer build copies the WOFF2 files next to the bundled CSS, so the
+ * faces resolve with any deployment path, including subdirectory hosting.
+ * No CDN, no JavaScript, no base64.
+ *
+ * Wire it once in the application styles entry (same pattern as Fontsource):
+ * `@educarehq/solaris-ui/styles/fonts/geist/geist-fonts.css`.
+ *
+ * Selective by design: the browser fetches only the families/weights a
+ * rendered page actually uses (`font-display: swap`). Geist Serif is
+ * declared here but never fetched unless a page uses
+ * `--solaris-font-family-serif` — no forced serif loading. Removing this
+ * entry disables the bundled faces; overriding `--solaris-font-family-*`
+ * substitutes any family.
+ */
+
+@font-face {
+  font-family: 'Geist Sans';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./Geist-Variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./GeistMono-Variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Geist Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./GeistSerif-Regular.woff2') format('woff2');
+}

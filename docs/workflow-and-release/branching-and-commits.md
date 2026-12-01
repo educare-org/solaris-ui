@@ -65,6 +65,23 @@ AI must never commit, push, or publish on its own. Every commit, push, and
 release requires explicit human validation first. Prepare the changes and
 stop — the human runs the commit command.
 
+Local git-write operations (`add`, `commit`, `amend`, `merge`, `rebase`,
+`tag`, `push`, publishing) always require explicit, specific human
+authorization — even when implementation, tests, or a previous task were
+approved:
+
+- Creating local branches and developing within the approved scope: authorized.
+- Running tests, builds, checkers, and producing evidence: authorized.
+- Proposing commits and their messages: authorized.
+- Approval of an implementation is not approval of a commit.
+- Approval of tests is not approval of a commit.
+- Approval of a commit is not approval of a merge.
+- Continuity checkpoints never authorize commits.
+- Earlier authorizations must not be reused for later phases or tasks.
+
+See `docs/planning/solaris-2.0/DECISIONS.md` (`D-GIT-001`) for the permanent
+record. The phase-03 contract is historical and unchanged by this decision.
+
 ## Local hooks
 
 Hooks help, but CI decides.

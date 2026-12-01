@@ -38,6 +38,7 @@ If workspace diverges from `STATE.md`, reconcile evidence first. Never `reset`, 
 - Verify all `PHASE_SPEC.md` §17-equivalent acceptance items or mark impact of missing evidence.
 - Update `STATE.md` + `DECISIONS.md` before reporting.
 - Wait for human approval before opening the next phase. No auto commit/push/merge.
+- Git-write operations (`add`, `commit`, `amend`, `merge`, `rebase`, `tag`, `push`, publish) always need explicit, specific human authorization; approvals never cascade and prior authorizations are never reused. Source of truth: `docs/workflow-and-release/branching-and-commits.md` (§ Human validation), recorded in `D-GIT-001`.
 
 ## Validation
 
