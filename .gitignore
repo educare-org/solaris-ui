@@ -38,6 +38,11 @@ testem.log
 .DS_Store
 Thumbs.db
 
+# Solaris Phase-01 local-only baseline evidence (binaries + run logs)
+docs/planning/solaris-2.0/phase-01/artifacts/captures/*.png
+docs/planning/solaris-2.0/phase-01/artifacts/captures/index.json
+docs/planning/solaris-2.0/phase-01/artifacts/*.log
+
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
