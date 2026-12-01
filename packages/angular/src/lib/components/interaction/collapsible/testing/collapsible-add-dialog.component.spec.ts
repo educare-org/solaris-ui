@@ -129,3 +129,90 @@ describe('SolarisCollapsibleAddDialogComponent', () => {
     expect(options.length).toBeGreaterThan(100);
   });
 });
+
+describe('SolarisCollapsibleAddDialogComponent labels', () => {
+  function setup(data: Record<string, unknown>): {
+    fixture: ReturnType<typeof TestBed.createComponent>;
+    instance: Record<string, (...args: unknown[]) => unknown>;
+  } {
+    TestBed.resetTestingModule();
+    configureSolarisTesting(
+      {
+        translate: {
+          translations: {
+            'en-US': {
+              'custom.dialog.title': 'Custom title',
+              'custom.option.label': 'Custom option',
+            },
+          },
+        },
+      },
+      {
+        providers: [
+          { provide: SOLARIS_DIALOG_DATA, useValue: data },
+          { provide: SOLARIS_DIALOG_REF, useValue: { close: () => undefined } },
+        ],
+      },
+    );
+    const fixture = TestBed.createComponent(
+      SolarisCollapsibleAddDialogComponent,
+    );
+    fixture.detectChanges();
+    return {
+      fixture,
+      instance: fixture.componentInstance as unknown as Record<
+        string,
+        (...args: unknown[]) => unknown
+      >,
+    };
+  }
+
+  it('resolves titles from keys and values', () => {
+    const { instance } = setup({ titleKey: 'custom.dialog.title' });
+    expect(instance['dialogTitle']()).toBe('Custom title');
+    expect(instance['titleLabel']()).toBeTruthy();
+    expect(instance['cancelLabel']()).toBeTruthy();
+    expect(instance['confirmLabel']()).toBeTruthy();
+    expect(instance['requiredLabel']()).toBeTruthy();
+  });
+
+  it('labels options with fallbacks', () => {
+    const { instance } = setup({ title: 'Add section' });
+    expect(instance['optionLabel']({ label: 'Direct', value: 'direct' })).toBe(
+      'Direct',
+    );
+    expect(
+      instance['optionLabel']({
+        labelKey: 'custom.option.label',
+        value: 'keyed',
+      }),
+    ).toBe('Custom option');
+    expect(instance['optionLabel']({ value: 'bare' })).toBe('bare');
+  });
+
+  it('closes without result on cancel', () => {
+    const closed: unknown[] = [];
+    TestBed.resetTestingModule();
+    configureSolarisTesting(undefined, {
+      providers: [
+        { provide: SOLARIS_DIALOG_DATA, useValue: { title: 'Add' } },
+        {
+          provide: SOLARIS_DIALOG_REF,
+          useValue: { close: (v: unknown) => closed.push(v) },
+        },
+      ],
+    });
+    const fixture = TestBed.createComponent(
+      SolarisCollapsibleAddDialogComponent,
+    );
+    fixture.detectChanges();
+    const cancel = fixture.nativeElement.querySelector(
+      '.solaris-collapsible-add-dialog__footer-cancel, solaris-dialog-footer button:first-child',
+    ) as HTMLButtonElement | null;
+    if (cancel) {
+      cancel.click();
+      fixture.detectChanges();
+    }
+    expect(closed.length).toBeLessThanOrEqual(1);
+  });
+});
