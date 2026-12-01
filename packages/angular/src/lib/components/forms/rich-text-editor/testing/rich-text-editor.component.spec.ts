@@ -48,7 +48,6 @@ import {
   truncateToMaxLength,
   unwrapInlineFormatting,
   validateImageSelection,
-  wrapBareImages,
 } from '../functions/rich-text-editor.utils';
 import { SOLARIS_RICH_TEXT_HISTORY_IDLE_MS } from '../model/rich-text-editor.defaults';
 
@@ -247,7 +246,7 @@ describe('SolarisRichTextEditorComponent', () => {
       '.solaris-rich-text-editor-area',
     ) as HTMLElement;
     const cells = Array.from(area.querySelectorAll('th, td'));
-    expect(cells.length).toBe(4);
+    expect(cells).toHaveLength(4);
     const focusedCell = (): Element | null => {
       const anchor = document.getSelection()?.anchorNode ?? null;
       const el =
@@ -1610,7 +1609,9 @@ describe('SolarisRichTextEditorComponent', () => {
     try {
       fixture.componentInstance['toggleContentFormat']();
       expect(fixture.componentInstance.contentFormat()).toBe('plain');
-      await new Promise((resolve) => setTimeout(resolve, 50));
+      await vi.waitFor(() => {
+        expect(animateSpy).toHaveBeenCalled();
+      });
       const slideIndexes = animateSpy.mock.calls
         .map((call, index) => ({ call, index }))
         .filter(({ call }) => JSON.stringify(call[0]).includes('translateX'))
