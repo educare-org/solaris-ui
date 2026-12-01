@@ -51,6 +51,9 @@ docs/planning/solaris-2.0/phase-02/artifacts/brand/previews/*.png
 docs/planning/solaris-2.0/phase-02/artifacts/captures/
 docs/planning/solaris-2.0/phase-02/artifacts/studies/*/*.png
 
+# Solaris Phase-03 local-only validation captures (reproducible via board.html + Playwright)
+docs/planning/solaris-2.0/phase-03/artifacts/*.png
+
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
