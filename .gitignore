@@ -43,6 +43,14 @@ docs/planning/solaris-2.0/phase-01/artifacts/captures/*.png
 docs/planning/solaris-2.0/phase-01/artifacts/captures/index.json
 docs/planning/solaris-2.0/phase-01/artifacts/*.log
 
+# Solaris Phase-02 local-only exploratory evidence (binaries + generated captures)
+docs/planning/solaris-2.0/phase-02/artifacts/**/*.ttf
+docs/planning/solaris-2.0/phase-02/artifacts/**/*.woff
+docs/planning/solaris-2.0/phase-02/artifacts/**/*.woff2
+docs/planning/solaris-2.0/phase-02/artifacts/brand/previews/*.png
+docs/planning/solaris-2.0/phase-02/artifacts/captures/
+docs/planning/solaris-2.0/phase-02/artifacts/studies/*/*.png
+
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs

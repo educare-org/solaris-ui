@@ -1,0 +1,36 @@
+{
+  "brand": "Solaris",
+  "revision": "Balanced R1",
+  "symbol": {
+    "status": "approved",
+    "viewBox": [0, 0, 120, 120],
+    "center": [60, 60],
+    "orbitRadius": 39,
+    "orbitStroke": 10,
+    "coreRadius": 13.5,
+    "rotationDeg": -35,
+    "gapDeg": 36,
+    "linecap": "butt",
+    "symmetryDeg": 180
+  },
+  "wordmark": {
+    "text": "solaris",
+    "direction": "B",
+    "status": "approved direction; final Geist outlines pending visual approval",
+    "family": "Geist Sans",
+    "weight": 500,
+    "trackingEmCandidate": -0.034482758620689655,
+    "previewFont": "Inter Medium (proxy only)"
+  },
+  "colors": {
+    "onLight": "#171717",
+    "onDark": "#F5F5F5",
+    "brandAccentCandidate": "#4463E0"
+  },
+  "integration": {
+    "clearSpaceGridUnitsCandidate": 10,
+    "minimumSymbolPxCandidate": 16,
+    "motionStudyOnly": true,
+    "trademarkClearance": "not performed"
+  }
+}

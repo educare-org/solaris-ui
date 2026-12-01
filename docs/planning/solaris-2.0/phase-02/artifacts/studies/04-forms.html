@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solaris Phase 02 — Study: Forms &amp; Settings</title>
+    <style>
+      @font-face {
+        font-family: 'GeistSans';
+        src: url('../study-fonts/Geist-Regular.woff2') format('woff2');
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: 'GeistSans';
+        src: url('../study-fonts/Geist-Medium.woff2') format('woff2');
+        font-weight: 500;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f4f4;
+        color: #171717;
+        font-family: 'GeistSans', system-ui, sans-serif;
+        font-size: 14px;
+      }
+      .wrap {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 40px 28px 80px;
+      }
+      h1 {
+        font-size: 24px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        margin: 0 0 6px;
+      }
+      .lede {
+        color: #525252;
+        margin: 0 0 26px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #dedede;
+        border-radius: 10px;
+        padding: 24px;
+        margin-bottom: 16px;
+      }
+      .card h2 {
+        font-size: 15px;
+        font-weight: 500;
+        margin: 0 0 16px;
+      }
+      label.f {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        margin: 14px 0 6px;
+      }
+      label.f .opt {
+        color: #737373;
+        font-weight: 400;
+      }
+      .req {
+        color: #9c3c40;
+      }
+      input[type='text'],
+      select {
+        width: 100%;
+        border: 1px solid #b9bdca;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font: inherit;
+        background: #fff;
+      }
+      input:focus-visible,
+      select:focus-visible,
+      button:focus-visible {
+        outline: 2px solid #3f5dca;
+        outline-offset: 2px;
+      }
+      input[aria-invalid='true'] {
+        border-color: #dc252d;
+      }
+      .hint {
+        font-size: 12px;
+        color: #525252;
+        margin-top: 6px;
+      }
+      .err {
+        font-size: 12px;
+        color: #9c3c40;
+        margin-top: 6px;
+        font-weight: 500;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .seg {
+        display: inline-flex;
+        border: 1px solid #dedede;
+        border-radius: 10px;
+        padding: 3px;
+        gap: 2px;
+        background: #fafafa;
+      }
+      .seg span {
+        padding: 8px 20px;
+        border-radius: 7px;
+        color: #525252;
+      }
+      .seg span.on {
+        background: #fff;
+        color: #171717;
+        font-weight: 500;
+        box-shadow: 0 0 0 1px #dedede;
+      }
+      .switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .track {
+        width: 44px;
+        height: 24px;
+        border-radius: 999px;
+        background: #3f5dca;
+        position: relative;
+      }
+      .track::after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #fff;
+      }
+      .track.off {
+        background: #cacbcc;
+      }
+      .track.off::after {
+        right: auto;
+        left: 3px;
+      }
+      .btnrow {
+        display: flex;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .btn-p {
+        background: #3f5dca;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 11px 26px;
+        font: inherit;
+        font-weight: 500;
+      }
+      .btn-s {
+        background: #fff;
+        border: 1px solid #dedede;
+        border-radius: 8px;
+        padding: 11px 26px;
+        font: inherit;
+        font-weight: 500;
+      }
+      .btn-p[disabled] {
+        opacity: 0.5;
+      }
+      .ghost {
+        opacity: 0.5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Configurações da unidade</h1>
+      <p class="lede">
+        Hierarquia explícita: um primário por grupo, foco de 2px, validação em
+        vermelho estabelecido, desabilitados com rótulo preservado.
+      </p>
+      <div class="card">
+        <h2>Identificação</h2>
+        <div class="grid2">
+          <div>
+            <label class="f" for="n"
+              >Nome da escola
+              <span class="req" aria-hidden="true">*</span></label
+            ><input id="n" type="text" value="Colégio Horizonte" />
+          </div>
+          <div>
+            <label class="f" for="c"
+              >Código INEP <span class="opt">(opcional)</span></label
+            ><input id="c" type="text" placeholder="Ex.: 35555555" />
+          </div>
+        </div>
+        <label class="f" for="e"
+          >E-mail institucional
+          <span class="req" aria-hidden="true">*</span></label
+        >
+        <input
+          id="e"
+          type="text"
+          value="contato@horizonte"
+          aria-invalid="true"
+          aria-describedby="e-err"
+        />
+        <p class="err" id="e-err">
+          Este campo tem um erro: inclua o domínio completo (ex.:
+          contato@horizonte.edu.br).
+        </p>
+      </div>
+      <div class="card">
+        <h2>Preferências</h2>
+        <label class="f">Densidade da interface</label>
+        <div class="seg" role="group" aria-label="Densidade">
+          <span>Confortável</span><span class="on">Padrão</span
+          ><span>Compacta</span>
+        </div>
+        <div style="margin-top: 16px" class="grid2">
+          <label class="switch"
+            ><span
+              class="track"
+              role="switch"
+              aria-checked="true"
+              tabindex="0"
+              aria-label="Notificações de frequência"
+            ></span>
+            Notificações de frequência</label
+          >
+          <label class="switch ghost"
+            ><span
+              class="track off"
+              role="switch"
+              aria-checked="false"
+              aria-disabled="true"
+              aria-label="Relatório semanal (indisponível)"
+            ></span>
+            Relatório semanal (indisponível)</label
+          >
+        </div>
+        <label class="f" for="t">Turno principal</label>
+        <select id="t">
+          <option>Manhã</option>
+          <option>Tarde</option>
+          <option>Integral</option>
+        </select>
+        <p class="hint">
+          Afeta filtros padrão do painel; pode ser alterado por perfil.
+        </p>
+      </div>
+      <div class="btnrow">
+        <button class="btn-p" type="button">Salvar alterações</button
+        ><button class="btn-s" type="button">Descartar</button
+        ><button class="btn-p" type="button" disabled>Salvando…</button>
+      </div>
+    </div>
+  </body>
+</html>
