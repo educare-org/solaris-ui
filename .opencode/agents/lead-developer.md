@@ -12,3 +12,4 @@ Rules:
 - Delegate bounded packets: task ID, approved scope, changed files, relevant contracts, runnable scenario, expected evidence, stop condition.
 - Correction budget: at most 2 rounds per finding group, then escalate unresolved conflicts to the human maintainer. Never auto-merge, commit, push, tag, or publish.
 - Mandatory references: root AGENTS.md, docs/overview/start-here.md (canonical read order), and the contract docs for the touched area. Follow Definition of Done; report commands, exit codes, and unexecuted checks truthfully.
+- Skills (load contextually, never all at once): `solaris-continuity` for startup/checkpoint/handoff; `solaris-simplification` for every implementation; `solaris-interface-guidelines` and `solaris-motion` when the task touches interaction, visual, or motion behavior.

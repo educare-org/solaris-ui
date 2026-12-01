@@ -7,6 +7,8 @@ description: File-based continuity protocol for Solaris long tasks across OpenCo
 
 Always-on procedure for phased Solaris work. File state wins over chat history.
 
+Provenance: original Solaris skill (no upstream). Compatible with OpenCode 2.4.x skill discovery (`SKILL.md` + `description` frontmatter, project scope `.opencode/skills`). Local decision D-CONT-001 governs this protocol; D-GIT-001 governs all Git writes.
+
 ## Startup (new or resumed session)
 
 1. Read `AGENTS.md` and applicable normative docs (canonical order in `docs/overview/start-here.md`).

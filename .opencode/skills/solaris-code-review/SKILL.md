@@ -5,9 +5,9 @@ description: Solaris adaptation of Ponytail review discipline. Use to review cha
 
 # Solaris Code Review (adapted from Ponytail)
 
-Attribution: adapted from `ponytail-review` by DietrichGebert, MIT License (Copyright (c) 2026 DietrichGebert). Upstream revision consulted 2026-12-01: `skills/ponytail-review/SKILL.md`. No plugin installed, no runtime dependencies, no dedicated subagents.
+Attribution: adapted from `ponytail-review` by DietrichGebert, MIT License (Copyright (c) 2026 DietrichGebert). Upstream revision consulted 2026-12-01: `skills/ponytail-review/SKILL.md` at `ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10` (main, 2026-11-22). No plugin, hooks, or runtime dependencies installed; no dedicated subagents.
 
-Solaris normative docs take precedence over this skill on any conflict.
+Solaris normative docs take precedence over this skill on any conflict. Local decision D-PON-001 governs this adaptation. Implementation and independent review are distinct roles: this skill does not grant write access.
 
 ## Order
 
@@ -21,4 +21,11 @@ Correct, safe, holds under load, tested, fast, lean — in that order.
 
 ## Output
 
-Plain language. Start with `What this change does:` (2–3 sentences). Then grouped findings (`Must fix` / `Should fix` / `Nice to have`), numbered across groups, each with: location, what it is, problem with concrete case, smallest fix, cost of skipping. End with `Verdict:` (`Ship.` or `fix N first.`), `Lean:` line savings when applicable, `Not checked:` for uncheckable material items. Never edit production from review; Solaris Code Quality Reviewer stays read-only outside `tmp/`.
+Plain language. Start with `What this change does:` (2–3 sentences). Then grouped findings (`Must fix` / `Should fix` / `Nice to have`), numbered across groups, each with: location, evidence, problem with concrete case, impact, recommended alternative, regression risk, required validation. End with `Verdict:` (`Ship.` or `fix N first.`), `Lean:` line savings when applicable, `Not checked:` for uncheckable material items. Never edit production from review; Solaris Code Quality Reviewer stays read-only outside `tmp/`.
+
+## What this skill does NOT do
+
+- NEVER use line-count reduction or complexity score as the sole acceptance criterion.
+- NEVER invent Sonar metrics; Sonar remains IDE-only and gates are UNVERIFIED without real evidence.
+- NEVER weaken tests, thresholds, or contracts to make a review pass.
+- Loading this skill grants no edit, commit, or merge permission; D-GIT-001 still applies.

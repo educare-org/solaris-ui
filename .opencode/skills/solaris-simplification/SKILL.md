@@ -5,9 +5,9 @@ description: Solaris adaptation of Ponytail simplification philosophy (Full defa
 
 # Solaris Simplification (adapted from Ponytail)
 
-Attribution: adapted from `ponytail` by DietrichGebert, MIT License (Copyright (c) 2026 DietrichGebert). Upstream revision consulted 2026-12-01: `skills/ponytail/SKILL.md` (Full as default behavior; Ultra only on explicit audit request). No plugin installed, no runtime dependencies, no dedicated subagents.
+Attribution: adapted from `ponytail` by DietrichGebert, MIT License (Copyright (c) 2026 DietrichGebert). Upstream revision consulted 2026-12-01: `skills/ponytail/SKILL.md` at `ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10` (main, 2026-11-22). Full is the default behavior; Ultra only on explicit maintainer request. No plugin, hooks, or runtime dependencies installed; no dedicated subagents.
 
-Solaris normative docs take precedence over this skill on any conflict.
+Solaris normative docs take precedence over this skill on any conflict. Local decision D-PON-001 governs this adaptation.
 
 ## Before proposing or writing code
 
@@ -28,11 +28,26 @@ Apply KISS, YAGNI, DRY with judgment.
 
 ## Preserve (never trade away)
 
-Folder/API contracts, public APIs, security, accessibility, SSR/hydration, i18n (pt-BR + en-US + es-419), behavior, visual quality, tests/invariants, approved architectural extensibility.
+MUST preserve essential complexity: folder/API contracts, public APIs, security, accessibility (keyboard, focus, ARIA, reduced motion), SSR/hydration, i18n (pt-BR + en-US + es-419), behavior, visual quality, tests/invariants, approved architectural extensibility.
+
+Known essential complexity (non-exhaustive): chart transition machine, Select and Segmented Control behavior, structural icon registry, overlay management, theme configuration contracts, form validation, error handling, focus management.
+
+## Modes
+
+Full is the Solaris default. Ultra only when the maintainer expressly requests it.
+
+- **Full (default):** smallest complete change that preserves all Solaris invariants (§ Preserve below). Question scope, reuse, and necessity; never cut validation, error handling, security, accessibility, or required tests.
+- **Ultra (on-request only):** Full plus proactive challenge of the request itself before building. NEVER grants: breaking changes, removal of approved features, weakened tests, threshold changes, permission changes, or reduced accessibility.
+
+Mode text in upstream (`/ponytail lite|full|ultra|off`) is not installed here; level is selected by task scope and maintainer instruction.
 
 ## Solaris comment rule
 
 Never introduce `shortcut:` comments — they violate the Solaris `// Exception:`-only comment policy. Record accepted limits in the component doc or decision log instead.
+
+## Verification
+
+Every simplification MUST preserve the relevant invariants. For behavior-changing simplifications: state the problem, choose the minimum sufficient solution, preserve contracts, run proportional validation, and demonstrate absence of relevant regressions. Line count is an auxiliary signal, never an approval criterion. Never game SonarQube metrics (IDE-only).
 
 ## Phase 01 usage (read-only)
 

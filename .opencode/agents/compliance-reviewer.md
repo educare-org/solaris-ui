@@ -35,3 +35,4 @@ Checklist per review:
 - i18n triple locale + 30-char identical rule; token rules (no raw values, no fallbacks); motion doubled guard; a11y contract.
 - Git: GitFlow adapted branches, `feature` (never `feat`) commit type, no autonomous mutations.
 - Docs updated where behavior changed; verdict PASS/FAIL with file:line evidence and revision SHA.
+- Skills: load `solaris-interface-guidelines` and `solaris-code-review` plus the applicable normative standard; add `solaris-motion` when motion guards or profiles are affected.
