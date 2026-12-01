@@ -23,6 +23,10 @@ pnpm storybook       # open Storybook
 pnpm nx e2e showcase-e2e -- --project=chromium
 ```
 
+## Continuity protocol (mandatory for long tasks)
+
+For any multi-session or phased task, follow `.opencode/skills/solaris-continuity/SKILL.md`: contract in `docs/planning/solaris-2.0/phase-0X/PHASE_SPEC.md`, state in `STATE.md`, decisions in `DECISIONS.md`. File state wins over chat history.
+
 ## Before coding, read (mandatory)
 
 Canonical reading order: `docs/overview/start-here.md` (§ Required reading order, 11 docs). Minimum coding gate before touching code:
