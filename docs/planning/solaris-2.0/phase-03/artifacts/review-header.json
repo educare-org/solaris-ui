@@ -1,0 +1,37 @@
+{
+  "light": {
+    "found": true,
+    "headerH": 65,
+    "svgH": 36,
+    "svgW": 106.53125,
+    "gapTop": 14,
+    "gapBottom": 15,
+    "linkH": 36,
+    "color": "rgb(22, 25, 30)"
+  },
+  "dark": {
+    "found": true,
+    "headerH": 65,
+    "svgH": 36,
+    "svgW": 106.53125,
+    "gapTop": 14,
+    "gapBottom": 15,
+    "linkH": 36,
+    "color": "rgb(255, 255, 255)"
+  },
+  "high-contrast": {
+    "found": true,
+    "headerH": 65,
+    "svgH": 36,
+    "svgW": 106.53125,
+    "gapTop": 14,
+    "gapBottom": 15,
+    "linkH": 36,
+    "color": "rgb(0, 0, 0)"
+  },
+  "mobile": {
+    "found": true,
+    "w": 106.53125,
+    "h": 36
+  }
+}

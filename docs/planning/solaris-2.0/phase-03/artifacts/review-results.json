@@ -1,0 +1,242 @@
+{
+  "base": "http://localhost:4201",
+  "routes": {
+    "button": {
+      "ok": true,
+      "fonts": {
+        "Geist Sans 400": true,
+        "Geist Sans 500": true,
+        "Geist Sans 600": true,
+        "Geist Sans 700": true,
+        "Geist Mono 400": true,
+        "Geist Mono 500": true,
+        "Geist Serif 400": false,
+        "bodyFamily": "\"Geist Sans\", Geist, Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif, system-ui"
+      },
+      "errors": [],
+      "themeAttr": null
+    },
+    "checkbox": {
+      "ok": true,
+      "fonts": {
+        "Geist Sans 400": true,
+        "Geist Sans 500": true,
+        "Geist Sans 600": true,
+        "Geist Sans 700": true,
+        "Geist Mono 400": true,
+        "Geist Mono 500": true,
+        "Geist Serif 400": false,
+        "bodyFamily": "\"Geist Sans\", Geist, Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif, system-ui"
+      },
+      "errors": [],
+      "themeAttr": null
+    },
+    "radio": {
+      "ok": true,
+      "fonts": {
+        "Geist Sans 400": true,
+        "Geist Sans 500": true,
+        "Geist Sans 600": true,
+        "Geist Sans 700": true,
+        "Geist Mono 400": true,
+        "Geist Mono 500": true,
+        "Geist Serif 400": false,
+        "bodyFamily": "\"Geist Sans\", Geist, Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif, system-ui"
+      },
+      "errors": [],
+      "themeAttr": null
+    },
+    "switch": {
+      "ok": true,
+      "fonts": {
+        "Geist Sans 400": true,
+        "Geist Sans 500": true,
+        "Geist Sans 600": true,
+        "Geist Sans 700": true,
+        "Geist Mono 400": true,
+        "Geist Mono 500": true,
+        "Geist Serif 400": false,
+        "bodyFamily": "\"Geist Sans\", Geist, Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif, system-ui"
+      },
+      "errors": [],
+      "themeAttr": null
+    },
+    "input": {
+      "ok": true,
+      "fonts": {
+        "Geist Sans 400": true,
+        "Geist Sans 500": true,
+        "Geist Sans 600": true,
+        "Geist Sans 700": true,
+        "Geist Mono 400": true,
+        "Geist Mono 500": true,
+        "Geist Serif 400": false,
+        "bodyFamily": "\"Geist Sans\", Geist, Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif, system-ui"
+      },
+      "errors": [],
+      "themeAttr": null
+    },
+    "select": {
+      "ok": true,
+      "fonts": {
+        "Geist Sans 400": true,
+        "Geist Sans 500": true,
+        "Geist Sans 600": true,
+        "Geist Sans 700": true,
+        "Geist Mono 400": true,
+        "Geist Mono 500": true,
+        "Geist Serif 400": false,
+        "bodyFamily": "\"Geist Sans\", Geist, Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif, system-ui"
+      },
+      "errors": [],
+      "themeAttr": null
+    },
+    "segmented": {
+      "ok": true,
+      "fonts": {
+        "Geist Sans 400": true,
+        "Geist Sans 500": true,
+        "Geist Sans 600": true,
+        "Geist Sans 700": true,
+        "Geist Mono 400": true,
+        "Geist Mono 500": true,
+        "Geist Serif 400": false,
+        "bodyFamily": "\"Geist Sans\", Geist, Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif, system-ui"
+      },
+      "errors": [],
+      "themeAttr": null
+    },
+    "card": {
+      "ok": true,
+      "fonts": {
+        "Geist Sans 400": true,
+        "Geist Sans 500": true,
+        "Geist Sans 600": true,
+        "Geist Sans 700": true,
+        "Geist Mono 400": true,
+        "Geist Mono 500": true,
+        "Geist Serif 400": false,
+        "bodyFamily": "\"Geist Sans\", Geist, Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif, system-ui"
+      },
+      "errors": [],
+      "themeAttr": null
+    },
+    "dialog": {
+      "ok": true,
+      "fonts": {
+        "Geist Sans 400": true,
+        "Geist Sans 500": true,
+        "Geist Sans 600": true,
+        "Geist Sans 700": true,
+        "Geist Mono 400": true,
+        "Geist Mono 500": true,
+        "Geist Serif 400": false,
+        "bodyFamily": "\"Geist Sans\", Geist, Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif, system-ui"
+      },
+      "errors": [],
+      "themeAttr": null
+    },
+    "alert": {
+      "ok": true,
+      "fonts": {
+        "Geist Sans 400": true,
+        "Geist Sans 500": true,
+        "Geist Sans 600": true,
+        "Geist Sans 700": true,
+        "Geist Mono 400": true,
+        "Geist Mono 500": true,
+        "Geist Serif 400": false,
+        "bodyFamily": "\"Geist Sans\", Geist, Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif, system-ui"
+      },
+      "errors": [],
+      "themeAttr": null
+    },
+    "button:dark": {
+      "ok": true
+    },
+    "alert:dark": {
+      "ok": true
+    }
+  },
+  "fonts": {},
+  "requests": [
+    "http://localhost:4201/media/Geist-Variable-Z5ZEAOJZ.woff2",
+    "http://localhost:4201/media/GeistMono-Variable-FPGUWH4P.woff2"
+  ],
+  "geometry": {
+    "button": {
+      "found": true,
+      "radius": "0px 0px 0px 3px",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "borderWidth": "0px",
+      "background": "rgb(239, 239, 239)",
+      "color": "rgb(36, 38, 45)",
+      "dataColor": "neutral",
+      "dataAppearance": "tonal"
+    },
+    "buttonRadiusOverride": {
+      "found": true,
+      "overriddenRadius": "0px 0px 6px 3px",
+      "controlToken": "6px"
+    },
+    "checkbox": {
+      "found": true,
+      "radius": "2px",
+      "w": "18px",
+      "h": "18px"
+    },
+    "switch": {
+      "found": true,
+      "track": {
+        "w": "38px",
+        "h": "18px",
+        "radius": "9px"
+      },
+      "thumb": {
+        "w": "22px",
+        "h": "14px",
+        "radius": "9999px"
+      }
+    }
+  },
+  "a11y": {
+    "tab1": {
+      "tag": "A",
+      "outline": "rgb(63, 93, 202) solid 2px",
+      "outlineColor": "rgb(63, 93, 202)"
+    },
+    "reflow360": {
+      "horizontalOverflow": false
+    }
+  },
+  "fontsSummary": {
+    "Geist Sans 400": {
+      "true": 10,
+      "false": 0
+    },
+    "Geist Sans 500": {
+      "true": 10,
+      "false": 0
+    },
+    "Geist Sans 600": {
+      "true": 10,
+      "false": 0
+    },
+    "Geist Sans 700": {
+      "true": 10,
+      "false": 0
+    },
+    "Geist Mono 400": {
+      "true": 10,
+      "false": 0
+    },
+    "Geist Mono 500": {
+      "true": 10,
+      "false": 0
+    },
+    "Geist Serif 400": {
+      "true": 0,
+      "false": 10
+    }
+  }
+}

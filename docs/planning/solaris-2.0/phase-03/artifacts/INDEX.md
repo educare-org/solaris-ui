@@ -20,6 +20,14 @@
 8. `08-compatibility.md` — public compatibility record (03A/§13).
 9. `09-simplification.md` — simplification opportunities applied/deferred (03A).
 10. `10-validation.md` — foundation validation, before/after, board, reviews, gates (03H/§18).
+11. `11-font-distribution.md` — review-task §2: official-font wiring, measurements, selective-loading proof, library-packaging proposal.
+12. `12-component-geometry-validation.md` — review tasks §3–§4: real-component + geometry + Engraved evidence, `data-radius` gap proposal.
+13. `13-accessibility-evidence.md` — review task §5: executed checks only (NOT RUN/BLOCKED where applicable).
+14. `14-brand-integration.md` — approved brand exception: inventory, favicon + header changes, validation, preservation record.
+15. `15-favicon-composition.md` — favicon recomposition only: 78%/11%/r15% math, uniform reframe, renders 16/32/48 light/dark, cache plan.
+
+- `review-results.json`, `review-results-2.json` — machine output of the live validation runs (tracked).
+- `review-*.png` — real-component captures, light/dark/HC/forced-colors/zoom/reflow/focus (local-only, git-ignored, reproducible by re-running the scripts against `pnpm nx serve-static showcase`).
 
 ## Evidence locations
 
