@@ -16,3 +16,11 @@ tools/generators/**/files
 # check-generated); formatting churns thousands of lines per icon and has
 # repeatedly interfered with the pre-commit stash cycle
 packages/angular/src/lib/services/icon/icons/generated
+# Machine-generated browser/MCP scratch (page snapshots, reports) — never
+# curated, never committed; formatting them adds no value
+.playwright-mcp
+playwright-report
+# Approved frozen reference (04R-B): the R2 prototype must never be modified
+# to satisfy tooling — fidelity is judged against it verbatim
+docs/planning/solaris-2.0/phase-04/artifacts/prototypes/solaris-motion-playground-r2.html
+docs/planning/solaris-2.0/phase-04/artifacts/prototypes/solaris-motion-playground-r3.html
