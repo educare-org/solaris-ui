@@ -424,4 +424,14 @@ export const SHELL_SIDEBAR_SECTIONS: readonly ShowcaseSidebarNavSection[] = [
     ],
     groups: [],
   },
+  {
+    labelKey: 'shell.sidebar.section.motion',
+    items: [
+      {
+        labelKey: 'shell.sidebar.item.motion-lab',
+        route: '/motion/lab',
+      },
+    ],
+    groups: [],
+  },
 ];

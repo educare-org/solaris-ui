@@ -92,6 +92,7 @@
         "media-carousel": "Carrossel de mídia",
         "content-carousel": "Carrossel de conteúdo",
         "month-view": "Visão mensal",
+        "motion-lab": "Motion Lab",
         "multi-select": "Seleção múltipla",
         "option": "Opção",
         "otp-input": "Entrada OTP",
@@ -143,6 +144,7 @@
         "components": "Componentes",
         "foundation": "Fundação",
         "getting-started": "Comece aqui",
+        "motion": "Movimento",
         "services": "Serviços"
       }
     },

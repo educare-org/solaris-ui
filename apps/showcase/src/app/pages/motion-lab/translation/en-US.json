@@ -1,0 +1,301 @@
+{
+  "motion-lab": {
+    "eyebrow": "Motion",
+    "title": "Motion Lab",
+    "experimental": "Experimental",
+    "intro": "Interactive laboratory for the Solaris motion language. One study at a time: every demo runs on the production infrastructure — tokens, keyframes, profiles, and interruption contracts. Speed and curve dials are laboratory overrides; nothing here edits source code.",
+    "navigationLabel": "Motion studies",
+    "nav": {
+      "profiles": "Profiles",
+      "easing": "Easing",
+      "interactions": "Interactions",
+      "presence": "Presence",
+      "spatial": "Spatial",
+      "brand": "Brand"
+    },
+    "study": {
+      "profiles": {
+        "title": "Profile comparison",
+        "description": "One interface entrance, four motion policies."
+      },
+      "easing": {
+        "title": "Easing comparison",
+        "description": "Same distance. Same duration. Different character."
+      },
+      "interactions": {
+        "title": "Physical feedback",
+        "description": "Explore one interaction at a time."
+      },
+      "presence": {
+        "title": "Presence and anchor",
+        "description": "Open or close a surface while it is still moving."
+      },
+      "spatial": {
+        "title": "Spatial continuity",
+        "description": "Change the composition or reveal a sequence of items."
+      },
+      "brand": {
+        "title": "Orbital rotation",
+        "description": "A signature movement derived from the geometry of the mark."
+      }
+    },
+    "status": {
+      "ready": "Ready",
+      "playing": "Playing",
+      "paused": "Paused",
+      "settled": "Settled",
+      "open": "Open",
+      "closed": "Closed",
+      "expanded": "Expanded",
+      "collapsed": "Collapsed",
+      "static": "Static",
+      "reduced": "Reduced"
+    },
+    "option": {
+      "profile": {
+        "off": "Off",
+        "subtle": "Subtle",
+        "standard": "Standard",
+        "expressive": "Expressive"
+      },
+      "easing": {
+        "standard": "Standard",
+        "precision": "Precision",
+        "fluid": "Fluid",
+        "elastic": "Elastic",
+        "custom": "Custom"
+      },
+      "interaction": {
+        "button": "Button",
+        "switch": "Switch",
+        "segmented": "Segmented"
+      },
+      "buttonState": {
+        "enabled": "Enabled",
+        "disabled": "Disabled",
+        "loading": "Loading"
+      },
+      "presence": {
+        "popover": "Popover",
+        "expand": "Expand"
+      },
+      "spatial": {
+        "resize": "Resize",
+        "stagger": "Stagger"
+      }
+    },
+    "profile": {
+      "name": "Profile",
+      "intent": {
+        "off": "Immediate",
+        "subtle": "Contained",
+        "standard": "Balanced",
+        "expressive": "Expanded"
+      },
+      "item": {
+        "0": "Workspace ready",
+        "1": "Review complete",
+        "2": "Changes saved"
+      },
+      "computedHint": "Sampled from production tokens"
+    },
+    "easing": {
+      "preset": "Preset",
+      "experimental": "Editable",
+      "origin": "Origin",
+      "destination": "Destination",
+      "editorLabel": "Editable cubic-bezier curve",
+      "handleLabel": "Control point",
+      "editorHint": "Drag a handle or type coordinates. Presets stay unchanged; edits update Custom.",
+      "progress": "Visual progress",
+      "cssLabel": "Effective transition expression"
+    },
+    "timeline": {
+      "title": "Timeline",
+      "sequence": "Sequence timeline",
+      "scrub": "Animation time in milliseconds"
+    },
+    "override": {
+      "title": "Apply locally",
+      "targetLabel": "Target study",
+      "apply": "Apply",
+      "restore": "Restore",
+      "staged": "Override staged for the selected target. Restore returns to production.",
+      "hint": "Select duration and curve, then apply to one study at a time.",
+      "componentOwned": "Component-owned motion keeps production timing; the override is recorded as lab configuration only.",
+      "production": "Production reference",
+      "experimental": "Experimental config",
+      "copied": "Copied.",
+      "manual": "Reference opened below. Copy it manually.",
+      "target": {
+        "button": "Interactions / Button",
+        "switch": "Interactions / Switch",
+        "segmented": "Interactions / Segmented",
+        "presence": "Presence",
+        "resize": "Spatial / Resize",
+        "stagger": "Spatial / Stagger"
+      }
+    },
+    "interaction": {
+      "save": "Save changes",
+      "unavailable": "Unavailable",
+      "saving": "Saving…",
+      "notifications": "Notifications",
+      "period": "Period",
+      "day": "Day",
+      "week": "Week",
+      "month": "Month",
+      "on": "On",
+      "off": "Off",
+      "hint": {
+        "button": "Enabled resolves to 1% compression. Disabled and loading suppress press motion.",
+        "switch": "Toggle repeatedly: the thumb retargets from its current position.",
+        "segmented": "Change selection while the indicator is moving: the new destination wins."
+      }
+    },
+    "control": {
+      "buttonState": "Button state",
+      "duration": "Duration",
+      "journey": "Journey distance",
+      "easing": "Easing",
+      "stagger": "Stagger step",
+      "playback": "Playback",
+      "size": "Symbol size"
+    },
+    "presence": {
+      "openPreferences": "Open preferences",
+      "appearance": "Appearance",
+      "popoverBody": "Surface anchored to the trigger. Close during entry or reopen during exit.",
+      "details": "Appearance settings",
+      "expandBody": "Expansion interpolates grid rows while content fades in. State stays synchronous."
+    },
+    "spatial": {
+      "tile": {
+        "0": "Overview",
+        "1": "Activity",
+        "2": "Settings"
+      }
+    },
+    "stagger": {
+      "item": {
+        "0": "Queue received",
+        "1": "Validation complete",
+        "2": "Ready to publish",
+        "3": "Review requested",
+        "4": "Task assigned",
+        "5": "Report available"
+      },
+      "itemLabel": "Item"
+    },
+    "brand": {
+      "symbolLabel": "Solaris orbital symbol",
+      "caption": "Balanced R1 · outer arcs only · 180° clockwise · 680 ms"
+    },
+    "inspector": {
+      "title": "Inspector",
+      "group": {
+        "timing": "Timing",
+        "curve": "Curve",
+        "apply": "Apply locally",
+        "developer": "Developer",
+        "signature": "Signature",
+        "study": "Study",
+        "live": "Live values"
+      },
+      "label": {
+        "entranceToken": "Entrance token",
+        "easingToken": "Easing token",
+        "stateToken": "State token",
+        "enterToken": "Enter token",
+        "exitToken": "Exit token",
+        "spatialToken": "Spatial token",
+        "brandDuration": "Brand duration",
+        "brandEasing": "Brand easing",
+        "runningTiming": "Running timing",
+        "labTiming": "Lab timing",
+        "customCurve": "Custom curve",
+        "surfaceMotion": "Surface motion",
+        "spatialMotion": "Spatial motion",
+        "spatialStudy": "Spatial study",
+        "playback": "Playback",
+        "componentState": "Current state"
+      },
+      "caption": {
+        "entranceToken": "Base duration for entrances in new primitives.",
+        "easingToken": "Production curve used by the comparison lane.",
+        "stateToken": "Base duration for in-place state changes.",
+        "enterToken": "Base duration for overlay entrances.",
+        "exitToken": "Base duration for every overlay exit.",
+        "spatialToken": "Base duration for spatial travel in new primitives.",
+        "brandDuration": "Institutional one-shot duration; fixed at 680 ms.",
+        "brandEasing": "Institutional fluid deceleration curve.",
+        "runningTiming": "Timing of the animation currently running, sampled live.",
+        "labTiming": "Laboratory dial: duration slider divided by playback speed.",
+        "customCurve": "Editable lab curve; never written to production tokens.",
+        "componentState": "Control and state currently staged in the lab.",
+        "surfaceMotion": "Motion of the surface currently staged.",
+        "spatialMotion": "Motion sampled from the spatial study target.",
+        "spatialStudy": "Spatial study currently staged in the lab.",
+        "playback": "Laboratory playback speed; never changes production tokens.",
+        "profileParams": "Effective entrance, distance and stagger sampled per profile scope."
+      },
+      "kind": {
+        "production": "Production token",
+        "effective": "Effective computed",
+        "override": "Laboratory override",
+        "experimental": "Experimental"
+      }
+    },
+    "action": {
+      "play": "Play",
+      "pause": "Pause",
+      "reset": "Reset",
+      "toggleLayout": "Toggle layout",
+      "toggleOverlay": "Toggle overlay",
+      "rotate": "Rotate 180°"
+    },
+    "notes": {
+      "label": "Study notes",
+      "how": "How to explore",
+      "profiles": {
+        "title": "Motion policies",
+        "body": "Use profiles to set a consistent behavior across a product or an interface region. Subtle limits decorative motion; Expressive permits more distance and stagger.",
+        "explore": "Compare the same entrance in each policy. Equal duration does not imply identical behavior."
+      },
+      "easing": {
+        "title": "Timing curves",
+        "body": "Easing changes progress over time without changing the journey or its base duration.",
+        "explore": "Play all presets, then edit Custom by dragging the handles or typing values. The editable curve is independent of production tokens. Edits apply to the next run — replay to see the new curve."
+      },
+      "interactions": {
+        "title": "Functional feedback",
+        "body": "Motion should clarify pressure, selection or a state change.",
+        "explore": "Select one component and try rapid interaction. Disabled and loading buttons suppress press feedback. Overrides are recorded as lab configuration; the components keep production timing."
+      },
+      "presence": {
+        "title": "Spatial origin",
+        "body": "An overlay should appear related to its trigger, with an interruptible exit.",
+        "explore": "Open and close repeatedly or use Escape. Overrides are recorded as lab configuration; the primitives keep production timing."
+      },
+      "spatial": {
+        "title": "Layout continuity",
+        "body": "Geometry should change progressively rather than jump between layouts.",
+        "explore": "Toggle Resize or choose Stagger in the inspector."
+      },
+      "brand": {
+        "title": "Institutional motion",
+        "body": "Only the outer arcs rotate; the core stays stationary.",
+        "explore": "One clockwise 180° rotation, 680 ms at normal playback. No automatic loop."
+      }
+    },
+    "reference": {
+      "title": "Implementation reference",
+      "note": "Copyable consumption patterns. Values are illustrative; lab dials never rewrite tokens.",
+      "codeLabel": "Reference code"
+    },
+    "footer": {
+      "scope": "Laboratory values · not production contracts",
+      "reduced": "Simulate reduced motion"
+    }
+  }
+}

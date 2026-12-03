@@ -1,0 +1,991 @@
+<article
+  #labRoot
+  class="motion-lab"
+  data-testid="lab-root"
+  [attr.data-reduced-motion]="reducedAttr()"
+>
+  <solaris-breadcrumb
+    size="sm"
+    [items]="breadcrumbs"
+    (navigate)="onCrumbNavigate($event)"
+  />
+  <header class="motion-lab__hero">
+    <h1>
+      {{ 'motion-lab.title' | translate }}
+      <span class="motion-lab__badge"
+        >{{ 'motion-lab.experimental' | translate }}</span
+      >
+    </h1>
+    <p>{{ 'motion-lab.intro' | translate }}</p>
+  </header>
+
+  <solaris-tabs
+    class="motion-lab__study-tabs"
+    [value]="mode()"
+    (tabChange)="onStudyTabChange($event)"
+    [ariaLabel]="'motion-lab.navigationLabel' | translate"
+    data-testid="study-tabs"
+  >
+    @for (item of navigation; track item.id) {
+    <solaris-tab [value]="item.id" [labelKey]="item.labelKey" />
+    }
+
+    <solaris-tab-panel
+      [value]="mode()"
+      class="motion-lab__panel"
+      data-testid="motion-panel"
+      [attr.data-mode]="mode()"
+    >
+      <div class="motion-lab__workspace">
+        <div class="motion-lab__main">
+          <header class="motion-lab__study-header">
+            <div>
+              <h2>{{ activeStudy().titleKey | translate }}</h2>
+              <p>{{ activeStudy().descriptionKey | translate }}</p>
+            </div>
+            <span class="motion-lab__status" role="status" aria-live="polite">
+              <span aria-hidden="true"></span>
+              {{ statusKey() | translate }}
+            </span>
+          </header>
+
+          @if (mode() === 'profiles') {
+          <section class="motion-lab__stage" data-mode="profiles">
+            <section
+              class="motion-lab__profile-grid"
+              [attr.aria-label]="'motion-lab.study.profiles.title' | translate"
+            >
+              @for (profile of profiles; track profile) {
+              <article
+                class="motion-lab__profile-card"
+                [attr.data-profile]="profile"
+                [attr.data-motion-profile]="profile"
+              >
+                <header>
+                  <strong>
+                    {{ 'motion-lab.option.profile.' + profile | translate }}
+                  </strong>
+                  <span>
+                    {{ 'motion-lab.profile.intent.' + profile | translate }}
+                  </span>
+                </header>
+                <div class="motion-lab__profile-list">
+                  @for (item of profileItems; track item) {
+                  <div class="motion-lab__profile-item">
+                    <span aria-hidden="true">✓</span>
+                    <span>
+                      {{ 'motion-lab.profile.item.' + item | translate }}
+                    </span>
+                    <code>0{{ item + 1 }}</code>
+                  </div>
+                  }
+                </div>
+                <footer>
+                  <code>
+                    {{ 'motion-lab.profile.computedHint' | translate }}
+                  </code>
+                </footer>
+              </article>
+              }
+            </section>
+          </section>
+          } @if (mode() === 'easing') {
+          <section class="motion-lab__stage" data-mode="easing">
+            <section
+              class="motion-lab__easing-comparison"
+              data-testid="easing-comparison"
+              [attr.aria-label]="'motion-lab.study.easing.title' | translate"
+            >
+              @for (easing of easings; track easing.name) {
+              <div class="motion-lab__easing-lane">
+                <div class="motion-lab__lane-label">
+                  <strong>
+                    {{ 'motion-lab.option.easing.' + easing.name | translate }}
+                  </strong>
+                  <span>{{ 'motion-lab.easing.preset' | translate }}</span>
+                </div>
+                <div class="motion-lab__track">
+                  <span
+                    class="motion-lab__track-origin"
+                    aria-hidden="true"
+                  ></span>
+                  <span
+                    class="motion-lab__track-destination"
+                    aria-hidden="true"
+                  ></span>
+                  <span
+                    class="motion-lab__easing-mover"
+                    [attr.data-easing]="
+                'cubic-bezier(' + easing.curve.join(', ') + ')'
+              "
+                    aria-hidden="true"
+                  ></span>
+                </div>
+                <code>{{ duration() }} ms</code>
+              </div>
+              }
+              <div class="motion-lab__easing-lane">
+                <div class="motion-lab__lane-label">
+                  <strong
+                    >{{ 'motion-lab.option.easing.custom' | translate }}</strong
+                  >
+                  <span
+                    >{{ 'motion-lab.easing.experimental' | translate }}</span
+                  >
+                </div>
+                <div class="motion-lab__track">
+                  <span
+                    class="motion-lab__track-origin"
+                    aria-hidden="true"
+                  ></span>
+                  <span
+                    class="motion-lab__track-destination"
+                    aria-hidden="true"
+                  ></span>
+                  <span
+                    class="motion-lab__easing-mover"
+                    [attr.data-easing]="activeCurveCss()"
+                    aria-hidden="true"
+                  ></span>
+                </div>
+                <code>{{ duration() }} ms</code>
+              </div>
+              <div class="motion-lab__stage-scale" aria-hidden="true">
+                <span>{{ 'motion-lab.easing.origin' | translate }}</span>
+                <span>{{ 'motion-lab.easing.destination' | translate }}</span>
+              </div>
+            </section>
+          </section>
+          } @if (mode() === 'interactions') {
+          <section class="motion-lab__stage" data-mode="interactions">
+            <div
+              class="motion-lab__subnav"
+              role="group"
+              [attr.aria-label]="'motion-lab.study.interactions.title' | translate"
+            >
+              @for (item of interactionOptions; track item) {
+              <button
+                type="button"
+                solaris-button
+                size="sm"
+                appearance="ghost"
+                [pressed]="interaction() === item"
+                (click)="setInteraction(item)"
+              >
+                {{ 'motion-lab.option.interaction.' + item | translate }}
+              </button>
+              }
+            </div>
+            <section
+              class="motion-lab__interaction-stage"
+              [attr.aria-label]="'motion-lab.study.interactions.title' | translate"
+            >
+              <div class="motion-lab__demo-center">
+                <div
+                  class="motion-lab__demo-card"
+                  [hidden]="interaction() !== 'button'"
+                >
+                  <button
+                    solaris-button
+                    data-testid="interaction-button"
+                    [disabled]="buttonState() === 'disabled'"
+                    [loading]="buttonState() === 'loading'"
+                    (click)="handleInteractionChange()"
+                  >
+                    {{ (buttonState() === 'loading' ?
+                    'motion-lab.interaction.saving' : buttonState() ===
+                    'disabled' ? 'motion-lab.interaction.unavailable' :
+                    'motion-lab.interaction.save') | translate }}
+                  </button>
+                </div>
+                <div
+                  class="motion-lab__demo-card"
+                  [hidden]="interaction() !== 'switch'"
+                >
+                  <solaris-switch
+                    data-testid="interaction-switch"
+                    [(checked)]="switchChecked"
+                    (checkedChange)="handleInteractionChange()"
+                  >
+                    {{ 'motion-lab.interaction.notifications' | translate }}
+                  </solaris-switch>
+                </div>
+                <div
+                  class="motion-lab__demo-card"
+                  [hidden]="interaction() !== 'segmented'"
+                >
+                  <solaris-segmented-control
+                    data-testid="interaction-segmented"
+                    [(value)]="selectedPeriod"
+                    [ariaLabel]="'motion-lab.interaction.period' | translate"
+                    (segmentedChange)="handleInteractionChange()"
+                  >
+                    <solaris-segmented-item value="day">
+                      {{ 'motion-lab.interaction.day' | translate }}
+                    </solaris-segmented-item>
+                    <solaris-segmented-item value="week">
+                      {{ 'motion-lab.interaction.week' | translate }}
+                    </solaris-segmented-item>
+                    <solaris-segmented-item value="month">
+                      {{ 'motion-lab.interaction.month' | translate }}
+                    </solaris-segmented-item>
+                  </solaris-segmented-control>
+                </div>
+                <p>
+                  {{ 'motion-lab.interaction.hint.' + interaction() | translate
+                  }}
+                </p>
+              </div>
+            </section>
+          </section>
+          } @if (mode() === 'presence') {
+          <section class="motion-lab__stage" data-mode="presence">
+            <div
+              class="motion-lab__subnav"
+              role="group"
+              [attr.aria-label]="'motion-lab.study.presence.title' | translate"
+            >
+              @for (item of presenceOptions; track item) {
+              <button
+                type="button"
+                solaris-button
+                size="sm"
+                appearance="ghost"
+                [pressed]="presence() === item"
+                (click)="setPresence(item)"
+              >
+                {{ 'motion-lab.option.presence.' + item | translate }}
+              </button>
+              }
+            </div>
+            <section
+              class="motion-lab__presence-stage"
+              [attr.aria-label]="'motion-lab.study.presence.title' | translate"
+            >
+              <div class="motion-lab__demo-center">
+                <div [hidden]="presence() !== 'popover'">
+                  <button
+                    solaris-button
+                    solaris-popover-trigger
+                    [solarisPopoverTriggerFor]="preferencesPopover"
+                    data-testid="presence-popover-trigger"
+                    (click)="queueInspectorRefresh()"
+                  >
+                    {{ 'motion-lab.presence.openPreferences' | translate }}
+                  </button>
+                  <ng-template
+                    solaris-popover
+                    #preferencesPopover="solarisPopover"
+                  >
+                    <div
+                      class="motion-lab__popover"
+                      data-testid="presence-popover-panel"
+                    >
+                      <strong
+                        >{{ 'motion-lab.presence.appearance' | translate
+                        }}</strong
+                      >
+                      <p>{{ 'motion-lab.presence.popoverBody' | translate }}</p>
+                    </div>
+                  </ng-template>
+                </div>
+                <div
+                  class="motion-lab__expand-demo"
+                  [hidden]="presence() !== 'expand'"
+                >
+                  <solaris-collapsible
+                    data-testid="presence-expand"
+                    [(open)]="presenceExpanded"
+                    (openChange)="handlePresenceExpanded($event)"
+                    [label]="'motion-lab.presence.details' | translate"
+                  >
+                    <p>{{ 'motion-lab.presence.expandBody' | translate }}</p>
+                  </solaris-collapsible>
+                </div>
+              </div>
+            </section>
+          </section>
+          } @if (mode() === 'spatial') {
+          <section
+            class="motion-lab__stage"
+            data-mode="spatial"
+            data-spatial="true"
+          >
+            <div
+              class="motion-lab__subnav"
+              role="group"
+              [attr.aria-label]="'motion-lab.study.spatial.title' | translate"
+            >
+              @for (item of spatialOptions; track item) {
+              <button
+                type="button"
+                solaris-button
+                size="sm"
+                appearance="ghost"
+                [pressed]="spatial() === item"
+                (click)="setSpatial(item)"
+              >
+                {{ 'motion-lab.option.spatial.' + item | translate }}
+              </button>
+              }
+            </div>
+            <section
+              class="motion-lab__spatial-stage"
+              [attr.aria-label]="'motion-lab.study.spatial.title' | translate"
+            >
+              <div
+                class="motion-lab__spatial-grid"
+                [hidden]="spatial() !== 'resize'"
+                [attr.data-expanded]="spatialExpanded() ? 'true' : null"
+                [style.transition-duration.ms]="spatialResizeDuration()"
+                data-testid="spatial-grid"
+              >
+                @for (item of [0, 1, 2]; track item) {
+                <article>
+                  <h3>{{ 'motion-lab.spatial.tile.' + item | translate }}</h3>
+                  <strong>0{{ item + 1 }}</strong>
+                  <span></span>
+                  <span></span>
+                </article>
+                }
+              </div>
+              <div
+                class="motion-lab__stagger-grid"
+                [hidden]="spatial() !== 'stagger'"
+                data-testid="stagger-grid"
+              >
+                @for (item of staggerItems; track item) {
+                <button type="button" class="motion-lab__stagger-item">
+                  <span
+                    >{{ 'motion-lab.stagger.item.' + item | translate }}</span
+                  >
+                  <code
+                    >0{{ item + 1 }} / {{ 'motion-lab.stagger.itemLabel' |
+                    translate }}</code
+                  >
+                </button>
+                }
+              </div>
+            </section>
+          </section>
+          } @if (mode() === 'brand') {
+          <section
+            class="motion-lab__stage"
+            data-mode="brand"
+            data-spatial="true"
+          >
+            <section
+              class="motion-lab__brand-stage"
+              [attr.aria-label]="'motion-lab.study.brand.title' | translate"
+            >
+              <div class="motion-lab__orbital-rings" aria-hidden="true"></div>
+              <svg
+                class="motion-lab__orbital-symbol"
+                [style.width.px]="orbitalSize()"
+                [style.height.px]="orbitalSize()"
+                viewBox="0 0 120 120"
+                role="img"
+                [attr.aria-label]="'motion-lab.brand.symbolLabel' | translate"
+                data-testid="orbital-symbol"
+              >
+                <g class="motion-lab__orbital-arcs">
+                  <g
+                    transform="rotate(-35 60 60)"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="10"
+                    stroke-linecap="butt"
+                  >
+                    <path
+                      d="M22.908796 47.948337 A39 39 0 0 1 97.091204 47.948337"
+                    />
+                    <path
+                      d="M97.091204 72.051663 A39 39 0 0 1 22.908796 72.051663"
+                    />
+                  </g>
+                </g>
+                <circle cx="60" cy="60" r="13.5" fill="currentColor" />
+              </svg>
+              <p>{{ 'motion-lab.brand.caption' | translate }}</p>
+            </section>
+          </section>
+          } @if (canTimeline()) {
+          <section
+            class="motion-lab__timeline"
+            data-testid="lab-timeline"
+            [attr.aria-label]="'motion-lab.timeline.title' | translate"
+          >
+            <div class="motion-lab__time-meta">
+              <span>
+                @if (mode() === 'spatial') { {{ 'motion-lab.timeline.sequence' |
+                translate }} } @else { {{ 'motion-lab.timeline.title' |
+                translate }} }
+              </span>
+              <span data-testid="timeline-elapsed">{{ elapsedLabel() }}</span>
+            </div>
+            @if (mode() === 'spatial' && spatial() === 'stagger') {
+            <div
+              class="motion-lab__multitrack"
+              data-testid="timeline-multitrack"
+              aria-hidden="true"
+            >
+              @for (item of staggerItems; track item) {
+              <div class="motion-lab__time-row">
+                <span>0{{ item + 1 }}</span>
+                <div class="motion-lab__time-lane">
+                  <div
+                    class="motion-lab__time-bar"
+                    [style.left.%]="staggerBarLeft(item)"
+                    [style.width.%]="staggerBarWidth()"
+                  >
+                    <div
+                      class="motion-lab__time-fill"
+                      [style.width.%]="staggerFillWidth(item)"
+                    ></div>
+                  </div>
+                  <div
+                    class="motion-lab__time-cursor"
+                    [style.left.%]="timelineCursorLeft()"
+                  ></div>
+                </div>
+              </div>
+              }
+            </div>
+            }
+            <solaris-slider
+              data-testid="timeline-scrub"
+              [(value)]="timelineElapsed"
+              [min]="0"
+              [max]="timelineTotal()"
+              [step]="1"
+              valueDisplay="none"
+              unit="ms"
+              [disabled]="motionReduced()"
+              [ariaLabel]="'motion-lab.timeline.scrub' | translate"
+              (valueChange)="onTimelineScrub($event)"
+            />
+          </section>
+          }
+
+          <footer class="motion-lab__transport">
+            @if (mode() !== 'interactions') {
+            <button solaris-button data-testid="play-motion" (click)="play()">
+              {{ playLabelKey() | translate }}
+            </button>
+            @if (canTimeline() && timelinePlaying()) {
+            <button
+              solaris-button
+              appearance="outline"
+              data-testid="pause-motion"
+              (click)="pauseTimeline()"
+            >
+              {{ 'motion-lab.action.pause' | translate }}
+            </button>
+            } }
+            <button
+              solaris-button
+              appearance="outline"
+              data-testid="reset-motion"
+              (click)="resetStudy()"
+            >
+              {{ 'motion-lab.action.reset' | translate }}
+            </button>
+            <solaris-switch
+              data-testid="reduced-toggle"
+              [checked]="reduced()"
+              (checkedChange)="handleReducedMotion($event)"
+            >
+              {{ 'motion-lab.footer.reduced' | translate }}
+            </solaris-switch>
+            <span class="motion-lab__transport-spacer"></span>
+            <span class="motion-lab__transport-label">
+              {{ 'motion-lab.control.playback' | translate }}
+            </span>
+            <solaris-segmented-control
+              data-testid="playback-speed"
+              [(value)]="speed"
+              (valueChange)="onSpeedChange($event)"
+              [ariaLabel]="'motion-lab.control.playback' | translate"
+            >
+              <solaris-segmented-item [value]="0.25"
+                >0.25×</solaris-segmented-item
+              >
+              <solaris-segmented-item [value]="0.5"
+                >0.5×</solaris-segmented-item
+              >
+              <solaris-segmented-item [value]="1">1×</solaris-segmented-item>
+            </solaris-segmented-control>
+          </footer>
+        </div>
+
+        <aside class="motion-lab__inspector">
+          <header>
+            <h2>{{ 'motion-lab.inspector.title' | translate }}</h2>
+            <span>
+              0{{ navigation.indexOf(activeStudy()) + 1 }} / 0{{
+              navigation.length }}
+            </span>
+          </header>
+
+          @if (mode() === 'profiles') {
+          <section
+            class="motion-lab__inspector-group"
+            [attr.aria-label]="'motion-lab.inspector.group.study' | translate"
+          >
+            <h3>{{ 'motion-lab.inspector.group.study' | translate }}</h3>
+            <table
+              class="motion-lab__profile-table"
+              data-testid="profile-table"
+            >
+              <thead>
+                <tr>
+                  <th scope="col">
+                    {{ 'motion-lab.profile.name' | translate }}
+                  </th>
+                  <th scope="col">ms</th>
+                  <th scope="col">px</th>
+                  <th scope="col">ms</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (spec of profileSpecs; track spec.profile) {
+                <tr>
+                  <th scope="row">
+                    {{ 'motion-lab.option.profile.' + spec.profile | translate
+                    }}
+                  </th>
+                  <td>{{ spec.durationMs }}</td>
+                  <td>{{ spec.distancePx }}</td>
+                  <td>{{ spec.staggerMs }}</td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </section>
+          } @if (mode() === 'easing') {
+          <section
+            class="motion-lab__inspector-group"
+            [attr.aria-label]="'motion-lab.inspector.group.timing' | translate"
+          >
+            <h3>{{ 'motion-lab.inspector.group.timing' | translate }}</h3>
+            <div class="motion-lab__inspector-field">
+              <output [attr.for]="'motion-lab-duration-slider'">
+                {{ duration() }} <small>ms</small>
+              </output>
+              <solaris-slider
+                id="motion-lab-duration-slider"
+                data-testid="duration-slider"
+                [(value)]="duration"
+                [min]="100"
+                [max]="800"
+                [step]="20"
+                valueDisplay="none"
+                unit="ms"
+                [ariaLabel]="'motion-lab.control.duration' | translate"
+                (valueChange)="onDialInput()"
+                (valueCommit)="onDurationCommit()"
+              />
+            </div>
+            <div class="motion-lab__inspector-field">
+              <output [attr.for]="'motion-lab-journey-slider'">
+                {{ journeyPx() }} <small>px</small>
+              </output>
+              <solaris-slider
+                id="motion-lab-journey-slider"
+                data-testid="journey-slider"
+                [(value)]="journeyPct"
+                [min]="10"
+                [max]="100"
+                [step]="5"
+                valueDisplay="none"
+                unit="px"
+                [ariaLabel]="'motion-lab.control.journey' | translate"
+                (valueChange)="onDialInput()"
+                (valueCommit)="onJourneyCommit()"
+              />
+            </div>
+          </section>
+
+          <section
+            class="motion-lab__inspector-group"
+            [attr.aria-label]="'motion-lab.inspector.group.curve' | translate"
+          >
+            <h3>{{ 'motion-lab.inspector.group.curve' | translate }}</h3>
+            <div class="motion-lab__inspector-field">
+              <span
+                class="motion-lab__field-label"
+                id="motion-lab-easing-label"
+              >
+                {{ 'motion-lab.control.easing' | translate }}
+              </span>
+              <div
+                class="motion-lab__preset-grid"
+                role="group"
+                aria-labelledby="motion-lab-easing-label"
+              >
+                @for (easing of easings; track easing.name) {
+                <button
+                  type="button"
+                  solaris-button
+                  size="sm"
+                  appearance="ghost"
+                  [pressed]="selectedEasing() === easing.name"
+                  (click)="selectEasing(easing.name)"
+                >
+                  {{ 'motion-lab.option.easing.' + easing.name | translate }}
+                </button>
+                }
+                <button
+                  type="button"
+                  solaris-button
+                  size="sm"
+                  appearance="ghost"
+                  [pressed]="selectedEasing() === 'custom'"
+                  (click)="selectEasing('custom')"
+                >
+                  {{ 'motion-lab.option.easing.custom' | translate }}
+                </button>
+              </div>
+            </div>
+
+            <svg
+              class="motion-lab__curve-editor"
+              viewBox="0 0 252 159"
+              role="img"
+              [attr.aria-label]="'motion-lab.easing.editorLabel' | translate"
+            >
+              <g class="motion-lab__curve-grid">
+                <path
+                  d="M31 12V144M81.5 12V144M132 12V144M182.5 12V144M233 12V144"
+                />
+                <path
+                  d="M31 12H233M31 45H233M31 78H233M31 111H233M31 144H233"
+                />
+              </g>
+              <path class="motion-lab__curve-linear" d="M31 111L233 45" />
+              <path
+                class="motion-lab__curve-tangent"
+                [attr.d]="'M31 111L' + curveHandleX(0) + ' ' + curveHandleY(0)"
+              />
+              <path
+                class="motion-lab__curve-tangent"
+                [attr.d]="'M233 45L' + curveHandleX(1) + ' ' + curveHandleY(1)"
+              />
+              <path class="motion-lab__curve-path" [attr.d]="curvePath()" />
+              @for (handle of [0, 1]; track handle) {
+              <g
+                class="motion-lab__curve-handle"
+                tabindex="0"
+                role="slider"
+                [attr.aria-label]="
+              ('motion-lab.easing.handleLabel' | translate) +
+              ' ' +
+              (handle + 1)
+            "
+                aria-valuemin="0"
+                aria-valuemax="1"
+                [attr.aria-valuenow]="curveHandleValue(handle)"
+                [attr.aria-valuetext]="curveHandleText(handle)"
+                (pointerdown)="captureCurveHandle($event)"
+                (pointermove)="moveCurveHandle(handle, $event)"
+                (keydown)="moveCurveHandleWithKeyboard(handle, $event)"
+              >
+                <circle
+                  class="motion-lab__curve-hit"
+                  [attr.cx]="curveHandleX(handle)"
+                  [attr.cy]="curveHandleY(handle)"
+                  r="12"
+                  fill="transparent"
+                  pointer-events="all"
+                />
+                <circle
+                  class="motion-lab__curve-visual"
+                  [attr.cx]="curveHandleX(handle)"
+                  [attr.cy]="curveHandleY(handle)"
+                  r="6"
+                />
+              </g>
+              }
+            </svg>
+
+            <p class="motion-lab__editor-hint">
+              {{ 'motion-lab.easing.editorHint' | translate }}
+            </p>
+            <p class="motion-lab__curve-progress" data-testid="curve-progress">
+              {{ 'motion-lab.easing.progress' | translate }} · {{
+              curveProgressText() }}
+            </p>
+            <div class="motion-lab__coordinate-grid">
+              @for (label of ['X1', 'Y1', 'X2', 'Y2']; track label; let index =
+              $index) {
+              <solaris-form-field [label]="label">
+                <input
+                  solaris-input
+                  type="number"
+                  step="0.01"
+                  [min]="index % 2 === 0 ? 0 : -0.5"
+                  [max]="index % 2 === 0 ? 1 : 1.5"
+                  [value]="curveCoordinate(index)"
+                  (input)="setCurveCoordinate(index, $event)"
+                  (change)="setCurveCoordinate(index, $event)"
+                />
+              </solaris-form-field>
+              }
+            </div>
+            <solaris-code-block
+              [code]="easingCss()"
+              language="css"
+              size="sm"
+              [ariaLabel]="'motion-lab.easing.cssLabel' | translate"
+            />
+          </section>
+
+          <section
+            class="motion-lab__inspector-group"
+            [attr.aria-label]="'motion-lab.inspector.group.apply' | translate"
+          >
+            <h3>{{ 'motion-lab.inspector.group.apply' | translate }}</h3>
+            <solaris-select
+              data-testid="override-target"
+              [label]="'motion-lab.override.targetLabel' | translate"
+              [value]="overrideTarget()"
+              (valueChange)="setOverrideTarget($any($event))"
+            >
+              @for (target of overrideTargets; track target.id) {
+              <solaris-option [value]="target.id">
+                {{ target.labelKey | translate }}
+              </solaris-option>
+              }
+            </solaris-select>
+            <div class="motion-lab__override-actions">
+              <button
+                type="button"
+                solaris-button
+                size="sm"
+                data-testid="override-apply"
+                (click)="applyOverride()"
+              >
+                {{ 'motion-lab.override.apply' | translate }}
+              </button>
+              @if (overrides()[overrideTarget()]) {
+              <button
+                type="button"
+                solaris-button
+                size="sm"
+                appearance="outline"
+                data-testid="override-restore"
+                (click)="clearOverride()"
+              >
+                {{ 'motion-lab.override.restore' | translate }}
+              </button>
+              }
+            </div>
+            <p class="motion-lab__caption" data-testid="override-status">
+              {{ applyStatusKey() | translate }}
+            </p>
+          </section>
+          } @if (mode() === 'interactions') {
+          <section
+            class="motion-lab__inspector-group"
+            [attr.aria-label]="'motion-lab.control.buttonState' | translate"
+          >
+            <h3>{{ 'motion-lab.control.buttonState' | translate }}</h3>
+            @if (interaction() === 'button') {
+            <div
+              class="motion-lab__preset-grid"
+              role="group"
+              [attr.aria-label]="'motion-lab.control.buttonState' | translate"
+            >
+              @for (state of buttonStates; track state) {
+              <button
+                type="button"
+                solaris-button
+                size="sm"
+                appearance="ghost"
+                [pressed]="buttonState() === state"
+                (click)="setButtonState(state)"
+              >
+                {{ 'motion-lab.option.buttonState.' + state | translate }}
+              </button>
+              }
+            </div>
+            } @else {
+            <p class="motion-lab__caption">
+              {{ 'motion-lab.interaction.hint.' + interaction() | translate }}
+            </p>
+            }
+          </section>
+          } @if (mode() === 'presence') {
+          <section
+            class="motion-lab__inspector-group"
+            [attr.aria-label]="'motion-lab.inspector.group.study' | translate"
+          >
+            <h3>{{ 'motion-lab.inspector.group.study' | translate }}</h3>
+            <p class="motion-lab__caption">
+              {{ 'motion-lab.notes.presence.body' | translate }}
+            </p>
+          </section>
+          } @if (mode() === 'spatial') {
+          <section
+            class="motion-lab__inspector-group"
+            [attr.aria-label]="'motion-lab.inspector.group.study' | translate"
+          >
+            <h3>{{ 'motion-lab.inspector.group.study' | translate }}</h3>
+            @if (spatial() === 'stagger') {
+            <div
+              class="motion-lab__preset-grid"
+              role="group"
+              [attr.aria-label]="'motion-lab.control.stagger' | translate"
+            >
+              @for (value of staggerSteps; track value) {
+              <button
+                type="button"
+                solaris-button
+                size="sm"
+                appearance="ghost"
+                [pressed]="staggerStep() === value"
+                (click)="setStaggerStep(value)"
+              >
+                {{ value }} ms
+              </button>
+              }
+            </div>
+            } @else {
+            <p class="motion-lab__caption">
+              {{ 'motion-lab.notes.spatial.body' | translate }}
+            </p>
+            }
+          </section>
+          } @if (mode() === 'brand') {
+          <section
+            class="motion-lab__inspector-group"
+            [attr.aria-label]="'motion-lab.inspector.group.signature' | translate"
+          >
+            <h3>{{ 'motion-lab.inspector.group.signature' | translate }}</h3>
+            <div class="motion-lab__inspector-field">
+              <output>180°</output>
+            </div>
+            <p class="motion-lab__caption">
+              {{ 'motion-lab.brand.caption' | translate }}
+            </p>
+          </section>
+          <section
+            class="motion-lab__inspector-group"
+            [attr.aria-label]="'motion-lab.control.size' | translate"
+          >
+            <h3>{{ 'motion-lab.control.size' | translate }}</h3>
+            <div
+              class="motion-lab__preset-grid"
+              role="group"
+              [attr.aria-label]="'motion-lab.control.size' | translate"
+            >
+              @for (value of orbitalSizes; track value) {
+              <button
+                type="button"
+                solaris-button
+                size="sm"
+                appearance="ghost"
+                [pressed]="orbitalSize() === value"
+                (click)="setOrbitalSize(value)"
+              >
+                {{ value }} px
+              </button>
+              }
+            </div>
+          </section>
+          }
+
+          <hr />
+          <dl class="motion-lab__readout" data-testid="motion-inspector">
+            @for ( entry of inspectorEntries(); track entry.kind + '|' +
+            entry.label + '|' + entry.value ) {
+            <div [attr.data-kind]="entry.kind">
+              <dt>
+                <solaris-badge size="sm" [truncate]="false"
+                  >{{ 'motion-lab.inspector.kind.' + entry.kind | translate
+                  }}</solaris-badge
+                >
+                {{ entry.label }}
+              </dt>
+              <dd>
+                <code>{{ entry.value }}</code>
+                <p class="motion-lab__caption">{{ entry.caption }}</p>
+              </dd>
+            </div>
+            }
+          </dl>
+
+          <section
+            class="motion-lab__inspector-group"
+            [attr.aria-label]="'motion-lab.inspector.group.developer' | translate"
+          >
+            <h3>{{ 'motion-lab.inspector.group.developer' | translate }}</h3>
+            <div class="motion-lab__export-actions">
+              <button
+                type="button"
+                solaris-button
+                size="sm"
+                appearance="outline"
+                data-testid="export-production"
+                (click)="exportProduction()"
+              >
+                {{ 'motion-lab.override.production' | translate }}
+              </button>
+              <button
+                type="button"
+                solaris-button
+                size="sm"
+                appearance="outline"
+                data-testid="export-experimental"
+                (click)="exportExperimental()"
+              >
+                {{ 'motion-lab.override.experimental' | translate }}
+              </button>
+            </div>
+            @if (exportStatus()) {
+            <p class="motion-lab__caption" data-testid="export-status">
+              {{ exportStatus()! | translate }}
+            </p>
+            }
+          </section>
+        </aside>
+      </div>
+    </solaris-tab-panel>
+  </solaris-tabs>
+
+  <section
+    class="motion-lab__notes"
+    data-testid="study-notes"
+    [attr.aria-label]="'motion-lab.notes.label' | translate"
+  >
+    <div>
+      <h2>{{ 'motion-lab.notes.' + mode() + '.title' | translate }}</h2>
+      <p>{{ 'motion-lab.notes.' + mode() + '.body' | translate }}</p>
+    </div>
+    <div>
+      <h2>{{ 'motion-lab.notes.how' | translate }}</h2>
+      <p>{{ 'motion-lab.notes.' + mode() + '.explore' | translate }}</p>
+    </div>
+  </section>
+
+  <section
+    class="motion-lab__reference"
+    data-testid="implementation-reference"
+    aria-labelledby="motion-lab-reference-title"
+  >
+    <h2 id="motion-lab-reference-title">
+      {{ 'motion-lab.reference.title' | translate }}
+    </h2>
+    <p>{{ 'motion-lab.reference.note' | translate }}</p>
+    <solaris-code-block
+      [code]="referenceCode()"
+      [language]="referenceLang()"
+      [ariaLabel]="'motion-lab.reference.codeLabel' | translate"
+    />
+  </section>
+
+  <footer class="motion-lab__footer">
+    <span>{{ 'motion-lab.footer.scope' | translate }}</span>
+    <app-docs-page-footer [prev]="prev" />
+  </footer>
+</article>

@@ -57,6 +57,7 @@ describe('ShowcaseShellSidebar', () => {
       'Foundation',
       'Components',
       'Services',
+      'Motion',
     ]);
   });
 

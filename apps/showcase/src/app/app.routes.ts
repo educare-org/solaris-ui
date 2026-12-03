@@ -12,6 +12,7 @@ import { contentRoutes } from './routes/content.routes';
 import { overlayRoutes } from './routes/overlay.routes';
 import { formsRoutes } from './routes/forms.routes';
 import { iconsRoutes } from './routes/icons.routes';
+import { motionRoutes } from './routes/motion.routes';
 
 export const appRoutes: Route[] = [
   { path: '', pathMatch: 'full', redirectTo: '/introduction' },
@@ -27,4 +28,5 @@ export const appRoutes: Route[] = [
   ...formsRoutes,
   ...iconsRoutes,
   ...schedulingRoutes,
+  ...motionRoutes,
 ];
