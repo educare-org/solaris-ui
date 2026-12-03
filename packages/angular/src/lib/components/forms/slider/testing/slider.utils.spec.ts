@@ -5,6 +5,8 @@ import {
   orderValues,
   percentOf,
   snapToStep,
+  surfaceRatioFromOffset,
+  surfaceTravel,
   tickPositions,
   valueFromPercent,
 } from '../functions/slider.utils';
@@ -178,5 +180,33 @@ describe('defaultPageStep', () => {
   it('returns 0 when step is not positive', () => {
     expect(defaultPageStep(0, 0, 100)).toBe(0);
     expect(defaultPageStep(-1, 0, 100)).toBe(0);
+  });
+});
+
+describe('surfaceTravel', () => {
+  it('subtracts the thumb and both insets from the track', () => {
+    expect(surfaceTravel(200, 20, 2)).toBe(176);
+    expect(surfaceTravel(20, 16, 2)).toBe(0);
+    expect(surfaceTravel(128, 20, 2)).toBe(104);
+  });
+
+  it('returns 0 for non-finite or exhausted geometry', () => {
+    expect(surfaceTravel(10, 16, 2)).toBe(0);
+    expect(surfaceTravel(Number.NaN, 20, 2)).toBe(0);
+    expect(surfaceTravel(200, 20, 200)).toBe(0);
+  });
+});
+
+describe('surfaceRatioFromOffset', () => {
+  it('maps the inner travel to 0..1 with clamping', () => {
+    expect(surfaceRatioFromOffset(12, 200, 20, 2)).toBe(0);
+    expect(surfaceRatioFromOffset(100, 200, 20, 2)).toBe(0.5);
+    expect(surfaceRatioFromOffset(188, 200, 20, 2)).toBe(1);
+    expect(surfaceRatioFromOffset(-50, 200, 20, 2)).toBe(0);
+    expect(surfaceRatioFromOffset(500, 200, 20, 2)).toBe(1);
+  });
+
+  it('returns 0 when travel is exhausted', () => {
+    expect(surfaceRatioFromOffset(10, 10, 16, 2)).toBe(0);
   });
 });

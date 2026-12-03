@@ -1,5 +1,7 @@
 export type SolarisSliderSize = 'sm' | 'md' | 'lg';
 
+export type SolarisSliderAppearance = 'default' | 'surface';
+
 export type SolarisSliderColor =
   | 'neutral'
   | 'primary'

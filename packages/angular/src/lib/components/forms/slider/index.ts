@@ -3,6 +3,7 @@ export { SolarisSliderHarness } from './testing/slider.harness';
 
 export type {
   SolarisSliderSize,
+  SolarisSliderAppearance,
   SolarisSliderColor,
   SolarisSliderOrientation,
   SolarisSliderValueDisplay,

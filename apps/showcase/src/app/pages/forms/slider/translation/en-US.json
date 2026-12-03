@@ -15,6 +15,15 @@
       "note": "Size and color update the live example below."
     },
     "current-value": "Current value:",
+    "appearance": {
+      "note": "Surface is a continuous neutral track with a contained thumb; the semantic color lives on the thumb and travel respects the inner inset.",
+      "sizes-note": "Every size in surface: the track derives from the thumb height plus a 2px inset per side.",
+      "colors-note": "Every semantic color in surface: the track stays neutral and the thumb carries the color.",
+      "states-note": "Surface works vertically and preserves the disabled, readonly, and invalid states.",
+      "temporal-note": "Temporal control with the public slider API only, no embedded player.",
+      "default": "Default",
+      "surface": "Surface"
+    },
     "description": {
       "label": "Form control for choosing a single numeric value from a continuous range with full keyboard, Angular Forms, and i18n support."
     },
@@ -27,6 +36,7 @@
     "examples": {
       "balance": "Balance",
       "brightness": "Brightness",
+      "elapsed": "Elapsed",
       "frequency": "Frequency",
       "note": "Drag the thumb, click the track, or use the keyboard.",
       "opacity": "Opacity",
@@ -49,6 +59,7 @@
     },
     "section": {
       "color": "Color",
+      "appearance": "Appearance",
       "color-size": "Size & color",
       "display": "Value display",
       "examples": "Examples",

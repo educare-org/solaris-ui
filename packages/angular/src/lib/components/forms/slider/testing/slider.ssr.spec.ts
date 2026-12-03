@@ -109,6 +109,20 @@ class SsrSliderScaleHostComponent {
   readonly control = new FormControl<number>(10);
 }
 
+@Component({
+  selector: 'solaris-ssr-slider-surface-host',
+  standalone: true,
+  imports: [SolarisSliderComponent, ReactiveFormsModule],
+  template: `<solaris-slider
+    label="Volume"
+    appearance="surface"
+    [formControl]="control"
+  ></solaris-slider>`,
+})
+class SsrSliderSurfaceHostComponent {
+  readonly control = new FormControl<number>(50);
+}
+
 async function renderHost(host: Type<unknown>, tag: string): Promise<string> {
   return renderApplication(
     (context: BootstrapContext) =>
@@ -183,6 +197,15 @@ describe('SolarisSlider SSR', () => {
     expect(html).toContain('aria-valuenow="10"');
     expect(html).toContain('solaris-slider__bar');
     expect(html).toContain('solaris-slider__tick');
+  });
+
+  it('renders the surface appearance without DOM access', async () => {
+    const html = await renderHost(
+      SsrSliderSurfaceHostComponent,
+      'solaris-ssr-slider-surface-host',
+    );
+    expect(html).toContain('aria-valuenow="50"');
+    expect(html).toContain('data-appearance="surface"');
   });
 
   it('keeps identical container structure across value states', async () => {

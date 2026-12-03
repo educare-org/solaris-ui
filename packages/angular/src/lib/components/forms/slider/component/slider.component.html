@@ -58,11 +58,11 @@
     ></div>
     @if (showTicks()) {
       <div class="solaris-slider__ticks" aria-hidden="true">
-        @for (tick of tickOffsets(); track $index) {
+        @for (tick of tickStyles(); track $index) {
           <span
             class="solaris-slider__tick"
-            [style.left]="orientation() === 'horizontal' ? tick + '%' : null"
-            [style.bottom]="orientation() === 'vertical' ? tick + '%' : null"
+            [style.left]="orientation() === 'horizontal' ? tick : null"
+            [style.bottom]="orientation() === 'vertical' ? tick : null"
           ></span>
         }
       </div>
@@ -82,8 +82,8 @@
       [attr.aria-disabled]="isEffectivelyDisabled() ? 'true' : null"
       [attr.aria-readonly]="readonlyInput() ? 'true' : null"
       [attr.aria-invalid]="invalidInput() ? 'true' : null"
-      [style.left]="orientation() === 'horizontal' ? thumbOffset() : null"
-      [style.bottom]="orientation() === 'vertical' ? thumbOffset() : null"
+      [style.left]="orientation() === 'horizontal' ? thumbPosition() : null"
+      [style.bottom]="orientation() === 'vertical' ? thumbPosition() : null"
       [attr.data-released]="_released() ? '' : null"
       (keydown)="onThumbKeydown($event)"
       (focus)="onThumbFocus()"

@@ -24,6 +24,7 @@ import { SolarisIconComponent } from '../../../icon';
 
 import type { SolarisIconName } from '../../../../services/icon';
 import type {
+  SolarisSliderAppearance,
   SolarisSliderColor,
   SolarisSliderOrientation,
   SolarisSliderScale,
@@ -34,6 +35,7 @@ import type {
   SolarisZoneFadePhase,
 } from '../model/slider.types';
 import {
+  SOLARIS_SLIDER_DEFAULT_APPEARANCE,
   SOLARIS_SLIDER_DEFAULT_COLOR,
   SOLARIS_SLIDER_DEFAULT_DISTRIBUTION,
   SOLARIS_SLIDER_DEFAULT_MAX,
@@ -48,11 +50,14 @@ import {
   SOLARIS_SLIDER_DEFAULT_VALUE,
   SOLARIS_SLIDER_DEFAULT_VALUE_DISPLAY,
   SOLARIS_SLIDER_DEFAULT_ZONES,
+  SOLARIS_SLIDER_SURFACE_INSET,
+  SOLARIS_SLIDER_SURFACE_THUMB_SIZE,
 } from '../model/slider.defaults';
 import {
   clampToRange,
   defaultPageStep,
   snapToStep,
+  surfaceRatioFromOffset,
   tickPositions,
 } from '../functions/slider.utils';
 import {
@@ -87,6 +92,7 @@ export const SOLARIS_SLIDER_DEFAULT_UNIT = '%';
   host: {
     class: 'solaris-slider',
     '[attr.data-size]': 'size()',
+    '[attr.data-appearance]': 'appearance()',
     '[attr.data-color]': 'resolvedColor()',
     '[attr.data-orientation]': 'orientation()',
     '[attr.data-value-display]': 'valueDisplay()',
@@ -137,6 +143,9 @@ export class SolarisSliderComponent
   });
   readonly orientation = input<SolarisSliderOrientation>(
     SOLARIS_SLIDER_DEFAULT_ORIENTATION,
+  );
+  readonly appearance = input<SolarisSliderAppearance>(
+    SOLARIS_SLIDER_DEFAULT_APPEARANCE,
   );
   readonly size = input<SolarisSliderSize>(SOLARIS_SLIDER_DEFAULT_SIZE);
   readonly color = input<SolarisSliderColor>(SOLARIS_SLIDER_DEFAULT_COLOR);
@@ -331,7 +340,31 @@ export class SolarisSliderComponent
     return ids.length > 0 ? ids.join(' ') : null;
   });
 
-  protected readonly thumbOffset = computed(() => `${this.percent()}%`);
+  protected readonly isSurface = computed(
+    () => this.appearance() === 'surface',
+  );
+
+  protected readonly thumbPosition = computed(() =>
+    this.positionForRatio(this.percent() / 100),
+  );
+
+  protected readonly tickStyles = computed(() =>
+    this.tickOffsets().map((tick) => this.positionForRatio(tick / 100)),
+  );
+
+  private positionForRatio(ratio: number): string {
+    const clamped = clampToRange(ratio, 0, 1);
+    if (!this.isSurface()) {
+      return `${clamped * 100}%`;
+    }
+    return (
+      'calc(var(--solaris-slider-surface-inset) + ' +
+      'var(--solaris-slider-thumb-size) / 2 + ' +
+      '(100% - var(--solaris-slider-thumb-size) - ' +
+      '2 * var(--solaris-slider-surface-inset)) * ' +
+      `${clamped})`
+    );
+  }
 
   protected readonly fillTransform = computed(() => {
     const ratio = this.percent() / 100;
@@ -534,6 +567,9 @@ export class SolarisSliderComponent
     const min = this.min();
     const max = this.max();
     const scale = this.scale();
+    if (this.isSurface()) {
+      return this.surfaceValueFromPointer(event, rect, min, max, scale);
+    }
     if (this.orientation() === 'vertical') {
       if (rect.height <= 0) {
         return this.effectiveValue();
@@ -546,6 +582,49 @@ export class SolarisSliderComponent
     }
     const ratio = (event.clientX - rect.left) / rect.width;
     return valueFromRatio(ratio, min, max, scale);
+  }
+
+  private surfaceValueFromPointer(
+    event: PointerEvent,
+    rect: DOMRect,
+    min: number,
+    max: number,
+    scale: SolarisSliderScale,
+  ): number {
+    const thumbSize = this.surfaceThumbSize();
+    if (this.orientation() === 'vertical') {
+      if (rect.height <= 0) {
+        return this.effectiveValue();
+      }
+      const ratio = surfaceRatioFromOffset(
+        rect.bottom - event.clientY,
+        rect.height,
+        thumbSize,
+        SOLARIS_SLIDER_SURFACE_INSET,
+      );
+      return valueFromRatio(ratio, min, max, scale);
+    }
+    if (rect.width <= 0) {
+      return this.effectiveValue();
+    }
+    const ratio = surfaceRatioFromOffset(
+      event.clientX - rect.left,
+      rect.width,
+      thumbSize,
+      SOLARIS_SLIDER_SURFACE_INSET,
+    );
+    return valueFromRatio(ratio, min, max, scale);
+  }
+
+  private surfaceThumbSize(): number {
+    const thumb = this.thumbElementRef();
+    const rect = thumb?.nativeElement.getBoundingClientRect();
+    const measured =
+      this.orientation() === 'vertical' ? rect?.height : rect?.width;
+    if (typeof measured === 'number' && measured > 0) {
+      return measured;
+    }
+    return SOLARIS_SLIDER_SURFACE_THUMB_SIZE[this.size()];
   }
 
   constructor() {

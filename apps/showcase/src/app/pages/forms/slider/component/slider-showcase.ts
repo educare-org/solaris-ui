@@ -13,6 +13,7 @@ import {
   SolarisTabsComponent,
   SolarisTranslatePipe,
   SolarisTranslateService,
+  type SolarisSliderAppearance,
   type SolarisSliderColor,
   type SolarisSliderSize,
   type SolarisSliderZone,
@@ -40,6 +41,11 @@ import {
   SLIDER_SHOWCASE_SCALE_ZONES_CODE,
   SLIDER_SHOWCASE_SLUG,
   SLIDER_SHOWCASE_STATES_CODE,
+  SLIDER_SHOWCASE_SURFACE_DISABLED_CODE,
+  SLIDER_SHOWCASE_SURFACE_INVALID_CODE,
+  SLIDER_SHOWCASE_SURFACE_READONLY_CODE,
+  SLIDER_SHOWCASE_SURFACE_TEMPORAL_CODE,
+  SLIDER_SHOWCASE_SURFACE_VERTICAL_CODE,
   SLIDER_SHOWCASE_TICKS_CODE,
   SLIDER_SHOWCASE_TOC_ITEMS,
   SLIDER_SHOWCASE_VERTICAL_CODE,
@@ -95,6 +101,15 @@ export class SliderShowcasePage {
   protected readonly scaleZonesCode = SLIDER_SHOWCASE_SCALE_ZONES_CODE;
   protected readonly verticalCode = SLIDER_SHOWCASE_VERTICAL_CODE;
   protected readonly iconsCode = SLIDER_SHOWCASE_ICONS_CODE;
+  protected readonly surfaceVerticalCode =
+    SLIDER_SHOWCASE_SURFACE_VERTICAL_CODE;
+  protected readonly surfaceDisabledCode =
+    SLIDER_SHOWCASE_SURFACE_DISABLED_CODE;
+  protected readonly surfaceReadonlyCode =
+    SLIDER_SHOWCASE_SURFACE_READONLY_CODE;
+  protected readonly surfaceInvalidCode = SLIDER_SHOWCASE_SURFACE_INVALID_CODE;
+  protected readonly surfaceTemporalCode =
+    SLIDER_SHOWCASE_SURFACE_TEMPORAL_CODE;
   protected readonly statesCode = SLIDER_SHOWCASE_STATES_CODE;
   protected readonly formFieldCode = SLIDER_SHOWCASE_FORM_FIELD_CODE;
   protected readonly reactiveCode = SLIDER_SHOWCASE_REACTIVE_CODE;
@@ -111,6 +126,11 @@ export class SliderShowcasePage {
 
   protected readonly selectedColor = signal<SolarisSliderColor>('neutral');
   protected readonly selectedSize = signal<SolarisSliderSize>('md');
+  protected readonly selectedAppearance =
+    signal<SolarisSliderAppearance>('surface');
+  protected readonly selectedSurfaceSize = signal<SolarisSliderSize>('md');
+  protected readonly selectedSurfaceColor =
+    signal<SolarisSliderColor>('neutral');
   protected readonly selectedDisplay = signal<'tooltip' | 'thumb' | 'none'>(
     'tooltip',
   );
@@ -119,6 +139,8 @@ export class SliderShowcasePage {
   protected readonly balance = signal(30);
   protected readonly frequency = signal(1000);
   protected readonly risk = signal(70);
+  protected readonly mediaDuration = 240;
+  protected readonly elapsed = signal(75);
 
   protected readonly riskZones: SolarisSliderZone[] = [
     { from: 0, to: 33, color: 'success' },
@@ -141,6 +163,28 @@ export class SliderShowcasePage {
       '  label="Volume"',
       `  color="${this.selectedColor()}"`,
       `  size="${this.selectedSize()}"`,
+      '/>',
+    ].join('\n'),
+  );
+
+  protected readonly appearanceCode = computed(() =>
+    [
+      '<solaris-slider',
+      '  label="Volume"',
+      `  appearance="${this.selectedAppearance()}"`,
+      '  [(value)]="volume"',
+      '/>',
+    ].join('\n'),
+  );
+
+  protected readonly surfacePlaygroundCode = computed(() =>
+    [
+      '<solaris-slider',
+      '  label="Volume"',
+      '  appearance="surface"',
+      `  size="${this.selectedSurfaceSize()}"`,
+      `  color="${this.selectedSurfaceColor()}"`,
+      '  [(value)]="volume"',
       '/>',
     ].join('\n'),
   );
