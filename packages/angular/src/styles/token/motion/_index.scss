@@ -1,7 +1,6 @@
 @forward 'motion';
+@forward 'motion-profiles';
 @forward 'reduced-motion';
 
-// Deprecated: re-forwarded from `mixins/` (see `styles/mixins/_index.scss`).
-// `token/` holds values only; prefer `@use '.../styles/mixins'` for mixins.
 @forward '../../mixins/motion-keyframes';
 @forward '../../mixins/motion-mixins';

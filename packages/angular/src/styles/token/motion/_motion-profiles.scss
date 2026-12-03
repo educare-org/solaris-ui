@@ -1,0 +1,104 @@
+// Exception: public contract — deterministic contextual motion profiles.
+// Off zeroes every duration alias explicitly (including exit, which otherwise
+// only resolves through --solaris-motion-duration-fast). Standard, Subtle and
+// Expressive restore every duration alias to the frozen public literals so a
+// nested scope selected explicitly always wins over an outer aesthetic scope.
+// Literals (not var() chains) are required: an alias such as
+// var(--solaris-motion-duration-normal) would resolve through an outer Off
+// scope and preserve 0ms instead of restoring the default.
+[data-motion-profile='off'] {
+  --solaris-motion-duration-fast: 0ms;
+  --solaris-motion-duration-normal: 0ms;
+  --solaris-motion-duration-slow: 0ms;
+  --solaris-motion-duration-slower: 0ms;
+  --solaris-motion-duration-slowest: 0ms;
+  --solaris-motion-duration-autoplay: 0ms;
+  --solaris-motion-duration-feedback: 0ms;
+  --solaris-motion-duration-micro: 0ms;
+  --solaris-motion-duration-short: 0ms;
+  --solaris-motion-duration-medium: 0ms;
+  --solaris-motion-duration-long: 0ms;
+  --solaris-motion-duration-extended: 0ms;
+  --solaris-motion-duration-expressive: 0ms;
+  --solaris-motion-duration-enter: 0ms;
+  --solaris-motion-duration-exit: 0ms;
+  --solaris-motion-duration-state: 0ms;
+  --solaris-motion-duration-spatial: 0ms;
+  --solaris-motion-stagger-step: 0ms;
+}
+
+// Exception: public contract — explicit Standard reset. Absence of a rule
+// previously meant a Standard scope nested inside Off, Subtle or Expressive
+// inherited the outer values instead of restoring the defaults.
+[data-motion-profile='standard'] {
+  --solaris-motion-duration-fast: 150ms;
+  --solaris-motion-duration-normal: 300ms;
+  --solaris-motion-duration-slow: 600ms;
+  --solaris-motion-duration-slower: 1200ms;
+  --solaris-motion-duration-slowest: 2400ms;
+  --solaris-motion-duration-autoplay: 5000ms;
+  --solaris-motion-duration-feedback: 100ms;
+  --solaris-motion-duration-micro: 160ms;
+  --solaris-motion-duration-short: 240ms;
+  --solaris-motion-duration-medium: 320ms;
+  --solaris-motion-duration-long: 400ms;
+  --solaris-motion-duration-extended: 520ms;
+  --solaris-motion-duration-expressive: 680ms;
+  --solaris-motion-duration-enter: 300ms;
+  --solaris-motion-duration-exit: 150ms;
+  --solaris-motion-duration-state: 150ms;
+  --solaris-motion-duration-spatial: 300ms;
+  --solaris-motion-spatial-distance: var(--solaris-motion-translate-sm);
+  --solaris-motion-easing-elastic: cubic-bezier(0.22, 1.12, 0.36, 1);
+  --solaris-motion-stagger-step: 0ms;
+}
+
+[data-motion-profile='subtle'] {
+  --solaris-motion-duration-fast: 150ms;
+  --solaris-motion-duration-normal: 300ms;
+  --solaris-motion-duration-slow: 600ms;
+  --solaris-motion-duration-slower: 1200ms;
+  --solaris-motion-duration-slowest: 2400ms;
+  --solaris-motion-duration-autoplay: 5000ms;
+  --solaris-motion-duration-feedback: 100ms;
+  --solaris-motion-duration-micro: 160ms;
+  --solaris-motion-duration-short: 240ms;
+  --solaris-motion-duration-medium: 320ms;
+  --solaris-motion-duration-long: 400ms;
+  --solaris-motion-duration-extended: 520ms;
+  --solaris-motion-duration-expressive: 680ms;
+  --solaris-motion-duration-enter: 300ms;
+  --solaris-motion-duration-exit: 150ms;
+  --solaris-motion-duration-state: 150ms;
+  --solaris-motion-duration-spatial: 300ms;
+  --solaris-motion-spatial-distance: calc(
+    var(--solaris-motion-translate-sm) / 2
+  );
+  --solaris-motion-easing-elastic: var(--solaris-motion-easing-standard);
+  --solaris-motion-stagger-step: 0ms;
+}
+
+[data-motion-profile='expressive'] {
+  --solaris-motion-duration-fast: 150ms;
+  --solaris-motion-duration-normal: 300ms;
+  --solaris-motion-duration-slow: 600ms;
+  --solaris-motion-duration-slower: 1200ms;
+  --solaris-motion-duration-slowest: 2400ms;
+  --solaris-motion-duration-autoplay: 5000ms;
+  --solaris-motion-duration-feedback: 100ms;
+  --solaris-motion-duration-micro: 160ms;
+  --solaris-motion-duration-short: 240ms;
+  --solaris-motion-duration-medium: 320ms;
+  --solaris-motion-duration-long: 400ms;
+  --solaris-motion-duration-extended: 520ms;
+  --solaris-motion-duration-expressive: 680ms;
+  --solaris-motion-duration-enter: 300ms;
+  --solaris-motion-duration-exit: 150ms;
+  --solaris-motion-duration-state: 150ms;
+  --solaris-motion-duration-spatial: 300ms;
+  --solaris-motion-spatial-distance: calc(
+    var(--solaris-motion-translate-sm) * 1.5
+  );
+  --solaris-motion-easing-elastic: cubic-bezier(0.22, 1.12, 0.36, 1);
+  --solaris-motion-stagger-step: 40ms;
+}

@@ -1,3 +1,12 @@
+// Exception: public contract — reduced motion always wins over aesthetic profiles.
+// Token zeroing alone is not enough: a [data-motion-profile] scope sets its own
+// custom properties, which beat inherited :root values. The profile-level
+// overrides below re-zero every duration alias (including exit) and the stagger
+// step on any profiled scope, so Expressive nested under reduced motion cannot
+// reintroduce delays or durations. Specificity notes: the attribute-descendant
+// selectors (0,2,0) beat single profile selectors (0,1,0) regardless of order;
+// the OS-media profile rule ties with profile rules (0,1,0) and wins because
+// this module loads after motion-profiles (see token/motion/_index.scss).
 @media (prefers-reduced-motion: reduce) {
   :root {
     --solaris-motion-duration-fast: 0ms;
@@ -5,6 +14,40 @@
     --solaris-motion-duration-slow: 0ms;
     --solaris-motion-duration-slower: 0ms;
     --solaris-motion-duration-slowest: 0ms;
+    --solaris-motion-duration-autoplay: 0ms;
+    --solaris-motion-duration-feedback: 0ms;
+    --solaris-motion-duration-micro: 0ms;
+    --solaris-motion-duration-short: 0ms;
+    --solaris-motion-duration-medium: 0ms;
+    --solaris-motion-duration-long: 0ms;
+    --solaris-motion-duration-extended: 0ms;
+    --solaris-motion-duration-expressive: 0ms;
+    --solaris-motion-duration-enter: 0ms;
+    --solaris-motion-duration-exit: 0ms;
+    --solaris-motion-duration-state: 0ms;
+    --solaris-motion-duration-spatial: 0ms;
+    --solaris-motion-stagger-step: 0ms;
+  }
+
+  [data-motion-profile] {
+    --solaris-motion-duration-fast: 0ms;
+    --solaris-motion-duration-normal: 0ms;
+    --solaris-motion-duration-slow: 0ms;
+    --solaris-motion-duration-slower: 0ms;
+    --solaris-motion-duration-slowest: 0ms;
+    --solaris-motion-duration-autoplay: 0ms;
+    --solaris-motion-duration-feedback: 0ms;
+    --solaris-motion-duration-micro: 0ms;
+    --solaris-motion-duration-short: 0ms;
+    --solaris-motion-duration-medium: 0ms;
+    --solaris-motion-duration-long: 0ms;
+    --solaris-motion-duration-extended: 0ms;
+    --solaris-motion-duration-expressive: 0ms;
+    --solaris-motion-duration-enter: 0ms;
+    --solaris-motion-duration-exit: 0ms;
+    --solaris-motion-duration-state: 0ms;
+    --solaris-motion-duration-spatial: 0ms;
+    --solaris-motion-stagger-step: 0ms;
   }
 }
 
@@ -14,4 +57,39 @@
   --solaris-motion-duration-slow: 0ms;
   --solaris-motion-duration-slower: 0ms;
   --solaris-motion-duration-slowest: 0ms;
+  --solaris-motion-duration-autoplay: 0ms;
+  --solaris-motion-duration-feedback: 0ms;
+  --solaris-motion-duration-micro: 0ms;
+  --solaris-motion-duration-short: 0ms;
+  --solaris-motion-duration-medium: 0ms;
+  --solaris-motion-duration-long: 0ms;
+  --solaris-motion-duration-extended: 0ms;
+  --solaris-motion-duration-expressive: 0ms;
+  --solaris-motion-duration-enter: 0ms;
+  --solaris-motion-duration-exit: 0ms;
+  --solaris-motion-duration-state: 0ms;
+  --solaris-motion-duration-spatial: 0ms;
+  --solaris-motion-stagger-step: 0ms;
+}
+
+[data-reduced-motion='true'] [data-motion-profile],
+[data-reduced-motion='true'][data-motion-profile] {
+  --solaris-motion-duration-fast: 0ms;
+  --solaris-motion-duration-normal: 0ms;
+  --solaris-motion-duration-slow: 0ms;
+  --solaris-motion-duration-slower: 0ms;
+  --solaris-motion-duration-slowest: 0ms;
+  --solaris-motion-duration-autoplay: 0ms;
+  --solaris-motion-duration-feedback: 0ms;
+  --solaris-motion-duration-micro: 0ms;
+  --solaris-motion-duration-short: 0ms;
+  --solaris-motion-duration-medium: 0ms;
+  --solaris-motion-duration-long: 0ms;
+  --solaris-motion-duration-extended: 0ms;
+  --solaris-motion-duration-expressive: 0ms;
+  --solaris-motion-duration-enter: 0ms;
+  --solaris-motion-duration-exit: 0ms;
+  --solaris-motion-duration-state: 0ms;
+  --solaris-motion-duration-spatial: 0ms;
+  --solaris-motion-stagger-step: 0ms;
 }
