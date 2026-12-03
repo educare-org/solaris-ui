@@ -1010,9 +1010,7 @@ export class MotionLabPage {
   }
 
   protected onTimelineScrub(value: number): void {
-    // Exception: slider-owned scrub — while the timeline is running the
-    // clock owns the playhead (its own sets also emit valueChange), so only
-    // user seeks while paused retarget the animations here.
+    // Exception: slider-owned scrub — while running, the clock owns the playhead, so only paused seeks retarget here.
     if (this.timelinePlaying()) {
       return;
     }
@@ -1124,8 +1122,7 @@ export class MotionLabPage {
       root.querySelectorAll<HTMLElement>('.motion-lab__track'),
     );
     if (tracks.length === 0) {
-      // Exception: single conditional stage — the easing tracks may not be
-      // rendered yet on the mode switch frame; retry once they exist.
+      // Exception: single conditional stage — easing tracks may not exist on the switch frame; retry once.
       if (!this.journeyRetryQueued) {
         this.journeyRetryQueued = true;
         this.queueFrame(() => {
