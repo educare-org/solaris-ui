@@ -12,3 +12,13 @@
 :host([hidden]) {
   display: none;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :host([data-active='true']) {
+    animation: none;
+  }
+}
+
+:host-context([data-reduced-motion='true']):host([data-active='true']) {
+  animation: none;
+}

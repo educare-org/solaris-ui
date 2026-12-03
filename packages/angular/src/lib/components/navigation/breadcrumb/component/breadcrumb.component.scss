@@ -253,3 +253,13 @@
   width: var(--solaris-breadcrumb-pager-size);
   height: var(--solaris-breadcrumb-pager-size);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .solaris-breadcrumb__link {
+    transition: none;
+  }
+}
+
+:host-context([data-reduced-motion='true']) .solaris-breadcrumb__link {
+  transition: none;
+}

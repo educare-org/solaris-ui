@@ -199,3 +199,13 @@
   grid-template-columns: auto minmax(0, 1fr);
   align-items: stretch;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: none;
+  }
+}
+
+:host-context([data-reduced-motion='true']) {
+  transition: none;
+}

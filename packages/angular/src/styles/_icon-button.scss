@@ -64,7 +64,7 @@
   --solaris-icon-button-focus-ring-color: var(--solaris-neutral-text-body);
   --solaris-icon-button-focus-ring-offset: 2px;
   --solaris-icon-button-focus-ring-width: var(--solaris-border-width-md);
-  --solaris-icon-button-scale-active: 0.98;
+  --solaris-icon-button-scale-active: 0.99;
   --solaris-icon-button-padding: var(--solaris-spacing-0);
   --solaris-icon-button-font-size: var(--solaris-font-size-sm);
   --solaris-icon-button-icon-size: 1em;
@@ -155,7 +155,11 @@
   border-color: var(--solaris-icon-button-hover-border-color);
 }
 
-[solaris-icon-button]:active,
+[solaris-icon-button]:active:not(
+    [disabled],
+    [aria-disabled='true'],
+    [data-loading]
+  ),
 [solaris-icon-button][data-active],
 [solaris-icon-button][data-pressed] {
   color: var(--solaris-icon-button-active-color);

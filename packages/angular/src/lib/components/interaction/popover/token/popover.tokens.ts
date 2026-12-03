@@ -6,6 +6,7 @@ import type {
   SolarisPopoverPadding,
   SolarisPopoverRadius,
 } from '../model/popover.types';
+import type { SolarisPopoverConnectedSide } from '../model/popover-position';
 
 export interface SolarisPopoverPanelData {
   contentTemplate: TemplateRef<unknown>;
@@ -15,12 +16,8 @@ export interface SolarisPopoverPanelData {
   role: string | undefined | null;
   panelId: string;
   autoFocus: SolarisPopoverAutoFocus;
-  connectedSide?: 'top' | 'bottom';
+  connectedSide?: SolarisPopoverConnectedSide;
   maxHeight?: string;
-  /**
-   * Whether the panel draws its own border. Defaults to true; borderless
-   * triggers (surface/minimal) pass false so the panel mirrors them.
-   */
   bordered?: boolean;
 }
 

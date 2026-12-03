@@ -1,3 +1,7 @@
-@for (entry of entries(); track entry.id) {
-  <solaris-toast [entry]="entry" (dismiss)="dismiss($event)" />
+@for (entry of entries(); track entry.id; let i = $index) {
+  <solaris-toast
+    [entry]="entry"
+    [style.--solaris-stagger-index]="i"
+    (dismiss)="dismiss($event)"
+  />
 }

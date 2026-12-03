@@ -449,6 +449,15 @@ The media area is prepared for future avatar/image support without breaking chan
 
 ---
 
+## Motion
+
+- Entrance plays `solaris-toast-enter` (rise + fade) on `--solaris-motion-duration-normal` with `decelerate` easing; state and outputs stay synchronous.
+- Reduced motion (`prefers-reduced-motion`, `[data-reduced-motion]`) disables entrance and transition activity; the loading spinner renders static.
+- The `off` motion profile also freezes the loading spinner; entrance already collapses via zeroed durations.
+- Opt-in staggered entrances: set `data-stagger` on `solaris-toast-container`. Each toast reads its `$index` position and delays entrance by `index × --solaris-motion-stagger-step` (capped at 6). The step is `0ms` unless a profile (e.g. `expressive`) or contextual override opts in. Stagger never gates interaction: toasts stay dismissible while cascading.
+
+---
+
 ## Accessibility
 
 - Success/info/neutral use `aria-live="polite"` and `role="status"`.

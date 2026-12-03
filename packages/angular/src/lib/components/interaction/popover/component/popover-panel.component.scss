@@ -39,6 +39,18 @@
     var(--solaris-motion-easing-decelerate) both;
 }
 
+.solaris-popover-panel__container[data-connected-side='start'] {
+  animation: solaris-motion-overlay-enter-start
+    var(--solaris-motion-duration-normal)
+    var(--solaris-motion-easing-decelerate) both;
+}
+
+.solaris-popover-panel__container[data-connected-side='end'] {
+  animation: solaris-motion-overlay-enter-end
+    var(--solaris-motion-duration-normal)
+    var(--solaris-motion-easing-decelerate) both;
+}
+
 .solaris-popover-panel__container[data-closing] {
   pointer-events: none;
   animation: solaris-motion-overlay-exit
@@ -48,6 +60,18 @@
 
 .solaris-popover-panel__container[data-closing][data-connected-side='top'] {
   animation: solaris-motion-overlay-exit-top
+    var(--solaris-motion-duration-exit, var(--solaris-motion-duration-fast))
+    var(--solaris-motion-easing-accelerate) both;
+}
+
+.solaris-popover-panel__container[data-closing][data-connected-side='start'] {
+  animation: solaris-motion-overlay-exit-start
+    var(--solaris-motion-duration-exit, var(--solaris-motion-duration-fast))
+    var(--solaris-motion-easing-accelerate) both;
+}
+
+.solaris-popover-panel__container[data-closing][data-connected-side='end'] {
+  animation: solaris-motion-overlay-exit-end
     var(--solaris-motion-duration-exit, var(--solaris-motion-duration-fast))
     var(--solaris-motion-easing-accelerate) both;
 }

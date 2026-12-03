@@ -20,9 +20,6 @@
   gap: var(--solaris-date-calendar-gap);
   width: var(--solaris-date-calendar-width);
   box-sizing: border-box;
-
-  // Overridable from ancestor layouts (e.g. date-range mobile): fallbacks are
-  // the defaults, so no token is redefined here that would shadow inheritance.
   max-width: var(--solaris-date-calendar-max-width, none);
   padding: var(--solaris-date-calendar-padding, var(--solaris-spacing-0));
 }
@@ -201,4 +198,16 @@
   cursor: not-allowed;
   color: var(--solaris-neutral-text-secondary);
   opacity: var(--solaris-opacity-50);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solaris-date-calendar__month-icon,
+  .solaris-date-calendar__navigation {
+    transition: none;
+  }
+}
+
+:host-context([data-reduced-motion='true']) .solaris-date-calendar__month-icon,
+:host-context([data-reduced-motion='true']) .solaris-date-calendar__navigation {
+  transition: none;
 }

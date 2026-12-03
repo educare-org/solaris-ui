@@ -33,6 +33,8 @@ import {
 import {
   getPrimaryPosition,
   getFallbackPositions,
+  getConnectedSide,
+  type SolarisPopoverConnectedSide,
 } from '../model/popover-position';
 import {
   normalizePopoverDimension,
@@ -84,7 +86,7 @@ export class SolarisPopoverTriggerDirective {
   private closeTimeout: ReturnType<typeof setTimeout> | null = null;
   private triggerVisibilityObserver: IntersectionObserver | null = null;
   private originResizeObserver: ResizeObserver | null = null;
-  private connectedSide: 'top' | 'bottom' = 'bottom';
+  private connectedSide: SolarisPopoverConnectedSide = 'bottom';
 
   readonly solarisPopoverTriggerFor = input<
     SolarisPopoverDirective | undefined
@@ -295,7 +297,6 @@ export class SolarisPopoverTriggerDirective {
     }
   }
 
-  /** Origin (trigger) width in CSS pixels. */
   getOriginWidth(): number {
     return this.getPositionOrigin().getBoundingClientRect().width;
   }
@@ -316,8 +317,13 @@ export class SolarisPopoverTriggerDirective {
     this.overlayRef = this.overlay.create(config);
 
     this.positionStrategy.positionChanges.subscribe((change) => {
-      this.connectedSide =
-        change.connectionPair.originY === 'bottom' ? 'bottom' : 'top';
+      const pair = change.connectionPair;
+      this.connectedSide = getConnectedSide(
+        pair.originX,
+        pair.originY,
+        pair.overlayX,
+        pair.overlayY,
+      );
       if (this.panelDataRef) {
         this.panelDataRef.connectedSide = this.connectedSide;
       }
@@ -652,12 +658,6 @@ export class SolarisPopoverTriggerDirective {
     }
   }
 
-  /**
-   * Keep the overlay glued to its origin while open: font swaps, container
-   * reflows and content-driven growth can move or resize the trigger after
-   * the initial positioning, and nothing else re-syncs it. Observing the
-   * origin (never the pane) makes feedback loops impossible.
-   */
   private startOriginResizeObserver(): void {
     this.stopOriginResizeObserver();
     if (typeof ResizeObserver === 'undefined') {

@@ -352,3 +352,13 @@
   cursor: not-allowed;
   opacity: var(--solaris-option-disabled-opacity);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .solaris-option {
+    transition: none;
+  }
+}
+
+:host-context([data-reduced-motion='true']) .solaris-option {
+  transition: none;
+}

@@ -224,10 +224,6 @@
   --solaris-selection-card-padding: var(--solaris-spacing-5);
 }
 
-// Explicit padding overrides the density-driven spacing above (same
-// specificity, later in the cascade). Absent `data-padding` the legacy
-// density behavior is preserved. Tiers mirror the density scale so
-// `sm` ≈ compact, `md` ≈ normal and `lg` ≈ comfortable.
 :host([data-padding='none']) {
   --solaris-selection-card-gap: var(--solaris-spacing-0);
   --solaris-selection-card-padding: var(--solaris-spacing-0);
@@ -488,4 +484,19 @@
 :host([data-readonly]) .solaris-selection-card__surface {
   cursor: default;
   opacity: var(--solaris-selection-card-disabled-opacity);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solaris-selection-card__surface,
+  .solaris-selection-card__switch,
+  .solaris-selection-card__switch-thumb {
+    transition: none;
+  }
+}
+
+:host-context([data-reduced-motion='true']) .solaris-selection-card__surface,
+:host-context([data-reduced-motion='true']) .solaris-selection-card__switch,
+:host-context([data-reduced-motion='true'])
+  .solaris-selection-card__switch-thumb {
+  transition: none;
 }

@@ -98,7 +98,6 @@ describe('SolarisPopoverTriggerDirective', () => {
 
       triggerDirective.close();
       fixture.detectChanges();
-      // Exit animation: panel stays mounted with data-closing, then detaches.
       expect(getPanelContent()?.getAttribute('data-closing')).toBe('');
       await flushMotionClose(fixture);
       expect(getPanelContent()).toBeNull();
@@ -568,7 +567,6 @@ describe('SolarisPopoverTriggerDirective', () => {
       const triggerEl = fixture.nativeElement.querySelector(
         '[solaris-popover-trigger]',
       ) as HTMLElement;
-      // jsdom has no layout: emulate the origin growing to 300px.
       triggerEl.getBoundingClientRect = () =>
         ({
           width: 300,
@@ -722,6 +720,54 @@ describe('SolarisPopoverTriggerDirective', () => {
       fixture.detectChanges();
       triggerClick(fixture);
       expect(getPanelContent()).toBeTruthy();
+    });
+
+    it('should mark bottom placement as bottom connected side', async () => {
+      const fixture = TestBed.createComponent(TestHost);
+      fixture.componentInstance.placement = 'bottom';
+      fixture.componentInstance.align = 'start';
+      fixture.detectChanges();
+      triggerClick(fixture);
+      await fixture.whenStable();
+      expect(getPanelContent()?.getAttribute('data-connected-side')).toBe(
+        'bottom',
+      );
+    });
+
+    it('should mark top placement as top connected side', async () => {
+      const fixture = TestBed.createComponent(TestHost);
+      fixture.componentInstance.placement = 'top';
+      fixture.componentInstance.align = 'center';
+      fixture.detectChanges();
+      triggerClick(fixture);
+      await fixture.whenStable();
+      expect(getPanelContent()?.getAttribute('data-connected-side')).toBe(
+        'top',
+      );
+    });
+
+    it('should mark right placement as start connected side', async () => {
+      const fixture = TestBed.createComponent(TestHost);
+      fixture.componentInstance.placement = 'right';
+      fixture.componentInstance.align = 'center';
+      fixture.detectChanges();
+      triggerClick(fixture);
+      await fixture.whenStable();
+      expect(getPanelContent()?.getAttribute('data-connected-side')).toBe(
+        'start',
+      );
+    });
+
+    it('should mark left placement as end connected side', async () => {
+      const fixture = TestBed.createComponent(TestHost);
+      fixture.componentInstance.placement = 'left';
+      fixture.componentInstance.align = 'center';
+      fixture.detectChanges();
+      triggerClick(fixture);
+      await fixture.whenStable();
+      expect(getPanelContent()?.getAttribute('data-connected-side')).toBe(
+        'end',
+      );
     });
   });
 
