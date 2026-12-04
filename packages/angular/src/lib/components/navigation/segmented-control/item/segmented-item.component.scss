@@ -131,3 +131,10 @@
     transition: none;
   }
 }
+
+:host-context(solaris-segmented-control[data-appearance='plain']):hover:not(
+    [data-selected='true'],
+    [data-disabled='true']
+  ) {
+  background: var(--solaris-neutral-subtle);
+}

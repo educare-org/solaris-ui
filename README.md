@@ -144,7 +144,7 @@ export class ExampleComponent {}
 | ---------------------------------- | ------------------------------------------------------------------------------------ |
 | `SolarisTabsComponent`             | Tabs with panels, content transitions, pills, scrollable, full-width, enclosed modes |
 | `SolarisStepperComponent`          | Multi-step workflow with linear/non-linear, wizard, card, vertical, and icon modes   |
-| `SolarisSegmentedControlComponent` | Segmented control with icons, badges, and full-width modes                           |
+| `SolarisSegmentedControlComponent` | Segmented control with icons, badges, and intrinsic/uniform/stretch distribution     |
 | `SolarisEditableTabsComponent`     | Tabs with rename, reorder, add, remove, lock, and custom actions                     |
 
 ### Overlay

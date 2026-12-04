@@ -23,13 +23,15 @@ import { ShowcaseDocsSection } from '../../../../shell/docs-section/docs-section
 import { createShowcasePageActions } from '../../../shared/showcase-page-utils';
 import {
   SEGMENTED_CONTROL_SHOWCASE_APPEARANCE_OUTLINE_CODE,
+  SEGMENTED_CONTROL_SHOWCASE_APPEARANCE_PLAIN_CODE,
   SEGMENTED_CONTROL_SHOWCASE_APPEARANCE_SURFACE_CODE,
   SEGMENTED_CONTROL_SHOWCASE_BASIC_CODE,
   SEGMENTED_CONTROL_SHOWCASE_BREADCRUMBS,
   SEGMENTED_CONTROL_SHOWCASE_DISABLED_GROUP_CODE,
   SEGMENTED_CONTROL_SHOWCASE_DISABLED_ITEM_CODE,
-  SEGMENTED_CONTROL_SHOWCASE_EQUAL_WIDTH_CODE,
-  SEGMENTED_CONTROL_SHOWCASE_FULL_WIDTH_CODE,
+  SEGMENTED_CONTROL_SHOWCASE_DISTRIBUTION_INTRINSIC_CODE,
+  SEGMENTED_CONTROL_SHOWCASE_DISTRIBUTION_STRETCH_CODE,
+  SEGMENTED_CONTROL_SHOWCASE_DISTRIBUTION_UNIFORM_CODE,
   SEGMENTED_CONTROL_SHOWCASE_ICON_ONLY_CODE,
   SEGMENTED_CONTROL_SHOWCASE_IMPORT_CODE,
   SEGMENTED_CONTROL_SHOWCASE_INSTALL_COMMANDS,
@@ -47,6 +49,7 @@ import {
   SEGMENTED_CONTROL_SHOWCASE_READONLY_CODE,
   SEGMENTED_CONTROL_SHOWCASE_REACTIVE_FORMS_CODE,
   SEGMENTED_CONTROL_SHOWCASE_SLUG,
+  SEGMENTED_CONTROL_SHOWCASE_SPEED_CODE,
   SEGMENTED_CONTROL_SHOWCASE_TOC_ITEMS,
   SEGMENTED_CONTROL_SHOWCASE_VERTICAL_CODE,
   SEGMENTED_CONTROL_SHOWCASE_WITH_BADGE_CODE,
@@ -56,8 +59,7 @@ import {
 
 import { SegmentedBasicExample } from '../examples/basic/component/basic.component';
 import { SegmentedVerticalExample } from '../examples/vertical/component/vertical.component';
-import { SegmentedFullWidthExample } from '../examples/full-width/component/full-width.component';
-import { SegmentedEqualWidthExample } from '../examples/equal-width/component/equal-width.component';
+import { SegmentedSpeedExample } from '../examples/speed/component/speed.component';
 import { SegmentedManyOptionsExample } from '../examples/many-options/component/many-options.component';
 import { SegmentedLongLabelsExample } from '../examples/long-labels/component/long-labels.component';
 import { SegmentedWithIconsExample } from '../examples/with-icons/component/with-icons.component';
@@ -87,8 +89,7 @@ import { SegmentedReactiveFormsExample } from '../examples/reactive-forms/compon
     ShowcaseDocsSection,
     SegmentedBasicExample,
     SegmentedVerticalExample,
-    SegmentedFullWidthExample,
-    SegmentedEqualWidthExample,
+    SegmentedSpeedExample,
     SegmentedManyOptionsExample,
     SegmentedLongLabelsExample,
     SegmentedWithIconsExample,
@@ -121,6 +122,8 @@ export class SegmentedControlShowcasePage {
     SEGMENTED_CONTROL_SHOWCASE_APPEARANCE_SURFACE_CODE;
   protected readonly appearanceOutlineCode =
     SEGMENTED_CONTROL_SHOWCASE_APPEARANCE_OUTLINE_CODE;
+  protected readonly appearancePlainCode =
+    SEGMENTED_CONTROL_SHOWCASE_APPEARANCE_PLAIN_CODE;
   protected readonly radiusSmCode = SEGMENTED_CONTROL_SHOWCASE_RADIUS_SM_CODE;
   protected readonly radiusMdCode = SEGMENTED_CONTROL_SHOWCASE_RADIUS_MD_CODE;
   protected readonly radiusLgCode = SEGMENTED_CONTROL_SHOWCASE_RADIUS_LG_CODE;
@@ -129,9 +132,12 @@ export class SegmentedControlShowcasePage {
   protected readonly radiusNoneCode =
     SEGMENTED_CONTROL_SHOWCASE_RADIUS_NONE_CODE;
   protected readonly verticalCode = SEGMENTED_CONTROL_SHOWCASE_VERTICAL_CODE;
-  protected readonly fullWidthCode = SEGMENTED_CONTROL_SHOWCASE_FULL_WIDTH_CODE;
-  protected readonly equalWidthCode =
-    SEGMENTED_CONTROL_SHOWCASE_EQUAL_WIDTH_CODE;
+  protected readonly intrinsicCode =
+    SEGMENTED_CONTROL_SHOWCASE_DISTRIBUTION_INTRINSIC_CODE;
+  protected readonly uniformCode =
+    SEGMENTED_CONTROL_SHOWCASE_DISTRIBUTION_UNIFORM_CODE;
+  protected readonly stretchCode =
+    SEGMENTED_CONTROL_SHOWCASE_DISTRIBUTION_STRETCH_CODE;
   protected readonly manyOptionsCode =
     SEGMENTED_CONTROL_SHOWCASE_MANY_OPTIONS_CODE;
   protected readonly longLabelsCode =
@@ -149,6 +155,7 @@ export class SegmentedControlShowcasePage {
   protected readonly invalidCode = SEGMENTED_CONTROL_SHOWCASE_INVALID_CODE;
   protected readonly reactiveFormsCode =
     SEGMENTED_CONTROL_SHOWCASE_REACTIVE_FORMS_CODE;
+  protected readonly speedCode = SEGMENTED_CONTROL_SHOWCASE_SPEED_CODE;
 
   private readonly pageActions = createShowcasePageActions(
     this.translateService,
@@ -165,7 +172,7 @@ export class SegmentedControlShowcasePage {
   protected readonly selectedDensity =
     signal<SolarisSegmentedControlDensity>('normal');
   protected readonly selectedRadius = signal<string>('md');
-  protected readonly selectedLayout = signal<string>('full-width');
+  protected readonly selectedDistribution = signal<string>('intrinsic');
   protected readonly selectedFeature = signal<string>('with-icons');
   protected readonly selectedState = signal<string>('disabled-group');
 

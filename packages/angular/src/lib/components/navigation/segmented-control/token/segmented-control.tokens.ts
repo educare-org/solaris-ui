@@ -3,6 +3,7 @@ import { InjectionToken, type Signal } from '@angular/core';
 import type {
   SolarisSegmentedControlOrientation,
   SolarisSegmentedControlAppearance,
+  SolarisSegmentedControlDistribution,
   SolarisSegmentedControlSize,
   SolarisSegmentedControlDensity,
   SolarisSegmentedControlRadius,
@@ -21,8 +22,7 @@ export interface SolarisSegmentedControlInterface {
   isEffectivelyDisabled: Signal<boolean>;
   readonly: Signal<boolean>;
   invalid: Signal<boolean>;
-  fullWidth: Signal<boolean>;
-  equalWidth: Signal<boolean>;
+  distribution: Signal<SolarisSegmentedControlDistribution>;
   indicator: Signal<boolean>;
   compareFn: Signal<(a: unknown, b: unknown) => boolean>;
   selectItem: (item: SolarisSegmentedItemComponent) => void;

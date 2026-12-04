@@ -11,7 +11,8 @@ const meta: Meta<SolarisSegmentedControlComponent> = {
       <solaris-segmented-control
         [size]="size"
         [density]="density"
-        [fullWidth]="fullWidth"
+        [appearance]="appearance"
+        [distribution]="distribution"
         [value]="value"
       >
         <solaris-segmented-item value="monthly" label="Mensal" />
@@ -47,12 +48,42 @@ export const Large: Story = {
   args: { size: 'lg', value: 'monthly' },
 };
 
-export const FullWidth: Story = {
-  args: { size: 'lg', fullWidth: true, value: 'monthly' },
+export const Plain: Story = {
+  args: { appearance: 'plain', value: 'monthly' },
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector(
       'solaris-segmented-control',
     ) as HTMLElement;
-    await expect(host?.getAttribute('data-full-width')).not.toBeNull();
+    await expect(host?.getAttribute('data-appearance')).toBe('plain');
+  },
+};
+
+export const Intrinsic: Story = {
+  args: { distribution: 'intrinsic', value: 'monthly' },
+  play: async ({ canvasElement }) => {
+    const host = canvasElement.querySelector(
+      'solaris-segmented-control',
+    ) as HTMLElement;
+    await expect(host?.getAttribute('data-distribution')).toBe('intrinsic');
+  },
+};
+
+export const Uniform: Story = {
+  args: { distribution: 'uniform', value: 'monthly' },
+  play: async ({ canvasElement }) => {
+    const host = canvasElement.querySelector(
+      'solaris-segmented-control',
+    ) as HTMLElement;
+    await expect(host?.getAttribute('data-distribution')).toBe('uniform');
+  },
+};
+
+export const Stretch: Story = {
+  args: { distribution: 'stretch', value: 'monthly' },
+  play: async ({ canvasElement }) => {
+    const host = canvasElement.querySelector(
+      'solaris-segmented-control',
+    ) as HTMLElement;
+    await expect(host?.getAttribute('data-distribution')).toBe('stretch');
   },
 };

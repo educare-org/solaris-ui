@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Component, PLATFORM_ID, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { By } from '@angular/platform-browser';
 
 import { provideSolarisTesting } from '../../../../testing/provide-solaris-testing';
 import { provideSolaris } from '../../../../providers/provide-solaris';
@@ -789,9 +790,26 @@ describe('SolarisSegmentedControlComponent', () => {
       );
       expect(indicator).toBeFalsy();
     });
+
+    it('indicator re-renders when toggled back on after init', () => {
+      fixture.componentInstance.indicator.set(false);
+      fixture.detectChanges();
+      expect(
+        fixture.nativeElement.querySelector(
+          '.solaris-segmented-control__indicator',
+        ),
+      ).toBeFalsy();
+      fixture.componentInstance.indicator.set(true);
+      fixture.detectChanges();
+      expect(
+        fixture.nativeElement.querySelector(
+          '.solaris-segmented-control__indicator',
+        ),
+      ).toBeTruthy();
+    });
   });
 
-  describe('fullWidth', () => {
+  describe('distribution', () => {
     @Component({
       standalone: true,
       imports: [
@@ -799,7 +817,62 @@ describe('SolarisSegmentedControlComponent', () => {
         SolarisSegmentedItemComponent,
       ],
       template: `
-        <solaris-segmented-control [fullWidth]="true">
+        <solaris-segmented-control [distribution]="distribution()">
+          <solaris-segmented-item value="a">A</solaris-segmented-item>
+        </solaris-segmented-control>
+      `,
+    })
+    class TestHost {
+      readonly distribution = signal<'intrinsic' | 'uniform' | 'stretch'>(
+        'intrinsic',
+      );
+    }
+
+    let fixture: ComponentFixture<TestHost>;
+    let hostElement: HTMLElement;
+
+    beforeEach(async () => {
+      await TestBed.configureTestingModule({
+        imports: [TestHost],
+        providers: [
+          ...provideSolarisTesting(),
+          ...provideSolaris({ icons: { extraIcons: SOLARIS_BUILT_IN_ICONS } }),
+        ],
+      }).compileComponents();
+
+      fixture = TestBed.createComponent(TestHost);
+      fixture.detectChanges();
+      hostElement = fixture.nativeElement.querySelector(
+        'solaris-segmented-control',
+      ) as HTMLElement;
+    });
+
+    it('defaults to intrinsic', () => {
+      expect(hostElement.getAttribute('data-distribution')).toBe('intrinsic');
+    });
+
+    it('reflects uniform', () => {
+      fixture.componentInstance.distribution.set('uniform');
+      fixture.detectChanges();
+      expect(hostElement.getAttribute('data-distribution')).toBe('uniform');
+    });
+
+    it('reflects stretch', () => {
+      fixture.componentInstance.distribution.set('stretch');
+      fixture.detectChanges();
+      expect(hostElement.getAttribute('data-distribution')).toBe('stretch');
+    });
+  });
+
+  describe('plain appearance', () => {
+    @Component({
+      standalone: true,
+      imports: [
+        SolarisSegmentedControlComponent,
+        SolarisSegmentedItemComponent,
+      ],
+      template: `
+        <solaris-segmented-control appearance="plain">
           <solaris-segmented-item value="a">A</solaris-segmented-item>
         </solaris-segmented-control>
       `,
@@ -825,12 +898,12 @@ describe('SolarisSegmentedControlComponent', () => {
       ) as HTMLElement;
     });
 
-    it('applies data-full-width', () => {
-      expect(hostElement.getAttribute('data-full-width')).not.toBeNull();
+    it('reflects the plain appearance', () => {
+      expect(hostElement.getAttribute('data-appearance')).toBe('plain');
     });
   });
 
-  describe('equalWidth', () => {
+  describe('fullWidth and equalWidth removal', () => {
     @Component({
       standalone: true,
       imports: [
@@ -838,17 +911,14 @@ describe('SolarisSegmentedControlComponent', () => {
         SolarisSegmentedItemComponent,
       ],
       template: `
-        <solaris-segmented-control [equalWidth]="true">
+        <solaris-segmented-control distribution="stretch">
           <solaris-segmented-item value="a">A</solaris-segmented-item>
         </solaris-segmented-control>
       `,
     })
     class TestHost {}
 
-    let fixture: ComponentFixture<TestHost>;
-    let hostElement: HTMLElement;
-
-    beforeEach(async () => {
+    it('no longer exposes fullWidth or equalWidth inputs', async () => {
       await TestBed.configureTestingModule({
         imports: [TestHost],
         providers: [
@@ -857,15 +927,20 @@ describe('SolarisSegmentedControlComponent', () => {
         ],
       }).compileComponents();
 
-      fixture = TestBed.createComponent(TestHost);
+      const fixture = TestBed.createComponent(TestHost);
       fixture.detectChanges();
-      hostElement = fixture.nativeElement.querySelector(
+      const control = fixture.debugElement.query(
+        By.css('solaris-segmented-control'),
+      ).componentInstance as Record<string, unknown>;
+      expect(control['fullWidth']).toBeUndefined();
+      expect(control['equalWidth']).toBeUndefined();
+      expect(control['distribution']).toBeDefined();
+      const hostElement = fixture.nativeElement.querySelector(
         'solaris-segmented-control',
       ) as HTMLElement;
-    });
-
-    it('applies data-equal-width', () => {
-      expect(hostElement.getAttribute('data-equal-width')).not.toBeNull();
+      expect(hostElement.hasAttribute('data-full-width')).toBe(false);
+      expect(hostElement.hasAttribute('data-equal-width')).toBe(false);
+      expect(hostElement.getAttribute('data-distribution')).toBe('stretch');
     });
   });
 

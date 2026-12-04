@@ -6,7 +6,7 @@
     radius="md"
     appearance="outline"
     [value]="baseTheme()"
-    [fullWidth]="fullWidth()"
+    [distribution]="fullWidth() ? 'stretch' : 'intrinsic'"
     ariaLabelKey="shell.theme.label"
     (valueChange)="setTheme($event)"
   >
@@ -24,7 +24,7 @@
     radius="md"
     appearance="outline"
     [value]="baseTheme()"
-    [fullWidth]="fullWidth()"
+    [distribution]="fullWidth() ? 'stretch' : 'intrinsic'"
     ariaLabelKey="shell.theme.label"
     (valueChange)="setTheme($event)"
   >

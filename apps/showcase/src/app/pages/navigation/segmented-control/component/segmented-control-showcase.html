@@ -38,6 +38,9 @@
       <solaris-tab value="outline"
         >{{ 'segmented-control.appearance.outline' | translate }}</solaris-tab
       >
+      <solaris-tab value="plain"
+        >{{ 'segmented-control.appearance.plain' | translate }}</solaris-tab
+      >
       <solaris-tab-panel value="surface">
         <solaris-preview-code [code]="appearanceSurfaceCode" language="html">
           <solaris-segmented-control
@@ -77,6 +80,28 @@
             >
             <solaris-segmented-item value="z"
               >{{ 'segmented-control.example.appearances.outline-z' | translate
+              }}</solaris-segmented-item
+            >
+          </solaris-segmented-control>
+        </solaris-preview-code>
+      </solaris-tab-panel>
+      <solaris-tab-panel value="plain">
+        <solaris-preview-code [code]="appearancePlainCode" language="html">
+          <solaris-segmented-control
+            appearance="plain"
+            defaultValue="a"
+            ariaLabel="Plain"
+          >
+            <solaris-segmented-item value="a"
+              >{{ 'segmented-control.example.appearances.plain-a' | translate
+              }}</solaris-segmented-item
+            >
+            <solaris-segmented-item value="b"
+              >{{ 'segmented-control.example.appearances.plain-b' | translate
+              }}</solaris-segmented-item
+            >
+            <solaris-segmented-item value="c"
+              >{{ 'segmented-control.example.appearances.plain-c' | translate
               }}</solaris-segmented-item
             >
           </solaris-segmented-control>
@@ -268,16 +293,23 @@
     </solaris-preview-code>
   </app-docs-section>
 
-  <app-docs-section anchor="layout" titleKey="segmented-control.section.layout">
+  <app-docs-section
+    anchor="distribution"
+    titleKey="segmented-control.section.distribution"
+  >
     <solaris-tabs
-      [(value)]="selectedLayout"
-      [ariaLabel]="'segmented-control.section.layout' | translate"
+      [(value)]="selectedDistribution"
+      [ariaLabel]="'segmented-control.section.distribution' | translate"
     >
-      <solaris-tab value="full-width"
-        >{{ 'segmented-control.full-width' | translate }}</solaris-tab
+      <solaris-tab value="intrinsic"
+        >{{ 'segmented-control.distribution.intrinsic' | translate
+        }}</solaris-tab
       >
-      <solaris-tab value="equal-width"
-        >{{ 'segmented-control.equal-width' | translate }}</solaris-tab
+      <solaris-tab value="uniform"
+        >{{ 'segmented-control.distribution.uniform' | translate }}</solaris-tab
+      >
+      <solaris-tab value="stretch"
+        >{{ 'segmented-control.distribution.stretch' | translate }}</solaris-tab
       >
       <solaris-tab value="many-options"
         >{{ 'segmented-control.many-options' | translate }}</solaris-tab
@@ -285,14 +317,70 @@
       <solaris-tab value="long-labels"
         >{{ 'segmented-control.long-labels' | translate }}</solaris-tab
       >
-      <solaris-tab-panel value="full-width">
-        <solaris-preview-code [code]="fullWidthCode" language="html">
-          <app-segmented-full-width-example />
+      <solaris-tab-panel value="intrinsic">
+        <solaris-preview-code [code]="intrinsicCode" language="html">
+          <solaris-segmented-control
+            distribution="intrinsic"
+            defaultValue="medium"
+            ariaLabel="Intrinsic"
+          >
+            <solaris-segmented-item value="short"
+              >{{ 'segmented-control.example.distribution.short' | translate
+              }}</solaris-segmented-item
+            >
+            <solaris-segmented-item value="medium"
+              >{{ 'segmented-control.example.distribution.medium' | translate
+              }}</solaris-segmented-item
+            >
+            <solaris-segmented-item value="long"
+              >{{ 'segmented-control.example.distribution.long' | translate
+              }}</solaris-segmented-item
+            >
+          </solaris-segmented-control>
         </solaris-preview-code>
       </solaris-tab-panel>
-      <solaris-tab-panel value="equal-width">
-        <solaris-preview-code [code]="equalWidthCode" language="html">
-          <app-segmented-equal-width-example />
+      <solaris-tab-panel value="uniform">
+        <solaris-preview-code [code]="uniformCode" language="html">
+          <solaris-segmented-control
+            distribution="uniform"
+            defaultValue="medium"
+            ariaLabel="Uniform"
+          >
+            <solaris-segmented-item value="short"
+              >{{ 'segmented-control.example.distribution.short' | translate
+              }}</solaris-segmented-item
+            >
+            <solaris-segmented-item value="medium"
+              >{{ 'segmented-control.example.distribution.medium' | translate
+              }}</solaris-segmented-item
+            >
+            <solaris-segmented-item value="long"
+              >{{ 'segmented-control.example.distribution.long' | translate
+              }}</solaris-segmented-item
+            >
+          </solaris-segmented-control>
+        </solaris-preview-code>
+      </solaris-tab-panel>
+      <solaris-tab-panel value="stretch">
+        <solaris-preview-code [code]="stretchCode" language="html">
+          <solaris-segmented-control
+            distribution="stretch"
+            defaultValue="medium"
+            ariaLabel="Stretch"
+          >
+            <solaris-segmented-item value="short"
+              >{{ 'segmented-control.example.distribution.short' | translate
+              }}</solaris-segmented-item
+            >
+            <solaris-segmented-item value="medium"
+              >{{ 'segmented-control.example.distribution.medium' | translate
+              }}</solaris-segmented-item
+            >
+            <solaris-segmented-item value="long"
+              >{{ 'segmented-control.example.distribution.long' | translate
+              }}</solaris-segmented-item
+            >
+          </solaris-segmented-control>
         </solaris-preview-code>
       </solaris-tab-panel>
       <solaris-tab-panel value="many-options">
@@ -325,6 +413,9 @@
       <solaris-tab value="icon-only"
         >{{ 'segmented-control.icon-only' | translate }}</solaris-tab
       >
+      <solaris-tab value="speed"
+        >{{ 'segmented-control.speed' | translate }}</solaris-tab
+      >
       <solaris-tab value="no-indicator"
         >{{ 'segmented-control.no-indicator' | translate }}</solaris-tab
       >
@@ -346,6 +437,11 @@
       <solaris-tab-panel value="no-indicator">
         <solaris-preview-code [code]="noIndicatorCode" language="html">
           <app-segmented-no-indicator-example />
+        </solaris-preview-code>
+      </solaris-tab-panel>
+      <solaris-tab-panel value="speed">
+        <solaris-preview-code [code]="speedCode" language="html">
+          <app-segmented-speed-example />
         </solaris-preview-code>
       </solaris-tab-panel>
     </solaris-tabs>

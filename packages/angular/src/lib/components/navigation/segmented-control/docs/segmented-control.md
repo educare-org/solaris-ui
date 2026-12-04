@@ -44,26 +44,25 @@ Segmented Control provides a way to quickly switch between a small number of rel
 
 Selector: `solaris-segmented-control`
 
-| Input            | Type                                     | Default        | Description                        |
-| ---------------- | ---------------------------------------- | -------------- | ---------------------------------- |
-| `value`          | `unknown`                                | `undefined`    | Current selected value (two-way)   |
-| `defaultValue`   | `unknown`                                | `undefined`    | Initial value when none is set     |
-| `orientation`    | `'horizontal' \| 'vertical'`             | `'horizontal'` | Layout direction                   |
-| `appearance`     | `'surface' \| 'outline'`                 | `'surface'`    | Visual style                       |
-| `size`           | `'sm' \| 'md' \| 'lg'`                   | `'md'`         | Size variant                       |
-| `density`        | `'compact' \| 'normal' \| 'comfortable'` | `'normal'`     | Spacing density                    |
-| `radius`         | `'sm' \| 'md' \| 'lg' \| 'full'`         | `'md'`         | Border radius                      |
-| `disabled`       | `boolean`                                | `false`        | Disables all interaction           |
-| `readonly`       | `boolean`                                | `false`        | Allows focus but blocks changes    |
-| `required`       | `boolean`                                | `false`        | Marks as required                  |
-| `invalid`        | `boolean`                                | `false`        | Marks as invalid                   |
-| `fullWidth`      | `boolean`                                | `false`        | Stretches to full container width  |
-| `equalWidth`     | `boolean`                                | `false`        | Makes all items equal width        |
-| `indicator`      | `boolean`                                | `true`         | Shows animated selection indicator |
-| `compareWith`    | `(a, b) => boolean`                      | `Object.is`    | Custom comparison function         |
-| `ariaLabel`      | `string \| undefined`                    | `undefined`    | ARIA label                         |
-| `ariaLabelKey`   | `string \| undefined`                    | `undefined`    | Translation key for ARIA label     |
-| `ariaLabelledby` | `string \| undefined`                    | `undefined`    | ARIA labelledby                    |
+| Input            | Type                                       | Default        | Description                        |
+| ---------------- | ------------------------------------------ | -------------- | ---------------------------------- |
+| `value`          | `unknown`                                  | `undefined`    | Current selected value (two-way)   |
+| `defaultValue`   | `unknown`                                  | `undefined`    | Initial value when none is set     |
+| `orientation`    | `'horizontal' \| 'vertical'`               | `'horizontal'` | Layout direction                   |
+| `appearance`     | `'surface' \| 'outline' \| 'plain'`        | `'surface'`    | Visual style                       |
+| `distribution`   | `'intrinsic' \| 'uniform' \| 'stretch'`    | `'intrinsic'`  | Width distribution                 |
+| `size`           | `'sm' \| 'md' \| 'lg'`                     | `'md'`         | Size variant                       |
+| `density`        | `'compact' \| 'normal' \| 'comfortable'`   | `'normal'`     | Spacing density                    |
+| `radius`         | `'none' \| 'sm' \| 'md' \| 'lg' \| 'full'` | `'md'`         | Border radius                      |
+| `disabled`       | `boolean`                                  | `false`        | Disables all interaction           |
+| `readonly`       | `boolean`                                  | `false`        | Allows focus but blocks changes    |
+| `required`       | `boolean`                                  | `false`        | Marks as required                  |
+| `invalid`        | `boolean`                                  | `false`        | Marks as invalid                   |
+| `indicator`      | `boolean`                                  | `true`         | Shows animated selection indicator |
+| `compareWith`    | `(a, b) => boolean`                        | `Object.is`    | Custom comparison function         |
+| `ariaLabel`      | `string \| undefined`                      | `undefined`    | ARIA label                         |
+| `ariaLabelKey`   | `string \| undefined`                      | `undefined`    | Translation key for ARIA label     |
+| `ariaLabelledby` | `string \| undefined`                      | `undefined`    | ARIA labelledby                    |
 
 | Output        | Type                                 | Description                    |
 | ------------- | ------------------------------------ | ------------------------------ |
@@ -104,6 +103,52 @@ Container with a subtle background. Selected item has an elevated indicator.
 ### Outline
 
 Container with surface background and a visible border. Never fully transparent.
+
+### Plain
+
+Transparent outer container with no border and no decorative shadow.
+Unselected options stay visually neutral; the selected option is carried by
+a tonal indicator surface. Selection remains identifiable beyond color
+through the indicator shape plus the selected label emphasis. Hover is
+discreet (subtle background on unselected options) and focus keeps the
+standard focus ring. Plain works in every `distribution` mode.
+
+## Distribution
+
+`distribution` controls how options share the available width. It is
+independent from `appearance`, `size` and `color` concerns.
+
+| Value       | Default | Behavior                                                              |
+| ----------- | ------- | --------------------------------------------------------------------- |
+| `intrinsic` | yes     | Each option sizes to its own content; the group stays compact.        |
+| `uniform`   | no      | All options share one width set by the largest option; group compact. |
+| `stretch`   | no      | The group fills the available width with equal-width options.         |
+
+- `intrinsic` preserves the historical default (`fullWidth`/`equalWidth`
+  unset): options may have different widths and the indicator tracks each
+  option's real geometry.
+- `uniform` replaces `equalWidth`: the shared width follows the largest
+  option (content, typography, icons, padding), never a character count or
+  an arbitrary value. The group does not expand to fill the container.
+- `stretch` replaces `fullWidth`: equal-width options across the full
+  available width.
+
+### Narrow containers
+
+All modes avoid horizontal page overflow: the host caps at `max-width: 100%`
+and every mode shrinks through `min-width: 0` with labels falling back to
+`nowrap + ellipsis`. Every option stays focusable and selectable, and
+assistive technology still receives the full label text. No wrapping is
+introduced, so the animated indicator geometry stays continuous. Prefer
+`uniform` or `stretch` in constrained layouts; `intrinsic` keeps natural
+widths while space allows and truncates the same way once the host cap
+binds.
+
+### Vertical orientation
+
+Vertical items always span the full container width, so `uniform` adds no
+further geometry there; `stretch` still makes the group fill the available
+width. `plain` works in both orientations.
 
 ## Sizes
 
@@ -152,8 +197,8 @@ Notes:
   `2 x border-width`, so outer height stays exactly on-token here too.
 - The selection indicator re-measures on item resize (not just host resize)
   and once webfonts settle, so it tracks the selected item in fixed-width
-  (`fullWidth`/`equalWidth`) layouts where the host box never moves.
-- `fullWidth`/`equalWidth` with long labels (e.g. translated `Mensal/Anual`
+  (`uniform`/`stretch`) layouts where the host box never moves.
+- `uniform`/`stretch` with long labels (e.g. translated `Mensal/Anual`
   strings) shrink through `min-width: 0` and fall back to `nowrap + ellipsis`
   on the label instead of wrapping or spilling; projected (non-`label`)
   content is clipped inside the item box by the inner wrapper, so long text
@@ -210,7 +255,6 @@ The following CSS variables can be customized:
 | `--solaris-segmented-item-color`             | Item text color                                                                                       |
 | `--solaris-segmented-item-padding-y`         | Vertical item padding                                                                                 |
 | `--solaris-segmented-item-padding-x`         | Horizontal item padding                                                                               |
-| `--solaris-segmented-item-padding-x`         | Horizontal item padding                                                                               |
 | `--solaris-segmented-background`             | Container background                                                                                  |
 | `--solaris-segmented-indicator-shadow`       | Selection indicator shadow                                                                            |
 | `--solaris-segmented-border-color`           | Container border color (outline)                                                                      |
@@ -244,7 +288,8 @@ Semantics follow radio group pattern:
 | Space      | Select focused item   | Select focused item   |
 | Enter      | Select focused item   | Select focused item   |
 
-Disabled items are skipped during keyboard navigation.
+Disabled items are skipped during keyboard navigation. Arrow keys stop at the
+first and last enabled item (no wrap-around, unlike Tabs).
 
 ## Readonly
 
@@ -309,6 +354,16 @@ When an item has only an icon with no label text, an accessible name is required
 </solaris-segmented-control>
 ```
 
+### Plain with uniform distribution
+
+```html
+<solaris-segmented-control appearance="plain" distribution="uniform" [(value)]="speed" ariaLabel="Speed">
+  <solaris-segmented-item [value]="0.25">0.25×</solaris-segmented-item>
+  <solaris-segmented-item [value]="0.5">0.5×</solaris-segmented-item>
+  <solaris-segmented-item [value]="1">1×</solaris-segmented-item>
+</solaris-segmented-control>
+```
+
 ### Disabled item
 
 ```html
@@ -318,6 +373,18 @@ When an item has only an icon with no label text, an accessible name is required
   <solaris-segmented-item value="enterprise" label="Enterprise" disabled />
 </solaris-segmented-control>
 ```
+
+## Migrating from fullWidth / equalWidth
+
+`fullWidth` and `equalWidth` were replaced by the `distribution` input.
+There is no compatibility alias and no precedence resolution:
+
+| Before                             | After                                                 |
+| ---------------------------------- | ----------------------------------------------------- |
+| default (`fullWidth` unset)        | `distribution="intrinsic"` (default)                  |
+| `[equalWidth]="true"`              | `distribution="uniform"`                              |
+| `[fullWidth]="true"`               | `distribution="stretch"`                              |
+| `[fullWidth]="expanded"` (dynamic) | `[distribution]="expanded ? 'stretch' : 'intrinsic'"` |
 
 ## Limitations (v1)
 
