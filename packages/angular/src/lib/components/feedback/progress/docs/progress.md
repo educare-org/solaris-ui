@@ -106,7 +106,7 @@ When `color="custom"`, define `--solaris-progress-custom-color` in your theme to
 | `--solaris-progress-radius`             | `--solaris-radius-full`          | Bar radius.                  |
 | `--solaris-progress-color`              | `--solaris-primary-solid`        | Fill color.                  |
 | `--solaris-progress-custom-color`       | `--solaris-primary-solid`        | Custom color override.       |
-| `--solaris-progress-track-color`        | `--solaris-neutral-sunken`       | Track background.            |
+| `--solaris-progress-track-color`        | `--solaris-neutral-subtle`       | Track background.            |
 | `--solaris-progress-buffer-opacity`     | `--solaris-opacity-40`           | Buffer fill opacity.         |
 | `--solaris-progress-stripe-color`       | `--solaris-neutral-text-inverse` | Stripe line color.           |
 | `--solaris-progress-label-font-size`    | `--solaris-font-size-sm`         | Label size (density-driven). |

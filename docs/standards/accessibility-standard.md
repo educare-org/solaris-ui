@@ -27,19 +27,17 @@ out of the box.
 
 These tokens do NOT meet WCAG AA for certain uses:
 
-| Token                             | Value   | Ratio vs white | Issue                                           |
-| --------------------------------- | ------- | -------------- | ----------------------------------------------- |
-| `--solaris-primary-solid`         | #4282fb | ~2.8:1         | Use as text on white only at ≥18px              |
-| `--solaris-neutral-text-tertiary` | #7a7d84 | ~4.1:1         | Fails AA for normal text; use for captions only |
-| `--solaris-info-solid`            | #5f9be4 | ~2.6:1         | Use for large UI elements or backgrounds only   |
-| `--solaris-warning-solid`         | #f1d008 | ~1.1:1         | Background only; never use for text             |
+| Token                     | Value   | Ratio vs white | Issue                                                                                    |
+| ------------------------- | ------- | -------------- | ---------------------------------------------------------------------------------------- |
+| `--solaris-cyan-solid`    | #0b8bab | ~4.0:1         | Pre-existing (preserved family): background only in Light; never use for text on Light   |
+| `--solaris-warning-solid` | #f1d008 | ~1.1:1         | Background only; never use for text (dark-ink `--solaris-warning-on-solid` carries text) |
 
 ### Color usage rules
 
 - Never communicate state using color alone — always pair with icon, text, or
   ARIA attributes.
-- Use `--solaris-*-surface` for backgrounds, `--solaris-*-text` for text,
-  `--solaris-*-base` for interactive elements.
+- Use `--solaris-neutral-*` for surfaces, `--solaris-neutral-text-*` for text,
+  `--solaris-*-solid` for interactive elements and `--solaris-*-soft` for tinted surfaces.
 - High-contrast mode overrides all colors to meet 7:1 ratio minimum.
 
 ---
@@ -54,7 +52,7 @@ Solaris provides system-wide focus ring tokens:
 | ----------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | `--solaris-focus-ring-width`  | 2px                                                                     | 2px                                                                     | 3px                                                                     |
 | `--solaris-focus-ring-offset` | 2px                                                                     | 2px                                                                     | 2px                                                                     |
-| `--solaris-focus-ring-color`  | primary-base                                                            | primary-hover                                                           | #000000                                                                 |
+| `--solaris-focus-ring-color`  | `--solaris-primary-solid`                                               | `--solaris-primary-solid-hover`                                         | #000000 / #ffffff (HC / HC-dark)                                        |
 | `--solaris-focus-ring-style`  | solid                                                                   | solid                                                                   | solid                                                                   |
 | `--solaris-focus-ring-shadow` | `0 0 0 var(--solaris-focus-ring-width) var(--solaris-focus-ring-color)` | `0 0 0 var(--solaris-focus-ring-width) var(--solaris-focus-ring-color)` | `0 0 0 var(--solaris-focus-ring-width) var(--solaris-focus-ring-color)` |
 

@@ -38,7 +38,7 @@ Consumers may customize Solaris through supported options only:
 ```txt
 colorScheme: light | dark | system
 density: compact | normal | comfortable
-radius: none | sm | md | lg | xl | full
+radius: none | sm | md | control | lg | dialog | xl | 2xl | full
 ```
 
 `radius: xl | full` is forbidden on textual inputs (input, textarea, select,

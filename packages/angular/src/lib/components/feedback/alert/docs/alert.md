@@ -144,10 +144,10 @@ combinations resolve distinctly. Default `md + normal` keeps previous visuals.
 | Value          | Token                                |
 | -------------- | ------------------------------------ |
 | `none`         | `0` (square, for full-bleed banners) |
-| `sm`           | `--solaris-radius-sm` (0.25rem)      |
-| `md` (default) | `--solaris-radius-md` (0.5rem)       |
-| `lg`           | `--solaris-radius-lg` (0.75rem)      |
-| `xl`           | `--solaris-radius-xl` (1rem)         |
+| `sm`           | `--solaris-radius-sm` (2px)          |
+| `md` (default) | `--solaris-radius-md` (4px)          |
+| `lg`           | `--solaris-radius-lg` (8px)          |
+| `xl`           | `--solaris-radius-xl` (12px)         |
 
 > `full` radius is not supported in Alert v1.
 
