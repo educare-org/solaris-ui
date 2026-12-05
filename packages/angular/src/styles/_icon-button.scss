@@ -54,7 +54,7 @@
   --solaris-icon-button-border-color: transparent;
   --solaris-icon-button-size: var(--solaris-spacing-10);
   --solaris-icon-button-hover-border-color: transparent;
-  --solaris-icon-button-radius: var(--solaris-radius-md);
+  --solaris-icon-button-radius: var(--solaris-radius-control);
   --solaris-icon-button-active-border-color: transparent;
   --solaris-icon-button-color: var(--solaris-neutral-text-inverse);
   --solaris-icon-button-hover-color: var(--solaris-neutral-text-inverse);
@@ -93,14 +93,8 @@
       var(--solaris-icon-button-chromeless-icon-scale)
   );
   --solaris-icon-button-group-collapsed-radius: var(--solaris-radius-none);
-  --solaris-icon-button-group-radius-first: max(
-    var(--solaris-button-group-flush-inline),
-    var(--solaris-button-group-flush-block)
-  );
-  --solaris-icon-button-group-radius-last: max(
-    var(--solaris-button-group-flush-inline),
-    var(--solaris-button-group-flush-block)
-  );
+  --solaris-icon-button-group-radius-first: var(--solaris-radius-none);
+  --solaris-icon-button-group-radius-last: var(--solaris-radius-none);
   --solaris-icon-button-hover-background: var(--solaris-neutral-inverse-subtle);
   --solaris-icon-button-active-background: var(--solaris-neutral-inverse-muted);
 
@@ -252,6 +246,24 @@
 [solaris-icon-button]:has(.solaris-icon-button-badge)[data-active],
 [solaris-icon-button]:has(.solaris-icon-button-badge)[data-pressed] {
   transform: none;
+}
+
+[solaris-icon-button][data-group='horizontal'] {
+  --solaris-icon-button-group-radius-first: var(
+    --solaris-button-group-flush-inline
+  );
+  --solaris-icon-button-group-radius-last: var(
+    --solaris-button-group-flush-inline
+  );
+}
+
+[solaris-icon-button][data-group='vertical'] {
+  --solaris-icon-button-group-radius-first: var(
+    --solaris-button-group-flush-block
+  );
+  --solaris-icon-button-group-radius-last: var(
+    --solaris-button-group-flush-block
+  );
 }
 
 [solaris-icon-button][data-group]:first-child {

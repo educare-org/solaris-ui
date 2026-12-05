@@ -1,12 +1,12 @@
 textarea[solaris-textarea] {
-  --solaris-textarea-radius: var(--solaris-radius-sm);
+  --solaris-textarea-radius: var(--solaris-radius-control);
   --solaris-textarea-color: var(--solaris-neutral-text-body);
   --solaris-textarea-padding-x: var(--solaris-spacing-3);
   --solaris-textarea-padding-y: var(--solaris-spacing-2);
   --solaris-textarea-font-size: var(--solaris-font-size-md);
   --solaris-textarea-background: var(--solaris-neutral-default);
   --solaris-textarea-line-height: var(--solaris-line-height-md);
-  --solaris-textarea-border-color: var(--solaris-neutral-border-default);
+  --solaris-textarea-border-color: var(--solaris-neutral-border-strong);
   --solaris-textarea-disabled-opacity: var(--solaris-opacity-50);
   --solaris-textarea-border-width: var(--solaris-border-width-sm);
   --solaris-textarea-placeholder-color: var(--solaris-neutral-text-secondary);

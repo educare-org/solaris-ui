@@ -26,8 +26,10 @@
   --solaris-segmented-border-width: var(--solaris-border-width-sm);
   --solaris-segmented-focus-ring-color: var(--solaris-primary-solid);
   --solaris-segmented-border-color: var(--solaris-neutral-border-subtle);
-  --solaris-segmented-indicator-background: var(--solaris-neutral-sunken);
-  --solaris-segmented-item-hover-background: var(--solaris-neutral-sunken);
+  --solaris-segmented-indicator-background: var(--solaris-neutral-selected);
+  --solaris-segmented-item-hover-background: var(
+    --solaris-neutral-sunken-hover
+  );
   --solaris-segmented-indicator-position: var(--solaris-segmented-padding-y);
   --solaris-segmented-item-selected-color: var(--solaris-neutral-text-heading);
   --solaris-segmented-flush-block: var(--solaris-segmented-item-border-radius);
@@ -38,7 +40,7 @@
     --solaris-segmented-item-height
   );
   --solaris-segmented-indicator-border-color: var(
-    --solaris-neutral-border-subtle
+    --solaris-neutral-border-default
   );
 
   width: auto;

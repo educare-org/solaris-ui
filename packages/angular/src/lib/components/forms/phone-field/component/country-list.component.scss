@@ -150,20 +150,20 @@
       var(--solaris-motion-easing-standard);
 
   &:hover {
-    background: var(--solaris-neutral-subtle);
+    background: var(--solaris-neutral-sunken-hover);
   }
 
   &:active {
-    background: var(--solaris-neutral-sunken);
+    background: var(--solaris-neutral-sunken-active);
   }
 
   &[data-active] {
-    background: var(--solaris-neutral-sunken);
+    background: var(--solaris-neutral-sunken-hover);
   }
 
   &[data-selected] {
     color: var(--solaris-neutral-text-heading);
-    background: var(--solaris-neutral-sunken);
+    background: var(--solaris-neutral-selected);
   }
 }
 

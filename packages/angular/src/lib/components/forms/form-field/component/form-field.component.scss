@@ -41,7 +41,7 @@
     var(--solaris-form-field-focus-ring-width)
     var(--solaris-form-field-error-border-color);
   --solaris-form-field-control-border-color: var(
-    --solaris-neutral-border-subtle
+    --solaris-neutral-border-strong
   );
   --solaris-form-field-label-font-weight: var(--solaris-font-weight-medium);
   --solaris-form-field-control-border-width: var(--solaris-border-width-sm);
@@ -477,7 +477,7 @@
   --solaris-form-field-control-border-width: var(--solaris-border-width-sm);
   --solaris-form-field-control-background: transparent;
   --solaris-form-field-control-border-color: var(
-    --solaris-neutral-border-subtle
+    --solaris-neutral-border-strong
   );
 }
 

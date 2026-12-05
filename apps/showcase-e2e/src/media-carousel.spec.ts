@@ -323,7 +323,7 @@ test.describe('Media carousel', () => {
         inactive: inactive ? getComputedStyle(inactive).borderTopColor : null,
       };
     });
-    expect(colors.active).toBe('rgb(242, 245, 251)');
+    expect(colors.active).toBe('rgb(245, 245, 245)');
     expect(colors.inactive).not.toBe(colors.active);
   });
 

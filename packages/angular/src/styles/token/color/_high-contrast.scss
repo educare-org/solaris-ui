@@ -5,6 +5,7 @@
   --solaris-neutral-sunken: #e0e0e0;
   --solaris-neutral-sunken-hover: #cacaca;
   --solaris-neutral-sunken-active: #b8b8b8;
+  --solaris-neutral-selected: #d4d4d4;
   --solaris-neutral-overlay: #ffffff;
   --solaris-neutral-inverse: #000000;
   --solaris-neutral-inverse-subtle: #1a1a1a;
@@ -100,6 +101,7 @@
   --solaris-neutral-sunken: #2a2a2a;
   --solaris-neutral-sunken-hover: #444444;
   --solaris-neutral-sunken-active: #595959;
+  --solaris-neutral-selected: #3a3a3a;
   --solaris-neutral-overlay: #0a0a0a;
   --solaris-neutral-inverse: #ffffff;
   --solaris-neutral-inverse-subtle: #e8e8e8;
@@ -224,6 +226,10 @@
   --solaris-pink-on-solid: #000000;
   --solaris-pink-light: #ff9aba;
   --solaris-pink-dark: #ab4e6d;
+
+  --solaris-focus-ring-width: 3px;
+  --solaris-focus-ring-offset: 2px;
+  --solaris-focus-ring-color: #ffffff;
 }
 
 [data-theme='high-contrast'],

@@ -225,7 +225,7 @@
 :host([data-appearance='surface']) {
   --solaris-radio-border-color: transparent;
   --solaris-radio-ring-width: var(--solaris-spacing-0);
-  --solaris-radio-background: var(--solaris-neutral-sunken);
+  --solaris-radio-background: var(--solaris-neutral-subtle);
 }
 
 :host([data-appearance='surface'][data-checked]) {
@@ -234,7 +234,7 @@
 }
 
 :host([data-color='neutral']) {
-  --solaris-radio-border-color: var(--solaris-neutral-border-default);
+  --solaris-radio-border-color: var(--solaris-neutral-border-strong);
 }
 
 :host([data-color='neutral'][data-checked]) {

@@ -8,8 +8,8 @@
   --solaris-dialog-backdrop-filter: blur(var(--solaris-blur-sm));
   --solaris-dialog-panel-bg: var(--solaris-neutral-default);
   --solaris-dialog-z-index: var(--solaris-z-index-modal);
-  --solaris-dialog-panel-shadow: var(--solaris-shadow-lg);
-  --solaris-dialog-panel-radius: var(--solaris-radius-lg);
+  --solaris-dialog-panel-shadow: var(--solaris-shadow-xl);
+  --solaris-dialog-panel-radius: var(--solaris-radius-dialog);
   --solaris-dialog-panel-border: var(--solaris-neutral-border-default);
   --solaris-dialog-close-icon-size: var(--solaris-font-size-md);
   --solaris-dialog-panel-max-width: calc(100vw - var(--solaris-spacing-8));
@@ -85,6 +85,10 @@
 
 :host([data-radius='xl']) {
   --solaris-dialog-panel-radius: var(--solaris-radius-xl);
+}
+
+:host([data-radius='dialog']) {
+  --solaris-dialog-panel-radius: var(--solaris-radius-dialog);
 }
 
 :host([data-backdrop='false']) {
