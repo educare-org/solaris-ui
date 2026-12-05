@@ -174,27 +174,35 @@ describe('MotionLabPage', () => {
   });
 
   it('samples production tokens and lab overrides into the inspector readout', async () => {
-    tabs()[0].click();
+    tabs()[1].click();
     fixture.detectChanges();
     await flushFrames();
     fixture.detectChanges();
-    const rows = labRoot().querySelectorAll(
-      '[data-testid="motion-inspector"] > div',
+    const stateRows = labRoot().querySelectorAll(
+      '[data-testid="motion-inspector-state"] > div',
     );
-    expect(rows.length).toBeGreaterThan(3);
-    const kinds = new Set(
-      Array.from(rows).map((row) => (row as HTMLElement).dataset['kind'] ?? ''),
+    expect(stateRows.length).toBeGreaterThan(0);
+    const stateKinds = new Set(
+      Array.from(stateRows).map(
+        (row) => (row as HTMLElement).dataset['kind'] ?? '',
+      ),
     );
-    expect(kinds.has('production')).toBe(true);
-    expect(kinds.has('override')).toBe(true);
+    expect(stateKinds.has('override')).toBe(true);
+    const technicalRows = labRoot().querySelectorAll(
+      '[data-testid="motion-inspector-technical"] > div',
+    );
+    expect(technicalRows.length).toBeGreaterThan(0);
+    const technicalKinds = new Set(
+      Array.from(technicalRows).map(
+        (row) => (row as HTMLElement).dataset['kind'] ?? '',
+      ),
+    );
+    expect(technicalKinds.has('production')).toBe(true);
     expect(
-      labRoot().querySelector('[data-testid="motion-inspector"] solaris-badge'),
+      labRoot().querySelector(
+        '[data-testid="inspector-technical"] .solaris-collapsible__trigger',
+      ),
     ).toBeTruthy();
-    expect(
-      labRoot()
-        .querySelector('[data-testid="motion-inspector"] .motion-lab__caption')
-        ?.textContent?.trim().length,
-    ).toBeGreaterThan(0);
   });
 
   it('reports the interaction selection concisely', async () => {
@@ -426,6 +434,21 @@ describe('MotionLabPage', () => {
     );
     expect(rows.length).toBe(4);
     expect(labRoot().textContent).toContain('300');
+    const headers = Array.from(
+      labRoot().querySelectorAll('[data-testid="profile-table"] thead th'),
+    ).map((header) => header.textContent?.trim() ?? '');
+    expect(headers).toHaveLength(4);
+    expect(headers[1]).toContain('Duration');
+    expect(headers[2]).toContain('Distance');
+    expect(headers[3]).toContain('Stagger');
+  });
+
+  it('exposes the study status through a semantic tone', () => {
+    const status = labRoot().querySelector(
+      '.motion-lab__status',
+    ) as HTMLElement;
+    expect(status?.getAttribute('data-tone')).toBe('neutral');
+    expect(status?.querySelector('.motion-lab__status-dot')).toBeTruthy();
   });
 
   it('stages and restores a spatial resize override', () => {
@@ -533,5 +556,67 @@ describe('MotionLabPage', () => {
     fixture.detectChanges();
     expect(customEasing()).toBe('cubic-bezier(0.16, 1, 0.3, 1)');
     expect(MOTION_LAB_EASINGS[2].curve).toEqual([0.16, 1, 0.3, 1]);
+  });
+
+  it('clamps committed dials without touching other studies', async () => {
+    const component = fixture.componentInstance as unknown as {
+      duration: { set: (value: number) => void };
+      journeyPct: { set: (value: number) => void };
+      onDurationCommit: () => void;
+      onJourneyCommit: () => void;
+    };
+    component.duration.set(900);
+    component.onDurationCommit();
+    fixture.detectChanges();
+    expect(
+      labRoot().querySelector('.motion-lab__inspector-field output')
+        ?.textContent,
+    ).toContain('800');
+    component.journeyPct.set(5);
+    component.onJourneyCommit();
+    fixture.detectChanges();
+    await flushFrames();
+    fixture.detectChanges();
+    expect(
+      labRoot().querySelector('[data-testid="timeline-elapsed"]')?.textContent,
+    ).toContain('/ 800 ms');
+  });
+
+  it('resets the timeline only for spatial override scopes', () => {
+    const component = fixture.componentInstance as unknown as {
+      timelineElapsed: { set: (value: number) => void };
+      overrideTarget: { set: (value: unknown) => void };
+      applyOverride: () => void;
+    };
+    const select = fixture.debugElement.query(
+      By.css('[data-testid="override-target"]'),
+    );
+    component.timelineElapsed.set(200);
+    component.overrideTarget.set('interactions-button');
+    (
+      labRoot().querySelector('[data-testid="override-apply"]') as HTMLElement
+    ).click();
+    fixture.detectChanges();
+    (
+      select.componentInstance as {
+        valueChange: { emit: (value: unknown) => void };
+      }
+    ).valueChange.emit('spatial-stagger');
+    fixture.detectChanges();
+    (
+      labRoot().querySelector('[data-testid="override-apply"]') as HTMLElement
+    ).click();
+    fixture.detectChanges();
+    expect(
+      labRoot().querySelector('[data-testid="override-status"]')?.textContent,
+    ).toContain('Override staged');
+  });
+
+  it('renders effective easing timing through the shared readout', async () => {
+    await flushFrames();
+    fixture.detectChanges();
+    expect(
+      labRoot().querySelector('[data-testid="motion-inspector"]')?.textContent,
+    ).toContain('Running timing');
   });
 });

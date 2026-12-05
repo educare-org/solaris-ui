@@ -86,6 +86,12 @@
     },
     "profile": {
       "name": "Perfil",
+      "col": {
+        "profile": "Perfil",
+        "duration": "Duración",
+        "distance": "Distancia",
+        "stagger": "Stagger"
+      },
       "intent": {
         "off": "Inmediato",
         "subtle": "Contenido",
@@ -197,6 +203,9 @@
         "timing": "Temporización",
         "curve": "Curva",
         "apply": "Aplicar localmente",
+        "effective": "Valores efectivos",
+        "state": "Estado de la demostración",
+        "technical": "Detalles técnicos",
         "developer": "Desarrollador",
         "signature": "Firma",
         "study": "Estudio",

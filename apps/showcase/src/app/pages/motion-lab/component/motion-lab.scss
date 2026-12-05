@@ -7,65 +7,54 @@
 }
 
 .motion-lab {
-  --solaris-lab-canvas: var(--solaris-neutral-page);
-  --solaris-lab-elevated: var(--solaris-neutral-default);
-  --solaris-lab-edge: var(--solaris-neutral-border-subtle);
-  --solaris-lab-control-edge: var(--solaris-neutral-border-strong);
-  --solaris-lab-origin: 0px;
-  --solaris-lab-track-distance: var(--solaris-motion-spatial-distance);
   --solaris-lab-p: 0;
+  --solaris-lab-origin: 0;
+  --solaris-lab-track-distance: var(--solaris-motion-spatial-distance);
 
   display: grid;
-  gap: var(--solaris-spacing-10);
-  max-width: 1320px;
-  padding-inline: 44px;
+  max-width: calc(var(--solaris-spacing-18) * 10 + var(--solaris-spacing-12));
   margin-inline: auto;
+  padding-inline: calc(var(--solaris-spacing-10) + var(--solaris-spacing-6));
+  gap: var(--solaris-spacing-10);
 }
 
+// Exception: display-override — author display utilities outrank the UA [hidden] style; this lab-scoped rule restores hiding without !important.
 .motion-lab [hidden] {
-  display: none !important;
-}
-
-// Exception: R3 Obsidian, lab-only — remaps structural surfaces to existing
-// neutral roles under the dark theme only (no new tokens, no absolute
-// black); light and high-contrast themes resolve untouched.
-:host-context([data-theme='dark']) {
-  --solaris-neutral-default: var(--solaris-neutral-page);
-  --solaris-neutral-border-subtle: var(--solaris-neutral-sunken);
+  display: none;
 }
 
 .motion-lab__hero {
   display: grid;
+  max-width: calc(var(--solaris-layout-xl) + var(--solaris-spacing-16));
   gap: var(--solaris-spacing-3);
-  max-width: 720px;
 }
 
 .motion-lab__hero h1 {
+  margin: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  letter-spacing: calc(var(--solaris-letter-spacing-tight) * 2);
   gap: var(--solaris-spacing-6);
-  margin: 0;
-  font-family: var(--solaris-font-family-display);
+  color: var(--solaris-neutral-text-heading);
   font-size: var(--solaris-font-size-display-md);
   font-weight: var(--solaris-font-weight-medium);
-  letter-spacing: -0.02em;
-  color: var(--solaris-neutral-text-heading);
+  font-family: var(--solaris-font-family-display);
 }
 
 .motion-lab__badge {
   display: inline-flex;
   align-items: center;
-  padding: var(--solaris-spacing-1) var(--solaris-spacing-3);
-  font-family: var(--solaris-font-family-mono);
+  letter-spacing: calc(var(--solaris-letter-spacing-wide) * 2);
   font-size: var(--solaris-font-size-2xs);
-  font-weight: var(--solaris-font-weight-regular);
-  letter-spacing: 0.04em;
-  color: var(--solaris-neutral-text-secondary);
+  border-radius: var(--solaris-radius-full);
   background: var(--solaris-neutral-subtle);
+  font-family: var(--solaris-font-family-mono);
+  color: var(--solaris-neutral-text-secondary);
+  font-weight: var(--solaris-font-weight-regular);
+  padding: var(--solaris-spacing-1) var(--solaris-spacing-3);
   border: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-subtle);
-  border-radius: var(--solaris-radius-full);
 }
 
 .motion-lab__hero p {
@@ -76,7 +65,7 @@
 
 .motion-lab__workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-columns: minmax(0, 1fr) var(--solaris-layout-md);
   background: transparent;
 }
 
@@ -84,7 +73,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 560px;
+  min-height: calc(var(--solaris-layout-lg) + var(--solaris-spacing-16));
 }
 
 .motion-lab__study-header {
@@ -93,7 +82,10 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--solaris-spacing-3);
-  min-height: 74px;
+  min-height: calc(
+    var(--solaris-spacing-15) + var(--solaris-spacing-5) +
+      var(--solaris-spacing-2)
+  );
   padding: var(--solaris-spacing-4) var(--solaris-spacing-6);
   border-bottom: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-subtle);
@@ -102,8 +94,8 @@
 .motion-lab__study-header h2 {
   margin: 0 0 var(--solaris-spacing-1);
   font-size: var(--solaris-font-size-md);
-  font-weight: var(--solaris-font-weight-medium);
   color: var(--solaris-neutral-text-heading);
+  font-weight: var(--solaris-font-weight-medium);
 }
 
 .motion-lab__study-header p {
@@ -113,37 +105,47 @@
 }
 
 .motion-lab__status {
-  display: flex;
   flex: none;
+  display: flex;
   align-items: center;
   gap: var(--solaris-spacing-2);
-  font-family: var(--solaris-font-family-mono);
-  font-size: var(--solaris-font-size-2xs);
-  color: var(--solaris-neutral-text-secondary);
   white-space: nowrap;
+  font-size: var(--solaris-font-size-2xs);
+  font-family: var(--solaris-font-family-mono);
+  color: var(--solaris-neutral-text-secondary);
 }
 
-.motion-lab__status span[aria-hidden='true'] {
-  width: 6px;
-  height: 6px;
+.motion-lab__status-dot {
+  width: var(--solaris-spacing-4);
+  height: var(--solaris-spacing-4);
   border-radius: var(--solaris-radius-full);
   background: var(--solaris-neutral-text-tertiary);
+}
+
+.motion-lab__status[data-tone='info'] .motion-lab__status-dot {
+  background: var(--solaris-info-solid);
+}
+
+.motion-lab__status[data-tone='warning'] .motion-lab__status-dot {
+  background: var(--solaris-warning-solid);
+}
+
+.motion-lab__status[data-tone='success'] .motion-lab__status-dot {
+  background: var(--solaris-success-solid);
 }
 
 .motion-lab__study-tabs {
   --solaris-tabs-list-padding: 0 var(--solaris-spacing-6);
 
-  display: block;
   min-width: 0;
+  display: block;
   overflow: hidden;
+  border-radius: var(--solaris-radius-md);
   background: var(--solaris-neutral-default);
   border: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-subtle);
-  border-radius: var(--solaris-radius-lg);
 }
 
-// Exception: lab panel hosts the workspace — neutralizes the tab-panel
-// padding so the workspace border connects directly to the tab list.
 .motion-lab__panel {
   --solaris-tab-panel-padding: 0;
 
@@ -155,21 +157,21 @@
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
-  gap: var(--solaris-spacing-6);
   justify-content: center;
-  min-height: 320px;
-  padding: var(--solaris-spacing-8);
+  gap: var(--solaris-spacing-6);
   overflow: hidden;
-  background-color: var(--solaris-lab-canvas);
+  padding: var(--solaris-spacing-8);
+  min-height: var(--solaris-layout-md);
+  background-color: var(--solaris-neutral-page);
 }
 
 .motion-lab__stage[data-spatial='true'] {
-  background-color: var(--solaris-lab-canvas);
+  background-color: var(--solaris-neutral-page);
   background-image: radial-gradient(
-    var(--solaris-neutral-border-subtle) 1px,
-    transparent 1px
+    var(--solaris-neutral-border-subtle) var(--solaris-spacing-1),
+    transparent var(--solaris-spacing-1)
   );
-  background-size: 18px 18px;
+  background-size: var(--solaris-spacing-7) var(--solaris-spacing-7);
 }
 
 .motion-lab__subnav {
@@ -183,7 +185,6 @@
 
 .motion-lab__subnav button[data-pressed='true'],
 .motion-lab__preset-grid button[data-pressed='true'] {
-  // Exception: lab selected-state uses the inset ring, not the press scale, to hold 44px targets.
   transform: none;
   box-shadow: inset 0 0 0 var(--solaris-border-width-sm)
     var(--solaris-neutral-border-strong);
@@ -196,28 +197,28 @@
 }
 
 .motion-lab__profile-card {
-  display: grid;
-  gap: var(--solaris-spacing-4);
-  align-content: start;
   min-width: 0;
-  padding: var(--solaris-spacing-5);
+  display: grid;
+  align-content: start;
+  gap: var(--solaris-spacing-4);
+  border-radius: var(--solaris-radius-md);
   background: var(--solaris-neutral-default);
+  padding: var(--solaris-spacing-5);
   border: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-subtle);
-  border-radius: var(--solaris-radius-md);
 }
 
 .motion-lab__profile-card header {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
   gap: var(--solaris-spacing-2);
+  justify-content: space-between;
 }
 
 .motion-lab__profile-card strong {
   font-size: var(--solaris-font-size-xs);
-  font-weight: var(--solaris-font-weight-medium);
   color: var(--solaris-neutral-text-heading);
+  font-weight: var(--solaris-font-weight-medium);
 }
 
 .motion-lab__profile-card header span {
@@ -228,34 +229,37 @@
 
 .motion-lab__profile-list {
   display: grid;
+  min-height: calc(
+    var(--solaris-spacing-17) + var(--solaris-spacing-6) +
+      var(--solaris-spacing-1)
+  );
   gap: var(--solaris-spacing-2);
-  min-height: 109px;
 }
 
 .motion-lab__profile-item {
   display: flex;
+  min-width: 0;
   align-items: center;
   gap: var(--solaris-spacing-2);
-  min-width: 0;
-  padding: var(--solaris-spacing-2) var(--solaris-spacing-3);
   font-size: var(--solaris-font-size-2xs);
   color: var(--solaris-neutral-text-body);
+  border-radius: var(--solaris-radius-sm);
   background: var(--solaris-neutral-sunken);
+  padding: var(--solaris-spacing-2) var(--solaris-spacing-3);
   border: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-subtle);
-  border-radius: var(--solaris-radius-sm);
 }
 
 .motion-lab__profile-item code {
   margin-left: auto;
-  font-family: var(--solaris-font-family-mono);
   font-size: var(--solaris-font-size-2xs);
   color: var(--solaris-neutral-text-tertiary);
+  font-family: var(--solaris-font-family-mono);
 }
 
 .motion-lab__profile-card footer code {
-  font-family: var(--solaris-font-family-mono);
   font-size: var(--solaris-font-size-2xs);
+  font-family: var(--solaris-font-family-mono);
   color: var(--solaris-neutral-text-secondary);
 }
 
@@ -266,9 +270,14 @@
 
 .motion-lab__easing-lane {
   display: grid;
-  grid-template-columns: 106px minmax(0, 1fr) 58px;
+  grid-template-columns:
+    calc(
+      var(--solaris-spacing-17) + var(--solaris-spacing-5) +
+        var(--solaris-spacing-2)
+    )
+    minmax(0, 1fr) var(--solaris-spacing-14);
   align-items: center;
-  gap: 10px;
+  gap: var(--solaris-spacing-5);
 }
 
 .motion-lab__lane-label {
@@ -284,16 +293,16 @@
 }
 
 .motion-lab__lane-label span {
-  font-family: var(--solaris-font-family-mono);
   font-size: var(--solaris-font-size-2xs);
+  font-family: var(--solaris-font-family-mono);
   color: var(--solaris-neutral-text-secondary);
 }
 
 .motion-lab__track {
-  position: relative;
-  height: 42px;
   margin: 0;
   overflow: visible;
+  position: relative;
+  height: var(--solaris-spacing-12);
 }
 
 .motion-lab__track::before {
@@ -303,17 +312,17 @@
   left: var(--solaris-lab-origin);
   width: var(--solaris-lab-track-distance);
   right: auto;
+  opacity: var(--solaris-opacity-60);
   border-top: var(--solaris-border-width-sm) dashed
     var(--solaris-neutral-text-tertiary);
-  opacity: 0.6;
 }
 
 .motion-lab__track-origin,
 .motion-lab__track-destination {
   position: absolute;
-  top: 3px;
-  width: 36px;
-  height: 36px;
+  top: var(--solaris-spacing-2);
+  width: var(--solaris-spacing-11);
+  height: var(--solaris-spacing-11);
   border: var(--solaris-border-width-sm) dashed
     var(--solaris-neutral-text-tertiary);
   border-radius: var(--solaris-radius-sm);
@@ -321,7 +330,7 @@
 
 .motion-lab__track-origin {
   left: 0;
-  opacity: 0.6;
+  opacity: var(--solaris-opacity-60);
 }
 
 .motion-lab__track-destination {
@@ -330,14 +339,14 @@
 
 .motion-lab__easing-mover {
   position: absolute;
-  top: 3px;
+  top: var(--solaris-spacing-2);
   left: 0;
-  width: 36px;
-  height: 36px;
+  width: var(--solaris-spacing-11);
+  height: var(--solaris-spacing-11);
+  border-radius: var(--solaris-radius-sm);
   background: var(--solaris-neutral-text-body);
   border: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-strong);
-  border-radius: var(--solaris-radius-sm);
   transform: translateX(
     calc(var(--solaris-lab-p) * var(--solaris-lab-track-distance))
   );
@@ -345,28 +354,28 @@
 
 .motion-lab__easing-lane code {
   min-width: 0;
-  font-family: var(--solaris-font-family-mono);
-  font-size: var(--solaris-font-size-2xs);
-  color: var(--solaris-neutral-text-secondary);
   text-align: end;
   white-space: nowrap;
+  font-size: var(--solaris-font-size-2xs);
+  font-family: var(--solaris-font-family-mono);
+  color: var(--solaris-neutral-text-secondary);
 }
 
 .motion-lab__stage-scale {
-  position: relative;
-  display: block;
-  height: var(--solaris-spacing-6);
   padding: 0;
-  font-family: var(--solaris-font-family-mono);
+  display: block;
+  position: relative;
+  height: var(--solaris-spacing-6);
   font-size: var(--solaris-font-size-2xs);
+  font-family: var(--solaris-font-family-mono);
   color: var(--solaris-neutral-text-secondary);
 }
 
 .motion-lab__stage-scale span {
   position: absolute;
   top: 0;
-  transform: translateX(-50%);
   white-space: nowrap;
+  transform: translateX(-50%);
 }
 
 .motion-lab__stage-scale span:first-child {
@@ -383,9 +392,12 @@
 .motion-lab__brand-stage {
   display: grid;
   justify-items: center;
-  gap: var(--solaris-spacing-6);
   align-content: center;
-  min-height: 240px;
+  gap: var(--solaris-spacing-6);
+  min-height: calc(
+    var(--solaris-spacing-18) + var(--solaris-spacing-17) +
+      var(--solaris-spacing-16)
+  );
 }
 
 .motion-lab__demo-center {
@@ -394,29 +406,25 @@
   gap: var(--solaris-spacing-4);
 }
 
-.motion-lab__demo-card {
+.motion-lab__demo-isolated {
   display: grid;
   justify-items: center;
-  padding: var(--solaris-spacing-7);
-  background: var(--solaris-neutral-default);
-  border: var(--solaris-border-width-sm) solid
-    var(--solaris-neutral-border-subtle);
-  border-radius: var(--solaris-radius-md);
+  padding: var(--solaris-spacing-4);
 }
 
 .motion-lab__demo-center p {
   margin: 0;
+  text-align: center;
   font-size: var(--solaris-font-size-xs);
   color: var(--solaris-neutral-text-secondary);
-  text-align: center;
 }
 
 .motion-lab__popover {
   display: grid;
   gap: var(--solaris-spacing-2);
-  padding: var(--solaris-spacing-4);
   font-size: var(--solaris-font-size-sm);
   color: var(--solaris-neutral-text-body);
+  padding: var(--solaris-spacing-4);
 }
 
 .motion-lab__popover strong {
@@ -428,7 +436,7 @@
 }
 
 .motion-lab__expand-demo {
-  width: min(100%, 320px);
+  width: min(100%, var(--solaris-layout-md));
 }
 
 .motion-lab__spatial-grid {
@@ -446,13 +454,13 @@
 
 .motion-lab__spatial-grid article {
   min-width: 0;
-  min-height: 130px;
-  padding: var(--solaris-spacing-4);
   overflow: hidden;
+  min-height: var(--solaris-spacing-18);
+  border-radius: var(--solaris-radius-md);
   background: var(--solaris-neutral-default);
+  padding: var(--solaris-spacing-4);
   border: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-subtle);
-  border-radius: var(--solaris-radius-md);
   transition: transform var(--solaris-motion-duration-spatial)
     var(--solaris-motion-easing-fluid);
 }
@@ -465,23 +473,23 @@
   margin: 0 0 var(--solaris-spacing-5);
   font-size: var(--solaris-font-size-xs);
   font-weight: var(--solaris-font-weight-medium);
-  white-space: nowrap;
   color: var(--solaris-neutral-text-body);
+  white-space: nowrap;
 }
 
 .motion-lab__spatial-grid strong {
-  font-family: var(--solaris-font-family-mono);
   font-size: var(--solaris-font-size-lg);
   font-weight: var(--solaris-font-weight-regular);
+  font-family: var(--solaris-font-family-mono);
   color: var(--solaris-neutral-text-heading);
 }
 
 .motion-lab__spatial-grid article span {
   display: block;
-  height: 6px;
+  height: var(--solaris-spacing-4);
   margin-top: var(--solaris-spacing-3);
-  background: var(--solaris-neutral-border-subtle);
   border-radius: var(--solaris-radius-full);
+  background: var(--solaris-neutral-border-subtle);
 }
 
 .motion-lab__stagger-grid {
@@ -493,23 +501,23 @@
 
 .motion-lab__stagger-item {
   display: grid;
+  font: inherit;
+  text-align: start;
   gap: var(--solaris-spacing-1);
   padding: var(--solaris-spacing-4);
-  font: inherit;
   font-size: var(--solaris-font-size-xs);
+  border-radius: var(--solaris-radius-sm);
   color: var(--solaris-neutral-text-body);
-  text-align: start;
-  cursor: pointer;
-  appearance: none;
   background: var(--solaris-neutral-default);
   border: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-subtle);
-  border-radius: var(--solaris-radius-sm);
+  cursor: pointer;
+  appearance: none;
 }
 
 .motion-lab__stagger-item code {
-  font-family: var(--solaris-font-family-mono);
   font-size: var(--solaris-font-size-2xs);
+  font-family: var(--solaris-font-family-mono);
   color: var(--solaris-neutral-text-secondary);
 }
 
@@ -525,26 +533,38 @@
 
 .motion-lab__orbital-rings {
   position: absolute;
-  width: 212px;
-  height: 212px;
+  width: calc(
+    var(--solaris-spacing-17) * 2 + var(--solaris-spacing-16) +
+      var(--solaris-spacing-3)
+  );
+  height: calc(
+    var(--solaris-spacing-17) * 2 + var(--solaris-spacing-16) +
+      var(--solaris-spacing-3)
+  );
   pointer-events: none;
+  border-radius: var(--solaris-radius-full);
   border: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-subtle);
-  border-radius: var(--solaris-radius-full);
 }
 
 .motion-lab__orbital-rings::after {
   content: '';
   position: absolute;
-  inset: -29px;
+  inset: calc(
+    -1 *
+      (
+        var(--solaris-spacing-7) + var(--solaris-spacing-6) +
+          var(--solaris-spacing-1)
+      )
+  );
+  opacity: var(--solaris-opacity-50);
+  border-radius: var(--solaris-radius-full);
   border: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-subtle);
-  border-radius: var(--solaris-radius-full);
-  opacity: 0.5;
 }
 
 .motion-lab__orbital-symbol {
-  z-index: 1;
+  z-index: var(--solaris-z-index-content);
   display: block;
   color: var(--solaris-neutral-text-body);
 }
@@ -570,6 +590,15 @@
   padding: var(--solaris-spacing-4) var(--solaris-spacing-6);
   border-top: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-subtle);
+}
+
+.motion-lab__transport-primary,
+.motion-lab__transport-lab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--solaris-spacing-3);
+  min-width: 0;
 }
 
 .motion-lab__transport-spacer {
@@ -628,8 +657,8 @@
 .motion-lab__time-lane {
   position: relative;
   height: var(--solaris-spacing-3);
-  background: var(--solaris-neutral-sunken);
   border-radius: var(--solaris-radius-sm);
+  background: var(--solaris-neutral-sunken);
 }
 
 .motion-lab__time-bar {
@@ -637,8 +666,8 @@
   top: 0;
   bottom: 0;
   overflow: hidden;
-  background: var(--solaris-lab-control-edge);
   border-radius: var(--solaris-radius-sm);
+  background: var(--solaris-neutral-border-strong);
 }
 
 .motion-lab__time-fill {
@@ -650,9 +679,9 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 1px;
-  pointer-events: none;
+  width: var(--solaris-border-width-sm);
   background: var(--solaris-neutral-text-body);
+  pointer-events: none;
 }
 
 .motion-lab__timeline solaris-slider {
@@ -662,11 +691,14 @@
 
 .motion-lab__inspector {
   display: grid;
-  gap: var(--solaris-spacing-6);
   align-content: start;
   align-self: stretch;
+  gap: var(--solaris-spacing-6);
   min-width: 0;
-  max-height: 660px;
+  max-height: calc(
+    var(--solaris-layout-xl) + var(--solaris-spacing-16) +
+      var(--solaris-spacing-3)
+  );
   padding: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -680,7 +712,7 @@
 .motion-lab__inspector header {
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: var(--solaris-z-index-content);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -711,8 +743,7 @@
   min-width: 0;
 }
 
-.motion-lab__inspector-field label,
-.motion-lab__field-label {
+.motion-lab__inspector-field .motion-lab__field-label {
   font-size: var(--solaris-font-size-xs);
   font-weight: var(--solaris-font-weight-regular);
   color: var(--solaris-neutral-text-secondary);
@@ -720,13 +751,17 @@
 
 .motion-lab__inspector-group {
   display: grid;
-  gap: var(--solaris-spacing-4);
   align-content: start;
+  gap: var(--solaris-spacing-4);
   min-width: 0;
   padding: var(--solaris-spacing-7) var(--solaris-spacing-8)
     var(--solaris-spacing-6);
   border-bottom: var(--solaris-border-width-sm) solid
     var(--solaris-neutral-border-subtle);
+}
+
+.motion-lab__inspector-group--technical solaris-collapsible {
+  min-width: 0;
 }
 
 .motion-lab__inspector-group:last-of-type {
@@ -738,7 +773,7 @@
   font-family: var(--solaris-font-family-mono);
   font-size: var(--solaris-font-size-2xs);
   font-weight: var(--solaris-font-weight-regular);
-  letter-spacing: 0.08em;
+  letter-spacing: calc(var(--solaris-letter-spacing-wide) * 4);
   color: var(--solaris-neutral-text-secondary);
 }
 
@@ -806,7 +841,10 @@
 .motion-lab__curve-editor {
   display: block;
   width: 100%;
-  max-width: 300px;
+  max-width: calc(
+    var(--solaris-spacing-18) * 2 + var(--solaris-spacing-10) +
+      var(--solaris-spacing-6)
+  );
   height: auto;
 }
 
@@ -821,7 +859,7 @@
   stroke: var(--solaris-neutral-text-tertiary);
   stroke-width: 1;
   stroke-dasharray: 3 4;
-  opacity: 0.55;
+  opacity: var(--solaris-opacity-60);
 }
 
 .motion-lab__curve-path {
@@ -876,16 +914,11 @@
   gap: var(--solaris-spacing-2);
 }
 
-.motion-lab__inspector hr {
-  margin: 0;
-  border: 0;
-}
-
 .motion-lab__readout {
   display: grid;
-  gap: var(--solaris-spacing-4);
+  gap: var(--solaris-spacing-3);
   margin: 0;
-  padding: var(--solaris-spacing-7) var(--solaris-spacing-8);
+  padding: 0;
 }
 
 .motion-lab__readout div {
@@ -939,7 +972,7 @@
 .motion-lab__notes p {
   margin: 0;
   font-size: var(--solaris-font-size-xs);
-  line-height: 1.65;
+  line-height: var(--solaris-line-height-lg);
   color: var(--solaris-neutral-text-secondary);
 }
 
@@ -947,10 +980,6 @@
   display: grid;
   gap: var(--solaris-spacing-4);
   justify-items: stretch;
-}
-
-.motion-lab__reference solaris-collapsible {
-  min-width: 0;
 }
 
 .motion-lab__reference h2 {
@@ -992,11 +1021,14 @@
 
 @include solaris-breakpoint.solaris-breakpoint-down('2xl') {
   .motion-lab {
-    padding-inline: 24px;
+    padding-inline: var(--solaris-spacing-9);
   }
 
   .motion-lab__workspace {
-    grid-template-columns: minmax(0, 1fr) 290px;
+    grid-template-columns: minmax(0, 1fr) calc(
+        var(--solaris-spacing-18) * 2 + var(--solaris-spacing-10) +
+          var(--solaris-spacing-2)
+      );
   }
 
   .motion-lab__stage {
@@ -1016,8 +1048,7 @@
   }
 
   .motion-lab__inspector header,
-  .motion-lab__inspector-group,
-  .motion-lab__readout {
+  .motion-lab__inspector-group {
     padding-right: var(--solaris-spacing-4);
     padding-left: var(--solaris-spacing-4);
   }
@@ -1025,7 +1056,7 @@
 
 @include solaris-breakpoint.solaris-breakpoint-down('md') {
   .motion-lab {
-    padding-inline: 15px;
+    padding-inline: var(--solaris-spacing-7);
   }
 
   .motion-lab__workspace {
@@ -1033,11 +1064,11 @@
   }
 
   .motion-lab__inspector {
+    border-left: 0;
     max-height: none;
     overflow-y: visible;
     border-top: var(--solaris-border-width-sm) solid
       var(--solaris-neutral-border-subtle);
-    border-left: 0;
   }
 
   .motion-lab__inspector header {
@@ -1045,7 +1076,10 @@
   }
 
   .motion-lab__stage {
-    min-height: 300px;
+    min-height: calc(
+      var(--solaris-spacing-18) * 2 + var(--solaris-spacing-10) +
+        var(--solaris-spacing-6)
+    );
     padding: var(--solaris-spacing-5) var(--solaris-spacing-3);
   }
 
@@ -1054,7 +1088,12 @@
   }
 
   .motion-lab__easing-lane {
-    grid-template-columns: 84px minmax(0, 1fr) 48px;
+    grid-template-columns:
+      calc(
+        var(--solaris-spacing-15) + var(--solaris-spacing-16) +
+          var(--solaris-spacing-3)
+      )
+      minmax(0, 1fr) var(--solaris-spacing-13);
     gap: var(--solaris-spacing-1);
   }
 
@@ -1065,17 +1104,16 @@
   .motion-lab__track-origin,
   .motion-lab__track-destination,
   .motion-lab__easing-mover {
-    width: 28px;
-    height: 28px;
+    width: calc(var(--solaris-spacing-7) + var(--solaris-spacing-6));
+    height: calc(var(--solaris-spacing-7) + var(--solaris-spacing-6));
   }
 
-  .motion-lab__transport .btn,
   .motion-lab__transport button,
   .motion-lab__subnav button,
   .motion-lab__preset-grid button,
   .motion-lab__override-actions button,
   .motion-lab__export-actions button {
-    min-height: 44px;
+    min-height: var(--solaris-control-height-normal-lg);
   }
 
   .motion-lab__profile-grid,
@@ -1088,9 +1126,14 @@
   }
 
   .motion-lab__orbital-rings::after {
-    // Exception: fixed-size orbital guide — preserves the baseline ring proportion at 320px widths.
-    width: 240px;
-    height: 240px;
+    width: calc(
+      var(--solaris-spacing-18) + var(--solaris-spacing-17) +
+        var(--solaris-spacing-16)
+    );
+    height: calc(
+      var(--solaris-spacing-18) + var(--solaris-spacing-17) +
+        var(--solaris-spacing-16)
+    );
   }
 }
 
@@ -1099,7 +1142,7 @@
   .motion-lab__track-origin,
   .motion-lab__track-destination,
   .motion-lab__time-bar {
-    border: 1px solid ButtonText;
+    border: var(--solaris-border-width-sm) solid ButtonText;
   }
 
   .motion-lab__time-fill,

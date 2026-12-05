@@ -43,8 +43,13 @@
               <h2>{{ activeStudy().titleKey | translate }}</h2>
               <p>{{ activeStudy().descriptionKey | translate }}</p>
             </div>
-            <span class="motion-lab__status" role="status" aria-live="polite">
-              <span aria-hidden="true"></span>
+            <span
+              class="motion-lab__status"
+              role="status"
+              aria-live="polite"
+              [attr.data-tone]="statusTone()"
+            >
+              <span class="motion-lab__status-dot" aria-hidden="true"></span>
               {{ statusKey() | translate }}
             </span>
           </header>
@@ -121,7 +126,7 @@
                     aria-hidden="true"
                   ></span>
                 </div>
-                <code>{{ duration() }} ms</code>
+                <code>{{ formatInteger(duration()) }} ms</code>
               </div>
               }
               <div class="motion-lab__easing-lane">
@@ -148,7 +153,7 @@
                     aria-hidden="true"
                   ></span>
                 </div>
-                <code>{{ duration() }} ms</code>
+                <code>{{ formatInteger(duration()) }} ms</code>
               </div>
               <div class="motion-lab__stage-scale" aria-hidden="true">
                 <span>{{ 'motion-lab.easing.origin' | translate }}</span>
@@ -182,7 +187,7 @@
             >
               <div class="motion-lab__demo-center">
                 <div
-                  class="motion-lab__demo-card"
+                  class="motion-lab__demo-isolated"
                   [hidden]="interaction() !== 'button'"
                 >
                   <button
@@ -199,7 +204,7 @@
                   </button>
                 </div>
                 <div
-                  class="motion-lab__demo-card"
+                  class="motion-lab__demo-isolated"
                   [hidden]="interaction() !== 'switch'"
                 >
                   <solaris-switch
@@ -211,7 +216,7 @@
                   </solaris-switch>
                 </div>
                 <div
-                  class="motion-lab__demo-card"
+                  class="motion-lab__demo-isolated"
                   [hidden]="interaction() !== 'segmented'"
                 >
                   <solaris-segmented-control
@@ -454,6 +459,8 @@
             }
             <solaris-slider
               data-testid="timeline-scrub"
+              appearance="surface"
+              size="md"
               [(value)]="timelineElapsed"
               [min]="0"
               [max]="timelineTotal()"
@@ -468,28 +475,34 @@
           }
 
           <footer class="motion-lab__transport">
-            @if (mode() !== 'interactions') {
-            <button solaris-button data-testid="play-motion" (click)="play()">
-              {{ playLabelKey() | translate }}
-            </button>
-            @if (canTimeline() && timelinePlaying()) {
-            <button
-              solaris-button
-              appearance="outline"
-              data-testid="pause-motion"
-              (click)="pauseTimeline()"
+            <div
+              class="motion-lab__transport-primary"
+              role="group"
+              [attr.aria-label]="'motion-lab.timeline.title' | translate"
             >
-              {{ 'motion-lab.action.pause' | translate }}
-            </button>
-            } }
-            <button
-              solaris-button
-              appearance="outline"
-              data-testid="reset-motion"
-              (click)="resetStudy()"
-            >
-              {{ 'motion-lab.action.reset' | translate }}
-            </button>
+              @if (mode() !== 'interactions') {
+              <button solaris-button data-testid="play-motion" (click)="play()">
+                {{ playLabelKey() | translate }}
+              </button>
+              @if (canTimeline() && timelinePlaying()) {
+              <button
+                solaris-button
+                appearance="outline"
+                data-testid="pause-motion"
+                (click)="pauseTimeline()"
+              >
+                {{ 'motion-lab.action.pause' | translate }}
+              </button>
+              } }
+              <button
+                solaris-button
+                appearance="outline"
+                data-testid="reset-motion"
+                (click)="resetStudy()"
+              >
+                {{ 'motion-lab.action.reset' | translate }}
+              </button>
+            </div>
             <solaris-switch
               data-testid="reduced-toggle"
               [checked]="reduced()"
@@ -498,23 +511,34 @@
               {{ 'motion-lab.footer.reduced' | translate }}
             </solaris-switch>
             <span class="motion-lab__transport-spacer"></span>
-            <span class="motion-lab__transport-label">
-              {{ 'motion-lab.control.playback' | translate }}
-            </span>
-            <solaris-segmented-control
-              data-testid="playback-speed"
-              [(value)]="speed"
-              (valueChange)="onSpeedChange($event)"
-              [ariaLabel]="'motion-lab.control.playback' | translate"
+            <div
+              class="motion-lab__transport-lab"
+              role="group"
+              [attr.aria-label]="'motion-lab.control.playback' | translate"
             >
-              <solaris-segmented-item [value]="0.25"
-                >0.25×</solaris-segmented-item
+              <span class="motion-lab__transport-label" aria-hidden="true">
+                {{ 'motion-lab.control.playback' | translate }}
+              </span>
+              <solaris-segmented-control
+                data-testid="playback-speed"
+                appearance="plain"
+                distribution="uniform"
+                size="sm"
+                [(value)]="speed"
+                (valueChange)="onSpeedChange($event)"
+                [ariaLabel]="'motion-lab.control.playback' | translate"
               >
-              <solaris-segmented-item [value]="0.5"
-                >0.5×</solaris-segmented-item
-              >
-              <solaris-segmented-item [value]="1">1×</solaris-segmented-item>
-            </solaris-segmented-control>
+                <solaris-segmented-item [value]="0.25"
+                  >{{ formatMultiplier(0.25) }}</solaris-segmented-item
+                >
+                <solaris-segmented-item [value]="0.5"
+                  >{{ formatMultiplier(0.5) }}</solaris-segmented-item
+                >
+                <solaris-segmented-item [value]="1"
+                  >{{ formatMultiplier(1) }}</solaris-segmented-item
+                >
+              </solaris-segmented-control>
+            </div>
           </footer>
         </div>
 
@@ -540,11 +564,17 @@
               <thead>
                 <tr>
                   <th scope="col">
-                    {{ 'motion-lab.profile.name' | translate }}
+                    {{ 'motion-lab.profile.col.profile' | translate }}
                   </th>
-                  <th scope="col">ms</th>
-                  <th scope="col">px</th>
-                  <th scope="col">ms</th>
+                  <th scope="col">
+                    {{ 'motion-lab.profile.col.duration' | translate }}
+                  </th>
+                  <th scope="col">
+                    {{ 'motion-lab.profile.col.distance' | translate }}
+                  </th>
+                  <th scope="col">
+                    {{ 'motion-lab.profile.col.stagger' | translate }}
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -554,9 +584,9 @@
                     {{ 'motion-lab.option.profile.' + spec.profile | translate
                     }}
                   </th>
-                  <td>{{ spec.durationMs }}</td>
-                  <td>{{ spec.distancePx }}</td>
-                  <td>{{ spec.staggerMs }}</td>
+                  <td>{{ formatInteger(spec.durationMs) }} ms</td>
+                  <td>{{ formatInteger(spec.distancePx) }} px</td>
+                  <td>{{ formatInteger(spec.staggerMs) }} ms</td>
                 </tr>
                 }
               </tbody>
@@ -570,38 +600,42 @@
             <h3>{{ 'motion-lab.inspector.group.timing' | translate }}</h3>
             <div class="motion-lab__inspector-field">
               <output [attr.for]="'motion-lab-duration-slider'">
-                {{ duration() }} <small>ms</small>
+                {{ formatInteger(duration()) }} <small>ms</small>
               </output>
               <solaris-slider
-                id="motion-lab-duration-slider"
-                data-testid="duration-slider"
-                [(value)]="duration"
+                unit="ms"
+                size="sm"
                 [min]="100"
                 [max]="800"
                 [step]="20"
                 valueDisplay="none"
-                unit="ms"
-                [ariaLabel]="'motion-lab.control.duration' | translate"
+                appearance="surface"
+                [(value)]="duration"
                 (valueChange)="onDialInput()"
+                data-testid="duration-slider"
+                id="motion-lab-duration-slider"
                 (valueCommit)="onDurationCommit()"
+                [ariaLabel]="'motion-lab.control.duration' | translate"
               />
             </div>
             <div class="motion-lab__inspector-field">
               <output [attr.for]="'motion-lab-journey-slider'">
-                {{ journeyPx() }} <small>px</small>
+                {{ formatInteger(journeyPx()) }} <small>px</small>
               </output>
               <solaris-slider
-                id="motion-lab-journey-slider"
-                data-testid="journey-slider"
-                [(value)]="journeyPct"
+                unit="%"
+                size="sm"
                 [min]="10"
                 [max]="100"
                 [step]="5"
                 valueDisplay="none"
-                unit="px"
-                [ariaLabel]="'motion-lab.control.journey' | translate"
+                appearance="surface"
+                [(value)]="journeyPct"
+                data-testid="journey-slider"
                 (valueChange)="onDialInput()"
+                id="motion-lab-journey-slider"
                 (valueCommit)="onJourneyCommit()"
+                [ariaLabel]="'motion-lab.control.journey' | translate"
               />
             </div>
           </section>
@@ -651,7 +685,7 @@
             <svg
               class="motion-lab__curve-editor"
               viewBox="0 0 252 159"
-              role="img"
+              role="group"
               [attr.aria-label]="'motion-lab.easing.editorLabel' | translate"
             >
               <g class="motion-lab__curve-grid">
@@ -846,7 +880,7 @@
                 [pressed]="staggerStep() === value"
                 (click)="setStaggerStep(value)"
               >
-                {{ value }} ms
+                {{ formatInteger(value) }} ms
               </button>
               }
             </div>
@@ -888,32 +922,72 @@
                 [pressed]="orbitalSize() === value"
                 (click)="setOrbitalSize(value)"
               >
-                {{ value }} px
+                {{ formatInteger(value) }} px
               </button>
               }
             </div>
           </section>
           }
 
-          <hr />
-          <dl class="motion-lab__readout" data-testid="motion-inspector">
-            @for ( entry of inspectorEntries(); track entry.kind + '|' +
-            entry.label + '|' + entry.value ) {
+          <ng-template #readoutRows let-entries>
+            @for (entry of entries; track entry.kind + '|' + entry.label) {
             <div [attr.data-kind]="entry.kind">
-              <dt>
-                <solaris-badge size="sm" [truncate]="false"
-                  >{{ 'motion-lab.inspector.kind.' + entry.kind | translate
-                  }}</solaris-badge
-                >
-                {{ entry.label }}
-              </dt>
+              <dt>{{ entry.label }}</dt>
               <dd>
                 <code>{{ entry.value }}</code>
-                <p class="motion-lab__caption">{{ entry.caption }}</p>
               </dd>
             </div>
             }
-          </dl>
+          </ng-template>
+
+          @if (effectiveEntries().length > 0) {
+          <section
+            class="motion-lab__inspector-group"
+            [attr.aria-label]="'motion-lab.inspector.group.effective' | translate"
+          >
+            <h3>{{ 'motion-lab.inspector.group.effective' | translate }}</h3>
+            <dl class="motion-lab__readout" data-testid="motion-inspector">
+              <ng-container
+                *ngTemplateOutlet="readoutRows; context: { $implicit: effectiveEntries() }"
+              />
+            </dl>
+          </section>
+          } @if (stateEntries().length > 0) {
+          <section
+            class="motion-lab__inspector-group"
+            [attr.aria-label]="'motion-lab.inspector.group.state' | translate"
+          >
+            <h3>{{ 'motion-lab.inspector.group.state' | translate }}</h3>
+            <dl
+              class="motion-lab__readout"
+              data-testid="motion-inspector-state"
+            >
+              <ng-container
+                *ngTemplateOutlet="readoutRows; context: { $implicit: stateEntries() }"
+              />
+            </dl>
+          </section>
+          } @if (technicalEntries().length > 0) {
+          <section
+            class="motion-lab__inspector-group motion-lab__inspector-group--technical"
+            [attr.aria-label]="'motion-lab.inspector.group.technical' | translate"
+          >
+            <solaris-collapsible
+              appearance="plain"
+              data-testid="inspector-technical"
+              [label]="'motion-lab.inspector.group.technical' | translate"
+            >
+              <dl
+                class="motion-lab__readout"
+                data-testid="motion-inspector-technical"
+              >
+                <ng-container
+                  *ngTemplateOutlet="readoutRows; context: { $implicit: technicalEntries() }"
+                />
+              </dl>
+            </solaris-collapsible>
+          </section>
+          }
 
           <section
             class="motion-lab__inspector-group"

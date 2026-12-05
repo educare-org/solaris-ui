@@ -190,7 +190,9 @@ test.describe('Motion Lab', () => {
       'aria-checked',
       'true',
     );
-    await expect(page.getByTestId('motion-inspector')).toContainText('0.5×');
+    await expect(page.getByTestId('motion-inspector-state')).toContainText(
+      '0.5×',
+    );
 
     await page.getByTestId('play-motion').click();
     const mover = page.locator('.motion-lab__easing-mover').first();
@@ -227,7 +229,7 @@ test.describe('Motion Lab', () => {
         .locator('.motion-lab__inspector .motion-lab__preset-grid button')
         .nth(4),
     ).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByTestId('motion-inspector')).toContainText(
+    await expect(page.getByTestId('motion-inspector-technical')).toContainText(
       'cubic-bezier',
     );
   });
@@ -393,8 +395,8 @@ test.describe('Motion Lab', () => {
     await expect(
       page.locator('output[for="motion-lab-duration-slider"]'),
     ).toContainText('600');
-    await expect(page.getByTestId('motion-inspector')).toContainText(
-      '600ms · 1×',
+    await expect(page.getByTestId('motion-inspector-state')).toContainText(
+      '600 ms · 1×',
     );
 
     await page.getByTestId('play-motion').click();
@@ -626,11 +628,11 @@ test.describe('Motion Lab', () => {
   test('reports production tokens in the motion inspector', async ({
     page,
   }) => {
-    await expect(page.getByTestId('motion-inspector')).toContainText(
+    await expect(page.getByTestId('motion-inspector-technical')).toContainText(
       '--solaris-motion-easing-fluid',
     );
     await openMode(page, 'brand');
-    await expect(page.getByTestId('motion-inspector')).toContainText(
+    await expect(page.getByTestId('motion-inspector-technical')).toContainText(
       '--solaris-motion-duration-expressive',
     );
   });
@@ -973,8 +975,8 @@ test.describe('Motion Lab', () => {
       .toBe('0.6s');
     await expect(
       page
-        .getByTestId('motion-inspector')
-        .locator('[data-kind="override"]', { hasText: '600ms' }),
+        .getByTestId('motion-inspector-state')
+        .locator('[data-kind="override"]', { hasText: '600 ms' }),
     ).toBeAttached();
 
     await openMode(page, 'brand');
@@ -985,9 +987,11 @@ test.describe('Motion Lab', () => {
     await expect(page.getByTestId('override-restore')).toBeHidden();
     await openMode(page, 'spatial');
     await expect(
-      page.getByTestId('motion-inspector').locator('[data-kind="override"]'),
-    ).not.toContainText('600ms');
-    await expect(page.getByTestId('motion-inspector')).toContainText(
+      page
+        .getByTestId('motion-inspector-state')
+        .locator('[data-kind="override"]'),
+    ).not.toContainText('600 ms');
+    await expect(page.getByTestId('motion-inspector-technical')).toContainText(
       '--solaris-motion-duration-spatial',
     );
   });

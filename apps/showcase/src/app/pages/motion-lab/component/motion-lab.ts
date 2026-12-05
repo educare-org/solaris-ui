@@ -1,10 +1,11 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
   DestroyRef,
+  effect,
   ElementRef,
   inject,
   signal,
@@ -13,7 +14,6 @@ import {
 import { Router } from '@angular/router';
 
 import {
-  SolarisBadgeComponent,
   SolarisBreadcrumbComponent,
   SolarisButtonDirective,
   SolarisCodeBlockComponent,
@@ -54,6 +54,22 @@ import {
   type LabExport,
 } from '../functions/motion-lab-export';
 import {
+  curveHandlePosition,
+  curvePathFor,
+  curvePointerToValues,
+} from '../functions/motion-lab-geometry';
+import {
+  clampDurationMs,
+  clampJourneyPct,
+  clampTimelineValue,
+  effectiveDurationFor,
+  staggerBarLeftFor,
+  staggerBarWidthFor,
+  staggerFillWidthFor,
+  timelineCursorLeftFor,
+  timelineTotalFor,
+} from '../functions/motion-lab-timeline';
+import {
   MOTION_LAB_BREADCRUMBS,
   MOTION_LAB_BRAND_DURATION,
   MOTION_LAB_CODE,
@@ -82,7 +98,7 @@ import {
 @Component({
   standalone: true,
   imports: [
-    SolarisBadgeComponent,
+    NgTemplateOutlet,
     SolarisBreadcrumbComponent,
     SolarisButtonDirective,
     SolarisCodeBlockComponent,
@@ -198,13 +214,24 @@ export class MotionLabPage {
       `transition: transform ${this.duration()}ms ${this.activeCurveCss()};`,
   );
   protected readonly effectiveDuration = computed(() =>
-    this.motionReduced() ? 0 : Math.round(this.duration() / this.speed()),
+    effectiveDurationFor(this.motionReduced(), this.duration(), this.speed()),
   );
 
   protected readonly orbitalSize = signal(96);
   protected readonly inspectorEntries = signal<
     readonly MotionLabInspectorEntry[]
   >([]);
+  protected readonly effectiveEntries = computed(() =>
+    this.inspectorEntries().filter((entry) => entry.kind === 'effective'),
+  );
+  protected readonly stateEntries = computed(() =>
+    this.inspectorEntries().filter((entry) => entry.kind === 'override'),
+  );
+  protected readonly technicalEntries = computed(() =>
+    this.inspectorEntries().filter(
+      (entry) => entry.kind === 'production' || entry.kind === 'experimental',
+    ),
+  );
   protected readonly profileSpecs = MOTION_LAB_PROFILE_SPECS;
   protected readonly journeyPct = signal(100);
   protected readonly journeyPx = signal(0);
@@ -240,31 +267,27 @@ export class MotionLabPage {
       (mode === 'spatial' && this.spatial() === 'stagger')
     );
   });
-  protected readonly timelineTotal = computed(() => {
-    if (this.mode() === 'brand') {
-      return MOTION_LAB_BRAND_DURATION;
-    }
-    if (this.mode() === 'easing') {
-      return Math.max(0, this.duration());
-    }
-    if (this.mode() === 'spatial' && this.spatial() === 'stagger') {
-      const step = this.staggerStep();
-      return Math.max(
-        0,
-        this.resolveStagger().duration +
-          Math.min(5, this.staggerItems.length - 1) * step,
-      );
-    }
-    return 0;
-  });
-  protected readonly elapsedLabel = computed(
-    () =>
-      `${Math.round(this.timelineElapsed())} / ${Math.round(this.timelineTotal())} ms`,
+  protected readonly timelineTotal = computed(() =>
+    timelineTotalFor({
+      mode: this.mode(),
+      spatial: this.spatial(),
+      durationMs: this.duration(),
+      staggerStepMs: this.staggerStep(),
+      staggerCount: this.staggerItems.length,
+      staggerDurationMs: this.resolveStagger().duration,
+      brandDurationMs: MOTION_LAB_BRAND_DURATION,
+    }),
   );
+  protected readonly elapsedLabel = computed(() => {
+    const integers = this.integerFormatter();
+    return `${integers.format(Math.round(this.timelineElapsed()))} / ${integers.format(Math.round(this.timelineTotal()))} ms`;
+  });
   protected readonly curveProgressText = computed(() => {
     const total = Math.max(1, this.duration());
     const fraction = Math.min(1, Math.max(0, this.timelineElapsed() / total));
-    return `${(easingProgress(this.activeCurve(), fraction) * 100).toFixed(1)}%`;
+    return this.percentFormatter().format(
+      easingProgress(this.activeCurve(), fraction),
+    );
   });
   protected readonly applyStatusKey = computed(() => {
     const target = this.overrideTarget();
@@ -290,6 +313,88 @@ export class MotionLabPage {
     return 'motion-lab.action.play';
   });
 
+  protected readonly statusTone = computed(() => {
+    switch (this.statusKey()) {
+      case 'motion-lab.status.playing':
+      case 'motion-lab.status.open':
+      case 'motion-lab.status.expanded':
+        return 'info';
+      case 'motion-lab.status.paused':
+        return 'warning';
+      case 'motion-lab.status.settled':
+        return 'success';
+      case 'motion-lab.status.reduced':
+      case 'motion-lab.status.ready':
+      case 'motion-lab.status.closed':
+      case 'motion-lab.status.collapsed':
+      case 'motion-lab.status.static':
+      default:
+        return 'neutral';
+    }
+  });
+
+  protected formatInteger(value: number): string {
+    return this.integerFormatter().format(value);
+  }
+
+  protected formatMultiplier(value: number): string {
+    return `${this.multiplierFormatter().format(value)}×`;
+  }
+
+  private readonly formatterCache = new Map<string, Intl.NumberFormat>();
+  private formatterLocale: string | null = null;
+
+  private integerFormatter(): Intl.NumberFormat {
+    return this.cachedFormatter(
+      `integer|${this.translateService.locale()}`,
+      () =>
+        new Intl.NumberFormat(this.translateService.locale(), {
+          maximumFractionDigits: 0,
+        }),
+    );
+  }
+
+  private multiplierFormatter(): Intl.NumberFormat {
+    return this.cachedFormatter(
+      `multiplier|${this.translateService.locale()}`,
+      () =>
+        new Intl.NumberFormat(this.translateService.locale(), {
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 2,
+        }),
+    );
+  }
+
+  private percentFormatter(): Intl.NumberFormat {
+    return this.cachedFormatter(
+      `percent|${this.translateService.locale()}`,
+      () =>
+        new Intl.NumberFormat(this.translateService.locale(), {
+          style: 'percent',
+          minimumFractionDigits: 1,
+          maximumFractionDigits: 1,
+        }),
+    );
+  }
+
+  private cachedFormatter(
+    key: string,
+    create: () => Intl.NumberFormat,
+  ): Intl.NumberFormat {
+    const locale = this.translateService.locale();
+    if (this.formatterLocale !== locale) {
+      this.formatterCache.clear();
+      this.formatterLocale = locale;
+    }
+    const cached = this.formatterCache.get(key);
+    if (cached) {
+      return cached;
+    }
+    const created = create();
+    this.formatterCache.set(key, created);
+    return created;
+  }
+
   private easingForward = false;
   private animationGeneration = 0;
   private osMedia: MediaQueryList | null = null;
@@ -310,68 +415,90 @@ export class MotionLabPage {
   private journeyRetryQueued = false;
 
   constructor() {
+    this.setupLocaleRefresh();
+    this.setupLabLifecycle();
+    this.setupLabTeardown();
+  }
+
+  private setupLocaleRefresh(): void {
+    effect(() => {
+      this.translateService.locale();
+      this.queueInspectorRefresh();
+    });
+  }
+
+  private setupLabLifecycle(): void {
     afterNextRender(() => {
       this.refreshInspector();
       this.refreshJourneyGeometry();
-      const media = this.mediaQuery();
-      if (media) {
-        this.osMedia = media;
-        this.osReduced.set(media.matches);
-        const handler = (): void => {
-          this.osReduced.set(media.matches);
-          this.syncReducedMotion();
-        };
-        this.onOsMediaChange = handler;
-        media.addEventListener('change', handler);
-      }
-      const root = this.document.documentElement;
-      const syncDocReduce = (): void => {
-        this.docReduced.set(
-          root.getAttribute('data-reduced-motion') === 'true',
-        );
-      };
-      syncDocReduce();
-      if (typeof MutationObserver === 'function') {
-        this.docObserver = new MutationObserver(() => {
-          syncDocReduce();
-          this.syncReducedMotion();
-        });
-        this.docObserver.observe(root, {
-          attributes: true,
-          attributeFilter: ['data-reduced-motion'],
-        });
-      }
-      const view = this.document.defaultView;
-      if (view && typeof view.addEventListener === 'function') {
-        const syncJourney = (): void => {
-          if (this.mode() === 'easing') {
-            this.refreshJourneyGeometry();
-          }
-        };
-        view.addEventListener('resize', syncJourney);
-        this.onWindowResize = syncJourney;
-      }
-      if (typeof this.document.addEventListener === 'function') {
-        const onKeydown = (event: KeyboardEvent): void => {
-          if (event.key !== 'Escape' || this.mode() !== 'presence') {
-            return;
-          }
-          if (this.presence() === 'expand' && this.presenceExpanded()) {
-            this.presenceExpanded.set(false);
-            this.statusKey.set('motion-lab.status.closed');
-            this.queueInspectorRefresh();
-            return;
-          }
-          if (this.presenceOpen()) {
-            this.presenceOpen.set(false);
-            this.statusKey.set('motion-lab.status.closed');
-            this.queueInspectorRefresh();
-          }
-        };
-        this.onDocumentKeydown = onKeydown;
-        this.document.addEventListener('keydown', onKeydown);
-      }
+      this.setupReducedMotionSources();
+      this.setupViewportListeners();
     });
+  }
+
+  private setupReducedMotionSources(): void {
+    const media = this.mediaQuery();
+    if (media) {
+      this.osMedia = media;
+      this.osReduced.set(media.matches);
+      const handler = (): void => {
+        this.osReduced.set(media.matches);
+        this.syncReducedMotion();
+      };
+      this.onOsMediaChange = handler;
+      media.addEventListener('change', handler);
+    }
+    const root = this.document.documentElement;
+    const syncDocReduce = (): void => {
+      this.docReduced.set(root.getAttribute('data-reduced-motion') === 'true');
+    };
+    syncDocReduce();
+    if (typeof MutationObserver === 'function') {
+      this.docObserver = new MutationObserver(() => {
+        syncDocReduce();
+        this.syncReducedMotion();
+      });
+      this.docObserver.observe(root, {
+        attributes: true,
+        attributeFilter: ['data-reduced-motion'],
+      });
+    }
+  }
+
+  private setupViewportListeners(): void {
+    const view = this.document.defaultView;
+    if (view && typeof view.addEventListener === 'function') {
+      const syncJourney = (): void => {
+        if (this.mode() === 'easing') {
+          this.refreshJourneyGeometry();
+        }
+      };
+      view.addEventListener('resize', syncJourney);
+      this.onWindowResize = syncJourney;
+    }
+    if (typeof this.document.addEventListener === 'function') {
+      const onKeydown = (event: KeyboardEvent): void => {
+        if (event.key !== 'Escape' || this.mode() !== 'presence') {
+          return;
+        }
+        if (this.presence() === 'expand' && this.presenceExpanded()) {
+          this.presenceExpanded.set(false);
+          this.statusKey.set('motion-lab.status.closed');
+          this.queueInspectorRefresh();
+          return;
+        }
+        if (this.presenceOpen()) {
+          this.presenceOpen.set(false);
+          this.statusKey.set('motion-lab.status.closed');
+          this.queueInspectorRefresh();
+        }
+      };
+      this.onDocumentKeydown = onKeydown;
+      this.document.addEventListener('keydown', onKeydown);
+    }
+  }
+
+  private setupLabTeardown(): void {
     this.destroyRef.onDestroy(() => {
       this.stopClock();
       this.cancelStageAnimations();
@@ -406,6 +533,8 @@ export class MotionLabPage {
     this.cancelStageAnimations();
     this.orbitalTarget = 0;
     this.orbitalFlight = null;
+    this.easingForward = false;
+    this.presenceOpen.set(false);
     this.timelineSet = [];
     this.timelinePrepared = false;
     this.timelineElapsed.set(0);
@@ -430,14 +559,6 @@ export class MotionLabPage {
     if (event.item.href) {
       void this.router.navigateByUrl(event.item.href);
     }
-  }
-
-  protected setSpeed(value: number): void {
-    if (!this.speeds.includes(value)) {
-      return;
-    }
-    this.speed.set(value);
-    this.queueInspectorRefresh();
   }
 
   protected setInteraction(value: MotionLabInteraction): void {
@@ -492,16 +613,6 @@ export class MotionLabPage {
     this.queueInspectorRefresh();
   }
 
-  protected setDuration(event: Event): void {
-    const value = Number.parseFloat(
-      (event.target as HTMLInputElement | null)?.value ?? '',
-    );
-    if (Number.isFinite(value)) {
-      this.duration.set(Math.min(800, Math.max(100, value)));
-      this.queueInspectorRefresh();
-    }
-  }
-
   protected setCurveCoordinate(index: number, event: Event): void {
     const target = event.target as HTMLInputElement | null;
     const value = Number.parseFloat(target?.value ?? '');
@@ -525,19 +636,21 @@ export class MotionLabPage {
       handle.setPointerCapture(event.pointerId);
     }
     const rect = svg.getBoundingClientRect();
-    const viewX = ((event.clientX - rect.left) / rect.width) * 252;
-    const viewY = ((event.clientY - rect.top) / rect.height) * 159;
+    const next = curvePointerToValues(event.clientX, event.clientY, {
+      left: rect.left,
+      top: rect.top,
+      width: rect.width,
+      height: rect.height,
+    });
     const curveIndex = index === 0 ? 0 : 2;
-    const nextX = (viewX - 31) / 202;
-    const nextY = (111 - viewY) / 66;
     const withX = updateCurveCoordinate(
       this.selectedEasing() === 'custom'
         ? this.customCurve()
         : this.activeCurve(),
       curveIndex,
-      nextX,
+      next.x,
     );
-    this.customCurve.set(updateCurveCoordinate(withX, curveIndex + 1, nextY));
+    this.customCurve.set(updateCurveCoordinate(withX, curveIndex + 1, next.y));
     this.selectedEasing.set('custom');
     this.resetTimeline();
     this.queueInspectorRefresh();
@@ -582,18 +695,15 @@ export class MotionLabPage {
   }
 
   protected curvePath(): string {
-    const [x1, y1, x2, y2] = this.activeCurve();
-    return `M31 111 C${31 + 202 * x1} ${111 - 66 * y1} ${
-      31 + 202 * x2
-    } ${111 - 66 * y2} 233 45`;
+    return curvePathFor(this.activeCurve());
   }
 
   protected curveHandleX(index: number): number {
-    return 31 + 202 * this.activeCurve()[index === 0 ? 0 : 2];
+    return curveHandlePosition(this.activeCurve(), index).x;
   }
 
   protected curveHandleY(index: number): number {
-    return 111 - 66 * this.activeCurve()[index === 0 ? 1 : 3];
+    return curveHandlePosition(this.activeCurve(), index).y;
   }
 
   protected curveCoordinate(index: number): number {
@@ -651,7 +761,7 @@ export class MotionLabPage {
       try {
         animation.pause();
       } catch {
-        continue;
+        // Exception: no-empty-catch — pausing is best-effort per animation; a throwing pause must not abort the pause path.
       }
     }
     this.stopClock();
@@ -885,7 +995,7 @@ export class MotionLabPage {
     }
     let start = this.orbitalTarget;
     const flight = this.orbitalFlight;
-    if (flight && flight.animation.playState === 'running') {
+    if (flight?.animation.playState === 'running') {
       const timing = flight.animation.effect?.getTiming?.();
       const total =
         typeof timing?.duration === 'number' && timing.duration > 0
@@ -954,18 +1064,6 @@ export class MotionLabPage {
     view.requestAnimationFrame(step);
   }
 
-  protected setJourney(event: Event): void {
-    const value = Number.parseFloat(
-      (event.target as HTMLInputElement | null)?.value ?? '',
-    );
-    if (Number.isFinite(value)) {
-      this.journeyPct.set(Math.min(100, Math.max(10, value)));
-      this.resetTimeline();
-      this.queueFrame(() => this.refreshJourneyGeometry());
-      this.queueInspectorRefresh();
-    }
-  }
-
   protected setOverrideTarget(value: MotionLabOverrideTarget): void {
     this.overrideTarget.set(value);
     this.queueInspectorRefresh();
@@ -980,10 +1078,7 @@ export class MotionLabPage {
         easing: this.activeCurveCss(),
       },
     }));
-    if (target === 'spatial-stagger' || target === 'spatial-resize') {
-      this.resetTimeline();
-      this.queueFrame(() => this.refreshJourneyGeometry());
-    }
+    this.resetTimelineForOverrideScope(target);
     this.queueInspectorRefresh();
   }
 
@@ -994,11 +1089,15 @@ export class MotionLabPage {
       delete next[target];
       return next;
     });
+    this.resetTimelineForOverrideScope(target);
+    this.queueInspectorRefresh();
+  }
+
+  private resetTimelineForOverrideScope(target: MotionLabOverrideTarget): void {
     if (target === 'spatial-stagger' || target === 'spatial-resize') {
       this.resetTimeline();
       this.queueFrame(() => this.refreshJourneyGeometry());
     }
-    this.queueInspectorRefresh();
   }
 
   protected spatialResizeDuration(): number {
@@ -1057,7 +1156,7 @@ export class MotionLabPage {
         this.exportStatus.set('motion-lab.override.manual');
         return;
       }
-      void clipboard.writeText(code).then(
+      clipboard.writeText(code).then(
         () => this.exportStatus.set('motion-lab.override.copied'),
         () => this.exportStatus.set('motion-lab.override.manual'),
       );
@@ -1075,41 +1174,27 @@ export class MotionLabPage {
   }
 
   protected staggerBarLeft(item: number): number {
-    const total = this.timelineTotal();
-    if (total <= 0) {
-      return 0;
-    }
-    return (item * this.staggerStep() * 100) / total;
+    return staggerBarLeftFor(item, this.staggerStep(), this.timelineTotal());
   }
 
   protected staggerBarWidth(): number {
-    const total = this.timelineTotal();
-    if (total <= 0) {
-      return 0;
-    }
-    return (this.resolveStagger().duration * 100) / total;
+    return staggerBarWidthFor(
+      this.resolveStagger().duration,
+      this.timelineTotal(),
+    );
   }
 
   protected staggerFillWidth(item: number): number {
-    const duration = this.resolveStagger().duration;
-    if (duration <= 0) {
-      return 0;
-    }
-    return Math.max(
-      0,
-      Math.min(
-        100,
-        ((this.timelineElapsed() - item * this.staggerStep()) / duration) * 100,
-      ),
+    return staggerFillWidthFor(
+      this.timelineElapsed(),
+      item,
+      this.staggerStep(),
+      this.resolveStagger().duration,
     );
   }
 
   protected timelineCursorLeft(): number {
-    const total = this.timelineTotal();
-    if (total <= 0) {
-      return 0;
-    }
-    return (this.timelineElapsed() / total) * 100;
+    return timelineCursorLeftFor(this.timelineElapsed(), this.timelineTotal());
   }
 
   protected refreshJourneyGeometry(): void {
@@ -1122,86 +1207,95 @@ export class MotionLabPage {
       root.querySelectorAll<HTMLElement>('.motion-lab__track'),
     );
     if (tracks.length === 0) {
-      // Exception: single conditional stage — easing tracks may not exist on the switch frame; retry once.
-      if (!this.journeyRetryQueued) {
-        this.journeyRetryQueued = true;
-        this.queueFrame(() => {
-          this.journeyRetryQueued = false;
-          this.refreshJourneyGeometry();
-        });
-      }
+      this.queueJourneyRetry();
       return;
     }
-    const pct = Math.min(100, Math.max(10, this.journeyPct())) / 100;
+    const pct = clampJourneyPct(this.journeyPct()) / 100;
     let firstDistance = 0;
     let measured = false;
     for (const track of tracks) {
-      const mover = track.querySelector<HTMLElement>(
-        '.motion-lab__easing-mover',
-      );
-      if (!mover) {
-        continue;
-      }
-      if (track.clientWidth <= 0 || mover.offsetWidth <= 0) {
+      const distance = this.layoutTrack(track, pct);
+      if (distance === null) {
         continue;
       }
       measured = true;
-      const usable = Math.max(0, track.clientWidth - mover.offsetWidth);
-      const start = Math.round(usable * 0.18);
-      const distance = Math.round(usable * 0.62 * pct);
       firstDistance = distance;
-      track.dataset['start'] = String(start);
-      track.dataset['distance'] = String(distance);
-      track.style.setProperty(
-        '--solaris-lab-origin',
-        `${Math.round(start + mover.offsetWidth / 2)}px`,
-      );
-      track.style.setProperty('--solaris-lab-track-distance', `${distance}px`);
-      const origin = track.querySelector<HTMLElement>(
-        '.motion-lab__track-origin',
-      );
-      const dest = track.querySelector<HTMLElement>(
-        '.motion-lab__track-destination',
-      );
-      if (origin) {
-        origin.style.left = `${start}px`;
-        origin.style.right = 'auto';
-      }
-      if (dest) {
-        dest.style.left = `${start + distance}px`;
-        dest.style.right = 'auto';
-      }
-      mover.style.left = `${start}px`;
     }
     if (!measured) {
-      if (!this.journeyRetryQueued) {
-        this.journeyRetryQueued = true;
-        this.queueFrame(() => {
-          this.journeyRetryQueued = false;
-          this.refreshJourneyGeometry();
-        });
-      }
+      this.queueJourneyRetry();
       return;
     }
     this.journeyPx.set(Math.round(firstDistance));
+    this.paintScaleNote(root, tracks);
+  }
+
+  private queueJourneyRetry(): void {
+    if (!this.journeyRetryQueued) {
+      this.journeyRetryQueued = true;
+      this.queueFrame(() => {
+        this.journeyRetryQueued = false;
+        this.refreshJourneyGeometry();
+      });
+    }
+  }
+
+  private layoutTrack(track: HTMLElement, pct: number): number | null {
+    const mover = track.querySelector<HTMLElement>('.motion-lab__easing-mover');
+    if (!mover) {
+      return null;
+    }
+    if (track.clientWidth <= 0 || mover.offsetWidth <= 0) {
+      return null;
+    }
+    const usable = Math.max(0, track.clientWidth - mover.offsetWidth);
+    const start = Math.round(usable * 0.18);
+    const distance = Math.round(usable * 0.62 * pct);
+    track.dataset['start'] = String(start);
+    track.dataset['distance'] = String(distance);
+    track.style.setProperty(
+      '--solaris-lab-origin',
+      `${Math.round(start + mover.offsetWidth / 2)}px`,
+    );
+    track.style.setProperty('--solaris-lab-track-distance', `${distance}px`);
+    const origin = track.querySelector<HTMLElement>(
+      '.motion-lab__track-origin',
+    );
+    const dest = track.querySelector<HTMLElement>(
+      '.motion-lab__track-destination',
+    );
+    if (origin) {
+      origin.style.left = `${start}px`;
+      origin.style.right = 'auto';
+    }
+    if (dest) {
+      dest.style.left = `${start + distance}px`;
+      dest.style.right = 'auto';
+    }
+    mover.style.left = `${start}px`;
+    return distance;
+  }
+
+  private paintScaleNote(
+    root: HTMLElement,
+    tracks: readonly HTMLElement[],
+  ): void {
     const first = tracks[0];
     const note = root.querySelector<HTMLElement>('.motion-lab__stage-scale');
-    if (first && note) {
-      const trackRect = first.getBoundingClientRect();
-      const baseRect = note.getBoundingClientRect();
-      const mover = first.querySelector<HTMLElement>(
-        '.motion-lab__easing-mover',
-      );
-      const half = (mover?.offsetWidth ?? 0) / 2;
-      const start = Number(first.dataset['start'] ?? 0);
-      const distance = Number(first.dataset['distance'] ?? 0);
-      const left = trackRect.left - baseRect.left + start + half;
-      note.style.setProperty('--solaris-lab-origin', `${left}px`);
-      note.style.setProperty(
-        '--solaris-lab-track-distance',
-        `${left + distance}px`,
-      );
+    if (!first || !note) {
+      return;
     }
+    const trackRect = first.getBoundingClientRect();
+    const baseRect = note.getBoundingClientRect();
+    const mover = first.querySelector<HTMLElement>('.motion-lab__easing-mover');
+    const half = (mover?.offsetWidth ?? 0) / 2;
+    const start = Number(first.dataset['start'] ?? 0);
+    const distance = Number(first.dataset['distance'] ?? 0);
+    const left = trackRect.left - baseRect.left + start + half;
+    note.style.setProperty('--solaris-lab-origin', `${left}px`);
+    note.style.setProperty(
+      '--solaris-lab-track-distance',
+      `${left + distance}px`,
+    );
   }
 
   protected prepareTimeline(): void {
@@ -1302,36 +1396,7 @@ export class MotionLabPage {
         !this.easingForward &&
         this.timelinePrepared &&
         this.timelineElapsed() > 0);
-    if (
-      reversing &&
-      this.mode() === 'easing' &&
-      !this.easingForward &&
-      this.timelinePrepared
-    ) {
-      this.rebuildEasingReturnLeg();
-    } else if (!this.timelinePrepared) {
-      this.seekTimeline(this.easingForward ? 0 : this.timelineTotal(), {
-        quiet: true,
-      });
-    } else if (
-      this.mode() === 'easing' &&
-      !this.easingForward &&
-      this.timelineElapsed() <= 0
-    ) {
-      this.seekTimeline(this.timelineTotal(), { quiet: true });
-    } else if (
-      this.timelineElapsed() >= this.timelineTotal() &&
-      (this.mode() !== 'easing' || this.easingForward)
-    ) {
-      this.seekTimeline(0, { quiet: true });
-    } else if (
-      this.mode() === 'easing' &&
-      this.easingForward &&
-      this.timelineElapsed() <= 0 &&
-      this.timelinePrepared
-    ) {
-      this.seekTimeline(0, { quiet: true });
-    }
+    this.preparePlaybackPosition(reversing);
     if (this.mode() === 'easing') {
       this.paintEasingEnds(this.easingForward ? 1 : 0);
     }
@@ -1340,13 +1405,54 @@ export class MotionLabPage {
         animation.playbackRate = this.speed();
         animation.play();
       } catch {
-        continue;
+        // Exception: best-effort-play — a throwing play must not skip the remaining animations.
       }
     }
     this.timelinePlaying.set(true);
     this.statusKey.set('motion-lab.status.playing');
     this.queueInspectorRefresh();
     this.startClock();
+  }
+
+  private preparePlaybackPosition(reversing: boolean): void {
+    if (
+      reversing &&
+      this.mode() === 'easing' &&
+      !this.easingForward &&
+      this.timelinePrepared
+    ) {
+      this.rebuildEasingReturnLeg();
+      return;
+    }
+    if (!this.timelinePrepared) {
+      this.seekTimeline(this.easingForward ? 0 : this.timelineTotal(), {
+        quiet: true,
+      });
+      return;
+    }
+    if (
+      this.mode() === 'easing' &&
+      !this.easingForward &&
+      this.timelineElapsed() <= 0
+    ) {
+      this.seekTimeline(this.timelineTotal(), { quiet: true });
+      return;
+    }
+    if (
+      this.timelineElapsed() >= this.timelineTotal() &&
+      (this.mode() !== 'easing' || this.easingForward)
+    ) {
+      this.seekTimeline(0, { quiet: true });
+      return;
+    }
+    if (
+      this.mode() === 'easing' &&
+      this.easingForward &&
+      this.timelineElapsed() <= 0 &&
+      this.timelinePrepared
+    ) {
+      this.seekTimeline(0, { quiet: true });
+    }
   }
 
   private rebuildEasingReturnLeg(): void {
@@ -1396,7 +1502,7 @@ export class MotionLabPage {
     if (!this.timelinePrepared) {
       this.prepareTimeline();
     }
-    const clamped = Math.max(0, Math.min(total, value));
+    const clamped = clampTimelineValue(value, total);
     if (this.motionReduced()) {
       this.timelineElapsed.set(total);
       if (this.mode() === 'easing') {
@@ -1413,7 +1519,7 @@ export class MotionLabPage {
         animation.pause();
         animation.currentTime = clamped;
       } catch {
-        continue;
+        // Exception: best-effort-seek — a throwing seek must not skip the remaining animations.
       }
     }
     if (!options?.quiet) {
@@ -1438,11 +1544,11 @@ export class MotionLabPage {
       try {
         animation.playbackRate = this.speed();
       } catch {
-        continue;
+        // Exception: no-empty-catch — playbackRate is best-effort per animation; a throwing setter must not skip the remaining retargets.
       }
     }
     const flight = this.orbitalFlight;
-    if (flight && flight.animation.playState === 'running') {
+    if (flight?.animation.playState === 'running') {
       try {
         flight.animation.playbackRate = this.speed();
       } catch {
@@ -1460,14 +1566,14 @@ export class MotionLabPage {
   }
 
   protected onDurationCommit(): void {
-    this.duration.set(Math.min(800, Math.max(100, this.duration())));
+    this.duration.set(clampDurationMs(this.duration()));
     this.resetTimeline();
     this.queueFrame(() => this.refreshJourneyGeometry());
     this.queueInspectorRefresh();
   }
 
   protected onJourneyCommit(): void {
-    this.journeyPct.set(Math.min(100, Math.max(10, this.journeyPct())));
+    this.journeyPct.set(clampJourneyPct(this.journeyPct()));
     this.resetTimeline();
     this.queueFrame(() => this.refreshJourneyGeometry());
     this.queueInspectorRefresh();
@@ -1571,7 +1677,9 @@ export class MotionLabPage {
     this.orbitalFlight = null;
     const root = this.labRoot()?.nativeElement;
     root
-      ?.querySelectorAll<HTMLElement | SVGElement>('*')
+      ?.querySelectorAll<
+        HTMLElement | SVGElement
+      >('.motion-lab__easing-mover, .motion-lab__profile-item, ' + '.motion-lab__stagger-item, .motion-lab__spatial-grid, ' + '.motion-lab__orbital-arcs')
       .forEach((element) =>
         this.stageAnimations(element).forEach((animation) =>
           animation.cancel(),
@@ -1587,207 +1695,285 @@ export class MotionLabPage {
       return;
     }
     const entries: MotionLabInspectorEntry[] = [];
-    const captionFor = (labelKey: string, captionKey?: string): string =>
-      this.translate(
-        captionKey ??
-          `motion-lab.inspector.caption.${labelKey.split('.').pop() ?? labelKey}`,
-      );
-    const production = (
-      labelKey: string,
-      token: string,
-      style = rootStyle,
-    ): void => {
-      entries.push({
-        kind: 'production',
-        label: this.translate(labelKey),
-        caption: captionFor(labelKey),
-        value: `${token} = ${style.getPropertyValue(token).trim() || '—'}`,
-      });
-    };
-    const effective = (
-      labelKey: string,
-      value: string,
-      captionKey?: string,
-    ): void => {
-      entries.push({
-        kind: 'effective',
-        label: this.translate(labelKey),
-        caption: captionFor(labelKey, captionKey),
-        value: value || '—',
-      });
-    };
-    const override = (labelKey: string, value: string): void => {
-      entries.push({
-        kind: 'override',
-        label: this.translate(labelKey),
-        caption: captionFor(labelKey),
-        value,
-      });
-    };
-    const experimental = (labelKey: string, value: string): void => {
-      entries.push({
-        kind: 'experimental',
-        label: this.translate(labelKey),
-        caption: captionFor(labelKey),
-        value,
-      });
-    };
-
     if (this.mode() === 'profiles') {
-      production(
-        'motion-lab.inspector.label.entranceToken',
-        '--solaris-motion-duration-enter',
-      );
-      root
-        .querySelectorAll<HTMLElement>('.motion-lab__profile-card')
-        .forEach((card) => {
-          const style = this.computedStyle(card);
-          const profile = card.dataset['profile'] as MotionLabProfile;
-          if (!style) {
-            return;
-          }
-          effective(
-            'motion-lab.option.profile.' + profile,
-            [
-              style.getPropertyValue('--solaris-motion-duration-enter').trim(),
-              style
-                .getPropertyValue('--solaris-motion-spatial-distance')
-                .trim(),
-              style.getPropertyValue('--solaris-motion-stagger-step').trim(),
-            ].join(' · '),
-            'motion-lab.inspector.caption.profileParams',
-          );
-        });
-      override('motion-lab.inspector.label.playback', `${this.speed()}×`);
+      this.appendProfileEntries(entries, rootStyle);
     }
-
     if (this.mode() === 'easing') {
-      const preset = this.easings.find(
-        (item) => item.name === this.selectedEasing(),
-      );
-      if (preset) {
-        production('motion-lab.inspector.label.easingToken', preset.token);
-      }
-      const mover = root.querySelector<HTMLElement>(
-        '.motion-lab__easing-mover',
-      );
-      const timing =
-        this.stageAnimations(mover)[0]?.effect?.getTiming?.() ?? null;
-      effective(
-        'motion-lab.inspector.label.runningTiming',
-        timing ? `${String(timing.duration)}ms · ${timing.easing}` : '—',
-      );
-      override(
-        'motion-lab.inspector.label.labTiming',
-        `${this.duration()}ms · ${this.speed()}×`,
-      );
-      if (this.selectedEasing() === 'custom') {
-        experimental(
-          'motion-lab.inspector.label.customCurve',
-          this.activeCurveCss(),
-        );
-      }
+      this.appendEasingEntries(entries, root, rootStyle);
     }
-
     if (this.mode() === 'interactions') {
-      production(
-        'motion-lab.inspector.label.stateToken',
-        '--solaris-motion-duration-state',
-      );
-      const control = this.translate(
-        'motion-lab.option.interaction.' + this.interaction(),
-      );
-      const interactionState =
-        this.interaction() === 'button'
-          ? this.translate(
-              'motion-lab.option.buttonState.' + this.buttonState(),
-            )
-          : this.interaction() === 'switch'
-            ? this.translate(
-                this.switchChecked()
-                  ? 'motion-lab.interaction.on'
-                  : 'motion-lab.interaction.off',
-              )
-            : this.translate('motion-lab.interaction.' + this.selectedPeriod());
-      effective(
-        'motion-lab.inspector.label.componentState',
-        `${control} · ${interactionState}`,
-      );
+      this.appendInteractionEntries(entries, rootStyle);
     }
-
     if (this.mode() === 'presence') {
-      production(
-        'motion-lab.inspector.label.enterToken',
-        '--solaris-motion-duration-enter',
-      );
-      production(
-        'motion-lab.inspector.label.exitToken',
-        '--solaris-motion-duration-exit',
-      );
-      // Exception: out-of-root read — the popover panel renders in the overlay layer, not under labRoot.
-      const target =
-        this.presence() === 'popover'
-          ? this.document.querySelector<HTMLElement>(
-              '[data-testid="presence-popover-panel"]',
-            )
-          : root.querySelector<HTMLElement>(
-              '[data-testid="presence-expand"] .solaris-collapsible__panel',
-            );
-      effective(
-        'motion-lab.inspector.label.surfaceMotion',
-        this.animationReadout(target),
-      );
+      this.appendPresenceEntries(entries, root, rootStyle);
     }
-
     if (this.mode() === 'spatial') {
-      production(
-        'motion-lab.inspector.label.spatialToken',
-        '--solaris-motion-duration-spatial',
-      );
-      const activeOverride =
-        this.spatial() === 'resize'
-          ? this.overrides()['spatial-resize']
-          : this.overrides()['spatial-stagger'];
-      if (activeOverride) {
-        override(
-          'motion-lab.inspector.label.labTiming',
-          `${activeOverride.duration}ms · ${activeOverride.easing}`,
-        );
-      }
-      const target =
-        this.spatial() === 'resize'
-          ? root.querySelector<HTMLElement>('.motion-lab__spatial-grid')
-          : root.querySelector<HTMLElement>('.motion-lab__stagger-item');
-      effective(
-        'motion-lab.inspector.label.spatialMotion',
-        this.animationReadout(target),
-      );
-      override('motion-lab.inspector.label.playback', `${this.speed()}×`);
-      experimental(
-        'motion-lab.inspector.label.spatialStudy',
-        this.translate('motion-lab.option.spatial.' + this.spatial()),
-      );
+      this.appendSpatialEntries(entries, root, rootStyle);
     }
-
     if (this.mode() === 'brand') {
-      production(
-        'motion-lab.inspector.label.brandDuration',
-        '--solaris-motion-duration-expressive',
-      );
-      production(
-        'motion-lab.inspector.label.brandEasing',
-        '--solaris-motion-easing-fluid',
-      );
-      effective(
-        'motion-lab.inspector.label.runningTiming',
-        this.animationReadout(
-          root.querySelector<SVGElement>('.motion-lab__orbital-arcs'),
-        ),
-      );
-      override('motion-lab.inspector.label.playback', `${this.speed()}×`);
+      this.appendBrandEntries(entries, root, rootStyle);
     }
 
     this.inspectorEntries.set(entries);
+  }
+
+  private inspectorCaption(labelKey: string, captionKey?: string): string {
+    return this.translate(
+      captionKey ??
+        `motion-lab.inspector.caption.${labelKey.split('.').pop() ?? labelKey}`,
+    );
+  }
+
+  private pushProduction(
+    entries: MotionLabInspectorEntry[],
+    rootStyle: CSSStyleDeclaration,
+    labelKey: string,
+    token: string,
+  ): void {
+    entries.push({
+      kind: 'production',
+      label: this.translate(labelKey),
+      caption: this.inspectorCaption(labelKey),
+      value: `${token} = ${rootStyle.getPropertyValue(token).trim() || '—'}`,
+    });
+  }
+
+  private pushEffective(
+    entries: MotionLabInspectorEntry[],
+    labelKey: string,
+    value: string,
+    captionKey?: string,
+  ): void {
+    entries.push({
+      kind: 'effective',
+      label: this.translate(labelKey),
+      caption: this.inspectorCaption(labelKey, captionKey),
+      value: value || '—',
+    });
+  }
+
+  private pushOverride(
+    entries: MotionLabInspectorEntry[],
+    labelKey: string,
+    value: string,
+  ): void {
+    entries.push({
+      kind: 'override',
+      label: this.translate(labelKey),
+      caption: this.inspectorCaption(labelKey),
+      value,
+    });
+  }
+
+  private pushExperimental(
+    entries: MotionLabInspectorEntry[],
+    labelKey: string,
+    value: string,
+  ): void {
+    entries.push({
+      kind: 'experimental',
+      label: this.translate(labelKey),
+      caption: this.inspectorCaption(labelKey),
+      value,
+    });
+  }
+
+  private appendProfileEntries(
+    entries: MotionLabInspectorEntry[],
+    rootStyle: CSSStyleDeclaration,
+  ): void {
+    this.pushProduction(
+      entries,
+      rootStyle,
+      'motion-lab.inspector.label.entranceToken',
+      '--solaris-motion-duration-enter',
+    );
+    this.pushOverride(
+      entries,
+      'motion-lab.inspector.label.playback',
+      this.formatMultiplier(this.speed()),
+    );
+  }
+
+  private appendEasingEntries(
+    entries: MotionLabInspectorEntry[],
+    root: HTMLElement,
+    rootStyle: CSSStyleDeclaration,
+  ): void {
+    const preset = this.easings.find(
+      (item) => item.name === this.selectedEasing(),
+    );
+    if (preset) {
+      this.pushProduction(
+        entries,
+        rootStyle,
+        'motion-lab.inspector.label.easingToken',
+        preset.token,
+      );
+    }
+    const mover = root.querySelector<HTMLElement>('.motion-lab__easing-mover');
+    const timing =
+      this.stageAnimations(mover)[0]?.effect?.getTiming?.() ?? null;
+    this.pushEffective(
+      entries,
+      'motion-lab.inspector.label.runningTiming',
+      timing ? `${String(timing.duration)}ms · ${timing.easing}` : '—',
+    );
+    this.pushOverride(
+      entries,
+      'motion-lab.inspector.label.labTiming',
+      `${this.formatInteger(this.duration())} ms · ${this.formatMultiplier(this.speed())}`,
+    );
+    if (this.selectedEasing() === 'custom') {
+      this.pushExperimental(
+        entries,
+        'motion-lab.inspector.label.customCurve',
+        this.activeCurveCss(),
+      );
+    }
+  }
+
+  private interactionStateLabel(): string {
+    if (this.interaction() === 'button') {
+      return this.translate(
+        'motion-lab.option.buttonState.' + this.buttonState(),
+      );
+    }
+    if (this.interaction() === 'switch') {
+      return this.translate(
+        this.switchChecked()
+          ? 'motion-lab.interaction.on'
+          : 'motion-lab.interaction.off',
+      );
+    }
+    return this.translate('motion-lab.interaction.' + this.selectedPeriod());
+  }
+
+  private appendInteractionEntries(
+    entries: MotionLabInspectorEntry[],
+    rootStyle: CSSStyleDeclaration,
+  ): void {
+    this.pushProduction(
+      entries,
+      rootStyle,
+      'motion-lab.inspector.label.stateToken',
+      '--solaris-motion-duration-state',
+    );
+    const control = this.translate(
+      'motion-lab.option.interaction.' + this.interaction(),
+    );
+    this.pushEffective(
+      entries,
+      'motion-lab.inspector.label.componentState',
+      `${control} · ${this.interactionStateLabel()}`,
+    );
+  }
+
+  private appendPresenceEntries(
+    entries: MotionLabInspectorEntry[],
+    root: HTMLElement,
+    rootStyle: CSSStyleDeclaration,
+  ): void {
+    this.pushProduction(
+      entries,
+      rootStyle,
+      'motion-lab.inspector.label.enterToken',
+      '--solaris-motion-duration-enter',
+    );
+    this.pushProduction(
+      entries,
+      rootStyle,
+      'motion-lab.inspector.label.exitToken',
+      '--solaris-motion-duration-exit',
+    );
+    // Exception: out-of-root read — the popover panel renders in the overlay layer, not under labRoot.
+    const target =
+      this.presence() === 'popover'
+        ? this.document.querySelector<HTMLElement>(
+            '[data-testid="presence-popover-panel"]',
+          )
+        : root.querySelector<HTMLElement>(
+            '[data-testid="presence-expand"] .solaris-collapsible__panel',
+          );
+    this.pushEffective(
+      entries,
+      'motion-lab.inspector.label.surfaceMotion',
+      this.animationReadout(target),
+    );
+  }
+
+  private appendSpatialEntries(
+    entries: MotionLabInspectorEntry[],
+    root: HTMLElement,
+    rootStyle: CSSStyleDeclaration,
+  ): void {
+    this.pushProduction(
+      entries,
+      rootStyle,
+      'motion-lab.inspector.label.spatialToken',
+      '--solaris-motion-duration-spatial',
+    );
+    const activeOverride =
+      this.spatial() === 'resize'
+        ? this.overrides()['spatial-resize']
+        : this.overrides()['spatial-stagger'];
+    if (activeOverride) {
+      this.pushOverride(
+        entries,
+        'motion-lab.inspector.label.labTiming',
+        `${this.formatInteger(activeOverride.duration)} ms · ${activeOverride.easing}`,
+      );
+    }
+    const target =
+      this.spatial() === 'resize'
+        ? root.querySelector<HTMLElement>('.motion-lab__spatial-grid')
+        : root.querySelector<HTMLElement>('.motion-lab__stagger-item');
+    this.pushEffective(
+      entries,
+      'motion-lab.inspector.label.spatialMotion',
+      this.animationReadout(target),
+    );
+    this.pushOverride(
+      entries,
+      'motion-lab.inspector.label.playback',
+      this.formatMultiplier(this.speed()),
+    );
+    this.pushExperimental(
+      entries,
+      'motion-lab.inspector.label.spatialStudy',
+      this.translate('motion-lab.option.spatial.' + this.spatial()),
+    );
+  }
+
+  private appendBrandEntries(
+    entries: MotionLabInspectorEntry[],
+    root: HTMLElement,
+    rootStyle: CSSStyleDeclaration,
+  ): void {
+    this.pushProduction(
+      entries,
+      rootStyle,
+      'motion-lab.inspector.label.brandDuration',
+      '--solaris-motion-duration-expressive',
+    );
+    this.pushProduction(
+      entries,
+      rootStyle,
+      'motion-lab.inspector.label.brandEasing',
+      '--solaris-motion-easing-fluid',
+    );
+    this.pushEffective(
+      entries,
+      'motion-lab.inspector.label.runningTiming',
+      this.animationReadout(
+        root.querySelector<SVGElement>('.motion-lab__orbital-arcs'),
+      ),
+    );
+    this.pushOverride(
+      entries,
+      'motion-lab.inspector.label.playback',
+      this.formatMultiplier(this.speed()),
+    );
   }
 
   private animationReadout(target: HTMLElement | SVGElement | null): string {
