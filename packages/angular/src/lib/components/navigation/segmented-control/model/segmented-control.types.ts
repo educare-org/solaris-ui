@@ -1,6 +1,11 @@
 export type SolarisSegmentedControlOrientation = 'horizontal' | 'vertical';
 
-export type SolarisSegmentedControlAppearance = 'surface' | 'outline';
+export type SolarisSegmentedControlAppearance = 'surface' | 'outline' | 'plain';
+
+export type SolarisSegmentedControlDistribution =
+  | 'intrinsic'
+  | 'uniform'
+  | 'stretch';
 
 export type SolarisSegmentedControlSize = 'sm' | 'md' | 'lg';
 

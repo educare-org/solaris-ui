@@ -1,4 +1,5 @@
 import type {
+  SolarisSliderAppearance,
   SolarisSliderColor,
   SolarisSliderOrientation,
   SolarisSliderScale,
@@ -19,6 +20,20 @@ export const SOLARIS_SLIDER_PAGE_STEP_FACTOR = 10;
 
 export const SOLARIS_SLIDER_DEFAULT_ORIENTATION: SolarisSliderOrientation =
   'horizontal';
+
+export const SOLARIS_SLIDER_DEFAULT_APPEARANCE: SolarisSliderAppearance =
+  'default';
+
+export const SOLARIS_SLIDER_SURFACE_INSET = 2;
+
+export const SOLARIS_SLIDER_SURFACE_THUMB_SIZE: Record<
+  SolarisSliderSize,
+  number
+> = {
+  sm: 16,
+  md: 20,
+  lg: 24,
+};
 
 export const SOLARIS_SLIDER_DEFAULT_SIZE: SolarisSliderSize = 'md';
 

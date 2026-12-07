@@ -5,6 +5,7 @@
     },
     "appearance": {
       "outline": "Outline",
+      "plain": "Simple",
       "surface": "Surface"
     },
     "appearances": "Apariencias",
@@ -18,12 +19,19 @@
     "description": "Control segmentado para cambiar entre un número pequeño de opciones relacionadas.",
     "disabled-group": "Grupo deshabilitado",
     "disabled-item": "Elemento deshabilitado",
-    "equal-width": "Ancho igual",
+    "distribution": {
+      "intrinsic": "Intrínseca",
+      "stretch": "Expandida",
+      "uniform": "Uniforme"
+    },
     "example": {
       "appearances": {
         "outline-x": "Opción X",
         "outline-y": "Opción Y",
         "outline-z": "Opción Z",
+        "plain-a": "Opción A",
+        "plain-b": "Opción B",
+        "plain-c": "Opción C",
         "surface-a": "Opción A",
         "surface-b": "Opción B",
         "surface-c": "Opción C"
@@ -46,15 +54,10 @@
         "disabled": "Deshabilitado",
         "enabled": "Habilitado"
       },
-      "equal-width": {
-        "long": "Largo",
-        "medium": "Mediano",
+      "distribution": {
+        "long": "Una etiqueta mucho más larga",
+        "medium": "Etiqueta mediana",
         "short": "Corto"
-      },
-      "full-width": {
-        "a": "Opción A",
-        "b": "Opción B",
-        "c": "Opción C"
       },
       "icon-only": {
         "grid-view": "Vista de cuadrícula",
@@ -123,7 +126,6 @@
     "examples": {
       "note": "Comenzar con el control predeterminado y luego explorar apariencias y variantes a continuación."
     },
-    "full-width": "Ancho completo",
     "icon-only": "Solo icono",
     "installation": {
       "note": "Instala el paquete único de Solaris y luego importa el componente."
@@ -152,7 +154,7 @@
       "features": "Funciones",
       "forms": "Formularios",
       "installation": "Instalación",
-      "layout": "Layout",
+      "distribution": "Distribución",
       "orientation": "Orientación",
       "props": "Props",
       "radius": "Radio",
@@ -169,6 +171,7 @@
       "note": "El tamaño y la densidad funcionan juntos en el componente. Combina ambos controles para ver las 9 combinaciones."
     },
     "sizes": "Tamaños",
+    "speed": "Velocidad",
     "title": "Control segmentado",
     "vertical": "Vertical",
     "with-badge": "Con Badge / Contenido proyectado",

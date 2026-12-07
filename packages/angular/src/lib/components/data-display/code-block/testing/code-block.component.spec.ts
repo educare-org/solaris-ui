@@ -630,6 +630,37 @@ describe('SolarisCodeBlockComponent', () => {
     expect(codeElement().textContent).toBe('custom:echo test');
   });
 
+  it('should re-highlight when the effective theme changes without reload', async () => {
+    const seen: string[] = [];
+    const highlight = vi.fn(
+      (
+        ...args: Parameters<SolarisCodeHighlighter['highlight']>
+      ): SolarisCodeHighlightResult => {
+        seen.push(args[2]?.colorScheme ?? 'none');
+        return {
+          language: 'typescript',
+          lines: [{ tokens: [{ text: args[0], kind: 'plain' }] }],
+        };
+      },
+    );
+    await configureTestingModule(true, [
+      provideSolarisCodeHighlighter({
+        highlight: highlight as unknown as SolarisCodeHighlighter['highlight'],
+      }),
+    ]);
+    document.documentElement.removeAttribute('data-theme');
+    createComponent({ code: 'const answer = 42;', language: 'typescript' });
+    expect(seen).toContain('light');
+
+    document.documentElement.setAttribute('data-theme', 'dark');
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(seen).toContain('dark');
+    document.documentElement.removeAttribute('data-theme');
+  });
+
   it('should resolve async highlighters and ignore stale results', async () => {
     const pendingByCode = new Map<
       string,

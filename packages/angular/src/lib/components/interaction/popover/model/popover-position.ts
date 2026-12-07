@@ -125,6 +125,29 @@ function toConnectedPosition(config: PopoverPositionConfig): ConnectedPosition {
   };
 }
 
+export type SolarisPopoverConnectedSide = 'top' | 'bottom' | 'start' | 'end';
+
+export function getConnectedSide(
+  originX: ConnectedPosition['originX'],
+  originY: ConnectedPosition['originY'],
+  overlayX: ConnectedPosition['overlayX'],
+  overlayY: ConnectedPosition['overlayY'],
+): SolarisPopoverConnectedSide {
+  if (originY === 'bottom' && overlayY === 'top') {
+    return 'bottom';
+  }
+  if (originY === 'top' && overlayY === 'bottom') {
+    return 'top';
+  }
+  if (originX === 'end' && overlayX === 'start') {
+    return 'start';
+  }
+  if (originX === 'start' && overlayX === 'end') {
+    return 'end';
+  }
+  return 'bottom';
+}
+
 export function getPrimaryPosition(
   placement: SolarisPopoverPlacement,
   align: SolarisPopoverAlign,

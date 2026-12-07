@@ -1,0 +1,310 @@
+{
+  "motion-lab": {
+    "eyebrow": "Movimiento",
+    "title": "Motion Lab",
+    "experimental": "Experimental",
+    "intro": "Laboratorio interactivo del lenguaje de movimiento de Solaris. Un estudio a la vez: cada demostración se ejecuta sobre la infraestructura de producción — tokens, keyframes, perfiles y contratos de interrupción. Los controles de velocidad y curva son overrides de laboratorio; nada aquí edita código fuente.",
+    "navigationLabel": "Estudios de movimiento",
+    "nav": {
+      "profiles": "Perfiles",
+      "easing": "Easing",
+      "interactions": "Interacciones",
+      "presence": "Presencia",
+      "spatial": "Espacial",
+      "brand": "Marca"
+    },
+    "study": {
+      "profiles": {
+        "title": "Comparación de perfiles",
+        "description": "Una misma entrada de interfaz, cuatro políticas de movimiento."
+      },
+      "easing": {
+        "title": "Comparación de easing",
+        "description": "Misma distancia. Misma duración. Carácter diferente."
+      },
+      "interactions": {
+        "title": "Respuesta física",
+        "description": "Explora una interacción a la vez."
+      },
+      "presence": {
+        "title": "Presencia y ancla",
+        "description": "Abre o cierra una superficie aún en movimiento."
+      },
+      "spatial": {
+        "title": "Continuidad espacial",
+        "description": "Cambia la composición o revela una secuencia de elementos."
+      },
+      "brand": {
+        "title": "Rotación orbital",
+        "description": "Un movimiento característico derivado de la geometría de la marca."
+      }
+    },
+    "status": {
+      "ready": "Listo",
+      "playing": "Reproduciendo",
+      "paused": "Pausado",
+      "settled": "Estable",
+      "open": "Abierto",
+      "closed": "Cerrado",
+      "expanded": "Expandido",
+      "collapsed": "Contraído",
+      "static": "Estático",
+      "reduced": "Reducido"
+    },
+    "option": {
+      "profile": {
+        "off": "Apagado",
+        "subtle": "Sutil",
+        "standard": "Estándar",
+        "expressive": "Expresivo"
+      },
+      "easing": {
+        "standard": "Estándar",
+        "precision": "Precisión",
+        "fluid": "Fluido",
+        "elastic": "Elástico",
+        "custom": "Personalizado"
+      },
+      "interaction": {
+        "button": "Botón",
+        "switch": "Interruptor",
+        "segmented": "Segmentado"
+      },
+      "buttonState": {
+        "enabled": "Habilitado",
+        "disabled": "Deshabilitado",
+        "loading": "Cargando"
+      },
+      "presence": {
+        "popover": "Popover",
+        "expand": "Expansión"
+      },
+      "spatial": {
+        "resize": "Redimensionar",
+        "stagger": "Stagger"
+      }
+    },
+    "profile": {
+      "name": "Perfil",
+      "col": {
+        "profile": "Perfil",
+        "duration": "Duración",
+        "distance": "Distancia",
+        "stagger": "Stagger"
+      },
+      "intent": {
+        "off": "Inmediato",
+        "subtle": "Contenido",
+        "standard": "Equilibrado",
+        "expressive": "Expandido"
+      },
+      "item": {
+        "0": "Espacio listo",
+        "1": "Revisión completa",
+        "2": "Cambios guardados"
+      },
+      "computedHint": "Muestreado de los tokens de producción"
+    },
+    "easing": {
+      "preset": "Preset",
+      "experimental": "Editable",
+      "origin": "Origen",
+      "destination": "Destino",
+      "editorLabel": "Curva cúbica de Bézier editable",
+      "handleLabel": "Punto de control",
+      "editorHint": "Arrastra un control o escribe coordenadas. Los presets permanecen intactos; las ediciones actualizan el Personalizado.",
+      "progress": "Progreso visual",
+      "cssLabel": "Expresión de transición efectiva"
+    },
+    "timeline": {
+      "title": "Línea de tiempo",
+      "sequence": "Línea de tiempo de la secuencia",
+      "scrub": "Tiempo de la animación en milisegundos"
+    },
+    "override": {
+      "title": "Aplicar localmente",
+      "targetLabel": "Estudio de destino",
+      "apply": "Aplicar",
+      "restore": "Restablecer",
+      "staged": "Override registrado para el estudio seleccionado. Restaurar vuelve a producción.",
+      "hint": "Selecciona duración y curva, y aplica a un estudio por vez.",
+      "componentOwned": "El movimiento del componente mantiene la temporización de producción; el override solo se registra como configuración del lab.",
+      "production": "Referencia de producción",
+      "experimental": "Configuración experimental",
+      "copied": "Copiado.",
+      "manual": "Referencia abierta abajo. Cópiala manualmente.",
+      "target": {
+        "button": "Interacciones / Botón",
+        "switch": "Interacciones / Interruptor",
+        "segmented": "Interacciones / Segmentado",
+        "presence": "Presencia",
+        "resize": "Espacial / Redimensionar",
+        "stagger": "Espacial / Stagger"
+      }
+    },
+    "interaction": {
+      "save": "Guardar cambios",
+      "unavailable": "No disponible",
+      "saving": "Guardando…",
+      "notifications": "Notificaciones",
+      "period": "Período",
+      "day": "Día",
+      "week": "Semana",
+      "month": "Mes",
+      "on": "Activado",
+      "off": "Desactivado",
+      "hint": {
+        "button": "Habilitado se resuelve en 1% de compresión. Deshabilitado y cargando suprimen el movimiento de pulsación.",
+        "switch": "Alterna repetidamente: el indicador se redirige desde la posición actual.",
+        "segmented": "Cambia la selección con el indicador en movimiento: el nuevo destino prevalece."
+      }
+    },
+    "control": {
+      "buttonState": "Estado del botón",
+      "duration": "Duración",
+      "journey": "Distancia del recorrido",
+      "easing": "Easing",
+      "stagger": "Paso del stagger",
+      "playback": "Reproducción",
+      "size": "Tamaño del símbolo"
+    },
+    "presence": {
+      "openPreferences": "Abrir preferencias",
+      "appearance": "Apariencia",
+      "popoverBody": "Superficie anclada al activador. Cierra durante la entrada o reabre durante la salida.",
+      "details": "Configuración de apariencia",
+      "expandBody": "La expansión interpola las filas de la cuadrícula mientras el contenido aparece. El estado permanece síncrono."
+    },
+    "spatial": {
+      "tile": {
+        "0": "Resumen",
+        "1": "Actividad",
+        "2": "Ajustes"
+      }
+    },
+    "stagger": {
+      "item": {
+        "0": "Cola recibida",
+        "1": "Validación completada",
+        "2": "Listo para publicar",
+        "3": "Revisión solicitada",
+        "4": "Tarea asignada",
+        "5": "Informe disponible"
+      },
+      "itemLabel": "Elemento"
+    },
+    "brand": {
+      "symbolLabel": "Símbolo orbital de Solaris",
+      "caption": "Balanced R1 · solo arcos externos · 180° horario · 680 ms"
+    },
+    "inspector": {
+      "title": "Inspector",
+      "group": {
+        "timing": "Temporización",
+        "curve": "Curva",
+        "apply": "Aplicar localmente",
+        "effective": "Valores efectivos",
+        "state": "Estado de la demostración",
+        "technical": "Detalles técnicos",
+        "developer": "Desarrollador",
+        "signature": "Firma",
+        "study": "Estudio",
+        "live": "Valores en vivo"
+      },
+      "label": {
+        "entranceToken": "Token de entrada",
+        "easingToken": "Token de easing",
+        "stateToken": "Token de estado",
+        "enterToken": "Token de entrada",
+        "exitToken": "Token de salida",
+        "spatialToken": "Token espacial",
+        "brandDuration": "Duración institucional",
+        "brandEasing": "Easing institucional",
+        "runningTiming": "Temporización en ejecución",
+        "labTiming": "Temporización del lab",
+        "customCurve": "Curva personalizada",
+        "surfaceMotion": "Movimiento de la superficie",
+        "spatialMotion": "Movimiento espacial",
+        "spatialStudy": "Estudio espacial",
+        "playback": "Reproducción",
+        "componentState": "Estado actual"
+      },
+      "caption": {
+        "entranceToken": "Duración base para entradas en nuevos primitivos.",
+        "easingToken": "Curva de producción usada por el carril de comparación.",
+        "stateToken": "Duración base para cambios de estado en el lugar.",
+        "enterToken": "Duración base para entradas de overlays.",
+        "exitToken": "Duración base para todas las salidas de overlays.",
+        "spatialToken": "Duración base para desplazamiento espacial en nuevos primitivos.",
+        "brandDuration": "Duración institucional de one-shot; fija en 680 ms.",
+        "brandEasing": "Curva institucional de desaceleración fluida.",
+        "runningTiming": "Temporización de la animación en ejecución, muestreada en vivo.",
+        "labTiming": "Control del laboratorio: duración del deslizador dividida por la velocidad.",
+        "customCurve": "Curva editable del lab; nunca escrita en tokens de producción.",
+        "componentState": "Control y estado actualmente en escena en el lab.",
+        "surfaceMotion": "Movimiento de la superficie actualmente en escena.",
+        "spatialMotion": "Movimiento muestreado del objetivo del estudio espacial.",
+        "spatialStudy": "Estudio espacial actualmente en escena en el lab.",
+        "playback": "Velocidad de reproducción del laboratorio; nunca altera tokens de producción.",
+        "profileParams": "Entrada, distancia y stagger efectivos muestreados por ámbito de perfil."
+      },
+      "kind": {
+        "production": "Token de producción",
+        "effective": "Calculado efectivo",
+        "override": "Override de laboratorio",
+        "experimental": "Experimental"
+      }
+    },
+    "action": {
+      "play": "Reproducir",
+      "pause": "Pausar",
+      "reset": "Restablecer",
+      "toggleLayout": "Alternar layout",
+      "toggleOverlay": "Alternar superficie",
+      "rotate": "Girar 180°"
+    },
+    "notes": {
+      "label": "Notas de estudio",
+      "how": "Cómo explorar",
+      "profiles": {
+        "title": "Políticas de movimiento",
+        "body": "Usa perfiles para definir un comportamiento consistente en un producto o región de interfaz. El Sutil limita el movimiento decorativo; el Expresivo permite más distancia y stagger.",
+        "explore": "Compara la misma entrada en cada política. Igual duración no implica comportamiento idéntico."
+      },
+      "easing": {
+        "title": "Curvas de temporización",
+        "body": "El easing altera el progreso a lo largo del tiempo sin cambiar el recorrido ni su duración base.",
+        "explore": "Reproduce todos los presets y edita el Personalizado arrastrando los controles o escribiendo valores. La curva editable es independiente de los tokens de producción. Los cambios aplican a la próxima ejecución — reproduce para ver la nueva curva."
+      },
+      "interactions": {
+        "title": "Respuesta funcional",
+        "body": "El movimiento debe aclarar presión, selección o cambio de estado.",
+        "explore": "Selecciona un componente e intenta interacciones rápidas. Los botones deshabilitados y en carga suprimen la respuesta de pulsación. Los overrides se registran como configuración del lab; los componentes mantienen la temporización de producción."
+      },
+      "presence": {
+        "title": "Origen espacial",
+        "body": "Un overlay debe surgir relacionado con su activador, con una salida interrumpible.",
+        "explore": "Abre y cierra repetidamente o usa Escape. Los overrides se registran como configuración del lab; los primitivos mantienen la temporización de producción."
+      },
+      "spatial": {
+        "title": "Continuidad de layout",
+        "body": "La geometría debe cambiar progresivamente en lugar de saltar entre layouts.",
+        "explore": "Alterna Redimensionar o elige Stagger en el inspector."
+      },
+      "brand": {
+        "title": "Movimiento institucional",
+        "body": "Solo los arcos externos giran; el núcleo permanece estático.",
+        "explore": "Una rotación de 180° en sentido horario, 680 ms en reproducción normal. Sin loop automático."
+      }
+    },
+    "reference": {
+      "title": "Referencia de implementación",
+      "note": "Patrones de consumo copiables. Valores ilustrativos; los controles del lab nunca reescriben tokens.",
+      "codeLabel": "Código de referencia"
+    },
+    "footer": {
+      "scope": "Valores de laboratorio · no son contratos de producción",
+      "reduced": "Simular movimiento reducido"
+    }
+  }
+}

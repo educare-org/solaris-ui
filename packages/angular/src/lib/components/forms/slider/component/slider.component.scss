@@ -1,13 +1,13 @@
 :host {
   --solaris-slider-track-height: var(--solaris-spacing-4);
   --solaris-slider-track-length: var(--solaris-spacing-18);
-  --solaris-slider-track-color: var(--solaris-neutral-sunken);
+  --solaris-slider-track-color: var(--solaris-neutral-subtle);
   --solaris-slider-fill-color: var(--solaris-primary-solid);
   --solaris-slider-thumb-size: var(--solaris-spacing-8);
   --solaris-slider-thumb-background: var(--solaris-neutral-default);
   --solaris-slider-thumb-shadow: var(--solaris-shadow-sm);
   --solaris-slider-thumb-border-width: var(--solaris-border-width-sm);
-  --solaris-slider-thumb-border-color: var(--solaris-neutral-border-default);
+  --solaris-slider-thumb-border-color: var(--solaris-neutral-border-strong);
   --solaris-slider-thumb-icon-size: var(--solaris-spacing-5);
   --solaris-slider-thumb-hit-extend: var(--solaris-spacing-7);
   --solaris-slider-tick-size: var(--solaris-spacing-3);
@@ -474,6 +474,93 @@
   line-height: var(--solaris-line-height-lg);
 }
 
+:host([data-appearance='surface']) {
+  --solaris-slider-surface-inset: var(--solaris-spacing-2);
+  --solaris-slider-track-height: calc(
+    var(--solaris-slider-thumb-size) + 2 * var(--solaris-slider-surface-inset)
+  );
+  --solaris-slider-track-radius: var(--solaris-radius-full);
+  --solaris-slider-track-color: var(--solaris-neutral-sunken);
+}
+
+:host([data-appearance='surface']) .solaris-slider__track {
+  transition: background-color var(--solaris-motion-duration-normal)
+    var(--solaris-motion-easing-standard);
+}
+
+:host([data-appearance='surface']) .solaris-slider__track:hover {
+  background: var(--solaris-neutral-sunken-hover);
+}
+
+:host([data-appearance='surface']) .solaris-slider__fill,
+:host([data-appearance='surface']) .solaris-slider__zone-fade {
+  display: none;
+}
+
+:host([data-appearance='surface']) .solaris-slider__distribution {
+  inset: var(--solaris-slider-surface-inset);
+}
+
+:host([data-appearance='surface']) .solaris-slider__thumb {
+  background-color: var(--solaris-slider-fill-color);
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--solaris-neutral-text-inverse);
+}
+
+:host([data-appearance='surface'][data-color='primary'])
+  .solaris-slider__thumb {
+  color: var(--solaris-primary-on-solid);
+}
+
+:host([data-appearance='surface'][data-color='success'])
+  .solaris-slider__thumb {
+  color: var(--solaris-success-on-solid);
+}
+
+:host([data-appearance='surface'][data-color='warning'])
+  .solaris-slider__thumb {
+  color: var(--solaris-warning-on-solid);
+}
+
+:host([data-appearance='surface'][data-color='danger']) .solaris-slider__thumb {
+  color: var(--solaris-danger-on-solid);
+}
+
+:host([data-appearance='surface'][data-color='info']) .solaris-slider__thumb {
+  color: var(--solaris-info-on-solid);
+}
+
+:host([data-appearance='surface'][data-color='custom']) .solaris-slider__thumb {
+  color: var(--solaris-neutral-text-inverse);
+}
+
+:host([data-appearance='surface'][data-invalid]) .solaris-slider__thumb {
+  color: var(--solaris-danger-on-solid);
+}
+
+:host([data-appearance='surface'][data-orientation='horizontal'])
+  .solaris-slider__thumb:hover,
+:host([data-appearance='surface'][data-orientation='horizontal'])
+  .solaris-slider__thumb:focus-visible,
+:host([data-appearance='surface'][data-orientation='horizontal'])
+  .solaris-slider__thumb:active {
+  transform: translate(-50%, -50%);
+}
+
+:host([data-appearance='surface'][data-orientation='vertical'])
+  .solaris-slider__thumb:hover,
+:host([data-appearance='surface'][data-orientation='vertical'])
+  .solaris-slider__thumb:focus-visible,
+:host([data-appearance='surface'][data-orientation='vertical'])
+  .solaris-slider__thumb:active {
+  transform: translate(-50%, 50%);
+}
+
+:host([data-appearance='surface']) .solaris-slider__thumb[data-released] {
+  animation: none;
+}
+
 :host([data-color='neutral']) {
   --solaris-slider-fill-color: var(--solaris-neutral-text-body);
   --solaris-slider-focus-ring-color: var(--solaris-neutral-text-body);
@@ -539,6 +626,7 @@
   .solaris-slider__tooltip,
   .solaris-slider__thumb[data-released],
   .solaris-slider__bar,
+  .solaris-slider__track,
   .solaris-slider__zone-fade {
     transition: none;
     animation: none;
@@ -561,6 +649,7 @@
   .solaris-slider__tooltip,
   .solaris-slider__thumb[data-released],
   .solaris-slider__bar,
+  .solaris-slider__track,
   .solaris-slider__zone-fade {
     transition: none;
     animation: none;

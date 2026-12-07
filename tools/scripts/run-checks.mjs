@@ -26,6 +26,7 @@ const nodeSteps = [
   'check-token-references',
   'check-translation',
   'check-token-fallbacks',
+  'check-contrast',
   'check-comments',
   'check-generated',
 ];

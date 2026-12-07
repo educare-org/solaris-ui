@@ -13,13 +13,13 @@
   --solaris-option-label-color: var(--solaris-neutral-text-body);
   --solaris-option-indicator-icon-size: var(--solaris-spacing-6);
   --solaris-option-indicator-color: var(--solaris-primary-border);
-  --solaris-option-hover-background: var(--solaris-neutral-subtle);
+  --solaris-option-hover-background: var(--solaris-neutral-sunken-hover);
   --solaris-option-indicator-border-width: var(--solaris-spacing-1);
   --solaris-option-label-line-height: var(--solaris-line-height-md);
-  --solaris-option-active-background: var(--solaris-neutral-sunken);
+  --solaris-option-active-background: var(--solaris-neutral-sunken-active);
   --solaris-option-meta-color: var(--solaris-neutral-text-secondary);
   --solaris-option-description-font-size: var(--solaris-font-size-sm);
-  --solaris-option-selected-background: var(--solaris-neutral-sunken);
+  --solaris-option-selected-background: var(--solaris-neutral-selected);
   --solaris-option-selected-color: var(--solaris-neutral-text-heading);
   --solaris-option-description-line-height: var(--solaris-line-height-md);
   --solaris-option-description-color: var(--solaris-neutral-text-secondary);
@@ -351,4 +351,14 @@
 :host([data-disabled]) .solaris-option {
   cursor: not-allowed;
   opacity: var(--solaris-option-disabled-opacity);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solaris-option {
+    transition: none;
+  }
+}
+
+:host-context([data-reduced-motion='true']) .solaris-option {
+  transition: none;
 }

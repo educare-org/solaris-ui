@@ -20,6 +20,22 @@ Solaris normative docs take precedence over this skill on any conflict. Local de
 
 Apply KISS, YAGNI, DRY with judgment.
 
+## Reuse during redesign
+
+Reuse existing infrastructure, not obsolete visual compositions.
+
+Simplification reduces accidental complexity — duplicated logic, speculative
+abstractions, redundant wrappers, orphan timers — never the visual
+sophistication the product requires. During a redesign, reusing
+infrastructure (tokens, mixins, keyframes, guards, test harnesses) is
+expected; preserving the previous composition is not. Replacing a rejected
+layout, lane, or control arrangement with a better one that consumes the
+same infrastructure is simplification, not duplication. Judging whether the
+visual result is good enough belongs to the Design Reviewer and the
+maintainer under the design-first workflow
+(`docs/engineering/ai-development-rules.md`); this skill never substitutes
+that verdict.
+
 ## Avoid
 
 - Speculative abstractions, redundant wrappers, duplicated state.

@@ -41,7 +41,7 @@
     var(--solaris-form-field-focus-ring-width)
     var(--solaris-form-field-error-border-color);
   --solaris-form-field-control-border-color: var(
-    --solaris-neutral-border-subtle
+    --solaris-neutral-border-strong
   );
   --solaris-form-field-label-font-weight: var(--solaris-font-weight-medium);
   --solaris-form-field-control-border-width: var(--solaris-border-width-sm);
@@ -477,7 +477,7 @@
   --solaris-form-field-control-border-width: var(--solaris-border-width-sm);
   --solaris-form-field-control-background: transparent;
   --solaris-form-field-control-border-color: var(
-    --solaris-neutral-border-subtle
+    --solaris-neutral-border-strong
   );
 }
 
@@ -525,4 +525,22 @@
 :host([data-invalid][data-focused])
   .solaris-form-field__control-wrapper[data-connected-side='top'] {
   box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solaris-form-field__character-counter,
+  .solaris-form-field__control-wrapper,
+  .solaris-form-field__affix--prefix,
+  .solaris-form-field__affix--suffix {
+    transition: none;
+  }
+}
+
+:host-context([data-reduced-motion='true'])
+  .solaris-form-field__character-counter,
+:host-context([data-reduced-motion='true'])
+  .solaris-form-field__control-wrapper,
+:host-context([data-reduced-motion='true']) .solaris-form-field__affix--prefix,
+:host-context([data-reduced-motion='true']) .solaris-form-field__affix--suffix {
+  transition: none;
 }

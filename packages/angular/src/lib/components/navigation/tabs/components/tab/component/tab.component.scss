@@ -206,7 +206,7 @@
 
 :host-context(solaris-tabs[data-color='neutral']) {
   --solaris-tab-active-color: var(--solaris-neutral-text-heading);
-  --solaris-tab-active-background: var(--solaris-neutral-sunken);
+  --solaris-tab-active-background: var(--solaris-neutral-selected);
 }
 
 :host(

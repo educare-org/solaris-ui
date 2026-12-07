@@ -12,12 +12,12 @@ import { SolarisSegmentedItemComponent } from '../item/segmented-item.component'
  * control-height ladder while content + padding always stays below the
  * token (so nothing clips).
  *
- * Context: the `lg/normal + fullWidth` case (Mensal/Anual) clipped, the host
+ * Context: the `lg/normal + stretch` case (Mensal/Anual) clipped, the host
  * `font: ... /1` fought the label `line-height-sm (1.4)`, and the selection
  * indicator went stale in fixed-width layouts. This spec parses the style
  * sheets and fails if any of the 9 size x density combinations stops pinning
  * `min-height` to its own token, lets content + padding reach the token, or
- * loses the fullWidth ellipsis shrink path.
+ * loses the stretch/uniform ellipsis shrink path.
  */
 describe('Segmented control height ladder', () => {
   const SPACING_PX: Record<string, number> = {
@@ -210,14 +210,108 @@ describe('Segmented control height ladder', () => {
     }
   });
 
-  it('lets width grow freely and only squeezes in fixed-width layouts', () => {
+  it('lets width grow freely and squeezes every mode through the same ellipsis path', () => {
     expect(itemScss).toContain(
       'min-width: var(--solaris-segmented-item-min-width)',
     );
-    expect(controlScss).toMatch(/--solaris-segmented-item-min-width:\s*auto/);
+    expect(controlScss).toMatch(/--solaris-segmented-item-min-width:\s*0/);
+    expect(controlScss).not.toContain('data-full-width');
+    expect(controlScss).not.toContain('data-equal-width');
+  });
+
+  it('shares the equal-width item contract between uniform and stretch', () => {
     expect(controlScss).toMatch(
-      /\[data-full-width\],\s*&\[data-equal-width\]\s*{[^}]*--solaris-segmented-item-min-width:\s*0/s,
+      /\[data-distribution='uniform'\],\s*&\[data-distribution='stretch'\]\s*{[^}]*--solaris-segmented-item-flex:\s*1/s,
     );
+    expect(controlScss).toMatch(
+      /\[data-distribution='uniform'\],\s*&\[data-distribution='stretch'\]\s*{[^}]*--solaris-segmented-item-justify:\s*center/s,
+    );
+  });
+
+  it('sizes uniform columns by the largest option through grid', () => {
+    const start = controlScss.indexOf(
+      `&[data-distribution='uniform'][data-orientation='horizontal']`,
+    );
+    expect(start).toBeGreaterThan(-1);
+    const body = controlScss.slice(
+      controlScss.indexOf('{', start) + 1,
+      controlScss.indexOf('}', controlScss.indexOf('{', start)),
+    );
+    expect(body).toContain('display: grid');
+    expect(body).toContain('grid-auto-flow: column');
+    expect(body).toContain('grid-auto-columns: 1fr');
+  });
+
+  it('keeps stretch full-bleed while uniform stays compact', () => {
+    expect(controlScss).toMatch(
+      /\[data-distribution='stretch'\]\s*{[^}]*width:\s*100%/s,
+    );
+    const uniformStart = controlScss.indexOf(`&[data-distribution='uniform'],`);
+    expect(uniformStart).toBeGreaterThan(-1);
+    const uniformBody = controlScss.slice(
+      controlScss.indexOf('{', uniformStart) + 1,
+      controlScss.indexOf('}', controlScss.indexOf('{', uniformStart)),
+    );
+    expect(uniformBody).not.toContain('width: 100%');
+    expect(uniformBody).toContain('--solaris-segmented-item-flex: 1');
+  });
+
+  it('keeps plain hover visibly below the selected indicator surface', () => {
+    const hoverStart = itemScss.indexOf(
+      `:host-context(solaris-segmented-control[data-appearance='plain'])`,
+    );
+    expect(hoverStart).toBeGreaterThan(-1);
+    const hoverBody = itemScss.slice(
+      hoverStart,
+      itemScss.indexOf('}', itemScss.indexOf('{', hoverStart)) + 1,
+    );
+    expect(hoverBody).toContain('background: var(--solaris-neutral-subtle)');
+    expect(hoverBody).not.toContain(
+      'var(--solaris-segmented-indicator-background)',
+    );
+  });
+
+  it('keeps vertical items full-bleed so uniform adds no second geometry', () => {
+    const verticalStart = controlScss.indexOf(
+      `&[data-orientation='vertical'] {`,
+    );
+    expect(verticalStart).toBeGreaterThan(-1);
+    const verticalBody = controlScss.slice(
+      controlScss.indexOf('{', verticalStart) + 1,
+      controlScss.indexOf('}', controlScss.indexOf('{', verticalStart)),
+    );
+    expect(verticalBody).toContain('--solaris-segmented-item-width: 100%');
+  });
+
+  it('renders plain without an outer surface, border or indicator shadow', () => {
+    const containerStart = controlScss.indexOf(
+      `&[data-appearance='plain'] .solaris-segmented-control__container {`,
+    );
+    expect(containerStart).toBeGreaterThan(-1);
+    const containerBody = controlScss.slice(
+      controlScss.indexOf('{', containerStart) + 1,
+      controlScss.indexOf('}', controlScss.indexOf('{', containerStart)),
+    );
+    expect(containerBody).toContain('background: transparent');
+    expect(containerBody).not.toContain('box-shadow');
+    expect(containerBody).not.toContain('border-color');
+    const indicatorStart = controlScss.indexOf(
+      `&[data-appearance='plain'] .solaris-segmented-control__indicator {`,
+    );
+    expect(indicatorStart).toBeGreaterThan(-1);
+    const indicatorBody = controlScss.slice(
+      controlScss.indexOf('{', indicatorStart) + 1,
+      controlScss.indexOf('}', controlScss.indexOf('{', indicatorStart)),
+    );
+    expect(indicatorBody).toContain('box-shadow: none');
+    expect(indicatorBody).toContain('border-color: transparent');
+    expect(indicatorBody).toContain(
+      'background: var(--solaris-segmented-indicator-background)',
+    );
+  });
+
+  it('caps the host so narrow containers truncate labels instead of overflowing the page', () => {
+    expect(controlScss).toMatch(/max-width:\s*100%/);
   });
 
   it('compensates the outline border so outline stays on-token too', () => {
@@ -313,14 +407,14 @@ describe('Segmented control height ladder', () => {
   });
 });
 
-describe('Segmented control fullWidth lg/normal with long labels', () => {
+describe('Segmented control stretch lg/normal with long labels', () => {
   @Component({
     standalone: true,
     imports: [SolarisSegmentedControlComponent, SolarisSegmentedItemComponent],
     template: `
       <solaris-segmented-control
         size="lg"
-        [fullWidth]="true"
+        distribution="stretch"
         [(value)]="selectedValue"
       >
         <solaris-segmented-item value="monthly">Mensal</solaris-segmented-item>
@@ -362,7 +456,7 @@ describe('Segmented control fullWidth lg/normal with long labels', () => {
       'Responsabilidade compartilhada anual',
     );
     expect(hostElement.getAttribute('data-size')).toBe('lg');
-    expect(hostElement.getAttribute('data-full-width')).not.toBeNull();
+    expect(hostElement.getAttribute('data-distribution')).toBe('stretch');
   });
 
   it('keeps the indicator wired across resize and value change', () => {

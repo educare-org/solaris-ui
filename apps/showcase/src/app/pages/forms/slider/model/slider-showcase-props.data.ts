@@ -38,6 +38,12 @@ export const SLIDER_PROP_ROWS: readonly FormPropRow[] = [
     default: 'horizontal',
   },
   {
+    prop: 'appearance',
+    type: 'SolarisSliderAppearance',
+    values: 'default | surface',
+    default: 'default',
+  },
+  {
     prop: 'size',
     type: 'SolarisSliderSize',
     values: 'sm | md | lg',

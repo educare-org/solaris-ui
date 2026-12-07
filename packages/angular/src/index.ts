@@ -704,6 +704,7 @@ export { SolarisRangeSliderHarness } from './lib/components/forms/range-slider/t
 export type { SolarisRangeSliderValues } from './lib/components/forms/range-slider/model/range-slider.types';
 export type {
   SolarisSliderSize,
+  SolarisSliderAppearance,
   SolarisSliderColor,
   SolarisSliderOrientation,
   SolarisSliderValueDisplay,

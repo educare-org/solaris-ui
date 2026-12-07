@@ -1,5 +1,5 @@
 :host {
-  --solaris-switch-track-border-width: 0;
+  --solaris-switch-track-border-width: var(--solaris-border-width-sm);
   --solaris-switch-thumb-border-width: 0;
   --solaris-switch-gap: var(--solaris-spacing-4);
   --solaris-switch-thumb-shadow: var(--solaris-shadow-sm);
@@ -12,10 +12,10 @@
   --solaris-switch-required-margin: var(--solaris-spacing-1);
   --solaris-switch-focus-offset: var(--solaris-spacing-2);
   --solaris-switch-thumb-content-color: var(--solaris-neutral-text-secondary);
-  --solaris-switch-track-background: var(--solaris-neutral-sunken);
+  --solaris-switch-track-background: var(--solaris-neutral-subtle);
   --solaris-switch-thumb-background: var(--solaris-neutral-default);
   --solaris-switch-thumb-border-color: var(--solaris-neutral-border-subtle);
-  --solaris-switch-track-border-color: var(--solaris-neutral-border-subtle);
+  --solaris-switch-track-border-color: var(--solaris-neutral-border-strong);
   --solaris-switch-track-width: calc(
     var(--solaris-spacing-8) + var(--solaris-spacing-6) +
       var(--solaris-spacing-5)
@@ -280,7 +280,7 @@
 :host([data-appearance='surface']) {
   --solaris-switch-track-border-width: 0;
   --solaris-switch-track-border-color: transparent;
-  --solaris-switch-track-background: var(--solaris-neutral-sunken);
+  --solaris-switch-track-background: var(--solaris-neutral-subtle);
   --solaris-switch-thumb-background: var(--solaris-neutral-default);
 }
 
@@ -300,8 +300,13 @@
   --solaris-switch-thumb-background: var(--solaris-neutral-default);
 }
 
+:host(:not([data-checked])) {
+  --solaris-switch-thumb-background: var(--solaris-neutral-text-secondary);
+  --solaris-switch-thumb-content-color: var(--solaris-neutral-text-inverse);
+}
+
 :host([data-color='neutral']) {
-  --solaris-switch-track-border-color: var(--solaris-neutral-border-default);
+  --solaris-switch-track-border-color: var(--solaris-neutral-border-strong);
 }
 
 :host([data-color='neutral'][data-checked]) {
@@ -320,7 +325,7 @@
 
 :host([data-color='success']) {
   --solaris-switch-focus-ring-color: var(--solaris-success-solid);
-  --solaris-switch-track-border-color: var(--solaris-neutral-border-default);
+  --solaris-switch-track-border-color: var(--solaris-neutral-border-strong);
 }
 
 :host([data-color='success'][data-checked]) {
@@ -330,7 +335,7 @@
 
 :host([data-color='warning']) {
   --solaris-switch-focus-ring-color: var(--solaris-warning-solid);
-  --solaris-switch-track-border-color: var(--solaris-neutral-border-default);
+  --solaris-switch-track-border-color: var(--solaris-neutral-border-strong);
 }
 
 :host([data-color='warning'][data-checked]) {
@@ -340,7 +345,7 @@
 
 :host([data-color='danger']) {
   --solaris-switch-focus-ring-color: var(--solaris-danger-solid);
-  --solaris-switch-track-border-color: var(--solaris-neutral-border-default);
+  --solaris-switch-track-border-color: var(--solaris-neutral-border-strong);
 }
 
 :host([data-color='danger'][data-checked]) {
@@ -350,7 +355,7 @@
 
 :host([data-color='info']) {
   --solaris-switch-focus-ring-color: var(--solaris-info-solid);
-  --solaris-switch-track-border-color: var(--solaris-neutral-border-default);
+  --solaris-switch-track-border-color: var(--solaris-neutral-border-strong);
 }
 
 :host([data-color='info'][data-checked]) {

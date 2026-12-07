@@ -110,3 +110,31 @@ export function defaultPageStep(
   }
   return Math.min(SOLARIS_SLIDER_PAGE_STEP_FACTOR * step, hi - lo);
 }
+
+export function surfaceTravel(
+  trackSize: number,
+  thumbSize: number,
+  inset: number,
+): number {
+  if (
+    !Number.isFinite(trackSize) ||
+    !Number.isFinite(thumbSize) ||
+    !Number.isFinite(inset)
+  ) {
+    return 0;
+  }
+  return Math.max(0, trackSize - thumbSize - 2 * inset);
+}
+
+export function surfaceRatioFromOffset(
+  offset: number,
+  trackSize: number,
+  thumbSize: number,
+  inset: number,
+): number {
+  const travel = surfaceTravel(trackSize, thumbSize, inset);
+  if (!(travel > 0) || !Number.isFinite(offset)) {
+    return 0;
+  }
+  return clampToRange((offset - inset - thumbSize / 2) / travel, 0, 1);
+}

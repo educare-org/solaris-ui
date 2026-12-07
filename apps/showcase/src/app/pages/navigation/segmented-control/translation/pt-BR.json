@@ -5,6 +5,7 @@
     },
     "appearance": {
       "outline": "Contorno",
+      "plain": "Simples",
       "surface": "Superfície"
     },
     "appearances": "Aparências",
@@ -18,12 +19,19 @@
     "description": "Componente para alternar rapidamente entre poucas opções relacionadas.",
     "disabled-group": "Grupo Desabilitado",
     "disabled-item": "Item Desabilitado",
-    "equal-width": "Largura Igual",
+    "distribution": {
+      "intrinsic": "Intrínseca",
+      "stretch": "Expandida",
+      "uniform": "Uniforme"
+    },
     "example": {
       "appearances": {
         "outline-x": "Opção X",
         "outline-y": "Opção Y",
         "outline-z": "Opção Z",
+        "plain-a": "Opção A",
+        "plain-b": "Opção B",
+        "plain-c": "Opção C",
         "surface-a": "Opção A",
         "surface-b": "Opção B",
         "surface-c": "Opção C"
@@ -46,15 +54,10 @@
         "disabled": "Desabilitado",
         "enabled": "Habilitado"
       },
-      "equal-width": {
-        "long": "Grande",
-        "medium": "Médio",
-        "short": "Pequeno"
-      },
-      "full-width": {
-        "a": "Opção A",
-        "b": "Opção B",
-        "c": "Opção C"
+      "distribution": {
+        "long": "Um rótulo bem mais longo",
+        "medium": "Rótulo médio",
+        "short": "Curto"
       },
       "icon-only": {
         "grid-view": "Visualização em grade",
@@ -123,7 +126,6 @@
     "examples": {
       "note": "Comece pelo controle padrão e explore aparências e variantes abaixo."
     },
-    "full-width": "Largura Total",
     "icon-only": "Apenas Ícone",
     "installation": {
       "note": "Instale o pacote único do Solaris e importe o componente."
@@ -152,7 +154,7 @@
       "features": "Recursos",
       "forms": "Formulários",
       "installation": "Instalação",
-      "layout": "Layout",
+      "distribution": "Distribuição",
       "orientation": "Orientação",
       "props": "Props",
       "radius": "Raio",
@@ -169,6 +171,7 @@
       "note": "Tamanho e densidade atuam juntos no componente. Combine os dois controles para ver as 9 combinações possíveis."
     },
     "sizes": "Tamanhos",
+    "speed": "Velocidade",
     "title": "Controle Segmentado",
     "vertical": "Vertical",
     "with-badge": "Com Badge / Conteúdo Projetado",

@@ -1,3 +1,5 @@
+@use 'mixins/motion-mixins' as solaris-motion;
+
 :host {
   --solaris-collapsible-radius: var(--solaris-radius-md);
   --solaris-collapsible-trigger-color: var(--solaris-neutral-text-secondary);
@@ -137,29 +139,24 @@
   font-size: var(--solaris-collapsible-icon-size);
   width: var(--solaris-collapsible-icon-size);
   height: var(--solaris-collapsible-icon-size);
-  transition: transform var(--solaris-motion-duration-normal)
-    var(--solaris-motion-easing-standard);
+  @include solaris-motion.solaris-motion-chevron;
 }
 
 :host([data-open]) .solaris-collapsible__trigger-icon {
-  transform: rotate(180deg);
+  @include solaris-motion.solaris-motion-chevron-open;
 }
 
 .solaris-collapsible__panel {
-  display: grid;
-  grid-template-rows: minmax(0, 0fr);
-  transition: grid-template-rows var(--solaris-motion-duration-normal)
-    var(--solaris-motion-easing-standard);
+  @include solaris-motion.solaris-motion-expand-panel;
 }
 
 :host([data-open]) .solaris-collapsible__panel {
-  grid-template-rows: minmax(0, 1fr);
+  @include solaris-motion.solaris-motion-expand-panel-open;
 }
 
 .solaris-collapsible__panel-inner {
-  min-height: 0;
-  overflow: hidden;
-  opacity: 0;
+  @include solaris-motion.solaris-motion-expand-inner;
+
   color: var(--solaris-neutral-text-secondary);
   font-size: var(--solaris-collapsible-panel-font-size);
   padding: 0 var(--solaris-collapsible-panel-padding-x)
@@ -172,7 +169,7 @@
 }
 
 :host([data-open]) .solaris-collapsible__panel-inner {
-  opacity: 1;
+  @include solaris-motion.solaris-motion-expand-inner-open;
 }
 
 :host([data-open]) {

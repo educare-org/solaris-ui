@@ -27,6 +27,7 @@ export const SLIDER_SHOWCASE_TOC_ITEMS: readonly ShowcaseTocItem[] = [
   { anchor: 'examples', labelKey: 'slider.section.examples' },
   { anchor: 'scale', labelKey: 'slider.section.scale' },
   { anchor: 'color-size', labelKey: 'slider.section.color-size' },
+  { anchor: 'appearance', labelKey: 'slider.section.appearance' },
   { anchor: 'ticks', labelKey: 'slider.section.ticks' },
   { anchor: 'vertical', labelKey: 'slider.section.vertical' },
   { anchor: 'icons', labelKey: 'slider.section.icons' },
@@ -97,6 +98,40 @@ export const SLIDER_SHOWCASE_STATES_CODE = [
   '<solaris-slider label="Disabled" [disabled]="true" />',
   '<solaris-slider label="Readonly" [readonly]="true" />',
   '<solaris-slider label="Invalid" [invalid]="true" />',
+].join('\n');
+
+export const SLIDER_SHOWCASE_SURFACE_TEMPORAL_CODE = [
+  '<solaris-slider',
+  '  appearance="surface"',
+  '  size="sm"',
+  '  valueDisplay="none"',
+  '  [min]="0"',
+  '  [max]="duration"',
+  '  [step]="1"',
+  '  unit="ms"',
+  '  [(value)]="elapsed"',
+  '/>',
+].join('\n');
+
+export const SLIDER_SHOWCASE_SURFACE_VERTICAL_CODE = [
+  '<solaris-slider',
+  '  label="Balance"',
+  '  appearance="surface"',
+  '  orientation="vertical"',
+  '  [(value)]="balance"',
+  '/>',
+].join('\n');
+
+export const SLIDER_SHOWCASE_SURFACE_DISABLED_CODE = [
+  '<solaris-slider label="Disabled" appearance="surface" [disabled]="true" />',
+].join('\n');
+
+export const SLIDER_SHOWCASE_SURFACE_READONLY_CODE = [
+  '<solaris-slider label="Readonly" appearance="surface" [readonly]="true" />',
+].join('\n');
+
+export const SLIDER_SHOWCASE_SURFACE_INVALID_CODE = [
+  '<solaris-slider label="Invalid" appearance="surface" [invalid]="true" />',
 ].join('\n');
 
 export const SLIDER_SHOWCASE_FORM_FIELD_CODE = [

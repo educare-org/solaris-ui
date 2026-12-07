@@ -133,6 +133,11 @@ export class SolarisCodeBlockComponent implements OnDestroy {
   private viewportAnimationTimer: ReturnType<typeof setTimeout> | null = null;
   private viewportAnimationId = 0;
   private highlightVersion = 0;
+  private readonly themeVersion = signal(0);
+  private themeObserver: MutationObserver | null = null;
+  private themeMedia: MediaQueryList | null = null;
+  private onThemeMediaChange: ((event: MediaQueryListEvent) => void) | null =
+    null;
 
   readonly variant = input<SolarisCodeBlockVariant, string | null | undefined>(
     'code',
@@ -151,7 +156,7 @@ export class SolarisCodeBlockComponent implements OnDestroy {
   readonly radius = input<
     SolarisCodeBlockRadius | null,
     string | null | undefined
-  >('sm', { transform: (value) => normalizeRadius(value) });
+  >('md', { transform: (value) => normalizeRadius(value) });
 
   readonly appearance = input<
     SolarisCodeBlockAppearance,
@@ -407,6 +412,13 @@ export class SolarisCodeBlockComponent implements OnDestroy {
   });
 
   constructor() {
+    this.setupSelectedCommandSync();
+    this.setupExpandedSync();
+    this.setupHighlighting();
+    this.setupThemeReactivity();
+  }
+
+  private setupSelectedCommandSync(): void {
     effect(() => {
       const commands = this.resolvedCommands();
       const selected = this.selectedCommand();
@@ -415,15 +427,20 @@ export class SolarisCodeBlockComponent implements OnDestroy {
         resolveSelectedCommandId(commands, selected, current),
       );
     });
+  }
 
+  private setupExpandedSync(): void {
     effect(() => {
       this.expandedState.set(this.expanded());
     });
+  }
 
+  private setupHighlighting(): void {
     effect((onCleanup) => {
       const code = this.visibleCode();
       const language = this.visibleLanguage();
       const highlighter = this.customHighlighter ?? DEFAULT_CODE_HIGHLIGHTER;
+      this.themeVersion();
       const fallback = createFallbackHighlight(code, language);
       const version = ++this.highlightVersion;
       const result = runHighlight(
@@ -452,9 +469,45 @@ export class SolarisCodeBlockComponent implements OnDestroy {
     });
   }
 
+  private setupThemeReactivity(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    const bump = (): void => this.themeVersion.update((value) => value + 1);
+    if (typeof MutationObserver === 'function') {
+      this.themeObserver = new MutationObserver((mutations) => {
+        if (
+          mutations.some((mutation) => mutation.attributeName === 'data-theme')
+        ) {
+          bump();
+        }
+      });
+      this.themeObserver.observe(this.document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme'],
+      });
+    }
+    const media = this.document.defaultView?.matchMedia?.(
+      '(prefers-color-scheme: dark)',
+    );
+    if (media) {
+      this.themeMedia = media;
+      const handler = (): void => bump();
+      this.onThemeMediaChange = handler;
+      media.addEventListener('change', handler);
+    }
+  }
+
   ngOnDestroy(): void {
     this.clearCopyTimer();
     this.cancelViewportAnimation();
+    this.themeObserver?.disconnect();
+    this.themeObserver = null;
+    if (this.themeMedia && this.onThemeMediaChange) {
+      this.themeMedia.removeEventListener('change', this.onThemeMediaChange);
+    }
+    this.themeMedia = null;
+    this.onThemeMediaChange = null;
   }
 
   protected handleCommandChange(value: unknown): void {
@@ -488,7 +541,7 @@ export class SolarisCodeBlockComponent implements OnDestroy {
       return;
     }
     pre.classList.remove(CONTENT_SWAP_CLASS);
-    void pre.offsetWidth;
+    pre.getBoundingClientRect();
     pre.classList.add(CONTENT_SWAP_CLASS);
   }
 
@@ -556,7 +609,7 @@ export class SolarisCodeBlockComponent implements OnDestroy {
       }
     }
     viewport.style.maxHeight = `${startHeight}px`;
-    void viewport.offsetHeight;
+    viewport.getBoundingClientRect();
     viewport.classList.add(VIEWPORT_ANIMATING_CLASS);
     const finish = (): void => {
       if (this.viewportAnimationId !== animationId) {
@@ -753,7 +806,7 @@ export class SolarisCodeBlockComponent implements OnDestroy {
     }
     if (isPlatformBrowser(this.platformId)) {
       const flagged = this.document.documentElement.getAttribute('data-theme');
-      if (flagged === 'dark') {
+      if (flagged === 'dark' || flagged === 'high-contrast-dark') {
         return 'dark';
       }
       if (flagged === 'light' || flagged === 'high-contrast') {

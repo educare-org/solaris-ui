@@ -2,7 +2,7 @@
   --solaris-segmented-item-width: auto;
   --solaris-segmented-item-height: auto;
   --solaris-segmented-item-flex: 0 1 auto;
-  --solaris-segmented-item-min-width: auto;
+  --solaris-segmented-item-min-width: 0;
   --solaris-segmented-item-max-width: none;
   --solaris-segmented-item-justify: flex-start;
   --solaris-segmented-item-display: inline-flex;
@@ -26,8 +26,10 @@
   --solaris-segmented-border-width: var(--solaris-border-width-sm);
   --solaris-segmented-focus-ring-color: var(--solaris-primary-solid);
   --solaris-segmented-border-color: var(--solaris-neutral-border-subtle);
-  --solaris-segmented-indicator-background: var(--solaris-neutral-sunken);
-  --solaris-segmented-item-hover-background: var(--solaris-neutral-sunken);
+  --solaris-segmented-indicator-background: var(--solaris-neutral-selected);
+  --solaris-segmented-item-hover-background: var(
+    --solaris-neutral-sunken-hover
+  );
   --solaris-segmented-indicator-position: var(--solaris-segmented-padding-y);
   --solaris-segmented-item-selected-color: var(--solaris-neutral-text-heading);
   --solaris-segmented-flush-block: var(--solaris-segmented-item-border-radius);
@@ -38,22 +40,29 @@
     --solaris-segmented-item-height
   );
   --solaris-segmented-indicator-border-color: var(
-    --solaris-neutral-border-subtle
+    --solaris-neutral-border-default
   );
 
   width: auto;
   display: inline-flex;
+  max-width: 100%;
 
-  &[data-full-width] {
+  &[data-distribution='uniform'],
+  &[data-distribution='stretch'] {
+    --solaris-segmented-item-flex: 1;
+    --solaris-segmented-item-justify: center;
+  }
+
+  &[data-distribution='stretch'] {
     width: 100%;
     display: flex;
   }
 
-  &[data-full-width],
-  &[data-equal-width] {
-    --solaris-segmented-item-flex: 1;
-    --solaris-segmented-item-min-width: 0;
-    --solaris-segmented-item-justify: center;
+  &[data-distribution='uniform'][data-orientation='horizontal']
+    .solaris-segmented-control__container {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
   }
 
   .solaris-segmented-control__container {
@@ -155,6 +164,16 @@
 
   &[data-appearance='surface'] .solaris-segmented-control__container {
     background: var(--solaris-segmented-background);
+  }
+
+  &[data-appearance='plain'] .solaris-segmented-control__container {
+    background: transparent;
+  }
+
+  &[data-appearance='plain'] .solaris-segmented-control__indicator {
+    box-shadow: none;
+    border-color: transparent;
+    background: var(--solaris-segmented-indicator-background);
   }
 
   &[data-radius='none'] {

@@ -26,7 +26,8 @@ all children.
 
 The `solaris.theme()` mixin accepts `color-scheme` (`light | dark |
 system | high-contrast | high-contrast-dark`), `density` (`compact |
-normal | comfortable`), `radius` (`none | sm | md | lg | xl | full`), and
+normal | comfortable`), `radius` (`none | sm | md | control | lg | dialog |
+xl | 2xl | full`), and
 `motion` (`auto | reduce`). `motion: reduce` zeroes durations for users who
 need still UI; the default `auto` leaves motion to the per-component
 `prefers-reduced-motion` guards.

@@ -1,15 +1,3 @@
-/// Solaris UI Theme
-/// Applies design tokens and default configuration to the document root.
-///
-/// Usage:
-///   @use '@solaris-ui/angular/styles' as solaris;
-///   @include solaris.theme((
-///     color-scheme: system,
-///     density: comfortable,
-///     radius: md,
-///     motion: auto
-///   ));
-
 @use 'sass:map';
 @use 'token/color';
 @use 'token/density';
@@ -84,7 +72,11 @@ $-default-config: (
       $radius ==
       sm or
       $radius ==
+      control or
+      $radius ==
       lg or
+      $radius ==
+      dialog or
       $radius ==
       xl or
       $radius ==
@@ -103,6 +95,45 @@ $-default-config: (
       --solaris-motion-duration-slow: 0ms;
       --solaris-motion-duration-slower: 0ms;
       --solaris-motion-duration-slowest: 0ms;
+      --solaris-motion-duration-autoplay: 0ms;
+      --solaris-motion-duration-feedback: 0ms;
+      --solaris-motion-duration-micro: 0ms;
+      --solaris-motion-duration-short: 0ms;
+      --solaris-motion-duration-medium: 0ms;
+      --solaris-motion-duration-long: 0ms;
+      --solaris-motion-duration-extended: 0ms;
+      --solaris-motion-duration-expressive: 0ms;
+      --solaris-motion-duration-enter: 0ms;
+      --solaris-motion-duration-exit: 0ms;
+      --solaris-motion-duration-state: 0ms;
+      --solaris-motion-duration-spatial: 0ms;
+      --solaris-motion-stagger-step: 0ms;
+    }
+  }
+
+  // Exception: public contract — a consumer compiling theme(motion: reduce)
+  // gets the same no-profile-override guarantee as the reduced-motion module:
+  // any aesthetic profile scope re-zeroes durations and stagger.
+  @if $motion == reduce {
+    [data-motion-profile] {
+      --solaris-motion-duration-fast: 0ms;
+      --solaris-motion-duration-normal: 0ms;
+      --solaris-motion-duration-slow: 0ms;
+      --solaris-motion-duration-slower: 0ms;
+      --solaris-motion-duration-slowest: 0ms;
+      --solaris-motion-duration-autoplay: 0ms;
+      --solaris-motion-duration-feedback: 0ms;
+      --solaris-motion-duration-micro: 0ms;
+      --solaris-motion-duration-short: 0ms;
+      --solaris-motion-duration-medium: 0ms;
+      --solaris-motion-duration-long: 0ms;
+      --solaris-motion-duration-extended: 0ms;
+      --solaris-motion-duration-expressive: 0ms;
+      --solaris-motion-duration-enter: 0ms;
+      --solaris-motion-duration-exit: 0ms;
+      --solaris-motion-duration-state: 0ms;
+      --solaris-motion-duration-spatial: 0ms;
+      --solaris-motion-stagger-step: 0ms;
     }
   }
 }

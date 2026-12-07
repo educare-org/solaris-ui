@@ -40,7 +40,10 @@ export const SEGMENTED_CONTROL_SHOWCASE_TOC_ITEMS: readonly ShowcaseTocItem[] =
       anchor: 'orientation',
       labelKey: 'segmented-control.section.orientation',
     },
-    { anchor: 'layout', labelKey: 'segmented-control.section.layout' },
+    {
+      anchor: 'distribution',
+      labelKey: 'segmented-control.section.distribution',
+    },
     { anchor: 'features', labelKey: 'segmented-control.section.features' },
     { anchor: 'states', labelKey: 'segmented-control.section.states' },
     { anchor: 'forms', labelKey: 'segmented-control.section.forms' },
@@ -74,6 +77,14 @@ export const SEGMENTED_CONTROL_SHOWCASE_APPEARANCE_OUTLINE_CODE = [
   '  <solaris-segmented-item value="x">Option X</solaris-segmented-item>',
   '  <solaris-segmented-item value="y">Option Y</solaris-segmented-item>',
   '  <solaris-segmented-item value="z">Option Z</solaris-segmented-item>',
+  '</solaris-segmented-control>',
+].join('\n');
+
+export const SEGMENTED_CONTROL_SHOWCASE_APPEARANCE_PLAIN_CODE = [
+  '<solaris-segmented-control appearance="plain" defaultValue="a" aria-label="Plain">',
+  '  <solaris-segmented-item value="a">Option A</solaris-segmented-item>',
+  '  <solaris-segmented-item value="b">Option B</solaris-segmented-item>',
+  '  <solaris-segmented-item value="c">Option C</solaris-segmented-item>',
   '</solaris-segmented-control>',
 ].join('\n');
 
@@ -120,19 +131,35 @@ export const SEGMENTED_CONTROL_SHOWCASE_VERTICAL_CODE = [
   '</solaris-segmented-control>',
 ].join('\n');
 
-export const SEGMENTED_CONTROL_SHOWCASE_FULL_WIDTH_CODE = [
-  '<solaris-segmented-control [fullWidth]="true" [(value)]="option" aria-label="Option">',
-  '  <solaris-segmented-item value="a">Option A</solaris-segmented-item>',
-  '  <solaris-segmented-item value="b">Option B</solaris-segmented-item>',
-  '  <solaris-segmented-item value="c">Option C</solaris-segmented-item>',
+export const SEGMENTED_CONTROL_SHOWCASE_DISTRIBUTION_INTRINSIC_CODE = [
+  '<solaris-segmented-control distribution="intrinsic" [(value)]="option" aria-label="Option">',
+  '  <solaris-segmented-item value="short">Short</solaris-segmented-item>',
+  '  <solaris-segmented-item value="medium">Medium label</solaris-segmented-item>',
+  '  <solaris-segmented-item value="long">A much longer label</solaris-segmented-item>',
   '</solaris-segmented-control>',
 ].join('\n');
 
-export const SEGMENTED_CONTROL_SHOWCASE_EQUAL_WIDTH_CODE = [
-  '<solaris-segmented-control [equalWidth]="true" [(value)]="size" aria-label="Size">',
+export const SEGMENTED_CONTROL_SHOWCASE_DISTRIBUTION_UNIFORM_CODE = [
+  '<solaris-segmented-control distribution="uniform" [(value)]="option" aria-label="Option">',
   '  <solaris-segmented-item value="short">Short</solaris-segmented-item>',
-  '  <solaris-segmented-item value="medium">Medium</solaris-segmented-item>',
-  '  <solaris-segmented-item value="long">Long</solaris-segmented-item>',
+  '  <solaris-segmented-item value="medium">Medium label</solaris-segmented-item>',
+  '  <solaris-segmented-item value="long">A much longer label</solaris-segmented-item>',
+  '</solaris-segmented-control>',
+].join('\n');
+
+export const SEGMENTED_CONTROL_SHOWCASE_DISTRIBUTION_STRETCH_CODE = [
+  '<solaris-segmented-control distribution="stretch" [(value)]="option" aria-label="Option">',
+  '  <solaris-segmented-item value="short">Short</solaris-segmented-item>',
+  '  <solaris-segmented-item value="medium">Medium label</solaris-segmented-item>',
+  '  <solaris-segmented-item value="long">A much longer label</solaris-segmented-item>',
+  '</solaris-segmented-control>',
+].join('\n');
+
+export const SEGMENTED_CONTROL_SHOWCASE_SPEED_CODE = [
+  '<solaris-segmented-control appearance="plain" distribution="uniform" [(value)]="speed" aria-label="Playback speed">',
+  '  <solaris-segmented-item [value]="0.25">0.25×</solaris-segmented-item>',
+  '  <solaris-segmented-item [value]="0.5">0.5×</solaris-segmented-item>',
+  '  <solaris-segmented-item [value]="1">1×</solaris-segmented-item>',
   '</solaris-segmented-control>',
 ].join('\n');
 
@@ -147,7 +174,7 @@ export const SEGMENTED_CONTROL_SHOWCASE_MANY_OPTIONS_CODE = [
 ].join('\n');
 
 export const SEGMENTED_CONTROL_SHOWCASE_LONG_LABELS_CODE = [
-  '<solaris-segmented-control [equalWidth]="true" [(value)]="setting" aria-label="Setting">',
+  '<solaris-segmented-control appearance="outline" distribution="uniform" [(value)]="setting" aria-label="Setting">',
   '  <solaris-segmented-item value="a" label="User Settings" />',
   '  <solaris-segmented-item value="b" label="System Preferences" />',
   '  <solaris-segmented-item value="c" label="Notifications & Alerts" />',

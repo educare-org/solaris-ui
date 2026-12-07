@@ -14,7 +14,9 @@
   );
   --solaris-dropdown-menu-item-focus-ring-color: var(--solaris-primary-solid);
   --solaris-dropdown-menu-item-hover-background: var(--solaris-neutral-sunken);
-  --solaris-dropdown-menu-item-focus-background: var(--solaris-neutral-subtle);
+  --solaris-dropdown-menu-item-focus-background: var(
+    --solaris-neutral-sunken-hover
+  );
   --solaris-dropdown-menu-item-min-height: var(--solaris-spacing-8);
   --solaris-dropdown-menu-item-leading-size: var(--solaris-spacing-8);
   --solaris-dropdown-menu-item-content-gap: var(--solaris-spacing-2);
@@ -49,6 +51,7 @@
 }
 
 :host(:focus-visible) {
+  background: var(--solaris-dropdown-menu-item-focus-background);
   outline: var(--solaris-border-width-md) solid
     var(--solaris-dropdown-menu-item-focus-ring-color);
 }

@@ -1,15 +1,12 @@
 :host {
   --solaris-button-group-gap: var(--solaris-spacing-0);
-  --solaris-button-group-radius: var(--solaris-radius-md);
+  --solaris-button-group-radius: var(--solaris-radius-control);
   --solaris-button-group-border-width: var(--solaris-border-width-sm);
   --solaris-button-group-attached-offset: calc(
     -1 * var(--solaris-button-group-border-width)
   );
   --solaris-button-disabled-opacity: var(--solaris-opacity-30);
   --solaris-button-group-border-color: var(--solaris-neutral-border-strong);
-  --solaris-button-group-inner-radius: calc(
-    var(--solaris-button-group-radius) - var(--solaris-border-width-sm)
-  );
 
   max-width: 100%;
   display: inline-flex;
@@ -56,17 +53,13 @@
   }
 
   &[data-orientation='horizontal'][data-attached] {
-    --solaris-button-group-flush-inline: var(
-      --solaris-button-group-inner-radius
-    );
+    --solaris-button-group-flush-inline: var(--solaris-button-group-radius);
     --solaris-button-group-flush-block: var(--solaris-spacing-0);
   }
 
   &[data-orientation='vertical'][data-attached] {
     --solaris-button-group-flush-inline: var(--solaris-spacing-0);
-    --solaris-button-group-flush-block: var(
-      --solaris-button-group-inner-radius
-    );
+    --solaris-button-group-flush-block: var(--solaris-button-group-radius);
   }
 
   &:not([data-attached]) {

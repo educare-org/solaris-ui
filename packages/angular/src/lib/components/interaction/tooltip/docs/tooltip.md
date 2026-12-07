@@ -183,6 +183,14 @@ tooltip does not follow the trigger on scroll (same requirement as Popover).
 
 ---
 
+## Motion
+
+- Tooltips keep the minimal signature: opacity-only fade enter (`fast`/`decelerate`) and fade exit (`fast`/`accelerate`, `both` fill). No travel, no scale — the same motion reads correctly at every placement.
+- Close stays synchronous; only CDK detach is delayed so the exit can play. Reopening cancels a pending detach.
+- Reduced motion disables the animation; content, timing (`showDelay`/`hideDelay`/`skipDelay`), and `aria-describedby` are unaffected.
+
+---
+
 ## Size
 
 | Size | Font        | Padding (block × inline) | Arrow |

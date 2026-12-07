@@ -1,12 +1,3 @@
-/**
- * Regression: button/icon-button press feedback is subtle (0.99) and button
- * width changes (loader, badge, text swap) animate instead of flicking.
- *
- * Context: `:active` used the global `--solaris-motion-scale-active` (0.97),
- * which reads as a hard shrink on small buttons. Width-affecting changes
- * (spinner insert, badge slot, label swap) had no `width`/`min-width`/
- * `padding`/`gap` transition, so the button jumped instantly.
- */
 describe('Button press and width motion', () => {
   let buttonScss = '';
   let iconButtonScss = '';
@@ -97,5 +88,24 @@ describe('Button press and width motion', () => {
       "[data-reduced-motion='true'] [solaris-button][data-hydrated]",
     );
     expect(buttonScss).toContain('transition: none');
+  });
+
+  it('button and icon-button resolve press feedback to the dedicated 0.99 tokens', () => {
+    expect(buttonScss).toContain('--solaris-button-scale-active: 0.99');
+    expect(iconButtonScss).toContain(
+      '--solaris-icon-button-scale-active: 0.99',
+    );
+  });
+
+  it('physical press does not fire on disabled or loading buttons', () => {
+    for (const scss of [buttonScss, iconButtonScss]) {
+      const flat = scss
+        .replace(/\s+/g, ' ')
+        .replace(/\(\s+/g, '(')
+        .replace(/\s+\)/g, ')');
+      expect(flat).toContain(
+        ":active:not([disabled], [aria-disabled='true'], [data-loading])",
+      );
+    }
   });
 });

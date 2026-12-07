@@ -1,12 +1,3 @@
-/// Solaris UI — Shared motion keyframes.
-///
-/// Emitted once globally via `core()`. Components reference these keyframes by
-/// name together with the `--solaris-motion-duration-*` / `--solaris-motion-easing-*`
-/// tokens. Never hardcode durations or easings here.
-///
-/// Convention: `-enter` runs with `decelerate`, `-exit` runs with `accelerate`.
-/// Slide distance follows `--solaris-motion-translate-sm` (4px, subtle by design).
-
 @mixin solaris-motion-keyframes {
   @keyframes solaris-motion-overlay-enter {
     from {
@@ -183,6 +174,86 @@
     to {
       opacity: 1;
       transform: scale(1);
+    }
+  }
+
+  @keyframes solaris-motion-fade-enter {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes solaris-motion-fade-exit {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes solaris-motion-overlay-enter-start {
+    from {
+      opacity: 0;
+      transform: translateX(calc(-1 * var(--solaris-motion-translate-sm)))
+        scale(0.98);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  @keyframes solaris-motion-overlay-exit-start {
+    from {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+
+    to {
+      opacity: 0;
+      transform: translateX(calc(-1 * var(--solaris-motion-translate-sm)))
+        scale(0.98);
+    }
+  }
+
+  @keyframes solaris-motion-overlay-enter-end {
+    from {
+      opacity: 0;
+      transform: translateX(var(--solaris-motion-translate-sm)) scale(0.98);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  @keyframes solaris-motion-overlay-exit-end {
+    from {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+
+    to {
+      opacity: 0;
+      transform: translateX(var(--solaris-motion-translate-sm)) scale(0.98);
+    }
+  }
+
+  @keyframes solaris-motion-orbital-rotation {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(180deg);
     }
   }
 }

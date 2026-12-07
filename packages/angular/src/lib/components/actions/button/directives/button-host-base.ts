@@ -214,9 +214,18 @@ export abstract class SolarisButtonHostBase implements OnInit {
   private widthObserver: ResizeObserver | null = null;
   private contentObserver: MutationObserver | null = null;
   private widthAnimation: Animation | null = null;
+  private reducedMotionQuery: MediaQueryList | null = null;
   private lastWidth = -1;
   private pendingContentChange = false;
   private widthMotionStabilized = false;
+
+  private readonly handleReducedMotionChange = (
+    event: MediaQueryListEvent,
+  ): void => {
+    if (event.matches) {
+      this.widthAnimation?.cancel();
+    }
+  };
 
   private setupWidthMotion(): void {
     if (!isPlatformBrowser(this.platformId)) {
@@ -239,10 +248,11 @@ export abstract class SolarisButtonHostBase implements OnInit {
       }
       this.pendingContentChange = true;
     });
+
     this.contentObserver.observe(el, {
       childList: true,
       characterData: true,
-      subtree: false,
+      subtree: true,
     });
 
     this.widthObserver = new ResizeObserver(() => {
@@ -271,6 +281,14 @@ export abstract class SolarisButtonHostBase implements OnInit {
       this.animateWidth(el, previous, width);
     });
     this.widthObserver.observe(el);
+
+    if (typeof matchMedia !== 'undefined') {
+      const query = matchMedia('(prefers-reduced-motion: reduce)');
+      if (typeof query.addEventListener === 'function') {
+        this.reducedMotionQuery = query;
+        query.addEventListener('change', this.handleReducedMotionChange);
+      }
+    }
   }
 
   private animateWidth(el: HTMLElement, from: number, to: number): void {
@@ -344,6 +362,11 @@ export abstract class SolarisButtonHostBase implements OnInit {
     this.widthObserver = null;
     this.contentObserver?.disconnect();
     this.contentObserver = null;
+    this.reducedMotionQuery?.removeEventListener(
+      'change',
+      this.handleReducedMotionChange,
+    );
+    this.reducedMotionQuery = null;
     this.widthAnimation?.cancel();
     this.widthAnimation = null;
     this.widthMotionStabilized = false;

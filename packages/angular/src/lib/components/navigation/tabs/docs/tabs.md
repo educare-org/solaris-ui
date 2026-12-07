@@ -388,4 +388,4 @@ Tab (`solaris-tab`) tokens:
 With `color="neutral"`, `--solaris-tabs-indicator-color` becomes
 `var(--solaris-neutral-text-heading)`, `--solaris-tab-active-color` becomes
 `var(--solaris-neutral-text-heading)`, and `--solaris-tab-active-background` becomes
-`var(--solaris-neutral-sunken)`.
+`var(--solaris-neutral-selected)`.

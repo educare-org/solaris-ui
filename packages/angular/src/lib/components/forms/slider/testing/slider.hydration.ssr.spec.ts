@@ -91,6 +91,20 @@ describe('SolarisSlider hydration matrix', () => {
     cleanupHydrationScenario(result);
   });
 
+  it('surface appearance hydrates without mismatches', async () => {
+    const result = await runScenario(
+      'surface',
+      `<solaris-slider label="Volume" appearance="surface" [(value)]="value" />`,
+    );
+    expect(
+      document.querySelector('solaris-slider')?.getAttribute('data-appearance'),
+    ).toBe('surface');
+    expect(
+      document.querySelector('[role="slider"]')?.getAttribute('aria-valuenow'),
+    ).toBe('50');
+    cleanupHydrationScenario(result);
+  });
+
   it('keyboard after hydration updates the value (listener survival)', async () => {
     const tag = 'solaris-slider-matrix-keys';
     @Component({

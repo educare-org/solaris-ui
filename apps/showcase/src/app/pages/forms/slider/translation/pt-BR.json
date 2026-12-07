@@ -15,6 +15,15 @@
       "note": "Tamanho e cor atualizam o exemplo ao vivo abaixo."
     },
     "current-value": "Valor atual:",
+    "appearance": {
+      "note": "Surface é uma trilha neutra contínua com polegar contido; a cor semântica vive no polegar e o percurso respeita o inset interno.",
+      "sizes-note": "Todos os tamanhos em surface: a trilha deriva da altura do polegar mais 2px de inset por lado.",
+      "colors-note": "Todas as cores semânticas em surface: a trilha permanece neutra e o polegar carrega a cor.",
+      "states-note": "Surface funciona na vertical e preserva os estados disabled, readonly e invalid.",
+      "temporal-note": "Controle temporal com a API pública do slider, sem player embutido.",
+      "default": "Padrão",
+      "surface": "Surface"
+    },
     "description": {
       "label": "Controle de formulário para escolher um único valor numérico em um intervalo contínuo, com teclado, Angular Forms e i18n completos."
     },
@@ -27,6 +36,7 @@
     "examples": {
       "balance": "Balanço",
       "brightness": "Brilho",
+      "elapsed": "Decorrido",
       "frequency": "Frequência",
       "note": "Arraste o polegar, clique na trilha ou use o teclado.",
       "opacity": "Opacidade",
@@ -49,6 +59,7 @@
     },
     "section": {
       "color": "Cor",
+      "appearance": "Aparência",
       "color-size": "Tamanho & cor",
       "display": "Exibição do valor",
       "examples": "Exemplos",

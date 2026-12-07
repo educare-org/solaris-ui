@@ -1,4 +1,8 @@
-import { getPrimaryPosition, getFallbackPositions } from './popover-position';
+import {
+  getPrimaryPosition,
+  getFallbackPositions,
+  getConnectedSide,
+} from './popover-position';
 
 import type { ConnectedPosition } from '@angular/cdk/overlay';
 
@@ -119,6 +123,49 @@ describe('getPrimaryPosition', () => {
         overlayY: 'bottom',
       });
     });
+  });
+});
+
+describe('getConnectedSide', () => {
+  it('resolves vertical connections to top/bottom', () => {
+    expect(getConnectedSide('center', 'bottom', 'center', 'top')).toBe(
+      'bottom',
+    );
+    expect(getConnectedSide('start', 'top', 'start', 'bottom')).toBe('top');
+  });
+
+  it('resolves horizontal connections to start/end', () => {
+    expect(getConnectedSide('end', 'center', 'start', 'center')).toBe('start');
+    expect(getConnectedSide('start', 'center', 'end', 'center')).toBe('end');
+  });
+
+  it('matches every primary position of every placement', () => {
+    const cases = [
+      ['bottom', 'start', 'bottom'],
+      ['bottom', 'center', 'bottom'],
+      ['bottom', 'end', 'bottom'],
+      ['top', 'start', 'top'],
+      ['top', 'center', 'top'],
+      ['top', 'end', 'top'],
+      ['right', 'start', 'start'],
+      ['right', 'center', 'start'],
+      ['right', 'end', 'start'],
+      ['left', 'start', 'end'],
+      ['left', 'center', 'end'],
+      ['left', 'end', 'end'],
+    ] as const;
+    for (const [placement, align, expected] of cases) {
+      const pos = getPrimaryPosition(placement, align);
+      expect(
+        getConnectedSide(pos.originX, pos.originY, pos.overlayX, pos.overlayY),
+      ).toBe(expected);
+    }
+  });
+
+  it('falls back to bottom for indeterminate pairs', () => {
+    expect(getConnectedSide('center', 'center', 'center', 'center')).toBe(
+      'bottom',
+    );
   });
 });
 

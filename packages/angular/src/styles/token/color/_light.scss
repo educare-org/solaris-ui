@@ -1,28 +1,29 @@
 @mixin solaris-light-tokens {
-  --solaris-neutral-page: #ffffff;
+  --solaris-neutral-page: #fafafa;
   --solaris-neutral-default: #ffffff;
-  --solaris-neutral-subtle: #f5f6f9;
-  --solaris-neutral-sunken: #efefef;
-  --solaris-neutral-sunken-hover: #dbdbdc;
-  --solaris-neutral-sunken-active: #cacbcc;
+  --solaris-neutral-subtle: #f0f0f0;
+  --solaris-neutral-sunken: #f5f5f5;
+  --solaris-neutral-sunken-hover: #e0e0e0;
+  --solaris-neutral-sunken-active: #d4d4d4;
+  --solaris-neutral-selected: #ebebeb;
   --solaris-neutral-overlay: #ffffff;
-  --solaris-neutral-inverse: #16191e;
-  --solaris-neutral-inverse-subtle: #222324;
-  --solaris-neutral-inverse-muted: #333435;
+  --solaris-neutral-inverse: #171717;
+  --solaris-neutral-inverse-subtle: #242424;
+  --solaris-neutral-inverse-muted: #333333;
   --solaris-neutral-backdrop: #000000bf;
 
-  --solaris-neutral-text-heading: #16191e;
-  --solaris-neutral-text-body: #24262d;
-  --solaris-neutral-text-secondary: #5d5f61;
-  --solaris-neutral-text-tertiary: #6f7278;
-  --solaris-neutral-text-light: #f2f5fb;
+  --solaris-neutral-text-heading: #171717;
+  --solaris-neutral-text-body: #333333;
+  --solaris-neutral-text-secondary: #666666;
+  --solaris-neutral-text-tertiary: #626262;
+  --solaris-neutral-text-light: #f5f5f5;
   --solaris-neutral-text-inverse: #ffffff;
 
-  --solaris-neutral-border-subtle: #e4e6ee;
-  --solaris-neutral-border-default: #d7d9e3;
-  --solaris-neutral-border-strong: #b9bdca;
+  --solaris-neutral-border-subtle: #e0e0e0;
+  --solaris-neutral-border-default: #d0d0d0;
+  --solaris-neutral-border-strong: #767676;
 
-  --solaris-button-group-separator-color: #d7d9e3;
+  --solaris-button-group-separator-color: #d0d0d0;
   --solaris-button-group-separator-on-solid: #474747;
 
   --solaris-primary-solid: #3f5dca;

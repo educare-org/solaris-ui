@@ -58,6 +58,7 @@ import { MULTI_SELECT_TRANSLATIONS } from '../pages/forms/multi-select/translati
 import { POPOVER_TRANSLATIONS } from '../pages/interaction/popover/translation';
 import { TOOLTIP_TRANSLATIONS } from '../pages/interaction/tooltip/translation';
 import { TOAST_TRANSLATIONS } from '../pages/feedback/toast/translation';
+import { MOTION_LAB_TRANSLATIONS } from '../pages/motion-lab/translation';
 import { DIALOG_TRANSLATIONS } from '../pages/overlay/dialog/translation';
 import { STEPPER_TRANSLATIONS } from '../pages/navigation/stepper/translation';
 import { TABS_TRANSLATIONS } from '../pages/navigation/tabs/translation';
@@ -172,6 +173,7 @@ const PAGE_MODULES = [
   POPOVER_TRANSLATIONS,
   TOOLTIP_TRANSLATIONS,
   TOAST_TRANSLATIONS,
+  MOTION_LAB_TRANSLATIONS,
   DIALOG_TRANSLATIONS,
   STEPPER_TRANSLATIONS,
   TABS_TRANSLATIONS,

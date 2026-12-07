@@ -6,7 +6,7 @@ const meta: Meta<SolarisSliderComponent> = {
   title: 'SolarisSliderComponent',
   render: (args) => ({
     props: args,
-    template: `<solaris-slider [label]="sliderLabel" [value]="value" [min]="min" [max]="max" [orientation]="orientation" [showTicks]="showTicks" [tickStep]="tickStep" [scale]="scale" [tickValues]="tickValues" [zones]="zones" [distribution]="distribution" [showMinMax]="showMinMax" [startIcon]="startIcon" [endIcon]="endIcon" [thumbIcon]="thumbIcon" [valueDisplay]="valueDisplay" />`,
+    template: `<solaris-slider [label]="sliderLabel" [value]="value" [min]="min" [max]="max" [orientation]="orientation" [appearance]="appearance ?? 'default'" [showTicks]="showTicks" [tickStep]="tickStep" [scale]="scale" [tickValues]="tickValues" [zones]="zones" [distribution]="distribution" [showMinMax]="showMinMax" [startIcon]="startIcon" [endIcon]="endIcon" [thumbIcon]="thumbIcon" [valueDisplay]="valueDisplay" />`,
   }),
 };
 export default meta;
@@ -92,5 +92,32 @@ export const Distribution: Story = {
     sliderLabel: 'Price',
     value: 50,
     distribution: [2, 5, 9, 7, 3],
+  },
+};
+
+export const Surface: Story = {
+  args: {
+    sliderLabel: 'Volume',
+    value: 50,
+    appearance: 'surface',
+  },
+};
+
+export const SurfaceSmall: Story = {
+  args: {
+    sliderLabel: 'Elapsed',
+    value: 37,
+    appearance: 'surface',
+    size: 'sm',
+    valueDisplay: 'none',
+  },
+};
+
+export const SurfaceVertical: Story = {
+  args: {
+    sliderLabel: 'Balance',
+    value: 30,
+    appearance: 'surface',
+    orientation: 'vertical',
   },
 };

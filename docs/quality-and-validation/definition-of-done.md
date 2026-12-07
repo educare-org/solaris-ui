@@ -52,3 +52,11 @@ The following block completion:
 ## Rule
 
 A component without tests, accessibility, and documentation is not part of Solaris.
+
+## Design-first workflow
+
+Material redesigns and new visual experiences follow the five-gate
+design-first workflow. The normative definition lives in
+`docs/engineering/ai-development-rules.md` (§ Design-first workflow for
+material visual changes); this document only references it. Prototype
+promotion additionally requires human approval before integration.

@@ -1,4 +1,6 @@
 @use 'mixins/breakpoint' as solaris-breakpoint;
+@use 'mixins/motion-mixins' as solaris-motion;
+
 :host {
   --solaris-toast-max-lines: 2;
   --solaris-toast-border-width: 0;
@@ -10,10 +12,13 @@
   --solaris-toast-media-size: var(--solaris-spacing-9);
   --solaris-toast-actions-gap: var(--solaris-spacing-2);
   --solaris-toast-content-gap: var(--solaris-spacing-3);
+  --solaris-toast-trailing-gap: var(--solaris-spacing-1);
   --solaris-toast-radius-value: var(--solaris-radius-md);
   --solaris-toast-icon-size: var(--solaris-font-size-lg);
   --solaris-toast-shadow-value: var(--solaris-shadow-lg);
+  --solaris-toast-bar-radius: var(--solaris-radius-full);
   --solaris-toast-color: var(--solaris-neutral-text-body);
+  --solaris-toast-close-hit-area: var(--solaris-spacing-12);
   --solaris-toast-bar-width: var(--solaris-border-width-lg);
   --solaris-toast-progress-height: var(--solaris-spacing-4);
   --solaris-toast-background: var(--solaris-neutral-default);
@@ -33,9 +38,6 @@
   --solaris-toast-custom-border-color: var(--solaris-neutral-border-default);
   --solaris-toast-countdown-padding: var(--solaris-spacing-4)
     var(--solaris-spacing-6);
-  --solaris-toast-trailing-gap: var(--solaris-spacing-1);
-  --solaris-toast-close-hit-area: var(--solaris-spacing-12);
-  --solaris-toast-bar-radius: var(--solaris-radius-full);
 
   display: block;
   overflow: hidden;
@@ -55,6 +57,10 @@
     var(--solaris-toast-border-color);
   animation: solaris-toast-enter var(--solaris-motion-duration-normal)
     var(--solaris-motion-easing-decelerate) both;
+}
+
+:host-context(.solaris-toast-container[data-stagger]) {
+  @include solaris-motion.solaris-motion-stagger;
 }
 
 .solaris-toast__root {
@@ -242,7 +248,7 @@
 
 .solaris-toast__progress {
   overflow: hidden;
-  background: var(--solaris-neutral-sunken);
+  background: var(--solaris-neutral-subtle);
   height: var(--solaris-toast-progress-height);
 }
 
@@ -553,6 +559,11 @@
 }
 
 :host-context([data-reduced-motion='true']):host([data-variant='loading'])
+  .solaris-toast__icon {
+  animation: none;
+}
+
+:host-context([data-motion-profile='off']):host([data-variant='loading'])
   .solaris-toast__icon {
   animation: none;
 }

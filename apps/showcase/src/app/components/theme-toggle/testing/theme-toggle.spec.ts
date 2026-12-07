@@ -141,6 +141,22 @@ describe('ShowcaseThemeToggle', () => {
     expect(
       fixture.debugElement.query(By.css('.theme-toggle[data-full-width]')),
     ).toBeTruthy();
+    expect(
+      fixture.debugElement.query(
+        By.css('solaris-segmented-control[data-distribution="stretch"]'),
+      ),
+    ).toBeTruthy();
+  });
+
+  it('should keep the segmented control intrinsic without fullWidth', () => {
+    fixture.componentRef.setInput('fullWidth', false);
+    fixture.detectChanges();
+
+    expect(
+      fixture.debugElement.query(
+        By.css('solaris-segmented-control[data-distribution="intrinsic"]'),
+      ),
+    ).toBeTruthy();
   });
 
   it('should forward size and density to the scheme control', () => {

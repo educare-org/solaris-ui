@@ -33,6 +33,7 @@ import {
 import type {
   SolarisSegmentedControlOrientation,
   SolarisSegmentedControlAppearance,
+  SolarisSegmentedControlDistribution,
   SolarisSegmentedControlSize,
   SolarisSegmentedControlDensity,
   SolarisSegmentedControlRadius,
@@ -54,12 +55,11 @@ import type {
     '[attr.data-radius]': 'radius()',
     '[attr.data-density]': 'effectiveDensity()',
     '[attr.data-appearance]': 'appearance()',
+    '[attr.data-distribution]': 'distribution()',
     '[attr.data-orientation]': 'orientation()',
     '[attr.data-invalid]': 'isInvalid() || undefined',
     '[attr.data-readonly]': 'readonly() || undefined',
     '[attr.aria-required]': 'required() || undefined',
-    '[attr.data-full-width]': 'fullWidth() || undefined',
-    '[attr.data-equal-width]': 'equalWidth() || undefined',
     '[attr.aria-label]': 'resolvedAriaLabel() || undefined',
     '[attr.data-show-indicator]': 'indicator() || undefined',
     '[attr.data-selected-edge]': 'selectedEdge()',
@@ -103,8 +103,8 @@ export class SolarisSegmentedControlComponent
   readonly disabled = input<boolean>(false);
   readonly readonly = input<boolean>(false);
   readonly required = input<boolean>(false);
-  readonly fullWidth = input<boolean>(false);
-  readonly equalWidth = input<boolean>(false);
+  readonly distribution =
+    input<SolarisSegmentedControlDistribution>('intrinsic');
   readonly value = model<unknown>(undefined);
   readonly defaultValue = input<unknown>(undefined);
   readonly compareFn = computed(() => this.compareWith());
@@ -222,6 +222,8 @@ export class SolarisSegmentedControlComponent
       () => {
         this.value();
         this.appearance();
+        this.distribution();
+        this.indicator();
         this.orientation();
         this.size();
         this.effectiveDensity();

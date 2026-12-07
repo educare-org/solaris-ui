@@ -1,5 +1,5 @@
 input[solaris-input] {
-  --solaris-input-radius: var(--solaris-radius-sm);
+  --solaris-input-radius: var(--solaris-radius-control);
   --solaris-input-height: var(--solaris-spacing-10);
   --solaris-input-color: var(--solaris-neutral-text-body);
   --solaris-input-padding-x: var(--solaris-spacing-3);
@@ -7,7 +7,7 @@ input[solaris-input] {
   --solaris-input-font-size: var(--solaris-font-size-md);
   --solaris-input-background: var(--solaris-neutral-default);
   --solaris-input-line-height: var(--solaris-line-height-md);
-  --solaris-input-border-color: var(--solaris-neutral-border-default);
+  --solaris-input-border-color: var(--solaris-neutral-border-strong);
   --solaris-input-disabled-opacity: var(--solaris-opacity-50);
   --solaris-input-border-width: var(--solaris-border-width-sm);
   --solaris-input-placeholder-color: var(--solaris-neutral-text-secondary);

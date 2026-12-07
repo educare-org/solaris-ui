@@ -20,4 +20,25 @@
 
   --solaris-motion-duration-exit: var(--solaris-motion-duration-fast);
   --solaris-motion-translate-sm: 4px;
+
+  --solaris-motion-duration-feedback: 100ms;
+  --solaris-motion-duration-micro: 160ms;
+  --solaris-motion-duration-short: 240ms;
+  --solaris-motion-duration-medium: 320ms;
+  --solaris-motion-duration-long: 400ms;
+  --solaris-motion-duration-extended: 520ms;
+  --solaris-motion-duration-expressive: 680ms;
+
+  --solaris-motion-easing-precision: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --solaris-motion-easing-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+  --solaris-motion-easing-elastic: cubic-bezier(0.22, 1.12, 0.36, 1);
+
+  --solaris-motion-duration-enter: var(--solaris-motion-duration-normal);
+  --solaris-motion-duration-state: var(--solaris-motion-duration-fast);
+  --solaris-motion-duration-spatial: var(--solaris-motion-duration-normal);
+
+  --solaris-motion-stagger-step: 0ms;
+  --solaris-stagger-index: 0;
+
+  --solaris-motion-spatial-distance: var(--solaris-motion-translate-sm);
 }

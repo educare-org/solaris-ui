@@ -44,7 +44,7 @@
   --solaris-button-border-color: transparent;
   --solaris-button-gap: var(--solaris-spacing-2);
   --solaris-button-hover-border-color: transparent;
-  --solaris-button-radius: var(--solaris-radius-md);
+  --solaris-button-radius: var(--solaris-radius-control);
   --solaris-button-active-border-color: transparent;
   --solaris-button-height: var(--solaris-spacing-10);
   --solaris-button-color: var(--solaris-neutral-text-inverse);
@@ -63,7 +63,7 @@
   --solaris-button-icon-padding-end: var(--solaris-density-padding-lg);
   --solaris-button-focus-ring-offset: 2px;
   --solaris-button-focus-ring-width: var(--solaris-border-width-md);
-  --solaris-button-scale-active: 0.98;
+  --solaris-button-scale-active: 0.99;
   --solaris-button-flex: var(--solaris-button-group-item-flex);
   --solaris-button-shadow: var(--solaris-button-group-item-shadow);
   --solaris-button-wide-min-width: calc(var(--solaris-density-min-height) * 3);
@@ -71,14 +71,8 @@
     var(--solaris-density-padding-lg) * 2.5
   );
   --solaris-button-group-collapsed-radius: var(--solaris-radius-none);
-  --solaris-button-group-radius-first: max(
-    var(--solaris-button-group-flush-inline),
-    var(--solaris-button-group-flush-block)
-  );
-  --solaris-button-group-radius-last: max(
-    var(--solaris-button-group-flush-inline),
-    var(--solaris-button-group-flush-block)
-  );
+  --solaris-button-group-radius-first: var(--solaris-radius-none);
+  --solaris-button-group-radius-last: var(--solaris-radius-none);
   --solaris-button-hover-background: var(--solaris-neutral-inverse-subtle);
   --solaris-button-active-background: var(--solaris-neutral-inverse-muted);
 
@@ -112,6 +106,16 @@
   transition: none;
 }
 
+[solaris-button][data-group='horizontal'] {
+  --solaris-button-group-radius-first: var(--solaris-button-group-flush-inline);
+  --solaris-button-group-radius-last: var(--solaris-button-group-flush-inline);
+}
+
+[solaris-button][data-group='vertical'] {
+  --solaris-button-group-radius-first: var(--solaris-button-group-flush-block);
+  --solaris-button-group-radius-last: var(--solaris-button-group-flush-block);
+}
+
 [solaris-button][data-hydrated] {
   transition:
     color var(--solaris-motion-duration-normal)
@@ -142,7 +146,7 @@
   border-color: var(--solaris-button-hover-border-color);
 }
 
-[solaris-button]:active,
+[solaris-button]:active:not([disabled], [aria-disabled='true'], [data-loading]),
 [solaris-button][data-active],
 [solaris-button][data-pressed] {
   color: var(--solaris-button-active-color);

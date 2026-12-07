@@ -6,6 +6,7 @@ export type { SolarisSegmentedControlInterface } from './token/segmented-control
 export type {
   SolarisSegmentedControlOrientation,
   SolarisSegmentedControlAppearance,
+  SolarisSegmentedControlDistribution,
   SolarisSegmentedControlSize,
   SolarisSegmentedControlDensity,
   SolarisSegmentedControlRadius,

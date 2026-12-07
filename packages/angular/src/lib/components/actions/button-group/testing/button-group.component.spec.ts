@@ -462,3 +462,210 @@ describe('SolarisButtonGroupComponent with content projection', () => {
     expect(buttons[0].hasAttribute('data-group')).toBe(false);
   });
 });
+
+describe('SolarisButtonGroupComponent attached corners', () => {
+  @Component({
+    standalone: true,
+    imports: [SolarisButtonGroupComponent, SolarisButtonDirective],
+    template: `
+      <solaris-button-group aria-label="Attached actions">
+        <button solaris-button>One</button>
+        <button solaris-button>Two</button>
+        <button solaris-button>Three</button>
+      </solaris-button-group>
+    `,
+  })
+  class AttachedHorizontalHostComponent {}
+
+  @Component({
+    standalone: true,
+    imports: [SolarisButtonGroupComponent, SolarisButtonDirective],
+    template: `
+      <solaris-button-group orientation="vertical" aria-label="Attached stack">
+        <button solaris-button>One</button>
+        <button solaris-button>Two</button>
+        <button solaris-button>Three</button>
+      </solaris-button-group>
+    `,
+  })
+  class AttachedVerticalHostComponent {}
+
+  @Component({
+    standalone: true,
+    imports: [
+      SolarisButtonGroupComponent,
+      SolarisButtonDirective,
+      SolarisIconButtonDirective,
+    ],
+    template: `
+      <solaris-button-group aria-label="Attached mixed">
+        <button solaris-button>Save</button>
+        <button solaris-icon-button aria-label="More"><span>v</span></button>
+      </solaris-button-group>
+    `,
+  })
+  class AttachedMixedHostComponent {}
+
+  let fixture: ComponentFixture<unknown>;
+  let buttonScss = '';
+  let iconButtonScss = '';
+  let groupScss = '';
+
+  beforeAll(async () => {
+    const { readFileSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    const testingDir =
+      'packages/angular/src/lib/components/actions/button-group/testing';
+    const lib = resolve(process.cwd(), testingDir, '../../../../../lib');
+    const styles = resolve(process.cwd(), testingDir, '../../../../../styles');
+    buttonScss = readFileSync(resolve(styles, '_button.scss'), 'utf8');
+    iconButtonScss = readFileSync(resolve(styles, '_icon-button.scss'), 'utf8');
+    groupScss = readFileSync(
+      resolve(
+        lib,
+        'components/actions/button-group/component/button-group.component.scss',
+      ),
+      'utf8',
+    );
+  });
+
+  function orientationBlock(source: string, selector: string): string {
+    const start = source.indexOf(selector);
+    expect(start).toBeGreaterThan(-1);
+    const end = source.indexOf('}', start);
+    expect(end).toBeGreaterThan(start);
+    return source.slice(start, end);
+  }
+
+  it('marks attached children with the group orientation', () => {
+    TestBed.configureTestingModule({});
+    fixture = TestBed.createComponent(AttachedHorizontalHostComponent);
+    fixture.detectChanges();
+    const horizontal = fixture.nativeElement.querySelector(
+      'solaris-button-group',
+    );
+    for (const button of horizontal.querySelectorAll('[solaris-button]')) {
+      expect(button.getAttribute('data-group')).toBe('horizontal');
+    }
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    fixture = TestBed.createComponent(AttachedVerticalHostComponent);
+    fixture.detectChanges();
+    const vertical = fixture.nativeElement.querySelector(
+      'solaris-button-group',
+    );
+    for (const button of vertical.querySelectorAll('[solaris-button]')) {
+      expect(button.getAttribute('data-group')).toBe('vertical');
+    }
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    fixture = TestBed.createComponent(AttachedMixedHostComponent);
+    fixture.detectChanges();
+    const mixed = fixture.nativeElement.querySelector('solaris-button-group');
+    expect(
+      mixed.querySelector('[solaris-button]').getAttribute('data-group'),
+    ).toBe('horizontal');
+    expect(
+      mixed.querySelector('[solaris-icon-button]').getAttribute('data-group'),
+    ).toBe('horizontal');
+  });
+
+  it('falls back to the none radius without max() so attached corners stay valid', () => {
+    for (const [source, first, last] of [
+      [
+        buttonScss,
+        '--solaris-button-group-radius-first',
+        '--solaris-button-group-radius-last',
+      ],
+      [
+        iconButtonScss,
+        '--solaris-icon-button-group-radius-first',
+        '--solaris-icon-button-group-radius-last',
+      ],
+    ] as const) {
+      expect(source).toContain(`${first}: var(--solaris-radius-none);`);
+      expect(source).toContain(`${last}: var(--solaris-radius-none);`);
+      expect(source).not.toContain('max(var(--solaris-button-group-flush');
+      expect(source).not.toContain('max(var(--solaris-spacing-0)');
+    }
+  });
+
+  it('assigns the inline axis to horizontal groups and the block axis to vertical groups', () => {
+    const horizontalButton = orientationBlock(
+      buttonScss,
+      "[solaris-button][data-group='horizontal']",
+    );
+    expect(horizontalButton).toContain('--solaris-button-group-flush-inline');
+    expect(horizontalButton).not.toContain(
+      '--solaris-button-group-flush-block',
+    );
+
+    const verticalButton = orientationBlock(
+      buttonScss,
+      "[solaris-button][data-group='vertical']",
+    );
+    expect(verticalButton).toContain('--solaris-button-group-flush-block');
+    expect(verticalButton).not.toContain('--solaris-button-group-flush-inline');
+
+    const horizontalIcon = orientationBlock(
+      iconButtonScss,
+      "[solaris-icon-button][data-group='horizontal']",
+    );
+    expect(horizontalIcon).toContain('--solaris-button-group-flush-inline');
+    expect(horizontalIcon).not.toContain('--solaris-button-group-flush-block');
+
+    const verticalIcon = orientationBlock(
+      iconButtonScss,
+      "[solaris-icon-button][data-group='vertical']",
+    );
+    expect(verticalIcon).toContain('--solaris-button-group-flush-block');
+    expect(verticalIcon).not.toContain('--solaris-button-group-flush-inline');
+  });
+
+  it('paints the outer corners of the first and last buttons with the axis radius', () => {
+    expect(buttonScss).toContain(
+      'border-start-start-radius: var(--solaris-button-group-radius-first)',
+    );
+    expect(buttonScss).toContain(
+      'border-end-end-radius: var(--solaris-button-group-radius-last)',
+    );
+    expect(iconButtonScss).toContain(
+      'border-start-start-radius: var(--solaris-icon-button-group-radius-first)',
+    );
+    expect(iconButtonScss).toContain(
+      'border-end-end-radius: var(--solaris-icon-button-group-radius-last)',
+    );
+  });
+
+  it('overlaps the outer corners under the group border per orientation', () => {
+    const horizontalGroup = orientationBlock(
+      groupScss,
+      `&[data-orientation='horizontal'][data-attached] {
+    --solaris-button-group-flush-inline: var(--solaris-button-group-radius)`,
+    );
+    expect(horizontalGroup).toContain(
+      '--solaris-button-group-flush-inline: var(--solaris-button-group-radius);',
+    );
+    expect(horizontalGroup).toContain(
+      '--solaris-button-group-flush-block: var(--solaris-spacing-0);',
+    );
+    expect(horizontalGroup).not.toContain('inner-radius');
+
+    const verticalGroup = orientationBlock(
+      groupScss,
+      `&[data-orientation='vertical'][data-attached] {
+    --solaris-button-group-flush-inline: var(--solaris-spacing-0);`,
+    );
+    expect(verticalGroup).toContain(
+      '--solaris-button-group-flush-block: var(--solaris-button-group-radius);',
+    );
+    expect(verticalGroup).toContain(
+      '--solaris-button-group-flush-inline: var(--solaris-spacing-0);',
+    );
+    expect(verticalGroup).not.toContain('inner-radius');
+
+    expect(groupScss).not.toContain('--solaris-button-group-inner-radius');
+  });
+});

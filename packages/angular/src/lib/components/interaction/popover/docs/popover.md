@@ -166,6 +166,12 @@ import { CdkScrollable } from '@angular/cdk/scrolling';
 </div>
 ```
 
+## Motion
+
+- Enter plays the anchor-oriented overlay keyframes (`normal`/`decelerate`, `both` fill); exit plays the matching variant on `[data-closing]` (`exit`/`accelerate`), then detaches after `SOLARIS_MOTION_DETACH_MS`.
+- The rendered connection pair drives `data-connected-side` (`top`/`bottom`/`start`/`end`) via `getConnectedSide`, so side placements slide from their own edge instead of inheriting the vertical origin. Repositioning retargets the side without restarting state: close stays synchronous, only detach is delayed, and reopen cancels a pending detach.
+- Reduced motion disables panel animation; state, focus, and events are unaffected.
+
 ## Offset
 
 Controls the gap between trigger and panel in pixels. Default is `8`.
@@ -240,8 +246,8 @@ change does not affect them.
 | -------------- | ---------------------------- |
 | `none`         | `--solaris-radius-none` (0)  |
 | `sm`           | `--solaris-radius-sm` (2px)  |
-| `md` (default) | `--solaris-radius-md` (4px)  |
-| `lg`           | `--solaris-radius-lg` (8px)  |
+| `md`           | `--solaris-radius-md` (4px)  |
+| `lg` (default) | `--solaris-radius-lg` (8px)  |
 | `xl`           | `--solaris-radius-xl` (12px) |
 
 ## Styling tokens
@@ -254,7 +260,7 @@ Popover uses CSS custom properties for visual customization:
 | `--solaris-popover-color`        | `--solaris-neutral-text-body` | Text color          |
 | `--solaris-popover-border-color` | `transparent`                 | Border color        |
 | `--solaris-popover-border-width` | `0`                           | Border width        |
-| `--solaris-popover-radius`       | `--solaris-radius-md`         | Border radius       |
+| `--solaris-popover-radius`       | `--solaris-radius-lg`         | Border radius       |
 | `--solaris-popover-padding`      | `--solaris-spacing-3`         | Inner padding       |
 | `--solaris-popover-shadow`       | `--solaris-shadow-lg`         | Box shadow          |
 | `--solaris-popover-min-width`    | `auto`                        | Minimum panel width |

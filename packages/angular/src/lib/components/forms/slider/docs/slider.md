@@ -21,6 +21,7 @@ forms. For two or more ordered values, use `solaris-range-slider` instead.
 | `step`                           | `number`                                                                             | `1`                  | Snap interval (`> 0` enforced)                         |
 | `pageStep`                       | `number`                                                                             | `10 * step`          | PageUp/Down jump (clamped to range)                    |
 | `orientation`                    | `'horizontal' \| 'vertical'`                                                         | `'horizontal'`       | Axis                                                   |
+| `appearance`                     | `'default' \| 'surface'`                                                             | `'default'`          | Visual surface (pill track + contained thumb)          |
 | `size`                           | `'sm' \| 'md' \| 'lg'`                                                               | `'md'`               | Thumb/track scale                                      |
 | `color`                          | `'neutral' \| 'primary' \| 'success' \| 'warning' \| 'danger' \| 'info' \| 'custom'` | `'neutral'`          | Fill/thumb color                                       |
 | `valueDisplay`                   | `'inline' \| 'tooltip' \| 'thumb' \| 'none'`                                         | `'inline'`           | Where the value shows                                  |
@@ -56,6 +57,7 @@ forms. For two or more ordered values, use `solaris-range-slider` instead.
 
 ```typescript
 export type SolarisSliderSize = 'sm' | 'md' | 'lg';
+export type SolarisSliderAppearance = 'default' | 'surface';
 export type SolarisSliderColor = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'custom';
 export type SolarisSliderOrientation = 'horizontal' | 'vertical';
 export type SolarisSliderValueDisplay = 'inline' | 'tooltip' | 'thumb' | 'none';
@@ -100,6 +102,10 @@ const control = new FormControl(50);
 Every size extends the pointer target to at least `48px` via an invisible
 token-sized thumb extension (see Accessibility).
 
+`surface` keeps the same thumb sizes and derives the track height from
+them (`thumb + 2px` inset per side): `sm 20px`, `md 24px`, `lg 28px`.
+The interactive hit areas are unchanged (`48/52/56px`).
+
 ## Colors
 
 | Color     | Fill                                                      |
@@ -111,6 +117,44 @@ token-sized thumb extension (see Accessibility).
 | `danger`  | Danger solid                                              |
 | `info`    | Info solid                                                |
 | `custom`  | Consumer-defined via `--solaris-slider-custom-fill-color` |
+
+## Appearances
+
+| Appearance | Track                                           | Thumb                                           | Behavior                                                 |
+| ---------- | ----------------------------------------------- | ----------------------------------------------- | -------------------------------------------------------- |
+| `default`  | Thin token track with progressive fill          | Small thumb overlapping the track               | Fill grows from the minimum edge; zones recolor the fill |
+| `surface`  | Fully rounded neutral pill containing the thumb | Circular thumb in the semantic color, 2px inset | No progressive fill; the thumb carries the color         |
+
+`surface` reuses the `size` thumb scale (`16/20/24px`) and derives the
+track height from it (`thumb + 2px` inset per side: `20/24/28px`).
+The thumb center travels the effective inner length
+(`track − thumb − 2 × inset`), so the thumb stays fully contained at
+minimum, maximum, and every intermediate value — pointer mapping and
+visual positioning share that travel, and drags never jump on grab.
+The pointer path measures the live thumb size with the per-size contract
+(`16/20/24px`) as fallback. The `2px` inset is a fixed geometry contract
+of the appearance — it is not intended for per-instance override; changing
+`--solaris-slider-surface-inset` would diverge pointer mapping from the
+visual travel. Hover gains subtle surface contrast without
+scaling the thumb, animated with a smooth `normal + standard` background
+transition (instant under the doubled reduced-motion guards). Focus keeps
+the `focus-visible` ring with zero layout
+shift, dragging stays immediate, and the release pop is disabled. Ticks
+and distribution stay available and follow the same inner travel when
+configured.
+
+For the `custom` color, set the fill on the host or a parent:
+
+```css
+.my-slider {
+  --solaris-slider-custom-fill-color: #933ea7;
+}
+```
+
+The thumb icon color follows the `{color}-on-solid` token pair in every
+supported theme (`neutral` pairs with `neutral-text-inverse`; `custom`
+pairs with `neutral-text-inverse` — pick a custom fill with adequate
+contrast against it, following the same pairing the solid tokens use).
 
 ## Orientation
 
@@ -186,8 +230,13 @@ tick color and has no motion, so no reduced-motion guard applies.
 --solaris-slider-thumb-border-width, --solaris-slider-thumb-border-color,
 --solaris-slider-tick-size, --solaris-slider-value-gap,
 --solaris-slider-header-gap, --solaris-slider-edge-icon-size,
---solaris-slider-tooltip-arrow-size, --solaris-slider-tooltip-reserve
+--solaris-slider-tooltip-arrow-size, --solaris-slider-tooltip-reserve,
+--solaris-slider-surface-inset
 ```
+
+`surface` derives its track height from the thumb size plus twice the
+inset (`--solaris-slider-thumb-size + 2 * --solaris-slider-surface-inset`,
+inset default `2px` via `--solaris-spacing-2`).
 
 For the `custom` color, set the fill on the host or a parent:
 
@@ -216,7 +265,8 @@ pointer feedback never lags the hand.
   `scale-active`, overshoot, rest) on `[data-released]` after pointer
   release, `normal + spring`. The spring token is opt-in and
   vestibular-sensitive by design: the pop is pointer-only (keyboard commits
-  do not pop) and the doubled reduced-motion guards remove it entirely.
+  do not pop), disabled in `surface`, and the doubled reduced-motion guards
+  remove it entirely.
 - Tooltip: `opacity + translate-sm(4px)`, `normal`, enter `decelerate` / exit
   `accelerate`. The tooltip is hover-driven (no detach delay), so the
   transitions hold the end state instead of an animation fill mode.
@@ -254,6 +304,12 @@ pointer feedback never lags the hand.
 ```html
 <!-- Basic -->
 <solaris-slider label="Volume" [(value)]="volume" />
+
+<!-- Surface -->
+<solaris-slider appearance="surface" label="Volume" [(value)]="volume" />
+
+<!-- Surface temporal control -->
+<solaris-slider appearance="surface" size="sm" valueDisplay="none" [min]="0" [max]="duration" [step]="1" unit="ms" [(value)]="elapsed" />
 
 <!-- Ticks -->
 <solaris-slider label="Brightness" [showTicks]="true" [tickStep]="10" />
