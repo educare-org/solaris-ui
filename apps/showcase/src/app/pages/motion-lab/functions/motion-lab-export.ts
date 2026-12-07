@@ -96,6 +96,17 @@ export function buildExperimentalReference(input: LabExportInput): LabExport {
       ].join('\n'),
     };
   }
+  if (input.mode === 'spatial' && input.spatial === 'resize') {
+    return {
+      language: 'css',
+      code: [
+        '/* Lab configuration — spatial resize experimental, effective at current playback */',
+        `transition-property: ${propertyFor(input)};`,
+        `transition-duration: ${input.durationMs}ms;`,
+        `transition-timing-function: ${input.easingCss};`,
+      ].join('\n'),
+    };
+  }
   return {
     language: 'css',
     code: [

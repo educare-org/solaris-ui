@@ -471,6 +471,290 @@ test.describe('Motion Lab', () => {
       .toBeLessThanOrEqual(before + 2);
   });
 
+  test('preserves 12px card spacing through resize, interruption and reset', async ({
+    page,
+  }) => {
+    await openMode(page, 'spatial');
+    const grid = page.getByTestId('spatial-grid');
+    const gaps = (): Promise<number[]> =>
+      grid.locator('article').evaluateAll((cards) => {
+        const rects = cards.map((card) => card.getBoundingClientRect());
+        return [
+          rects[1].left - (rects[0].left + rects[0].width),
+          rects[2].left - (rects[1].left + rects[1].width),
+        ];
+      });
+    const widths = (): Promise<number[]> =>
+      grid
+        .locator('article')
+        .evaluateAll((cards) =>
+          cards.map((card) => card.getBoundingClientRect().width),
+        );
+    const tops = (): Promise<number[]> =>
+      page.evaluate(() => {
+        const target = document.querySelector('[data-testid="spatial-grid"]');
+        const stage = document.querySelector(
+          '.motion-lab__stage[data-mode="spatial"]',
+        );
+        const origin = stage?.getBoundingClientRect().top ?? 0;
+        return Array.from(target?.querySelectorAll('article') ?? []).map(
+          (card) => card.getBoundingClientRect().top - origin,
+        );
+      });
+
+    await expect
+      .poll(async () => grid.evaluate((el) => el.getAnimations().length))
+      .toBe(0);
+    for (const gap of await gaps()) {
+      expect(gap).toBeCloseTo(12, 0);
+    }
+    const uniformTops = await tops();
+    const uniformW0 = (await widths())[0];
+    await expect
+      .poll(async () =>
+        grid.evaluate((el) => getComputedStyle(el).transitionDuration),
+      )
+      .toBe('0.32s');
+
+    await page.getByTestId('play-motion').click();
+    await expect(grid).toHaveAttribute('data-expanded', 'true');
+    await page.waitForTimeout(150);
+    for (const gap of await gaps()) {
+      expect(gap).toBeGreaterThanOrEqual(11.5);
+    }
+    for (const top of await tops()) {
+      expect(top).toBeCloseTo(uniformTops[0], 0);
+    }
+
+    // Exception: test-only — second toggle mid-flight redirects from current visual geometry.
+    await page.getByTestId('play-motion').click();
+    await expect(grid).not.toHaveAttribute('data-expanded', 'true');
+    await page.waitForTimeout(150);
+    for (const gap of await gaps()) {
+      expect(gap).toBeGreaterThanOrEqual(11.5);
+    }
+    for (const top of await tops()) {
+      expect(top).toBeCloseTo(uniformTops[0], 0);
+    }
+    await expect
+      .poll(async () => grid.evaluate((el) => el.getAnimations().length))
+      .toBe(0);
+    for (const gap of await gaps()) {
+      expect(gap).toBeCloseTo(12, 0);
+    }
+
+    await page.getByTestId('play-motion').click();
+    await expect(grid).toHaveAttribute('data-expanded', 'true');
+    await expect
+      .poll(async () => grid.evaluate((el) => el.getAnimations().length))
+      .toBe(0);
+    const settled = await widths();
+    expect(settled[0]).toBeGreaterThan(settled[1] + 100);
+    const expandedW0 = settled[0];
+    for (const gap of await gaps()) {
+      expect(gap).toBeCloseTo(12, 0);
+    }
+    for (const top of await tops()) {
+      expect(top).toBeCloseTo(uniformTops[0], 0);
+    }
+
+    await page
+      .getByTestId('playback-speed')
+      .getByRole('radio', { name: '0.25×' })
+      .click();
+    await expect
+      .poll(async () =>
+        grid.evaluate((el) => getComputedStyle(el).transitionDuration),
+      )
+      .toBe('1.28s');
+
+    // Exception: test-only — deterministic WAAPI sample at the 25% time mark of the 1280ms return leg.
+    await page.getByTestId('play-motion').click();
+    await expect(grid).not.toHaveAttribute('data-expanded', 'true');
+    const midpoint = await grid.evaluate(
+      (el) =>
+        new Promise<{
+          gaps: number[];
+          widths: number[];
+        } | null>((resolve) => {
+          const started = performance.now();
+          const tick = (): void => {
+            const running = el.getAnimations()[0];
+            const current = Number(running?.currentTime ?? Number.NaN);
+            if (
+              running &&
+              Number.isFinite(current) &&
+              current >= 200 &&
+              current < 1100
+            ) {
+              running.pause();
+              running.currentTime = 320;
+              const rects = Array.from(el.querySelectorAll('article')).map(
+                (card) => card.getBoundingClientRect(),
+              );
+              const sampled = {
+                gaps: [
+                  rects[1].left - (rects[0].left + rects[0].width),
+                  rects[2].left - (rects[1].left + rects[1].width),
+                ],
+                widths: rects.map((rect) => rect.width),
+              };
+              running.play();
+              resolve(sampled);
+              return;
+            }
+            if (performance.now() - started > 8000) {
+              resolve(null);
+              return;
+            }
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }),
+    );
+    expect(midpoint).not.toBeNull();
+    for (const gap of midpoint?.gaps ?? []) {
+      expect(gap).toBeGreaterThanOrEqual(11.5);
+    }
+    expect(midpoint?.widths[0] ?? 0).toBeGreaterThan(uniformW0);
+    expect(midpoint?.widths[0] ?? Number.POSITIVE_INFINITY).toBeLessThan(
+      expandedW0,
+    );
+    await expect
+      .poll(async () => grid.evaluate((el) => el.getAnimations().length))
+      .toBe(0);
+
+    await page
+      .getByTestId('playback-speed')
+      .getByRole('radio', { name: '1×', exact: true })
+      .click();
+    await expect
+      .poll(async () =>
+        grid.evaluate((el) => getComputedStyle(el).transitionDuration),
+      )
+      .toBe('0.32s');
+
+    await expect
+      .poll(async () => grid.evaluate((el) => el.getAnimations().length))
+      .toBe(0);
+    for (const top of await tops()) {
+      expect(top).toBeCloseTo(uniformTops[0], 0);
+    }
+
+    await page
+      .getByTestId('playback-speed')
+      .getByRole('radio', { name: '1×', exact: true })
+      .click();
+    await expect
+      .poll(async () =>
+        grid.evaluate((el) => getComputedStyle(el).transitionDuration),
+      )
+      .toBe('0.32s');
+
+    await page.getByTestId('reset-motion').click();
+    await expect(grid).not.toHaveAttribute('data-expanded', 'true');
+    await expect
+      .poll(async () => grid.evaluate((el) => el.getAnimations().length))
+      .toBe(0);
+    for (const gap of await gaps()) {
+      expect(gap).toBeCloseTo(12, 0);
+    }
+    for (const top of await tops()) {
+      expect(top).toBeCloseTo(uniformTops[0], 0);
+    }
+
+    await page
+      .getByTestId('reduced-toggle')
+      .locator('.solaris-switch__track')
+      .click();
+    await page.getByTestId('play-motion').click();
+    await expect(grid).toHaveAttribute('data-expanded', 'true');
+    expect(await grid.evaluate((el) => el.getAnimations().length)).toBe(0);
+    for (const gap of await gaps()) {
+      expect(gap).toBeCloseTo(12, 0);
+    }
+    for (const top of await tops()) {
+      expect(top).toBeCloseTo(uniformTops[0], 0);
+    }
+    await page
+      .getByTestId('reduced-toggle')
+      .locator('.solaris-switch__track')
+      .click();
+  });
+
+  test('keeps spatial cards vertically stable on narrow viewports', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await openMode(page, 'spatial');
+    const grid = page.getByTestId('spatial-grid');
+    const frame = (): Promise<{ gaps: number[]; tops: number[] }> =>
+      page.evaluate(() => {
+        const target = document.querySelector('[data-testid="spatial-grid"]');
+        const stage = document.querySelector(
+          '.motion-lab__stage[data-mode="spatial"]',
+        );
+        const origin = stage?.getBoundingClientRect().top ?? 0;
+        const rects = Array.from(target?.querySelectorAll('article') ?? []).map(
+          (card) => card.getBoundingClientRect(),
+        );
+        return {
+          gaps: [
+            rects[1].left - (rects[0].left + rects[0].width),
+            rects[2].left - (rects[1].left + rects[1].width),
+          ],
+          tops: rects.map((rect) => rect.top - origin),
+        };
+      });
+    await expect
+      .poll(async () => grid.evaluate((el) => el.getAnimations().length))
+      .toBe(0);
+    const before = await frame();
+    for (const gap of before.gaps) {
+      expect(gap).toBeCloseTo(12, 0);
+    }
+    await page.getByTestId('play-motion').click();
+    await expect(grid).toHaveAttribute('data-expanded', 'true');
+    await page.waitForTimeout(150);
+    const mid = await frame();
+    for (const gap of mid.gaps) {
+      expect(gap).toBeGreaterThanOrEqual(11.5);
+    }
+    for (const top of mid.tops) {
+      expect(top).toBeCloseTo(before.tops[0], 0);
+    }
+    await expect
+      .poll(async () => grid.evaluate((el) => el.getAnimations().length))
+      .toBe(0);
+    const after = await frame();
+    for (const gap of after.gaps) {
+      expect(gap).toBeCloseTo(12, 0);
+    }
+    for (const top of after.tops) {
+      expect(top).toBeCloseTo(before.tops[0], 0);
+    }
+    const geometry = await page.evaluate(() => ({
+      viewport: window.innerWidth,
+      documentWidth: document.documentElement.scrollWidth,
+    }));
+    expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.viewport + 1);
+
+    // Exception: test-only — dark is a document attribute here; geometry must match the light pass.
+    await page.evaluate(() => {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    });
+    const dark = await frame();
+    for (const gap of dark.gaps) {
+      expect(gap).toBeCloseTo(12, 0);
+    }
+    for (const top of dark.tops) {
+      expect(top).toBeCloseTo(before.tops[0], 0);
+    }
+    await page.evaluate(() => {
+      document.documentElement.setAttribute('data-theme', 'light');
+    });
+  });
+
   test('staggers items with the configured step delay', async ({ page }) => {
     await openMode(page, 'spatial');
     await page

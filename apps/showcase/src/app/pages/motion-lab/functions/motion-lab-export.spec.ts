@@ -29,6 +29,31 @@ describe('motion-lab-export', () => {
     expect(reference.code).not.toContain('var(--solaris-motion');
   });
 
+  it('reports the spatial resize effective duration at the current playback', () => {
+    const reference = buildExperimentalReference({
+      mode: 'spatial',
+      spatial: 'resize',
+      durationMs: 640,
+      easingCss: 'cubic-bezier(0.16, 1, 0.3, 1)',
+    });
+    expect(reference.code).toContain('grid-template-columns');
+    expect(reference.code).toContain('640ms');
+    expect(reference.code).toContain('cubic-bezier(0.16, 1, 0.3, 1)');
+    expect(reference.code).toContain('effective at current playback');
+  });
+
+  it('keeps the stagger experimental reference on nominal duration', () => {
+    const reference = buildExperimentalReference({
+      mode: 'spatial',
+      spatial: 'stagger',
+      durationMs: 400,
+      easingCss: 'cubic-bezier(0.16, 1, 0.3, 1)',
+    });
+    expect(reference.code).toContain('transform');
+    expect(reference.code).toContain('400ms');
+    expect(reference.code).toContain('playback speed excluded');
+  });
+
   it('keeps the orbital brand contract fixed', () => {
     const production = buildProductionReference({
       mode: 'brand',

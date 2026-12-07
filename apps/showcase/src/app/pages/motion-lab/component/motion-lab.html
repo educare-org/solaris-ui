@@ -414,615 +414,73 @@
               <p>{{ 'motion-lab.brand.caption' | translate }}</p>
             </section>
           </section>
-          } @if (canTimeline()) {
-          <section
-            class="motion-lab__timeline"
-            data-testid="lab-timeline"
-            [attr.aria-label]="'motion-lab.timeline.title' | translate"
-          >
-            <div class="motion-lab__time-meta">
-              <span>
-                @if (mode() === 'spatial') { {{ 'motion-lab.timeline.sequence' |
-                translate }} } @else { {{ 'motion-lab.timeline.title' |
-                translate }} }
-              </span>
-              <span data-testid="timeline-elapsed">{{ elapsedLabel() }}</span>
-            </div>
-            @if (mode() === 'spatial' && spatial() === 'stagger') {
-            <div
-              class="motion-lab__multitrack"
-              data-testid="timeline-multitrack"
-              aria-hidden="true"
-            >
-              @for (item of staggerItems; track item) {
-              <div class="motion-lab__time-row">
-                <span>0{{ item + 1 }}</span>
-                <div class="motion-lab__time-lane">
-                  <div
-                    class="motion-lab__time-bar"
-                    [style.left.%]="staggerBarLeft(item)"
-                    [style.width.%]="staggerBarWidth()"
-                  >
-                    <div
-                      class="motion-lab__time-fill"
-                      [style.width.%]="staggerFillWidth(item)"
-                    ></div>
-                  </div>
-                  <div
-                    class="motion-lab__time-cursor"
-                    [style.left.%]="timelineCursorLeft()"
-                  ></div>
-                </div>
-              </div>
-              }
-            </div>
-            }
-            <solaris-slider
-              data-testid="timeline-scrub"
-              appearance="surface"
-              size="md"
-              [(value)]="timelineElapsed"
-              [min]="0"
-              [max]="timelineTotal()"
-              [step]="1"
-              valueDisplay="none"
-              unit="ms"
-              [disabled]="motionReduced()"
-              [ariaLabel]="'motion-lab.timeline.scrub' | translate"
-              (valueChange)="onTimelineScrub($event)"
-            />
-          </section>
           }
-
-          <footer class="motion-lab__transport">
-            <div
-              class="motion-lab__transport-primary"
-              role="group"
-              [attr.aria-label]="'motion-lab.timeline.title' | translate"
-            >
-              @if (mode() !== 'interactions') {
-              <button solaris-button data-testid="play-motion" (click)="play()">
-                {{ playLabelKey() | translate }}
-              </button>
-              @if (canTimeline() && timelinePlaying()) {
-              <button
-                solaris-button
-                appearance="outline"
-                data-testid="pause-motion"
-                (click)="pauseTimeline()"
-              >
-                {{ 'motion-lab.action.pause' | translate }}
-              </button>
-              } }
-              <button
-                solaris-button
-                appearance="outline"
-                data-testid="reset-motion"
-                (click)="resetStudy()"
-              >
-                {{ 'motion-lab.action.reset' | translate }}
-              </button>
-            </div>
-            <solaris-switch
-              data-testid="reduced-toggle"
-              [checked]="reduced()"
-              (checkedChange)="handleReducedMotion($event)"
-            >
-              {{ 'motion-lab.footer.reduced' | translate }}
-            </solaris-switch>
-            <span class="motion-lab__transport-spacer"></span>
-            <div
-              class="motion-lab__transport-lab"
-              role="group"
-              [attr.aria-label]="'motion-lab.control.playback' | translate"
-            >
-              <span class="motion-lab__transport-label" aria-hidden="true">
-                {{ 'motion-lab.control.playback' | translate }}
-              </span>
-              <solaris-segmented-control
-                data-testid="playback-speed"
-                appearance="plain"
-                distribution="uniform"
-                size="sm"
-                [(value)]="speed"
-                (valueChange)="onSpeedChange($event)"
-                [ariaLabel]="'motion-lab.control.playback' | translate"
-              >
-                <solaris-segmented-item [value]="0.25"
-                  >{{ formatMultiplier(0.25) }}</solaris-segmented-item
-                >
-                <solaris-segmented-item [value]="0.5"
-                  >{{ formatMultiplier(0.5) }}</solaris-segmented-item
-                >
-                <solaris-segmented-item [value]="1"
-                  >{{ formatMultiplier(1) }}</solaris-segmented-item
-                >
-              </solaris-segmented-control>
-            </div>
-          </footer>
+          <app-motion-lab-timeline
+            [timelineVisible]="canTimeline()"
+            [elapsed]="timelineElapsed()"
+            [total]="timelineTotal()"
+            [elapsedLabel]="elapsedLabel()"
+            [timeTitle]="timeTitle()"
+            [staggerVisible]="mode() === 'spatial' && spatial() === 'stagger'"
+            [staggerItems]="staggerItems"
+            [staggerStep]="staggerStep()"
+            [staggerDuration]="resolveStagger().duration"
+            [playing]="timelinePlaying()"
+            [motionReduced]="motionReduced()"
+            [reduced]="reduced()"
+            [showPlay]="mode() !== 'interactions'"
+            [playLabelKey]="playLabelKey()"
+            [speed]="speed()"
+            [speedOptions]="speedOptions()"
+            (playRequested)="play()"
+            (pauseRequested)="pauseTimeline()"
+            (resetRequested)="resetStudy()"
+            (seekRequested)="onTimelineScrub($event)"
+            (speedChange)="onSpeedChange($event)"
+            (reducedChange)="handleReducedMotion($event)"
+          />
         </div>
 
-        <aside class="motion-lab__inspector">
-          <header>
-            <h2>{{ 'motion-lab.inspector.title' | translate }}</h2>
-            <span>
-              0{{ navigation.indexOf(activeStudy()) + 1 }} / 0{{
-              navigation.length }}
-            </span>
-          </header>
-
-          @if (mode() === 'profiles') {
-          <section
-            class="motion-lab__inspector-group"
-            [attr.aria-label]="'motion-lab.inspector.group.study' | translate"
-          >
-            <h3>{{ 'motion-lab.inspector.group.study' | translate }}</h3>
-            <table
-              class="motion-lab__profile-table"
-              data-testid="profile-table"
-            >
-              <thead>
-                <tr>
-                  <th scope="col">
-                    {{ 'motion-lab.profile.col.profile' | translate }}
-                  </th>
-                  <th scope="col">
-                    {{ 'motion-lab.profile.col.duration' | translate }}
-                  </th>
-                  <th scope="col">
-                    {{ 'motion-lab.profile.col.distance' | translate }}
-                  </th>
-                  <th scope="col">
-                    {{ 'motion-lab.profile.col.stagger' | translate }}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (spec of profileSpecs; track spec.profile) {
-                <tr>
-                  <th scope="row">
-                    {{ 'motion-lab.option.profile.' + spec.profile | translate
-                    }}
-                  </th>
-                  <td>{{ formatInteger(spec.durationMs) }} ms</td>
-                  <td>{{ formatInteger(spec.distancePx) }} px</td>
-                  <td>{{ formatInteger(spec.staggerMs) }} ms</td>
-                </tr>
-                }
-              </tbody>
-            </table>
-          </section>
-          } @if (mode() === 'easing') {
-          <section
-            class="motion-lab__inspector-group"
-            [attr.aria-label]="'motion-lab.inspector.group.timing' | translate"
-          >
-            <h3>{{ 'motion-lab.inspector.group.timing' | translate }}</h3>
-            <div class="motion-lab__inspector-field">
-              <output [attr.for]="'motion-lab-duration-slider'">
-                {{ formatInteger(duration()) }} <small>ms</small>
-              </output>
-              <solaris-slider
-                unit="ms"
-                size="sm"
-                [min]="100"
-                [max]="800"
-                [step]="20"
-                valueDisplay="none"
-                appearance="surface"
-                [(value)]="duration"
-                (valueChange)="onDialInput()"
-                data-testid="duration-slider"
-                id="motion-lab-duration-slider"
-                (valueCommit)="onDurationCommit()"
-                [ariaLabel]="'motion-lab.control.duration' | translate"
-              />
-            </div>
-            <div class="motion-lab__inspector-field">
-              <output [attr.for]="'motion-lab-journey-slider'">
-                {{ formatInteger(journeyPx()) }} <small>px</small>
-              </output>
-              <solaris-slider
-                unit="%"
-                size="sm"
-                [min]="10"
-                [max]="100"
-                [step]="5"
-                valueDisplay="none"
-                appearance="surface"
-                [(value)]="journeyPct"
-                data-testid="journey-slider"
-                (valueChange)="onDialInput()"
-                id="motion-lab-journey-slider"
-                (valueCommit)="onJourneyCommit()"
-                [ariaLabel]="'motion-lab.control.journey' | translate"
-              />
-            </div>
-          </section>
-
-          <section
-            class="motion-lab__inspector-group"
-            [attr.aria-label]="'motion-lab.inspector.group.curve' | translate"
-          >
-            <h3>{{ 'motion-lab.inspector.group.curve' | translate }}</h3>
-            <div class="motion-lab__inspector-field">
-              <span
-                class="motion-lab__field-label"
-                id="motion-lab-easing-label"
-              >
-                {{ 'motion-lab.control.easing' | translate }}
-              </span>
-              <div
-                class="motion-lab__preset-grid"
-                role="group"
-                aria-labelledby="motion-lab-easing-label"
-              >
-                @for (easing of easings; track easing.name) {
-                <button
-                  type="button"
-                  solaris-button
-                  size="sm"
-                  appearance="ghost"
-                  [pressed]="selectedEasing() === easing.name"
-                  (click)="selectEasing(easing.name)"
-                >
-                  {{ 'motion-lab.option.easing.' + easing.name | translate }}
-                </button>
-                }
-                <button
-                  type="button"
-                  solaris-button
-                  size="sm"
-                  appearance="ghost"
-                  [pressed]="selectedEasing() === 'custom'"
-                  (click)="selectEasing('custom')"
-                >
-                  {{ 'motion-lab.option.easing.custom' | translate }}
-                </button>
-              </div>
-            </div>
-
-            <svg
-              class="motion-lab__curve-editor"
-              viewBox="0 0 252 159"
-              role="group"
-              [attr.aria-label]="'motion-lab.easing.editorLabel' | translate"
-            >
-              <g class="motion-lab__curve-grid">
-                <path
-                  d="M31 12V144M81.5 12V144M132 12V144M182.5 12V144M233 12V144"
-                />
-                <path
-                  d="M31 12H233M31 45H233M31 78H233M31 111H233M31 144H233"
-                />
-              </g>
-              <path class="motion-lab__curve-linear" d="M31 111L233 45" />
-              <path
-                class="motion-lab__curve-tangent"
-                [attr.d]="'M31 111L' + curveHandleX(0) + ' ' + curveHandleY(0)"
-              />
-              <path
-                class="motion-lab__curve-tangent"
-                [attr.d]="'M233 45L' + curveHandleX(1) + ' ' + curveHandleY(1)"
-              />
-              <path class="motion-lab__curve-path" [attr.d]="curvePath()" />
-              @for (handle of [0, 1]; track handle) {
-              <g
-                class="motion-lab__curve-handle"
-                tabindex="0"
-                role="slider"
-                [attr.aria-label]="
-              ('motion-lab.easing.handleLabel' | translate) +
-              ' ' +
-              (handle + 1)
-            "
-                aria-valuemin="0"
-                aria-valuemax="1"
-                [attr.aria-valuenow]="curveHandleValue(handle)"
-                [attr.aria-valuetext]="curveHandleText(handle)"
-                (pointerdown)="captureCurveHandle($event)"
-                (pointermove)="moveCurveHandle(handle, $event)"
-                (keydown)="moveCurveHandleWithKeyboard(handle, $event)"
-              >
-                <circle
-                  class="motion-lab__curve-hit"
-                  [attr.cx]="curveHandleX(handle)"
-                  [attr.cy]="curveHandleY(handle)"
-                  r="12"
-                  fill="transparent"
-                  pointer-events="all"
-                />
-                <circle
-                  class="motion-lab__curve-visual"
-                  [attr.cx]="curveHandleX(handle)"
-                  [attr.cy]="curveHandleY(handle)"
-                  r="6"
-                />
-              </g>
-              }
-            </svg>
-
-            <p class="motion-lab__editor-hint">
-              {{ 'motion-lab.easing.editorHint' | translate }}
-            </p>
-            <p class="motion-lab__curve-progress" data-testid="curve-progress">
-              {{ 'motion-lab.easing.progress' | translate }} · {{
-              curveProgressText() }}
-            </p>
-            <div class="motion-lab__coordinate-grid">
-              @for (label of ['X1', 'Y1', 'X2', 'Y2']; track label; let index =
-              $index) {
-              <solaris-form-field [label]="label">
-                <input
-                  solaris-input
-                  type="number"
-                  step="0.01"
-                  [min]="index % 2 === 0 ? 0 : -0.5"
-                  [max]="index % 2 === 0 ? 1 : 1.5"
-                  [value]="curveCoordinate(index)"
-                  (input)="setCurveCoordinate(index, $event)"
-                  (change)="setCurveCoordinate(index, $event)"
-                />
-              </solaris-form-field>
-              }
-            </div>
-            <solaris-code-block
-              [code]="easingCss()"
-              language="css"
-              size="sm"
-              [ariaLabel]="'motion-lab.easing.cssLabel' | translate"
-            />
-          </section>
-
-          <section
-            class="motion-lab__inspector-group"
-            [attr.aria-label]="'motion-lab.inspector.group.apply' | translate"
-          >
-            <h3>{{ 'motion-lab.inspector.group.apply' | translate }}</h3>
-            <solaris-select
-              data-testid="override-target"
-              [label]="'motion-lab.override.targetLabel' | translate"
-              [value]="overrideTarget()"
-              (valueChange)="setOverrideTarget($any($event))"
-            >
-              @for (target of overrideTargets; track target.id) {
-              <solaris-option [value]="target.id">
-                {{ target.labelKey | translate }}
-              </solaris-option>
-              }
-            </solaris-select>
-            <div class="motion-lab__override-actions">
-              <button
-                type="button"
-                solaris-button
-                size="sm"
-                data-testid="override-apply"
-                (click)="applyOverride()"
-              >
-                {{ 'motion-lab.override.apply' | translate }}
-              </button>
-              @if (overrides()[overrideTarget()]) {
-              <button
-                type="button"
-                solaris-button
-                size="sm"
-                appearance="outline"
-                data-testid="override-restore"
-                (click)="clearOverride()"
-              >
-                {{ 'motion-lab.override.restore' | translate }}
-              </button>
-              }
-            </div>
-            <p class="motion-lab__caption" data-testid="override-status">
-              {{ applyStatusKey() | translate }}
-            </p>
-          </section>
-          } @if (mode() === 'interactions') {
-          <section
-            class="motion-lab__inspector-group"
-            [attr.aria-label]="'motion-lab.control.buttonState' | translate"
-          >
-            <h3>{{ 'motion-lab.control.buttonState' | translate }}</h3>
-            @if (interaction() === 'button') {
-            <div
-              class="motion-lab__preset-grid"
-              role="group"
-              [attr.aria-label]="'motion-lab.control.buttonState' | translate"
-            >
-              @for (state of buttonStates; track state) {
-              <button
-                type="button"
-                solaris-button
-                size="sm"
-                appearance="ghost"
-                [pressed]="buttonState() === state"
-                (click)="setButtonState(state)"
-              >
-                {{ 'motion-lab.option.buttonState.' + state | translate }}
-              </button>
-              }
-            </div>
-            } @else {
-            <p class="motion-lab__caption">
-              {{ 'motion-lab.interaction.hint.' + interaction() | translate }}
-            </p>
-            }
-          </section>
-          } @if (mode() === 'presence') {
-          <section
-            class="motion-lab__inspector-group"
-            [attr.aria-label]="'motion-lab.inspector.group.study' | translate"
-          >
-            <h3>{{ 'motion-lab.inspector.group.study' | translate }}</h3>
-            <p class="motion-lab__caption">
-              {{ 'motion-lab.notes.presence.body' | translate }}
-            </p>
-          </section>
-          } @if (mode() === 'spatial') {
-          <section
-            class="motion-lab__inspector-group"
-            [attr.aria-label]="'motion-lab.inspector.group.study' | translate"
-          >
-            <h3>{{ 'motion-lab.inspector.group.study' | translate }}</h3>
-            @if (spatial() === 'stagger') {
-            <div
-              class="motion-lab__preset-grid"
-              role="group"
-              [attr.aria-label]="'motion-lab.control.stagger' | translate"
-            >
-              @for (value of staggerSteps; track value) {
-              <button
-                type="button"
-                solaris-button
-                size="sm"
-                appearance="ghost"
-                [pressed]="staggerStep() === value"
-                (click)="setStaggerStep(value)"
-              >
-                {{ formatInteger(value) }} ms
-              </button>
-              }
-            </div>
-            } @else {
-            <p class="motion-lab__caption">
-              {{ 'motion-lab.notes.spatial.body' | translate }}
-            </p>
-            }
-          </section>
-          } @if (mode() === 'brand') {
-          <section
-            class="motion-lab__inspector-group"
-            [attr.aria-label]="'motion-lab.inspector.group.signature' | translate"
-          >
-            <h3>{{ 'motion-lab.inspector.group.signature' | translate }}</h3>
-            <div class="motion-lab__inspector-field">
-              <output>180°</output>
-            </div>
-            <p class="motion-lab__caption">
-              {{ 'motion-lab.brand.caption' | translate }}
-            </p>
-          </section>
-          <section
-            class="motion-lab__inspector-group"
-            [attr.aria-label]="'motion-lab.control.size' | translate"
-          >
-            <h3>{{ 'motion-lab.control.size' | translate }}</h3>
-            <div
-              class="motion-lab__preset-grid"
-              role="group"
-              [attr.aria-label]="'motion-lab.control.size' | translate"
-            >
-              @for (value of orbitalSizes; track value) {
-              <button
-                type="button"
-                solaris-button
-                size="sm"
-                appearance="ghost"
-                [pressed]="orbitalSize() === value"
-                (click)="setOrbitalSize(value)"
-              >
-                {{ formatInteger(value) }} px
-              </button>
-              }
-            </div>
-          </section>
-          }
-
-          <ng-template #readoutRows let-entries>
-            @for (entry of entries; track entry.kind + '|' + entry.label) {
-            <div [attr.data-kind]="entry.kind">
-              <dt>{{ entry.label }}</dt>
-              <dd>
-                <code>{{ entry.value }}</code>
-              </dd>
-            </div>
-            }
-          </ng-template>
-
-          @if (effectiveEntries().length > 0) {
-          <section
-            class="motion-lab__inspector-group"
-            [attr.aria-label]="'motion-lab.inspector.group.effective' | translate"
-          >
-            <h3>{{ 'motion-lab.inspector.group.effective' | translate }}</h3>
-            <dl class="motion-lab__readout" data-testid="motion-inspector">
-              <ng-container
-                *ngTemplateOutlet="readoutRows; context: { $implicit: effectiveEntries() }"
-              />
-            </dl>
-          </section>
-          } @if (stateEntries().length > 0) {
-          <section
-            class="motion-lab__inspector-group"
-            [attr.aria-label]="'motion-lab.inspector.group.state' | translate"
-          >
-            <h3>{{ 'motion-lab.inspector.group.state' | translate }}</h3>
-            <dl
-              class="motion-lab__readout"
-              data-testid="motion-inspector-state"
-            >
-              <ng-container
-                *ngTemplateOutlet="readoutRows; context: { $implicit: stateEntries() }"
-              />
-            </dl>
-          </section>
-          } @if (technicalEntries().length > 0) {
-          <section
-            class="motion-lab__inspector-group motion-lab__inspector-group--technical"
-            [attr.aria-label]="'motion-lab.inspector.group.technical' | translate"
-          >
-            <solaris-collapsible
-              appearance="plain"
-              data-testid="inspector-technical"
-              [label]="'motion-lab.inspector.group.technical' | translate"
-            >
-              <dl
-                class="motion-lab__readout"
-                data-testid="motion-inspector-technical"
-              >
-                <ng-container
-                  *ngTemplateOutlet="readoutRows; context: { $implicit: technicalEntries() }"
-                />
-              </dl>
-            </solaris-collapsible>
-          </section>
-          }
-
-          <section
-            class="motion-lab__inspector-group"
-            [attr.aria-label]="'motion-lab.inspector.group.developer' | translate"
-          >
-            <h3>{{ 'motion-lab.inspector.group.developer' | translate }}</h3>
-            <div class="motion-lab__export-actions">
-              <button
-                type="button"
-                solaris-button
-                size="sm"
-                appearance="outline"
-                data-testid="export-production"
-                (click)="exportProduction()"
-              >
-                {{ 'motion-lab.override.production' | translate }}
-              </button>
-              <button
-                type="button"
-                solaris-button
-                size="sm"
-                appearance="outline"
-                data-testid="export-experimental"
-                (click)="exportExperimental()"
-              >
-                {{ 'motion-lab.override.experimental' | translate }}
-              </button>
-            </div>
-            @if (exportStatus()) {
-            <p class="motion-lab__caption" data-testid="export-status">
-              {{ exportStatus()! | translate }}
-            </p>
-            }
-          </section>
-        </aside>
+        <app-motion-lab-inspector
+          [mode]="mode()"
+          [studyPosition]="studyPosition()"
+          [profileRows]="profileRows()"
+          [duration]="duration()"
+          [durationLabel]="durationLabel()"
+          [journeyPct]="journeyPct()"
+          [journeyLabel]="journeyLabel()"
+          [overrideTarget]="overrideTarget()"
+          [overrides]="overrides()"
+          [applyStatusKey]="applyStatusKey()"
+          [interaction]="interaction()"
+          [buttonStates]="buttonStates"
+          [buttonState]="buttonState()"
+          [spatial]="spatial()"
+          [staggerStep]="staggerStep()"
+          [staggerStepOptions]="staggerStepOptions()"
+          [orbitalSize]="orbitalSize()"
+          [orbitalSizeOptions]="orbitalSizeOptions()"
+          [entries]="inspectorEntries()"
+          [exportStatus]="exportStatus()"
+          [selected]="selectedEasing()"
+          [curve]="activeCurve()"
+          [code]="easingCss()"
+          [progressText]="curveProgressText()"
+          (durationChange)="onDurationInput($event)"
+          (durationCommit)="onDurationCommit()"
+          (journeyChange)="onJourneyInput($event)"
+          (journeyCommit)="onJourneyCommit()"
+          (overrideTargetChange)="setOverrideTarget($event)"
+          (overrideApply)="applyOverride()"
+          (overrideClear)="clearOverride()"
+          (buttonStateChange)="setButtonState($event)"
+          (staggerStepChange)="setStaggerStep($event)"
+          (orbitalSizeChange)="setOrbitalSize($event)"
+          (exportProduction)="exportProduction()"
+          (exportExperimental)="exportExperimental()"
+          (presetSelect)="selectEasing($event)"
+          (curveChange)="onCurveChange($event)"
+        />
       </div>
     </solaris-tab-panel>
   </solaris-tabs>

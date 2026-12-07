@@ -1,0 +1,122 @@
+@if (timelineVisible()) {
+<section
+  class="motion-lab__timeline"
+  data-testid="lab-timeline"
+  [attr.aria-label]="'motion-lab.timeline.title' | translate"
+>
+  <div class="motion-lab__time-meta">
+    <span>{{ timeTitle() }}</span>
+    <span data-testid="timeline-elapsed">{{ elapsedLabel() }}</span>
+  </div>
+  @if (staggerVisible()) {
+  <div
+    class="motion-lab__multitrack"
+    data-testid="timeline-multitrack"
+    aria-hidden="true"
+  >
+    @for (item of staggerItems(); track item) {
+    <div class="motion-lab__time-row">
+      <span>0{{ item + 1 }}</span>
+      <div class="motion-lab__time-lane">
+        <div
+          class="motion-lab__time-bar"
+          [style.left.%]="staggerBarLeft(item)"
+          [style.width.%]="staggerBarWidth()"
+        >
+          <div
+            class="motion-lab__time-fill"
+            [style.width.%]="staggerFillWidth(item)"
+          ></div>
+        </div>
+        <div
+          class="motion-lab__time-cursor"
+          [style.left.%]="timelineCursorLeft()"
+        ></div>
+      </div>
+    </div>
+    }
+  </div>
+  }
+  <solaris-slider
+    data-testid="timeline-scrub"
+    appearance="surface"
+    size="md"
+    [value]="elapsed()"
+    [min]="0"
+    [max]="total()"
+    [step]="1"
+    valueDisplay="none"
+    unit="ms"
+    [disabled]="motionReduced()"
+    [ariaLabel]="'motion-lab.timeline.scrub' | translate"
+    (valueChange)="seekRequested.emit($event)"
+  />
+</section>
+}
+
+<footer class="motion-lab__transport">
+  <div
+    class="motion-lab__transport-primary"
+    role="group"
+    [attr.aria-label]="'motion-lab.timeline.title' | translate"
+  >
+    @if (showPlay()) {
+    <button
+      solaris-button
+      data-testid="play-motion"
+      (click)="playRequested.emit()"
+    >
+      {{ playLabelKey() | translate }}
+    </button>
+    @if (timelineVisible() && playing()) {
+    <button
+      solaris-button
+      appearance="outline"
+      data-testid="pause-motion"
+      (click)="pauseRequested.emit()"
+    >
+      {{ 'motion-lab.action.pause' | translate }}
+    </button>
+    } }
+    <button
+      solaris-button
+      appearance="outline"
+      data-testid="reset-motion"
+      (click)="resetRequested.emit()"
+    >
+      {{ 'motion-lab.action.reset' | translate }}
+    </button>
+  </div>
+  <solaris-switch
+    data-testid="reduced-toggle"
+    [checked]="reduced()"
+    (checkedChange)="reducedChange.emit($event)"
+  >
+    {{ 'motion-lab.footer.reduced' | translate }}
+  </solaris-switch>
+  <span class="motion-lab__transport-spacer"></span>
+  <div
+    class="motion-lab__transport-lab"
+    role="group"
+    [attr.aria-label]="'motion-lab.control.playback' | translate"
+  >
+    <span class="motion-lab__transport-label" aria-hidden="true">
+      {{ 'motion-lab.control.playback' | translate }}
+    </span>
+    <solaris-segmented-control
+      data-testid="playback-speed"
+      appearance="plain"
+      distribution="uniform"
+      size="sm"
+      [value]="speed()"
+      (valueChange)="speedChange.emit($any($event))"
+      [ariaLabel]="'motion-lab.control.playback' | translate"
+    >
+      @for (option of speedOptions(); track option.value) {
+      <solaris-segmented-item [value]="option.value"
+        >{{ option.label }}</solaris-segmented-item
+      >
+      }
+    </solaris-segmented-control>
+  </div>
+</footer>

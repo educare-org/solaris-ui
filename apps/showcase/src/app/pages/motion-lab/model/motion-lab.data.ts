@@ -130,6 +130,7 @@ export const MOTION_LAB_EASINGS: readonly MotionLabEasing[] = [
 export const MOTION_LAB_SPEEDS: readonly number[] = [0.25, 0.5, 1];
 export const MOTION_LAB_STAGGER_STEPS: readonly number[] = [0, 40, 80];
 export const MOTION_LAB_CUSTOM_DURATION = 400;
+export const MOTION_LAB_SPATIAL_RESIZE_DURATION = 320;
 export const MOTION_LAB_BRAND_DURATION = 680;
 export const MOTION_LAB_ORBITAL_SIZES: readonly number[] = [
   16, 24, 32, 48, 96, 160,

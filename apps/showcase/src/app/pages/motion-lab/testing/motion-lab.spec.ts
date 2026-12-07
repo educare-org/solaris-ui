@@ -619,4 +619,86 @@ describe('MotionLabPage', () => {
       labRoot().querySelector('[data-testid="motion-inspector"]')?.textContent,
     ).toContain('Running timing');
   });
+
+  it('scales the spatial resize experimental duration exactly once per speed', () => {
+    const component = fixture.componentInstance as unknown as {
+      speed: { set: (value: number) => void };
+      overrides: {
+        set: (
+          value: Partial<Record<string, { duration: number; easing: string }>>,
+        ) => void;
+      };
+      reduced: { set: (value: boolean) => void };
+      spatialResizeDuration: () => number;
+    };
+    expect(component.spatialResizeDuration()).toBe(320);
+    component.speed.set(0.5);
+    expect(component.spatialResizeDuration()).toBe(640);
+    component.speed.set(0.25);
+    expect(component.spatialResizeDuration()).toBe(1280);
+    component.speed.set(1);
+    component.overrides.set({
+      'spatial-resize': { duration: 600, easing: 'linear' },
+    });
+    expect(component.spatialResizeDuration()).toBe(600);
+    component.speed.set(0.5);
+    expect(component.spatialResizeDuration()).toBe(1200);
+    component.reduced.set(true);
+    expect(component.spatialResizeDuration()).toBe(0);
+  });
+
+  it('reports the spatial resize experimental nominal beside production', async () => {
+    tabs()[4].click();
+    fixture.detectChanges();
+    await flushFrames();
+    fixture.detectChanges();
+    const technical =
+      labRoot().querySelector('[data-testid="motion-inspector-technical"]')
+        ?.textContent ?? '';
+    expect(technical).toContain('--solaris-motion-duration-spatial');
+    expect(technical).toContain('320');
+    expect(technical).toContain('cubic-bezier(0.16, 1, 0.3, 1)');
+  });
+
+  it('formats the spatial live readout with at most one decimal place', async () => {
+    tabs()[4].click();
+    fixture.detectChanges();
+    await flushFrames();
+    fixture.detectChanges();
+    const grid = labRoot().querySelector(
+      '[data-testid="spatial-grid"]',
+    ) as unknown as {
+      getAnimations: () => Array<{
+        effect: { getTiming: () => { duration: number; easing: string } };
+      }>;
+    };
+    const original = (grid as unknown as Record<string, unknown>)[
+      'getAnimations'
+    ];
+    grid.getAnimations = () => [
+      {
+        effect: {
+          getTiming: () => ({
+            duration: 1274.4529116554136,
+            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          }),
+        },
+      },
+    ];
+    try {
+      const component = fixture.componentInstance as unknown as {
+        refreshInspector: () => void;
+      };
+      component.refreshInspector();
+      fixture.detectChanges();
+      const effective =
+        labRoot().querySelector('[data-testid="motion-inspector"]')
+          ?.textContent ?? '';
+      expect(effective).toContain('cubic-bezier(0.16, 1, 0.3, 1)');
+      expect(effective).not.toContain('1274.4529116554136');
+      expect(effective).toMatch(/1[.,]274[.,]5? ms/);
+    } finally {
+      (grid as unknown as Record<string, unknown>)['getAnimations'] = original;
+    }
+  });
 });

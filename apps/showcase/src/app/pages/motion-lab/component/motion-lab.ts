@@ -1,4 +1,4 @@
-import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
+import { DOCUMENT } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -18,15 +18,10 @@ import {
   SolarisButtonDirective,
   SolarisCodeBlockComponent,
   SolarisCollapsibleComponent,
-  SolarisFormFieldComponent,
-  SolarisInputDirective,
-  SolarisOptionComponent,
   SolarisPopoverDirective,
   SolarisPopoverTriggerDirective,
   SolarisSegmentedControlComponent,
   SolarisSegmentedItemComponent,
-  SolarisSelectComponent,
-  SolarisSliderComponent,
   SolarisSwitchComponent,
   SolarisTabComponent,
   SolarisTabPanelComponent,
@@ -41,11 +36,13 @@ import {
 import { ShowcaseDocsPageFooter } from '../../../shell/docs-page-footer/docs-page-footer';
 import type { ShowcaseDocsPageNav } from '../../../shell/docs-page-header/docs-page-header';
 
+import { MotionLabInspector } from './motion-lab-inspector';
+import { MotionLabTimeline } from './motion-lab-timeline';
+
 import {
   cubicBezierCss,
   easingProgress,
   parseCssDuration,
-  updateCurveCoordinate,
   type CubicBezierCurve,
 } from '../functions/motion-lab-curves';
 import {
@@ -54,19 +51,10 @@ import {
   type LabExport,
 } from '../functions/motion-lab-export';
 import {
-  curveHandlePosition,
-  curvePathFor,
-  curvePointerToValues,
-} from '../functions/motion-lab-geometry';
-import {
   clampDurationMs,
   clampJourneyPct,
   clampTimelineValue,
   effectiveDurationFor,
-  staggerBarLeftFor,
-  staggerBarWidthFor,
-  staggerFillWidthFor,
-  timelineCursorLeftFor,
   timelineTotalFor,
 } from '../functions/motion-lab-timeline';
 import {
@@ -77,11 +65,11 @@ import {
   MOTION_LAB_EASINGS,
   MOTION_LAB_NAVIGATION,
   MOTION_LAB_ORBITAL_SIZES,
-  MOTION_LAB_OVERRIDE_TARGETS,
   MOTION_LAB_PREV,
   MOTION_LAB_PROFILES,
   MOTION_LAB_PROFILE_SPECS,
   MOTION_LAB_SPEEDS,
+  MOTION_LAB_SPATIAL_RESIZE_DURATION,
   MOTION_LAB_STAGGER_STEPS,
   type MotionLabButtonState,
   type MotionLabEasingName,
@@ -98,26 +86,22 @@ import {
 @Component({
   standalone: true,
   imports: [
-    NgTemplateOutlet,
     SolarisBreadcrumbComponent,
     SolarisButtonDirective,
     SolarisCodeBlockComponent,
     SolarisCollapsibleComponent,
-    SolarisFormFieldComponent,
-    SolarisInputDirective,
-    SolarisOptionComponent,
     SolarisPopoverDirective,
     SolarisPopoverTriggerDirective,
     SolarisSegmentedControlComponent,
     SolarisSegmentedItemComponent,
-    SolarisSelectComponent,
-    SolarisSliderComponent,
     SolarisSwitchComponent,
     SolarisTabComponent,
     SolarisTabPanelComponent,
     SolarisTabsComponent,
     SolarisTranslatePipe,
     ShowcaseDocsPageFooter,
+    MotionLabTimeline,
+    MotionLabInspector,
   ],
   templateUrl: './motion-lab.html',
   styleUrls: ['./motion-lab.scss'],
@@ -221,18 +205,36 @@ export class MotionLabPage {
   protected readonly inspectorEntries = signal<
     readonly MotionLabInspectorEntry[]
   >([]);
-  protected readonly effectiveEntries = computed(() =>
-    this.inspectorEntries().filter((entry) => entry.kind === 'effective'),
+  protected readonly studyPosition = computed(
+    () =>
+      `0${this.navigation.indexOf(this.activeStudy()) + 1} / 0${this.navigation.length}`,
   );
-  protected readonly stateEntries = computed(() =>
-    this.inspectorEntries().filter((entry) => entry.kind === 'override'),
+  protected readonly durationLabel = computed(
+    () => `${this.formatInteger(this.duration())} ms`,
   );
-  protected readonly technicalEntries = computed(() =>
-    this.inspectorEntries().filter(
-      (entry) => entry.kind === 'production' || entry.kind === 'experimental',
-    ),
+  protected readonly journeyLabel = computed(
+    () => `${this.formatInteger(this.journeyPx())} px`,
   );
-  protected readonly profileSpecs = MOTION_LAB_PROFILE_SPECS;
+  protected readonly profileRows = computed(() =>
+    MOTION_LAB_PROFILE_SPECS.map((spec) => ({
+      profile: spec.profile,
+      duration: `${this.formatInteger(spec.durationMs)} ms`,
+      distance: `${this.formatInteger(spec.distancePx)} px`,
+      stagger: `${this.formatInteger(spec.staggerMs)} ms`,
+    })),
+  );
+  protected readonly staggerStepOptions = computed(() =>
+    this.staggerSteps.map((value) => ({
+      value,
+      label: `${this.formatInteger(value)} ms`,
+    })),
+  );
+  protected readonly orbitalSizeOptions = computed(() =>
+    this.orbitalSizes.map((value) => ({
+      value,
+      label: `${this.formatInteger(value)} px`,
+    })),
+  );
   protected readonly journeyPct = signal(100);
   protected readonly journeyPx = signal(0);
   protected readonly timelineElapsed = signal(0);
@@ -243,7 +245,6 @@ export class MotionLabPage {
   protected readonly overrideTarget = signal<MotionLabOverrideTarget>(
     'interactions-button',
   );
-  protected readonly overrideTargets = MOTION_LAB_OVERRIDE_TARGETS;
   protected readonly exportPreview = signal<LabExport | null>(null);
   protected readonly exportStatus = signal<string | null>(null);
   protected readonly referenceCode = computed(
@@ -282,6 +283,19 @@ export class MotionLabPage {
     const integers = this.integerFormatter();
     return `${integers.format(Math.round(this.timelineElapsed()))} / ${integers.format(Math.round(this.timelineTotal()))} ms`;
   });
+  protected readonly timeTitle = computed(() =>
+    this.translate(
+      this.mode() === 'spatial'
+        ? 'motion-lab.timeline.sequence'
+        : 'motion-lab.timeline.title',
+    ),
+  );
+  protected readonly speedOptions = computed(() =>
+    this.speeds.map((value) => ({
+      value,
+      label: this.formatMultiplier(value),
+    })),
+  );
   protected readonly curveProgressText = computed(() => {
     const total = Math.max(1, this.duration());
     const fraction = Math.min(1, Math.max(0, this.timelineElapsed() / total));
@@ -341,6 +355,10 @@ export class MotionLabPage {
     return `${this.multiplierFormatter().format(value)}×`;
   }
 
+  protected formatDurationMs(value: number): string {
+    return `${this.durationFormatter().format(value)} ms`;
+  }
+
   private readonly formatterCache = new Map<string, Intl.NumberFormat>();
   private formatterLocale: string | null = null;
 
@@ -372,6 +390,16 @@ export class MotionLabPage {
         new Intl.NumberFormat(this.translateService.locale(), {
           style: 'percent',
           minimumFractionDigits: 1,
+          maximumFractionDigits: 1,
+        }),
+    );
+  }
+
+  private durationFormatter(): Intl.NumberFormat {
+    return this.cachedFormatter(
+      `duration|${this.translateService.locale()}`,
+      () =>
+        new Intl.NumberFormat(this.translateService.locale(), {
           maximumFractionDigits: 1,
         }),
     );
@@ -613,112 +641,11 @@ export class MotionLabPage {
     this.queueInspectorRefresh();
   }
 
-  protected setCurveCoordinate(index: number, event: Event): void {
-    const target = event.target as HTMLInputElement | null;
-    const value = Number.parseFloat(target?.value ?? '');
-    if (!Number.isFinite(value)) {
-      if (target) {
-        target.value = String(this.activeCurve()[index]);
-      }
-      return;
-    }
-    this.applyCurveCoordinate(index, value);
-  }
-
-  protected moveCurveHandle(index: number, event: PointerEvent): void {
-    const handle = event.currentTarget as Element | null;
-    const svg = handle?.closest('svg');
-    if (!handle || !svg || event.buttons === 0) {
-      return;
-    }
-    event.preventDefault();
-    if (!handle.hasPointerCapture(event.pointerId)) {
-      handle.setPointerCapture(event.pointerId);
-    }
-    const rect = svg.getBoundingClientRect();
-    const next = curvePointerToValues(event.clientX, event.clientY, {
-      left: rect.left,
-      top: rect.top,
-      width: rect.width,
-      height: rect.height,
-    });
-    const curveIndex = index === 0 ? 0 : 2;
-    const withX = updateCurveCoordinate(
-      this.selectedEasing() === 'custom'
-        ? this.customCurve()
-        : this.activeCurve(),
-      curveIndex,
-      next.x,
-    );
-    this.customCurve.set(updateCurveCoordinate(withX, curveIndex + 1, next.y));
+  protected onCurveChange(curve: CubicBezierCurve): void {
+    this.customCurve.set(curve);
     this.selectedEasing.set('custom');
     this.resetTimeline();
     this.queueInspectorRefresh();
-  }
-
-  protected captureCurveHandle(event: PointerEvent): void {
-    (event.currentTarget as Element | null)?.setPointerCapture(event.pointerId);
-  }
-
-  protected moveCurveHandleWithKeyboard(
-    index: number,
-    event: KeyboardEvent,
-  ): void {
-    const deltas: Readonly<Record<string, readonly [number, number]>> = {
-      ArrowLeft: [-0.01, 0],
-      ArrowRight: [0.01, 0],
-      ArrowUp: [0, 0.01],
-      ArrowDown: [0, -0.01],
-    };
-    const delta = deltas[event.key];
-    if (!delta) {
-      return;
-    }
-    event.preventDefault();
-    const curve = this.activeCurve();
-    const curveIndex = index === 0 ? 0 : 2;
-    const withX = updateCurveCoordinate(
-      curve,
-      curveIndex,
-      curve[curveIndex] + delta[0],
-    );
-    this.customCurve.set(
-      updateCurveCoordinate(
-        withX,
-        curveIndex + 1,
-        withX[curveIndex + 1] + delta[1],
-      ),
-    );
-    this.selectedEasing.set('custom');
-    this.resetTimeline();
-    this.queueInspectorRefresh();
-  }
-
-  protected curvePath(): string {
-    return curvePathFor(this.activeCurve());
-  }
-
-  protected curveHandleX(index: number): number {
-    return curveHandlePosition(this.activeCurve(), index).x;
-  }
-
-  protected curveHandleY(index: number): number {
-    return curveHandlePosition(this.activeCurve(), index).y;
-  }
-
-  protected curveCoordinate(index: number): number {
-    return this.activeCurve()[index];
-  }
-
-  protected curveHandleValue(handle: number): number {
-    return this.activeCurve()[handle === 0 ? 0 : 2];
-  }
-
-  protected curveHandleText(handle: number): string {
-    const point = handle + 1;
-    const x = this.activeCurve()[handle === 0 ? 0 : 2];
-    const y = this.activeCurve()[handle === 0 ? 1 : 3];
-    return `X${point} ${x}, Y${point} ${y}`;
   }
 
   protected play(): void {
@@ -829,17 +756,6 @@ export class MotionLabPage {
 
   protected queueInspectorRefresh(): void {
     this.queueFrame(() => this.refreshInspector());
-  }
-
-  private applyCurveCoordinate(index: number, value: number): void {
-    const base =
-      this.selectedEasing() === 'custom'
-        ? this.customCurve()
-        : this.activeCurve();
-    this.customCurve.set(updateCurveCoordinate(base, index, value));
-    this.selectedEasing.set('custom');
-    this.resetTimeline();
-    this.queueInspectorRefresh();
   }
 
   private playProfiles(): void {
@@ -1101,11 +1017,15 @@ export class MotionLabPage {
   }
 
   protected spatialResizeDuration(): number {
+    if (this.motionReduced()) {
+      return 0;
+    }
+    const speed = this.speed() === 0 ? 1 : this.speed();
     const override = this.overrides()['spatial-resize'];
     if (override) {
-      return Math.max(0, override.duration);
+      return Math.max(0, override.duration) / speed;
     }
-    return this.motionReduced() ? 0 : this.duration() / this.speed();
+    return MOTION_LAB_SPATIAL_RESIZE_DURATION / speed;
   }
 
   protected onTimelineScrub(value: number): void {
@@ -1133,16 +1053,41 @@ export class MotionLabPage {
   }
 
   protected exportExperimental(): void {
+    const spatialExport = this.spatialExportConfig();
     this.exportPreview.set(
       buildExperimentalReference({
         mode: this.mode(),
         spatial: this.spatial(),
-        durationMs: Math.max(0, Math.round(this.duration())),
-        easingCss: this.activeCurveCss(),
+        durationMs:
+          spatialExport?.durationMs ?? Math.max(0, Math.round(this.duration())),
+        easingCss: spatialExport?.easingCss ?? this.activeCurveCss(),
       }),
     );
     this.exportStatus.set('motion-lab.override.experimental');
     this.copyExportPreview();
+  }
+
+  private spatialExportConfig(): {
+    durationMs: number;
+    easingCss: string;
+  } | null {
+    if (this.mode() !== 'spatial') {
+      return null;
+    }
+    if (this.spatial() === 'resize') {
+      const fluid =
+        this.easings.find((item) => item.name === 'fluid')?.curve ??
+        ([0.16, 1, 0.3, 1] as const);
+      return {
+        durationMs: Math.max(0, Math.round(this.spatialResizeDuration())),
+        easingCss: `cubic-bezier(${[...fluid].join(', ')})`,
+      };
+    }
+    const stagger = this.resolveStagger();
+    return {
+      durationMs: Math.max(0, Math.round(stagger.duration)),
+      easingCss: stagger.easing,
+    };
   }
 
   private copyExportPreview(): void {
@@ -1171,30 +1116,6 @@ export class MotionLabPage {
       duration: Math.max(0, override?.duration ?? this.duration()),
       easing: override?.easing ?? this.activeCurveCss(),
     };
-  }
-
-  protected staggerBarLeft(item: number): number {
-    return staggerBarLeftFor(item, this.staggerStep(), this.timelineTotal());
-  }
-
-  protected staggerBarWidth(): number {
-    return staggerBarWidthFor(
-      this.resolveStagger().duration,
-      this.timelineTotal(),
-    );
-  }
-
-  protected staggerFillWidth(item: number): number {
-    return staggerFillWidthFor(
-      this.timelineElapsed(),
-      item,
-      this.staggerStep(),
-      this.resolveStagger().duration,
-    );
-  }
-
-  protected timelineCursorLeft(): number {
-    return timelineCursorLeftFor(this.timelineElapsed(), this.timelineTotal());
   }
 
   protected refreshJourneyGeometry(): void {
@@ -1558,7 +1479,17 @@ export class MotionLabPage {
     this.queueInspectorRefresh();
   }
 
-  protected onDialInput(): void {
+  protected onDurationInput(value: number): void {
+    this.duration.set(value);
+    this.onDialInput();
+  }
+
+  protected onJourneyInput(value: number): void {
+    this.journeyPct.set(value);
+    this.onDialInput();
+  }
+
+  private onDialInput(): void {
     if (this.mode() === 'easing') {
       this.queueFrame(() => this.refreshJourneyGeometry());
     }
@@ -1928,10 +1859,19 @@ export class MotionLabPage {
       this.spatial() === 'resize'
         ? root.querySelector<HTMLElement>('.motion-lab__spatial-grid')
         : root.querySelector<HTMLElement>('.motion-lab__stagger-item');
+    const fluid =
+      this.easings.find((item) => item.name === 'fluid')?.curve ??
+      ([0.16, 1, 0.3, 1] as const);
+    const fluidCss = `cubic-bezier(${[...fluid].join(', ')})`;
+    const configured =
+      this.spatial() === 'resize'
+        ? `${this.formatDurationMs(this.spatialResizeDuration())} · ${fluidCss}`
+        : this.formatDurationMs(this.resolveStagger().duration) +
+          ` · ${this.resolveStagger().easing}`;
     this.pushEffective(
       entries,
       'motion-lab.inspector.label.spatialMotion',
-      this.animationReadout(target),
+      this.spatialLiveReadout(target, configured),
     );
     this.pushOverride(
       entries,
@@ -1941,8 +1881,25 @@ export class MotionLabPage {
     this.pushExperimental(
       entries,
       'motion-lab.inspector.label.spatialStudy',
-      this.translate('motion-lab.option.spatial.' + this.spatial()),
+      this.spatialNominalText(activeOverride),
     );
+  }
+
+  private spatialNominalText(
+    activeOverride: MotionLabOverride | undefined,
+  ): string {
+    const study = this.translate('motion-lab.option.spatial.' + this.spatial());
+    const fluid =
+      this.easings.find((item) => item.name === 'fluid')?.curve ??
+      ([0.16, 1, 0.3, 1] as const);
+    if (activeOverride) {
+      return `${study} · staged ${this.formatInteger(Math.max(0, activeOverride.duration))} ms · ${activeOverride.easing}`;
+    }
+    if (this.spatial() === 'resize') {
+      return `${study} · experimental ${this.formatInteger(MOTION_LAB_SPATIAL_RESIZE_DURATION)} ms · cubic-bezier(${[...fluid].join(', ')})`;
+    }
+    const stagger = this.resolveStagger();
+    return `${study} · experimental ${this.formatInteger(stagger.duration)} ms · ${stagger.easing}`;
   }
 
   private appendBrandEntries(
@@ -1983,6 +1940,20 @@ export class MotionLabPage {
       return `${String(timing.duration)}ms · ${timing.easing}`;
     }
     return this.transitionReadout(target);
+  }
+
+  private spatialLiveReadout(
+    target: HTMLElement | null,
+    configured: string,
+  ): string {
+    const timing =
+      this.stageAnimations(target)[0]?.effect?.getTiming?.() ?? null;
+    const raw = timing?.duration;
+    const measured = typeof raw === 'number' ? raw : Number(raw);
+    if (timing && Number.isFinite(measured)) {
+      return `${this.formatDurationMs(measured)} · ${timing.easing}`;
+    }
+    return configured;
   }
 
   private transitionReadout(target: HTMLElement | SVGElement | null): string {

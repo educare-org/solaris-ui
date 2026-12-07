@@ -1,0 +1,82 @@
+<svg
+  class="motion-lab__curve-editor"
+  viewBox="0 0 252 159"
+  role="group"
+  [attr.aria-label]="'motion-lab.easing.editorLabel' | translate"
+>
+  <g class="motion-lab__curve-grid">
+    <path d="M31 12V144M81.5 12V144M132 12V144M182.5 12V144M233 12V144" />
+    <path d="M31 12H233M31 45H233M31 78H233M31 111H233M31 144H233" />
+  </g>
+  <path class="motion-lab__curve-linear" d="M31 111L233 45" />
+  <path
+    class="motion-lab__curve-tangent"
+    [attr.d]="'M31 111L' + curveHandleX(0) + ' ' + curveHandleY(0)"
+  />
+  <path
+    class="motion-lab__curve-tangent"
+    [attr.d]="'M233 45L' + curveHandleX(1) + ' ' + curveHandleY(1)"
+  />
+  <path class="motion-lab__curve-path" [attr.d]="curvePath()" />
+  @for (handle of [0, 1]; track handle) {
+  <g
+    class="motion-lab__curve-handle"
+    tabindex="0"
+    role="slider"
+    [attr.aria-label]="
+        ('motion-lab.easing.handleLabel' | translate) + ' ' + (handle + 1)
+      "
+    aria-valuemin="0"
+    aria-valuemax="1"
+    [attr.aria-valuenow]="curveHandleValue(handle)"
+    [attr.aria-valuetext]="curveHandleText(handle)"
+    (pointerdown)="captureCurveHandle($event)"
+    (pointermove)="moveCurveHandle(handle, $event)"
+    (keydown)="moveCurveHandleWithKeyboard(handle, $event)"
+  >
+    <circle
+      class="motion-lab__curve-hit"
+      [attr.cx]="curveHandleX(handle)"
+      [attr.cy]="curveHandleY(handle)"
+      r="12"
+      fill="transparent"
+      pointer-events="all"
+    />
+    <circle
+      class="motion-lab__curve-visual"
+      [attr.cx]="curveHandleX(handle)"
+      [attr.cy]="curveHandleY(handle)"
+      r="6"
+    />
+  </g>
+  }
+</svg>
+
+<p class="motion-lab__editor-hint">
+  {{ 'motion-lab.easing.editorHint' | translate }}
+</p>
+<p class="motion-lab__curve-progress" data-testid="curve-progress">
+  {{ 'motion-lab.easing.progress' | translate }} · {{ progressText() }}
+</p>
+<div class="motion-lab__coordinate-grid">
+  @for (label of coordinateLabels; track label; let index = $index) {
+  <solaris-form-field [label]="label">
+    <input
+      solaris-input
+      type="number"
+      step="0.01"
+      [min]="index % 2 === 0 ? 0 : -0.5"
+      [max]="index % 2 === 0 ? 1 : 1.5"
+      [value]="curveCoordinate(index)"
+      (input)="setCurveCoordinate(index, $event)"
+      (change)="setCurveCoordinate(index, $event)"
+    />
+  </solaris-form-field>
+  }
+</div>
+<solaris-code-block
+  [code]="code()"
+  language="css"
+  size="sm"
+  [ariaLabel]="'motion-lab.easing.cssLabel' | translate"
+/>
