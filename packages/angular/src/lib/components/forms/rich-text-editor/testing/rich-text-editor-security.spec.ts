@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 
 import { SolarisRichTextEditorComponent } from '../component/rich-text-editor.component';

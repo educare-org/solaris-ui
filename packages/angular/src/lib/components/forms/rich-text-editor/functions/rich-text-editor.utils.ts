@@ -61,23 +61,35 @@ export function trimTrailingWhitespace(line: string): string {
   return line.slice(0, end);
 }
 
-export function sanitizeRichTextHtml(html: string): string {
-  // Public contract preserved: delegates to the shared structural content
-  // policy (DOMPurify-backed). No regex fallback, no vulnerable path.
-  return sanitizeRichTextForEdit(html);
+/**
+ * Public contract preserved: delegates to the shared structural content
+ * policy (DOMPurify-backed). No regex fallback, no vulnerable path. The
+ * caller threads the owner explicitly; without one the result fails
+ * closed to inert text.
+ */
+export function sanitizeRichTextHtml(
+  html: string,
+  owner: Document | undefined,
+): string {
+  return sanitizeRichTextForEdit(html, owner);
 }
 
-export function wrapBareImages(html: string): string {
-  // Public contract preserved. Structural transform (same behavior as the
-  // content policy pre-step): bare <img> with non-empty alt/src is wrapped
-  // in <figure data-image>; images without alt/src are dropped. Without a
-  // DOM (SSR) the input is returned unchanged; this transform is not a
-  // security boundary — sanitize before sinking.
-  if (typeof document === 'undefined') return html;
-  // SECURITY_EXCEPTION: parsing caller-provided HTML in an inert
-  // <template> for a structural transform; output is not a security
-  // boundary (callers must still sanitize before sinking).
-  const template = document.createElement('template');
+/**
+ * Structural transform (same behavior as the content policy pre-step):
+ * bare `<img>` with non-empty alt/src is wrapped in `<figure data-image>`;
+ * images without alt/src are dropped. Without an owner (SSR) the input is
+ * returned unchanged; this transform is not a security boundary — sanitize
+ * before sinking.
+ */
+export function wrapBareImages(
+  html: string,
+  owner: Document | undefined,
+): string {
+  if (owner === undefined) return html;
+  // Exception: inert-template-transform — the transform below keeps the
+  // Exception: inert-template-transform — fragment inert and read-only.
+  /* SECURITY_EXCEPTION: parsing caller-provided HTML in an inert template for a structural transform; output is not a security boundary. */
+  const template = owner.createElement('template');
   template.innerHTML = html;
   const content = template.content;
   for (const img of Array.from(content.querySelectorAll('img'))) {
@@ -88,13 +100,13 @@ export function wrapBareImages(html: string): string {
       img.remove();
       continue;
     }
-    const figure = document.createElement('figure');
+    const figure = owner.createElement('figure');
     figure.setAttribute('data-image', '');
     img.replaceWith(figure);
     figure.append(img);
   }
-  // SECURITY_EXCEPTION: serializing the transformed inert fragment;
-  // read-only, nothing reaches the live DOM here.
+  // Exception: inert-template-read — the fragment stays inert and read-only.
+  /* SECURITY_EXCEPTION: serializing the transformed inert fragment; read-only, nothing reaches the live DOM. */
   return template.innerHTML;
 }
 
@@ -126,11 +138,12 @@ export function fromPlainText(text: string): SolarisRichTextValue {
 
 export function normalizeEditorValue(
   input: SolarisRichTextValue | string | null | undefined,
+  owner: Document | undefined,
 ): SolarisRichTextValue {
   if (input === null || input === undefined) return createEmptyValue();
   if (typeof input === 'string') {
     if (input.trim().length === 0) return createEmptyValue();
-    const html = cleanCommittedHtml(input);
+    const html = cleanCommittedHtml(input, owner);
     return {
       html,
       text: stripHtmlToText(html),
@@ -144,7 +157,7 @@ export function normalizeEditorValue(
       version: SOLARIS_RICH_TEXT_VERSION,
     };
   }
-  const html = cleanCommittedHtml(input.html);
+  const html = cleanCommittedHtml(input.html, owner);
   return {
     html,
     text: stripHtmlToText(html),
@@ -831,8 +844,14 @@ export function stripQuoteCloseMarks(html: string): string {
   );
 }
 
-export function cleanCommittedHtml(html: string): string {
-  return sanitizeRichTextHtml(stripZeroWidthSpaces(stripQuoteCloseMarks(html)))
+export function cleanCommittedHtml(
+  html: string,
+  owner: Document | undefined,
+): string {
+  return sanitizeRichTextHtml(
+    stripZeroWidthSpaces(stripQuoteCloseMarks(html)),
+    owner,
+  )
     .replace(/<(strong|em|u|s)(\s[^<>]*)?>(?:\s|<br\s*\/?>)*<\/\1>/gi, '')
     .replace(/<span(?=[^<>]*data-color)[^<>]*>(?:\s|<br\s*\/?>)*<\/span>/gi, '')
     .replace(

@@ -4,7 +4,6 @@ import type {
   DOMPurify,
   UponSanitizeAttributeHookEvent,
 } from 'dompurify';
-import { isDevMode } from '@angular/core';
 
 import {
   SOLARIS_RICH_TEXT_CODE_LANGUAGES,
@@ -13,10 +12,11 @@ import {
 
 import { escapeHtml, stripHtmlToText } from './rich-text-editor.utils';
 
-// Exception: direct `document`/`window` access — structural sanitization
-// requires a DOM; every entry point below guards SSR (`typeof document ===
-// 'undefined'`) and fails closed to inert text. No safer alternative exists
-// for parsing HTML without a parser of our own (forbidden by design).
+declare const ngDevMode: boolean | undefined;
+
+// Exception: owner-threading — structural sanitization needs a DOM, so every
+// Exception: owner-threading — entry point below takes the owner explicitly
+// Exception: owner-threading — and fails closed to inert text without one.
 
 const POLICY_ALLOWED_TAGS: readonly string[] = [
   'p',
@@ -262,23 +262,25 @@ const CONTENT_HIGHLIGHTS: ReadonlySet<string> = new Set([
   'neutral',
 ]);
 
-let cachedWindow: unknown = null;
-let cachedDocument: unknown = null;
+let cachedOwner: Document | null = null;
 let cachedPurify: DOMPurify | null = null;
 
-function getPurify(): DOMPurify | null {
-  if (typeof window === 'undefined' || typeof document === 'undefined') {
+function getPurify(owner: Document | undefined): DOMPurify | null {
+  if (owner === undefined) {
     return null;
   }
-  if (cachedWindow === window && cachedDocument === document) {
+  if (cachedOwner === owner) {
     return cachedPurify;
   }
-  cachedWindow = window;
-  cachedDocument = document;
+  cachedOwner = owner;
   cachedPurify = null;
+  const view = owner.defaultView;
+  if (view === null) {
+    return null;
+  }
   let purify: DOMPurify;
   try {
-    purify = createDOMPurify(window);
+    purify = createDOMPurify(view);
   } catch {
     return null;
   }
@@ -286,10 +288,11 @@ function getPurify(): DOMPurify | null {
     return null;
   }
   try {
-    // Smoke-test the instance against the current document before trusting
-    // it: server renderers can mix DOM realms (platform-server interop in
-    // tests), leaving a bound instance unable to walk freshly parsed nodes.
-    // A broken instance must fail closed here, never on the commit path.
+    // Exception: realm-smoke-test — check the instance against the current
+    // Exception: realm-smoke-test — owner before trusting it: server
+    // Exception: realm-smoke-test — renderers can mix realms, leaving a bound
+    // Exception: realm-smoke-test — instance unable to walk parsed nodes.
+    // Exception: realm-smoke-test — Fail closed here, never on commit.
     purify.sanitize('<p></p>', baseConfig());
   } catch {
     return null;
@@ -427,10 +430,12 @@ function isAllowedAttribute(
           .every((token) => token === CODE_LINE_CLASS)
       );
     case 'style':
-      // Exception: inline style is forbidden everywhere except the figure
-      // width the resize flow writes (`figure.style.width`, engine). Single
-      // declaration, pixel units, no URLs/functions/expressions. Documented
-      // and tested; colors/highlights/alignments use semantic attributes.
+      // Exception: figure-resize-style — inline style is forbidden everywhere
+      // Exception: figure-resize-style — except the figure width the resize
+      // Exception: figure-resize-style — flow writes. Single declaration,
+      // Exception: figure-resize-style — pixel units, no URLs or functions.
+      // Exception: figure-resize-style — Colors and highlights use semantic
+      // Exception: figure-resize-style — attributes, never inline style.
       return tag === 'figure' && FIGURE_STYLE.test(value.trim());
     default:
       return false;
@@ -443,8 +448,10 @@ function isAllowedAttribute(
  * scheme detection (`java\tscript:` hardening).
  */
 function stripUrlWhitespace(raw: string): string {
-  // C0 controls, DEL, ASCII space and Unicode spaces: the URL parser drops
-  // these before scheme detection, so validation must do the same.
+  // Exception: url-whitespace — C0 controls, DEL, ASCII space and Unicode
+  // Exception: url-whitespace — spaces: the URL parser drops these before
+  // Exception: url-whitespace — scheme detection, so validation strips them
+  // Exception: url-whitespace — first (`java\tscript:` hardening).
   /* eslint-disable no-control-regex -- URL whitespace set per WHATWG URL parsing; value check only, never markup. */
   return raw.replace(
     /[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]+/g,
@@ -539,27 +546,31 @@ function prepareTemplateContent(root: ParentNode, owner: Document): void {
   }
 }
 
-function sanitizeWithPolicy(html: string): string {
-  const purify = getPurify();
-  if (purify === null || typeof document === 'undefined') {
+function sanitizeWithPolicy(html: string, owner: Document | undefined): string {
+  const purify = getPurify(owner);
+  if (purify === null || owner === undefined) {
     return textOnlyFallback(html);
   }
-  const template = document.createElement('template');
-  // SECURITY_EXCEPTION: parsing untrusted HTML in an inert <template>
-  // (no scripts run, no resources load); content is allowlisted below.
+  const template = owner.createElement('template');
+  // Exception: inert-template-parse — content parsed here is allowlisted
+  // Exception: inert-template-parse — below before any consumer can use it.
+  /* SECURITY_EXCEPTION: parsing untrusted HTML in an inert template; content allowlisted below. */
   template.innerHTML = html;
   const content = template.content;
   if (content !== null && content !== undefined) {
-    prepareTemplateContent(content, document);
+    prepareTemplateContent(content, owner);
   }
-  // SECURITY_EXCEPTION: serializing the allowlisted inert fragment for
-  // DOMPurify; read-only, nothing reaches the live DOM here. Sanitization
-  // is total: any engine failure fails closed to inert text instead of
-  // throwing into rendering or emitting unsanitized HTML.
+  // Exception: inert-template-serialize — the fragment below stays inert and
+  // Exception: inert-template-serialize — read-only; failures fail closed.
+  /* SECURITY_EXCEPTION: serializing the allowlisted inert fragment for DOMPurify; read-only, fail-closed. */
   try {
     return purify.sanitize(template.innerHTML, baseConfig()).trim();
   } catch {
-    if (typeof console !== 'undefined' && isDevMode()) {
+    if (
+      typeof console !== 'undefined' &&
+      typeof ngDevMode !== 'undefined' &&
+      ngDevMode
+    ) {
       console.warn(
         '[SolarisRTE] Rich text sanitizer failed closed to plain text.',
       );
@@ -582,16 +593,25 @@ function textOnlyFallback(html: string): string {
 /**
  * Sanitize untrusted HTML for the editable surface and every value the
  * editor commits or emits. Idempotent: sanitizing twice is a no-op.
+ * The caller threads the owner explicitly; without one the result fails
+ * closed to inert text (same output as an unsupported environment).
  */
-export function sanitizeRichTextForEdit(html: string): string {
-  return sanitizeWithPolicy(html);
+export function sanitizeRichTextForEdit(
+  html: string,
+  owner: Document | undefined,
+): string {
+  return sanitizeWithPolicy(html, owner);
 }
 
 /**
  * Sanitize HTML for read-only rendering. Same base policy as editing; the
  * two entry points pin the context seam for justified read-only deltas
- * (none today — divergence must remain explicit and tested).
+ * (none today — divergence must remain explicit and tested). The caller
+ * threads the owner explicitly; without one the result fails closed.
  */
-export function sanitizeRichTextForView(html: string): string {
-  return sanitizeWithPolicy(html);
+export function sanitizeRichTextForView(
+  html: string,
+  owner: Document | undefined,
+): string {
+  return sanitizeWithPolicy(html, owner);
 }

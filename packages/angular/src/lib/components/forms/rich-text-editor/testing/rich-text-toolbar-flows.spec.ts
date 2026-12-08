@@ -147,8 +147,8 @@ describe('SolarisRichTextEditorComponent toolbar flows', () => {
   it('undoes and redoes committed changes', () => {
     create();
     const instance = seam();
-    instance['commitValue'](normalizeEditorValue('<p>one</p>'));
-    instance['commitValue'](normalizeEditorValue('<p>two</p>'));
+    instance['commitValue'](normalizeEditorValue('<p>one</p>', document));
+    instance['commitValue'](normalizeEditorValue('<p>two</p>', document));
     instance['undo']();
     expect(fixture.componentInstance.value().text).toBe('one');
     instance['redo']();

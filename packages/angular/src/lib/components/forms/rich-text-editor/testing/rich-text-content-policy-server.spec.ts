@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -15,16 +14,17 @@ describe('rich text content policy without DOM', () => {
     expect(
       sanitizeRichTextForEdit(
         '<img src=x alt=audit onerror=alert(1)><script>alert(1)</script>',
+        undefined,
       ),
     ).toBe('<p>alert(1)</p>');
-    expect(sanitizeRichTextForView('<p>hi <strong>there</strong></p>')).toBe(
-      '<p>hi there</p>',
-    );
+    expect(
+      sanitizeRichTextForView('<p>hi <strong>there</strong></p>', undefined),
+    ).toBe('<p>hi there</p>');
   });
 
   it('returns empty output for empty or markup-only input', () => {
-    expect(sanitizeRichTextForEdit('')).toBe('');
-    expect(sanitizeRichTextForEdit('<br />')).toBe('');
-    expect(sanitizeRichTextForView('   ')).toBe('');
+    expect(sanitizeRichTextForEdit('', undefined)).toBe('');
+    expect(sanitizeRichTextForEdit('<br />', undefined)).toBe('');
+    expect(sanitizeRichTextForView('   ', undefined)).toBe('');
   });
 });

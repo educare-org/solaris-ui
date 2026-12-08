@@ -43,7 +43,10 @@ export class SolarisRichTextViewComponent {
   readonly ariaLabel = input<string | undefined>(undefined);
 
   protected readonly normalized = computed(() =>
-    normalizeEditorValue(this.value()),
+    normalizeEditorValue(
+      this.value(),
+      typeof document === 'undefined' ? undefined : document,
+    ),
   );
 
   protected readonly isEmpty = computed(() => isEmptyValue(this.normalized()));
@@ -55,13 +58,12 @@ export class SolarisRichTextViewComponent {
   protected readonly safeHtml = computed<SafeHtml | string>(() => {
     const html = this.normalized().html;
     if (typeof document === 'undefined') return '';
-    // Single auditable bypass frontier: only output that traversed the
-    // shared structural content policy (sanitizeRichTextForView) reaches
-    // bypassSecurityTrustHtml. Angular sanitization strips the data-*
-    // vocabulary, so it cannot be used here. Never bypass raw HTML.
-    // SECURITY_EXCEPTION: policy-sanitized output only (see above).
+    // Exception: sanitized-bypass — Angular sanitization strips the data-*
+    // Exception: sanitized-bypass — vocabulary, so only policy-sanitized
+    // Exception: sanitized-bypass — output may reach the trust boundary.
+    /* SECURITY_EXCEPTION: policy-sanitized output only; never raw HTML. */
     return this.sanitizer.bypassSecurityTrustHtml(
-      this.decorateQuoteMarks(sanitizeRichTextForView(html)),
+      this.decorateQuoteMarks(sanitizeRichTextForView(html, document)),
     );
   });
 
@@ -71,9 +73,10 @@ export class SolarisRichTextViewComponent {
    * sanitized fragment — never to raw consumer HTML.
    */
   private decorateQuoteMarks(cleanHtml: string): string {
-    // SECURITY_EXCEPTION: parsing policy-sanitized HTML in an inert
-    // <template> to place static quote marks; read-only, inert.
     const template = document.createElement('template');
+    // Exception: inert-template-marks — static quote marks are placed on the
+    // Exception: inert-template-marks — already sanitized fragment; read-only.
+    /* SECURITY_EXCEPTION: parsing policy-sanitized HTML in an inert template; read-only, inert. */
     template.innerHTML = cleanHtml;
     const content = template.content;
     for (const quote of Array.from(content.querySelectorAll('blockquote'))) {
@@ -84,8 +87,9 @@ export class SolarisRichTextViewComponent {
       );
       this.placeQuoteCloseMark(quote);
     }
-    // SECURITY_EXCEPTION: serializing the decorated sanitized fragment;
-    // read-only, nothing reaches the live DOM here.
+    // Exception: inert-template-read — serialize the decorated fragment;
+    // Exception: inert-template-read — nothing reaches the live DOM here.
+    /* SECURITY_EXCEPTION: serializing the decorated sanitized fragment; read-only, nothing reaches the live DOM. */
     return template.innerHTML;
   }
 

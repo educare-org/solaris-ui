@@ -96,7 +96,7 @@ describe('SolarisRichTextEditorComponent', () => {
     expect(area.querySelector('p')).toBeNull();
     fixture.componentRef.setInput(
       'value',
-      normalizeEditorValue('<p>hello</p>'),
+      normalizeEditorValue('<p>hello</p>', document),
     );
     fixture.detectChanges();
     expect(area.querySelector('p')?.textContent).toBe('hello');
@@ -116,7 +116,7 @@ describe('SolarisRichTextEditorComponent', () => {
     // already matches, so the live DOM (and its grip) must be preserved.
     fixture.componentRef.setInput(
       'value',
-      normalizeEditorValue('<p>hello</p>'),
+      normalizeEditorValue('<p>hello</p>', document),
     );
     fixture.detectChanges();
     expect(area.querySelector('.solaris-block-grip')).toBeTruthy();
@@ -131,7 +131,10 @@ describe('SolarisRichTextEditorComponent', () => {
       '.solaris-rich-text-editor-area',
     ) as HTMLElement;
     expect(area.querySelector('p')?.textContent).toBe('hello');
-    fixture.componentRef.setInput('value', normalizeEditorValue('<p>bye</p>'));
+    fixture.componentRef.setInput(
+      'value',
+      normalizeEditorValue('<p>bye</p>', document),
+    );
     fixture.detectChanges();
     expect(area.querySelector('p')?.textContent).toBe('bye');
   });
@@ -1431,7 +1434,7 @@ describe('SolarisRichTextEditorComponent', () => {
     expect(fixture.componentInstance['canRedo']()).toBe(false);
     for (let i = 0; i < 60; i += 1) {
       fixture.componentInstance['commitValue'](
-        normalizeEditorValue(`<p>${i}</p>`),
+        normalizeEditorValue(`<p>${i}</p>`, document),
       );
     }
     expect(fixture.componentInstance['canUndo']()).toBe(true);
@@ -1509,7 +1512,7 @@ describe('SolarisRichTextEditorComponent', () => {
       fixture.componentInstance.writeValue('<p></p>');
       const commitTyping = (html: string): void => {
         fixture.componentInstance['commitValue'](
-          normalizeEditorValue(html),
+          normalizeEditorValue(html, document),
           true,
           true,
         );
@@ -1537,13 +1540,13 @@ describe('SolarisRichTextEditorComponent', () => {
       now.mockImplementation(() => current);
       fixture.componentInstance.writeValue('<p></p>');
       fixture.componentInstance['commitValue'](
-        normalizeEditorValue('<p>eu </p>'),
+        normalizeEditorValue('<p>eu </p>', document),
         true,
         true,
       );
       current += SOLARIS_RICH_TEXT_HISTORY_IDLE_MS + 200;
       fixture.componentInstance['commitValue'](
-        normalizeEditorValue('<p>eu tentei</p>'),
+        normalizeEditorValue('<p>eu tentei</p>', document),
         true,
         true,
       );
@@ -1568,7 +1571,7 @@ describe('SolarisRichTextEditorComponent', () => {
       fixture.componentInstance.writeValue('<p></p>');
       const commitTyping = (html: string): void => {
         fixture.componentInstance['commitValue'](
-          normalizeEditorValue(html),
+          normalizeEditorValue(html, document),
           true,
           true,
         );
@@ -1581,7 +1584,7 @@ describe('SolarisRichTextEditorComponent', () => {
       ).toHaveLength(1);
       current += 50;
       fixture.componentInstance['commitValue'](
-        normalizeEditorValue('<p>ab</p>'),
+        normalizeEditorValue('<p>ab</p>', document),
       );
       current += 50;
       commitTyping('<p>abc</p>');
@@ -2901,6 +2904,7 @@ describe('rich-text-editor utils (F1 core)', () => {
   it('strips scripts and event handlers', () => {
     const clean = sanitizeRichTextHtml(
       '<p>hi</p><script>alert(1)</script><span onclick="x()">y</span><a href="javascript:1">z</a>',
+      document,
     );
     expect(clean).not.toContain('<script>');
     expect(clean).not.toContain('onclick');
@@ -2909,20 +2913,26 @@ describe('rich-text-editor utils (F1 core)', () => {
 
   it('wraps pasted bare images with alt in figures', () => {
     expect(
-      sanitizeRichTextHtml('<p>a</p><img src="x.png" alt="Logo"><p>b</p>'),
+      sanitizeRichTextHtml(
+        '<p>a</p><img src="x.png" alt="Logo"><p>b</p>',
+        document,
+      ),
     ).toContain('<figure data-image=""><img src="x.png" alt="Logo">');
     expect(
       sanitizeRichTextHtml(
         '<figure data-image><img src="x.png" alt="Logo"></figure>',
+        document,
       ),
     ).not.toContain('<figure data-image><figure');
   });
 
   it('drops pasted images without alt text', () => {
-    expect(sanitizeRichTextHtml('<p>a</p><img src="x">')).not.toContain('<img');
-    expect(sanitizeRichTextHtml('<p>a</p><img src="x" alt="">')).not.toContain(
-      '<img',
-    );
+    expect(
+      sanitizeRichTextHtml('<p>a</p><img src="x">', document),
+    ).not.toContain('<img');
+    expect(
+      sanitizeRichTextHtml('<p>a</p><img src="x" alt="">', document),
+    ).not.toContain('<img');
   });
 
   it('counts chars and words with emoji', () => {
@@ -2932,9 +2942,9 @@ describe('rich-text-editor utils (F1 core)', () => {
   });
 
   it('converts bold to markdown', () => {
-    expect(toMarkdown(normalizeEditorValue('<p><strong>hi</strong></p>'))).toBe(
-      '**hi**',
-    );
+    expect(
+      toMarkdown(normalizeEditorValue('<p><strong>hi</strong></p>', document)),
+    ).toBe('**hi**');
   });
 
   it('truncates to maxLength without splitting surrogate pairs', () => {
@@ -2953,7 +2963,7 @@ describe('rich-text-editor utils (F1 core)', () => {
   });
 
   it('normalizes empty string to empty value', () => {
-    expect(isEmptyValue(normalizeEditorValue('   '))).toBe(true);
+    expect(isEmptyValue(normalizeEditorValue('   ', document))).toBe(true);
   });
 
   it('builds image figures and tables with clamped dimensions', () => {
@@ -3067,14 +3077,19 @@ describe('rich-text-editor utils (F1 core)', () => {
     expect(
       cleanCommittedHtml(
         '<p><span class="solaris-image-resize-handle" role="slider"></span>hi</p>',
+        document,
       ),
     ).toBe('<p>hi</p>');
     expect(
-      cleanCommittedHtml('<figure data-image data-selected=""><br /></figure>'),
+      cleanCommittedHtml(
+        '<figure data-image data-selected=""><br /></figure>',
+        document,
+      ),
     ).toBe('<figure data-image=""><br></figure>');
     expect(
       cleanCommittedHtml(
         '<p><span class="solaris-block-grip" draggable="true"><svg></svg></span>hi</p><div class="solaris-block-drop-line"></div>',
+        document,
       ),
     ).toBe('<p>hi</p>');
   });
@@ -3084,11 +3099,17 @@ describe('rich-text-editor utils (F1 core)', () => {
     expect(
       cleanCommittedHtml(
         `<p><strong>${RICH_TEXT_ZERO_WIDTH_SPACE}</strong>hi</p>`,
+        document,
       ),
     ).toBe('<p>hi</p>');
-    expect(cleanCommittedHtml('<p><strong></strong>hi</p>')).toBe('<p>hi</p>');
+    expect(cleanCommittedHtml('<p><strong></strong>hi</p>', document)).toBe(
+      '<p>hi</p>',
+    );
     expect(
-      cleanCommittedHtml('<p><span data-color="primary"></span>hi</p>'),
+      cleanCommittedHtml(
+        '<p><span data-color="primary"></span>hi</p>',
+        document,
+      ),
     ).toBe('<p>hi</p>');
   });
 });

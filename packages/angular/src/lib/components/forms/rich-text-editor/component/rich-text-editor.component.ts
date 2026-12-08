@@ -198,7 +198,10 @@ export class SolarisRichTextEditorComponent
       if (!editor || typeof document === 'undefined') return;
       if (this._focused()) return;
 
-      const safe = sanitizeRichTextHtml(next.html);
+      const safe = sanitizeRichTextHtml(
+        next.html,
+        editor.ownerDocument ?? undefined,
+      );
       if (safe !== next.html) {
         this.value.set({
           html: safe,
@@ -210,11 +213,15 @@ export class SolarisRichTextEditorComponent
       // SECURITY_EXCEPTION: reading edited HTML to compare with the model;
       const current = editor.innerHTML ?? '';
       if (current === safe) return;
-      if (cleanCommittedHtml(current) === safe) return;
+      if (
+        cleanCommittedHtml(current, editor.ownerDocument ?? undefined) === safe
+      )
+        return;
       // SECURITY_EXCEPTION: syncing external/programmatic values (e.g. an
       // initial [(value)] without ControlValueAccessor) requires writing
-      // native innerHTML; same pattern as writeValue below. Output already
-      // crossed the shared policy above. Write-only.
+      // Exception: sanitized-write — native innerHTML; same pattern as
+      // Exception: sanitized-write — writeValue below. Output already crossed
+      // Exception: sanitized-write — the shared policy above. Write-only.
       editor.innerHTML = safe;
       this.syncQuoteMarkVisibility(editor);
     });
@@ -522,8 +529,12 @@ export class SolarisRichTextEditorComponent
   // eslint-disable-next-line @typescript-eslint/no-empty-function
   private onTouched: () => void = () => {};
 
+  private ownerDocument(): Document | undefined {
+    return typeof document === 'undefined' ? undefined : document;
+  }
+
   writeValue(input: SolarisRichTextEditorValueInput): void {
-    this.value.set(normalizeEditorValue(input));
+    this.value.set(normalizeEditorValue(input, this.ownerDocument()));
     this.syncEditorDom();
   }
 
@@ -799,7 +810,9 @@ export class SolarisRichTextEditorComponent
     const transfer = input.dataTransfer;
     const html = transfer?.getData('text/html');
     if (html && html.trim().length > 0) {
-      this.engine.insertHtmlAtCaret(sanitizeRichTextHtml(html));
+      this.engine.insertHtmlAtCaret(
+        sanitizeRichTextHtml(html, this.ownerDocument()),
+      );
       return;
     }
     const text =
@@ -955,7 +968,10 @@ export class SolarisRichTextEditorComponent
       return;
     }
     if (html.trim().length > 0) {
-      const clean = sanitizeRichTextHtml(html);
+      const clean = sanitizeRichTextHtml(
+        html,
+        editor.ownerDocument ?? undefined,
+      );
       if (clean.trim().length === 0) {
         this.updateActiveStates();
         return;
@@ -4284,7 +4300,7 @@ export class SolarisRichTextEditorComponent
   }
 
   private restoreValue(snapshot: SolarisRichTextValue): void {
-    const html = cleanCommittedHtml(snapshot.html);
+    const html = cleanCommittedHtml(snapshot.html, this.ownerDocument());
     const clean: SolarisRichTextValue = {
       html,
       text: stripHtmlToText(html),
@@ -4693,7 +4709,10 @@ export class SolarisRichTextEditorComponent
     this.syncQuoteMarkVisibility(editor.nativeElement);
     // SECURITY_EXCEPTION: reading edited HTML requires the native property. Read-only.
     const rawHtml = editor.nativeElement.innerHTML ?? '';
-    const html = cleanCommittedHtml(rawHtml);
+    const html = cleanCommittedHtml(
+      rawHtml,
+      editor.nativeElement.ownerDocument ?? undefined,
+    );
     const text = stripHtmlToText(html);
     this.commitValue({ html, text, blocks, version: 1 });
     this.updateActiveStates();
@@ -4705,7 +4724,7 @@ export class SolarisRichTextEditorComponent
     coalesce = false,
   ): void {
     if (!this.dirty()) this.dirty.set(true);
-    const html = cleanCommittedHtml(next.html);
+    const html = cleanCommittedHtml(next.html, this.ownerDocument());
     const clean: SolarisRichTextValue = {
       html,
       text: stripHtmlToText(html),
