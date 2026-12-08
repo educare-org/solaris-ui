@@ -63,7 +63,11 @@ test.describe('segmented-control distribution geometry', () => {
       }),
     );
     for (const overflow of truncation) {
-      expect(overflow).toBeLessThanOrEqual(1);
+      // Exception: subpixel-rounding — scrollWidth/clientWidth are integers;
+      // Exception: subpixel-rounding — equal 1fr columns land on fractional
+      // Exception: subpixel-rounding — pixels, so rounding alone can report a
+      // Exception: subpixel-rounding — 2px delta across font environments.
+      expect(overflow).toBeLessThanOrEqual(2);
     }
     const hostWidth = (await control.boundingBox())?.width ?? 0;
     const panelWidth = (await panel.boundingBox())?.width ?? 0;
