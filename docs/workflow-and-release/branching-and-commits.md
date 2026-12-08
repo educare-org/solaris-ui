@@ -2,7 +2,7 @@
 
 ## Branching model
 
-Solaris uses adapted GitFlow (approved in the Master Plan 2.0): `main` holds stable history, `develop` integrates approved changes, and work happens on short-lived branches merged via PRs.
+Solaris uses adapted GitFlow: `main` holds stable history, `develop` integrates approved changes, and work happens on short-lived branches merged via PRs.
 
 | Branch      | Base      | Integration target                                                |
 | ----------- | --------- | ----------------------------------------------------------------- |
@@ -70,17 +70,10 @@ Local git-write operations (`add`, `commit`, `amend`, `merge`, `rebase`,
 authorization — even when implementation, tests, or a previous task were
 approved:
 
-- Creating local branches and developing within the approved scope: authorized.
-- Running tests, builds, checkers, and producing evidence: authorized.
-- Proposing commits and their messages: authorized.
 - Approval of an implementation is not approval of a commit.
 - Approval of tests is not approval of a commit.
 - Approval of a commit is not approval of a merge.
-- Continuity checkpoints never authorize commits.
-- Earlier authorizations must not be reused for later phases or tasks.
-
-See `docs/planning/solaris-2.0/DECISIONS.md` (`D-GIT-001`) for the permanent
-record. The phase-03 contract is historical and unchanged by this decision.
+- Authorization applies only to the specified action and scope.
 
 ## Local hooks
 

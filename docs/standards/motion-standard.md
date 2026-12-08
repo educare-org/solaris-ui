@@ -1,8 +1,8 @@
 # Solaris UI — Motion Standard
 
-Institutional motion: alive but delicate. Each component is encouraged to own
-a unique motion signature within this proposal. There is no mandated property
-set and no mandated keyframe per component — every case is different.
+This standard documents motion tokens, profile scoping, accessibility guards,
+and interruption behavior. Component-specific motion is documented alongside
+each component.
 
 ## Tokens
 
@@ -26,31 +26,26 @@ Defined in `packages/angular/src/styles/token/motion/_motion.scss`:
 | `--solaris-motion-scale-enter`       | 0.96                                    | shared enter scale                       |
 | `--solaris-motion-scale-active`      | 0.97                                    | press feedback                           |
 
-Phase 04 fundamental scale (additive; the rows above are frozen):
+Fundamental scale (additive; the rows above are preserved):
 
 | Token                                  | Value                             | Use                                |
 | -------------------------------------- | --------------------------------- | ---------------------------------- |
 | `--solaris-motion-duration-feedback`   | 100ms                             | fastest perceivable feedback       |
 | `--solaris-motion-duration-micro`      | 160ms                             | micro state flips                  |
 | `--solaris-motion-duration-short`      | 240ms                             | short transitions                  |
-| `--solaris-motion-duration-medium`     | 320ms                             | balanced default step              |
+| `--solaris-motion-duration-medium`     | 320ms                             | medium transition step             |
 | `--solaris-motion-duration-long`       | 400ms                             | spatial travel                     |
 | `--solaris-motion-duration-extended`   | 520ms                             | elaborate compositions             |
 | `--solaris-motion-duration-expressive` | 680ms                             | institutional/expressive one-shots |
 | `--solaris-motion-easing-precision`    | cubic-bezier(0.2, 0.75, 0.25, 1)  | functional precision               |
-| `--solaris-motion-easing-fluid`        | cubic-bezier(0.16, 1, 0.3, 1)     | primary aesthetic reference        |
+| `--solaris-motion-easing-fluid`        | cubic-bezier(0.16, 1, 0.3, 1)     | decelerating curve                 |
 | `--solaris-motion-easing-elastic`      | cubic-bezier(0.22, 1.12, 0.36, 1) | selective overshoot, never physics |
 
-Reconciliation note (04R-A): the frozen `fast` (150ms) / `normal` (300ms)
-defaults above remain the production defaults for existing components. The
-approved Balanced + Fluid rhythm (Phase 04 §4) is a direction for new work:
-`medium` (320ms) as the balanced default step and `fluid` as the primary
-aesthetic reference — subject to lab validation per primitive, never a silent
-remapping of the frozen tokens. No general duration remapping is authorized
-in this checkpoint.
+The existing `fast` (150ms) / `normal` (300ms) values remain the production
+defaults. The additive `medium` (320ms) and `fluid` tokens do not remap those
+defaults or establish a separate default for new work.
 
-Semantic aliases (initial mapping preserves current behavior; remapping
-requires lab validation):
+Semantic aliases (current mappings):
 
 | Token                               | Value          | Use                               |
 | ----------------------------------- | -------------- | --------------------------------- |
@@ -71,7 +66,7 @@ contracts, not duration multipliers:
   choice, never a substitute for reduced-motion handling.
 - `subtle`: halved spatial distance, elastic rebound replaced by `standard`
   easing, stagger disabled. For dense working environments.
-- `standard`: the token defaults. Balanced rhythm, contextual fluidity.
+- `standard`: the token defaults.
 - `expressive`: 1.5× spatial distance, `40ms` stagger step, elastic kept.
   Controlled; never gratuitous.
 
@@ -120,6 +115,11 @@ and easings are allowed when the component documents its intent in its
 
 Reuse shared keyframes when they fit. Create local keyframes when the
 component needs its own signature. Both are valid.
+
+`solaris-motion-stagger($index: var(--solaris-stagger-index), $cap: 6)`
+sets `animation-delay` to the stagger step multiplied by the capped index.
+It does not set `transition-delay`; hover and focus transitions are unaffected.
+The default step is `0ms`, so staggering is dormant unless enabled.
 
 ## Minimal guards (MUST)
 
@@ -197,13 +197,13 @@ character, choose the lowest rung:
 - Interpolation/deceleration for settling without bounce (the default for
   controls).
 - A real spring (mass, stiffness, damping, velocity, rest threshold,
-  overshoot) only with a concrete consumer, validation, and documentation —
-  reserved for spatial cases where the Lab proves the need.
+  overshoot) only with a concrete consumer, validation, and documentation.
 
 ## Institutional motion
 
-**Solaris Orbital Rotation** is the single approved brand motion
-(Orbital System — Balanced R1, canonical Phase 02 geometry):
+**Solaris Orbital Rotation** is the existing brand animation for the
+Orbital System — Balanced R1 symbol. Canonical geometry and asset locations
+are documented in [DESIGN.md](../../DESIGN.md).
 
 - 180° clockwise, `expressive` duration (680ms), `fluid` easing.
 - The outer-arcs group rotates jointly (`transform-box: fill-box`,
@@ -215,8 +215,6 @@ character, choose the lowest rung:
   manual replay restarts seamlessly. Triggers during rotation restart the
   one-shot (documented, predictable).
 - Replay MUST be a seamless retrigger of the one-shot — never a visible jump
-  to the start frame, never a teardown of the symbol. The Motion Lab's
-  temporary unmount-and-remount replay is a lab-internal technique, not the
-  contract; 04R-C replaces it with a non-destructive restart.
+  to the start frame, never a teardown of the symbol.
 - Reduced motion renders the symbol static. Never automatic, never imposed
   on consumers, never a default spinner.

@@ -197,6 +197,18 @@ To stop shipping the bundled faces, omit the `geist-fonts.css` entry; the
 stacks fall back gracefully. License: SIL OFL 1.1, full text in
 `styles/fonts/geist/OFL-1.1.txt` of the published package.
 
+### Source and packaging
+
+The bundled Geist faces originate from the official `geist@1.9.2` npm
+distribution ([upstream](https://github.com/vercel/geist-font)), under SIL
+OFL-1.1. Sans and Mono use variable WOFF2 files with weights 100–900; Serif
+uses the static Regular face at weight 400. `packages/angular/ng-package.json`
+copies `src/styles/fonts/` to the package's `styles/fonts/`.
+
+The CSS styles entry above preserves entry-relative font URLs. A Sass partial
+is not an interchangeable loading mechanism: URL resolution depends on the
+consumer's stylesheet location.
+
 ## SSR: matching density on server and client
 
 `SolarisThemeService.density` resolves in this order: explicit

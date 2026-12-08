@@ -16,7 +16,7 @@ Read:
 4. `docs/quality-and-validation/testing-strategy.md`
 5. `docs/quality-and-validation/definition-of-done.md`
 
-Canonical reading order: `docs/overview/start-here.md` (§ Required reading order).
+Technical references: `docs/overview/start-here.md` (§ Technical references).
 
 ## Pull requests
 

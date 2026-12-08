@@ -123,15 +123,15 @@ Visual regression is required for critical components:
 Enforced by `vitest-base.config.ts` and the `test:coverage` target:
 
 ```txt
-global: statements 85% | branches 85% | functions 85% | lines 85%
+global: statements 85% | branches 83% | functions 85% | lines 85%
 core/adapters: 95% (goal)
 critical components: 90% (goal)
 ```
 
-The `85%` branch threshold is enforced globally (current: 85.07%). Integration
-tests covering hover/placement/keyboard/overlay combinations in `multi-select`,
-`select`, and `dropdown-submenu` keep the branch target above `85%`. Do not lower
-the threshold silently; add targeted branch tests instead.
+The checked-in `packages/angular/vitest-base.config.ts` currently enforces
+83% for branches and 85% for statements, functions, and lines. These are the
+configured thresholds, not historical run percentages. Do not lower thresholds
+silently; add targeted tests instead.
 
 Coverage without meaningful assertions is not accepted.
 
@@ -195,7 +195,7 @@ for a scoped change during development.
 Rules:
 
 - Tiers 1–2 always pass `--coverage=false` (the `test:scope` script does
-  this). Global 85% thresholds only hold on full runs; scoped runs with
+  this). Global coverage thresholds only hold on full runs; scoped runs with
   coverage enabled fail spuriously.
 - `--include` needs the `**/` prefix and the `*.spec.ts` suffix. Bare
   directory paths (`src/lib/...`) match nothing, and unscoped directory

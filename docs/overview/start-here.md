@@ -62,7 +62,7 @@ Solaris is not:
 - Release: SemVer + Changesets.
 - Git: adapted GitFlow (`main` / `develop` / `feature/*` / `fix/*` / `release/*` / `hotfix/*`) + Conventional Commits (`feature`, never `feat`).
 - Commands: cross-platform by default.
-- AI: allowed only inside approved rules and checklists.
+- AI: limited to authorized work and applicable technical and security rules.
 
 ## Initial repository shape
 
@@ -84,9 +84,9 @@ packages/
   eslint-plugin/
 ```
 
-## Required reading order
+## Technical references
 
-This is the canonical reading order (11 docs). The 5-doc subset in `AGENTS.md` is the minimum coding gate before touching code, not a replacement.
+Consult the documents applicable to the authorized task:
 
 1. `docs/architecture/architecture.md`
 2. `docs/engineering/engineering-principles.md`
