@@ -2910,7 +2910,7 @@ describe('rich-text-editor utils (F1 core)', () => {
   it('wraps pasted bare images with alt in figures', () => {
     expect(
       sanitizeRichTextHtml('<p>a</p><img src="x.png" alt="Logo"><p>b</p>'),
-    ).toContain('<figure data-image><img src="x.png" alt="Logo"></figure>');
+    ).toContain('<figure data-image=""><img src="x.png" alt="Logo">');
     expect(
       sanitizeRichTextHtml(
         '<figure data-image><img src="x.png" alt="Logo"></figure>',
@@ -3071,7 +3071,7 @@ describe('rich-text-editor utils (F1 core)', () => {
     ).toBe('<p>hi</p>');
     expect(
       cleanCommittedHtml('<figure data-image data-selected=""><br /></figure>'),
-    ).toBe('<figure data-image><br /></figure>');
+    ).toBe('<figure data-image=""><br></figure>');
     expect(
       cleanCommittedHtml(
         '<p><span class="solaris-block-grip" draggable="true"><svg></svg></span>hi</p><div class="solaris-block-drop-line"></div>',

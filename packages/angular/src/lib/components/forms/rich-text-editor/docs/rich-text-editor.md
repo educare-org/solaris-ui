@@ -26,7 +26,26 @@ Value shape: `{ html, text, blocks, version: 1 }`. `maxLength` counts visible `t
 
 `solaris-rich-text-view` renders a committed value without any editing chrome: inputs are `value` (same `SolarisRichTextValue | string | null` shape) and optional `ariaLabel` (adds `role="region"` only when set). The content reuses the editor content shell, so view and edit render identically (same typography, alignment, floats, colors, tables, code lines).
 
-Sanitization: committed HTML strips `script`/`style`/`iframe`, `on*` handlers and `javascript:` URLs on commit; the toolbar only creates `http(s)` links and `http(s)` image URLs (file uploads create short-lived `blob:` URLs that are revoked on remove/destroy — upload on `imageAdded` and rewrite to a permanent URL before saving). Re-sanitize on render (defense in depth). Task checkboxes render inert (`pointer-events: none`). SSR renders an empty shell and hydrates content on the client.
+Sanitization: every HTML boundary (commit, paste/drop interception, programmatic
+`value` updates, view rendering) enforces the shared structural content policy
+(`functions/rich-text-content-policy.ts`, DOMPurify-backed allowlist over an
+inert template — tags, per-element attributes, URL schemes and figure widths).
+Event handlers, `script`/`style`/`iframe`, `svg`/`math`, forms and unknown
+protocols are removed; links keep `http(s)`/`mailto:`/`tel:` plus same-document
+and relative URLs, images keep `http(s)`/`blob:`/raster `data:` URLs
+(`data:image/*` raster only, never SVG); only `figure` keeps an inline
+`style` (`width`/`max-width` in `px`). The toolbar only creates `http(s)`
+links and `http(s)` image URLs (file uploads create short-lived `blob:` URLs
+that are revoked on remove/destroy — upload on `imageAdded` and rewrite to a
+permanent URL before saving). External paste/drop is sanitized _before_
+insertion and never reaches the live DOM unfiltered; plain-text pastes are
+inserted as escaped text. Committed values are re-sanitized on render
+(defense in depth). Task checkboxes render inert (`pointer-events: none`).
+SSR renders an empty shell and sanitizes on the client before first paint
+(no rich HTML on the server, no markup fallback). Previously stored hostile
+HTML is neutralized on load — and may render differently — by both editor
+and view. Client-side sanitization does not replace backend validation by
+consuming applications.
 
 ## Persisting values
 
