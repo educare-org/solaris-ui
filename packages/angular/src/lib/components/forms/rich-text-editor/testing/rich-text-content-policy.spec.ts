@@ -149,8 +149,10 @@ describe('rich text content policy', () => {
   describe('urls', () => {
     it('keeps safe link targets and drops unsafe schemes', () => {
       expect(
-        sanitizeRichTextForEdit('<a href="https://example.com">x</a>'),
-        document,
+        sanitizeRichTextForEdit(
+          '<a href="https://example.com">x</a>',
+          document,
+        ),
       ).toContain('href="https://example.com"');
       expect(
         sanitizeRichTextForEdit('<a href="mailto:a@b.c">x</a>', document),

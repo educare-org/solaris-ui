@@ -161,7 +161,7 @@ describe('SolarisRichTextEditorComponent advanced flows', () => {
     const instance = seam();
     instance['submit']();
     expect(submitted).toHaveLength(1);
-    expect(normalizeEditorValue('<p>x</p>').text).toBe('x');
+    expect(normalizeEditorValue('<p>x</p>', document).text).toBe('x');
   });
 
   it('cuts figures through beforeinput', () => {
