@@ -59,6 +59,7 @@ import {
   createEmptyValue,
   escapeHtml,
   filterFields,
+  fromPlainText,
   getCharCount,
   insertBlockEntry,
   insertMention,
@@ -196,14 +197,25 @@ export class SolarisRichTextEditorComponent
       const editor = this.editorRef()?.nativeElement ?? null;
       if (!editor || typeof document === 'undefined') return;
       if (this._focused()) return;
+
+      const safe = sanitizeRichTextHtml(next.html);
+      if (safe !== next.html) {
+        this.value.set({
+          html: safe,
+          text: stripHtmlToText(safe),
+          blocks: next.blocks,
+          version: 1,
+        });
+      }
       // SECURITY_EXCEPTION: reading edited HTML to compare with the model;
       const current = editor.innerHTML ?? '';
-      if (current === next.html) return;
-      if (cleanCommittedHtml(current) === next.html) return;
+      if (current === safe) return;
+      if (cleanCommittedHtml(current) === safe) return;
       // SECURITY_EXCEPTION: syncing external/programmatic values (e.g. an
       // initial [(value)] without ControlValueAccessor) requires writing
-      // native innerHTML; same pattern as writeValue below. Write-only.
-      editor.innerHTML = next.html;
+      // native innerHTML; same pattern as writeValue below. Output already
+      // crossed the shared policy above. Write-only.
+      editor.innerHTML = safe;
       this.syncQuoteMarkVisibility(editor);
     });
   }
@@ -309,6 +321,7 @@ export class SolarisRichTextEditorComponent
     startY: number;
     active: boolean;
   } | null = null;
+  private internalTextDrag = false;
   private suppressClickAfterBlockDrag = false;
   private draggingBlock: HTMLElement | null = null;
   private dropTarget: HTMLElement | null = null;
@@ -792,6 +805,183 @@ export class SolarisRichTextEditorComponent
     const text =
       transfer?.getData('text/plain') ?? (input as InputEvent).data ?? '';
     if (text.length > 0) this.insertTextAfterFigure(text);
+  }
+
+  protected onEditorPaste(event: ClipboardEvent): void {
+    if (this.isEffectivelyDisabled() || this.readonlyInput()) return;
+    if (typeof document === 'undefined') return;
+    const editor = this.editorRef()?.nativeElement ?? null;
+    if (!editor) return;
+    if (this.caretFigure() !== null) return;
+    const transfer = event.clipboardData;
+    const html = transfer?.getData('text/html') ?? '';
+    const text = transfer?.getData('text/plain') ?? '';
+    if (html.trim().length === 0 && text.length === 0) return;
+    event.preventDefault();
+    this.engine.restoreSelection();
+    this.insertExternalContent(html, text, editor);
+  }
+
+  protected onEditorDrop(event: DragEvent): void {
+    if (this.isEffectivelyDisabled() || this.readonlyInput()) return;
+    if (typeof document === 'undefined') return;
+    const editor = this.editorRef()?.nativeElement ?? null;
+    if (!editor) return;
+    if (this.pendingBlockDrag !== null || this.draggingBlock !== null) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest?.('figure[data-image]')) return;
+    if (this.internalTextDrag) {
+      this.internalTextDrag = false;
+      return;
+    }
+    const transfer = event.dataTransfer;
+    if (!transfer) return;
+    const html = transfer.getData('text/html');
+    const text = transfer.getData('text/plain');
+    if (
+      html.trim().length === 0 &&
+      text.length === 0 &&
+      (transfer.files?.length ?? 0) === 0
+    ) {
+      return;
+    }
+    event.preventDefault();
+    this.internalTextDrag = false;
+    if (!this.moveCaretToDropPoint(event, editor)) {
+      this.engine.restoreSelection();
+    }
+    this.insertExternalContent(html, text, editor);
+  }
+
+  protected onEditorDragover(event: DragEvent): void {
+    if (this.isEffectivelyDisabled() || this.readonlyInput()) return;
+    if (this.pendingBlockDrag !== null || this.draggingBlock !== null) return;
+    event.preventDefault();
+  }
+
+  protected onEditorDragstart(event: DragEvent): void {
+    const editor = this.editorRef()?.nativeElement ?? null;
+    if (!editor || typeof document === 'undefined') {
+      this.internalTextDrag = false;
+      return;
+    }
+    const target = event.target as HTMLElement | null;
+    this.internalTextDrag =
+      !!target &&
+      editor.contains(target) &&
+      !target.closest?.('figure[data-image]');
+  }
+
+  protected onEditorDragend(): void {
+    this.internalTextDrag = false;
+  }
+
+  private caretFigure(): HTMLElement | null {
+    if (typeof document === 'undefined') return null;
+    try {
+      const selection = document.getSelection();
+      const editor = this.editorRef()?.nativeElement ?? null;
+      if (!selection || selection.rangeCount === 0 || !editor) return null;
+      const range = selection.getRangeAt(0);
+      if (!editor.contains(range.commonAncestorContainer)) return null;
+      return (
+        this.figureOf(range.commonAncestorContainer) ??
+        this.figureOf(range.startContainer) ??
+        this.figureOf(range.endContainer)
+      );
+    } catch {
+      return null;
+    }
+  }
+
+  private moveCaretToDropPoint(event: DragEvent, editor: HTMLElement): boolean {
+    try {
+      const doc = editor.ownerDocument;
+      const anyDoc = doc as Document & {
+        caretRangeFromPoint?: (x: number, y: number) => Range | null;
+        caretPositionFromPoint?: (
+          x: number,
+          y: number,
+        ) => {
+          offsetNode: Node;
+          offset: number;
+        } | null;
+      };
+      const fromPoint = anyDoc.caretRangeFromPoint?.bind(anyDoc);
+      if (typeof fromPoint === 'function') {
+        const range = fromPoint(event.clientX, event.clientY);
+        if (range && editor.contains(range.commonAncestorContainer)) {
+          const selection = doc.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          return true;
+        }
+        return false;
+      }
+      const position = anyDoc.caretPositionFromPoint?.bind(anyDoc);
+      const point =
+        typeof position === 'function'
+          ? position(event.clientX, event.clientY)
+          : null;
+      if (point && editor.contains(point.offsetNode)) {
+        const range = doc.createRange();
+        range.setStart(point.offsetNode, point.offset);
+        range.collapse(true);
+        const selection = doc.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        return true;
+      }
+    } catch {
+      if (isDevMode()) console.warn('[SolarisRichText] Drop caret failed.');
+    }
+    return false;
+  }
+
+  private insertExternalContent(
+    html: string,
+    text: string,
+    editor: HTMLElement,
+  ): void {
+    if (this.contentFormat() === 'plain') {
+      const incoming = text.length > 0 ? text : stripHtmlToText(html);
+      if (incoming.length === 0) return;
+      if (!this.fitsMaxLength(incoming)) return;
+      this.commitValue(fromPlainText(incoming), true);
+      this.syncEditorDom();
+      this.updateActiveStates();
+      this.focus();
+      this.placeCaretAtEnd(editor);
+      return;
+    }
+    if (html.trim().length > 0) {
+      const clean = sanitizeRichTextHtml(html);
+      if (clean.trim().length === 0) {
+        this.updateActiveStates();
+        return;
+      }
+      if (!this.fitsMaxLength(stripHtmlToText(clean))) return;
+      if (this.engine.insertHtmlAtCaret(clean)) this.emitFromDom();
+      this.updateActiveStates();
+      return;
+    }
+    if (text.length === 0) return;
+    if (!this.fitsMaxLength(text)) return;
+    const safe = escapeHtml(text.replace(/\r\n?/g, '\n')).replace(
+      /\n/g,
+      '<br />',
+    );
+    if (this.engine.insertHtmlAtCaret(safe)) this.emitFromDom();
+    this.updateActiveStates();
+  }
+
+  private fitsMaxLength(incomingText: string): boolean {
+    const max = this.maxLength();
+    if (max === undefined) return true;
+    return (
+      Array.from(this.value().text).length + Array.from(incomingText).length <=
+      max
+    );
   }
 
   private removeEmptyFigures(host: HTMLElement): void {

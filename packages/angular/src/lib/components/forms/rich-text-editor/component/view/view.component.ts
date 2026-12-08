@@ -8,13 +8,10 @@ import {
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 
 import {
-  SOLARIS_RICH_TEXT_ALLOWED_ATTRIBUTES,
-  SOLARIS_RICH_TEXT_ALLOWED_TAGS,
-} from '../../model/rich-text-editor.defaults';
-import {
   isEmptyValue,
   normalizeEditorValue,
 } from '../../functions/rich-text-editor.utils';
+import { sanitizeRichTextForView } from '../../functions/rich-text-content-policy';
 import {
   isQuoteEdgeLineEmpty,
   quoteCloseMarkReference,
@@ -22,44 +19,6 @@ import {
 import { SOLARIS_RICH_TEXT_QUOTE_CLOSE_MARK_CLASS } from '../../model/rich-text-editor.defaults';
 
 import type { SolarisRichTextValue } from '../../model/rich-text-editor.types';
-
-const VIEW_EXTRA_TAGS: readonly string[] = ['div'];
-
-const VIEW_DENY_TAGS: ReadonlySet<string> = new Set([
-  'script',
-  'style',
-  'iframe',
-  'object',
-  'embed',
-  'applet',
-  'base',
-  'link',
-  'meta',
-  'title',
-  'svg',
-  'math',
-  'template',
-  'slot',
-  'canvas',
-  'video',
-  'audio',
-  'source',
-  'track',
-  'frame',
-  'frameset',
-  'noembed',
-  'noframes',
-  'noscript',
-]);
-
-const VIEW_ALLOWED_TAGS: ReadonlySet<string> = new Set([
-  ...SOLARIS_RICH_TEXT_ALLOWED_TAGS,
-  ...VIEW_EXTRA_TAGS,
-]);
-
-const VIEW_ALLOWED_ATTRIBUTES: ReadonlySet<string> = new Set([
-  ...SOLARIS_RICH_TEXT_ALLOWED_ATTRIBUTES,
-]);
 
 @Component({
   selector: 'solaris-rich-text-view',
@@ -96,70 +55,38 @@ export class SolarisRichTextViewComponent {
   protected readonly safeHtml = computed<SafeHtml | string>(() => {
     const html = this.normalized().html;
     if (typeof document === 'undefined') return '';
-    // SECURITY_EXCEPTION: committed editor HTML is allowlist-sanitized
-    // (tags, attributes, URL schemes) inside an inert template before
-    // bypassing Angular sanitization, which would otherwise strip the
-    // data-* attributes the content shell relies on (align, colors,
-    // figures, task lists). Never bypass unsanitized consumer HTML.
-    return this.sanitizer.bypassSecurityTrustHtml(this.sanitizeViewHtml(html));
+    // Single auditable bypass frontier: only output that traversed the
+    // shared structural content policy (sanitizeRichTextForView) reaches
+    // bypassSecurityTrustHtml. Angular sanitization strips the data-*
+    // vocabulary, so it cannot be used here. Never bypass raw HTML.
+    // SECURITY_EXCEPTION: policy-sanitized output only (see above).
+    return this.sanitizer.bypassSecurityTrustHtml(
+      this.decorateQuoteMarks(sanitizeRichTextForView(html)),
+    );
   });
 
-  private sanitizeViewHtml(html: string): string {
+  /**
+   * Re-adds the closing quote marks the policy strips as editor chrome.
+   * Static markup (constant class, constant glyph) applied to the already
+   * sanitized fragment — never to raw consumer HTML.
+   */
+  private decorateQuoteMarks(cleanHtml: string): string {
+    // SECURITY_EXCEPTION: parsing policy-sanitized HTML in an inert
+    // <template> to place static quote marks; read-only, inert.
     const template = document.createElement('template');
-    // SECURITY_EXCEPTION: <template> content is inert — no scripts run
-    // and no resources load while the markup below is allowlisted.
-    template.innerHTML = html;
-    this.cleanViewNodes(template.content);
-    const host = document.createElement('div');
-    host.append(template.content);
-    // SECURITY_EXCEPTION: serializing the allowlisted fragment above; read-only, no consumer HTML reaches the DOM unsanitized.
-    return host.innerHTML;
-  }
-
-  private cleanViewNodes(root: ParentNode): void {
-    for (const child of Array.from(root.childNodes)) {
-      if (child.nodeType === Node.COMMENT_NODE) {
-        child.remove();
-        continue;
-      }
-      if (child.nodeType === Node.TEXT_NODE) continue;
-      if (!(child instanceof Element)) {
-        child.remove();
-        continue;
-      }
-      const tag = child.tagName.toLowerCase();
-      if (VIEW_DENY_TAGS.has(tag)) {
-        child.remove();
-        continue;
-      }
-      if (
-        !VIEW_ALLOWED_TAGS.has(tag) ||
-        (tag === 'div' && !this.hasCodeLineClass(child))
-      ) {
-        this.cleanViewNodes(child);
-        child.replaceWith(...Array.from(child.childNodes));
-        continue;
-      }
-      if (tag === 'input' && !this.isTaskCheckbox(child)) {
-        child.remove();
-        continue;
-      }
-      this.cleanViewAttributes(child);
-      this.cleanViewNodes(child);
-      if (tag === 'blockquote' && child instanceof HTMLElement) {
-        // Static views never run the editor sync: hide a lonely opening
-        // mark and place the closing mark after the last content line.
-        child.toggleAttribute(
-          'data-hide-open',
-          isQuoteEdgeLineEmpty(child, true),
-        );
-        this.placeQuoteCloseMark(child);
-      }
+    template.innerHTML = cleanHtml;
+    const content = template.content;
+    for (const quote of Array.from(content.querySelectorAll('blockquote'))) {
+      if (!(quote instanceof HTMLElement)) continue;
+      quote.toggleAttribute(
+        'data-hide-open',
+        isQuoteEdgeLineEmpty(quote, true),
+      );
+      this.placeQuoteCloseMark(quote);
     }
-  }
-
-  private hasCodeLineClass(el: Element): boolean {
-    return el.classList.contains('solaris-rich-text-code-line');
+    // SECURITY_EXCEPTION: serializing the decorated sanitized fragment;
+    // read-only, nothing reaches the live DOM here.
+    return template.innerHTML;
   }
 
   private placeQuoteCloseMark(quote: HTMLElement): void {
@@ -179,80 +106,5 @@ export class SolarisRichTextViewComponent {
     mark.setAttribute('aria-hidden', 'true');
     mark.textContent = '”';
     quote.insertBefore(mark, before);
-  }
-
-  private isTaskCheckbox(el: Element): boolean {
-    return (
-      el.getAttribute('type')?.trim().toLowerCase() === 'checkbox' &&
-      el.hasAttribute('data-task-checkbox')
-    );
-  }
-
-  private cleanViewAttributes(el: Element): void {
-    const tag = el.tagName.toLowerCase();
-    for (const attr of Array.from(el.attributes)) {
-      if (
-        !this.isAllowedViewAttribute(tag, attr.name.toLowerCase(), attr.value)
-      ) {
-        el.removeAttribute(attr.name);
-      }
-    }
-  }
-
-  private isAllowedViewAttribute(
-    tag: string,
-    name: string,
-    value: string,
-  ): boolean {
-    if (name === 'class') {
-      return value
-        .trim()
-        .split(/\s+/)
-        .every(
-          (token) => token === '' || token === 'solaris-rich-text-code-line',
-        );
-    }
-    if (name === 'style') {
-      return /^(width|max-width)\s*:\s*\d+(\.\d+)?px;?$/.test(value.trim());
-    }
-    if (name.startsWith('data-')) return true;
-    if (!VIEW_ALLOWED_ATTRIBUTES.has(name)) return false;
-    const trimmed = value.trim();
-    switch (name) {
-      case 'href':
-        return this.isSafeLink(trimmed);
-      case 'src':
-        return this.isSafeSource(trimmed);
-      case 'target':
-        return (
-          trimmed === '_blank' ||
-          trimmed === '_self' ||
-          trimmed === '_parent' ||
-          trimmed === '_top'
-        );
-      case 'scope':
-        return /^(col|row|colgroup|rowgroup|auto)$/.test(trimmed);
-      case 'colspan':
-      case 'rowspan':
-        return /^\d{1,3}$/.test(trimmed);
-      case 'type':
-        return tag === 'input' && trimmed.toLowerCase() === 'checkbox';
-      default:
-        return true;
-    }
-  }
-
-  private isSafeLink(value: string): boolean {
-    if (value === '') return false;
-    if (value.startsWith('#')) return true;
-    if (/^(https?:|mailto:|tel:)/i.test(value)) return true;
-    return !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value);
-  }
-
-  private isSafeSource(value: string): boolean {
-    if (value === '') return false;
-    if (/^(https?:|blob:)/i.test(value)) return true;
-    if (/^data:image\/(png|jpe?g|gif|webp);base64,/i.test(value)) return true;
-    return !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value);
   }
 }

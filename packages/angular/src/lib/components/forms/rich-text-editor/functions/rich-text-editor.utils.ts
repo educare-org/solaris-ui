@@ -5,6 +5,8 @@ import {
 
 import { normalizeCodeBlockLanguage } from '../../../data-display/code-block/runtime/code-block-highlighting';
 
+import { sanitizeRichTextForEdit } from './rich-text-content-policy';
+
 import type {
   SolarisRichTextActiveMark,
   SolarisRichTextBlock,
@@ -59,82 +61,41 @@ export function trimTrailingWhitespace(line: string): string {
   return line.slice(0, end);
 }
 
-function stripTagPair(
-  html: string,
-  tag: 'script' | 'style' | 'iframe',
-): string {
-  const openTag = `<${tag}`;
-  const closeTag = `</${tag}>`;
-  let output = html;
-  let start = output.toLowerCase().indexOf(openTag);
-  while (start >= 0) {
-    const end = output.toLowerCase().indexOf(closeTag, start + openTag.length);
-    if (end < 0) break;
-    output = output.slice(0, start) + output.slice(end + closeTag.length);
-    start = output.toLowerCase().indexOf(openTag);
-  }
-  return output;
-}
-
 export function sanitizeRichTextHtml(html: string): string {
-  let stripped = html;
-  for (const tag of ['script', 'style', 'iframe'] as const) {
-    stripped = stripTagPair(stripped, tag);
-  }
-  stripped = stripped
-    .replace(/\son\w+="[^"]*"/gi, '')
-    .replace(/\son\w+='[^']*'/gi, '')
-    .replace(/javascript:/gi, '');
-  return wrapBareImages(upgradeLegacyTaskCheckboxes(stripped)).trim();
+  // Public contract preserved: delegates to the shared structural content
+  // policy (DOMPurify-backed). No regex fallback, no vulnerable path.
+  return sanitizeRichTextForEdit(html);
 }
 
 export function wrapBareImages(html: string): string {
-  const segments = html.split(/(<figure\b[^<>]*>[\s\S]*?<\/figure>)/gi);
-  return segments
-    .map((segment, index) =>
-      index % 2 === 1
-        ? segment
-        : segment.replace(/<img\b[^<>]*>/gi, wrapBareImageTag),
-    )
-    .join('');
-}
-
-function wrapBareImageTag(tag: string): string {
-  const alt = readImageAttribute(tag, 'alt');
-  if (alt.trim().length === 0) return '';
-  const src = readImageAttribute(tag, 'src');
-  if (src.trim().length === 0) return '';
-  return `<figure data-image>${tag}</figure>`;
-}
-
-function readImageAttribute(tag: string, name: string): string {
-  const quoted = new RegExp(
-    String.raw`${name}\s*=\s*"([^"]*)"|${name}\s*=\s*'([^']*)'`,
-    'i',
-  ).exec(tag);
-  if (quoted) return quoted[1] ?? quoted[2] ?? '';
-  const unquoted = new RegExp(String.raw`${name}\s*=\s*([^\s>]+)`, 'i').exec(
-    tag,
-  );
-  return unquoted?.[1] ?? '';
-}
-
-function upgradeLegacyTaskCheckboxes(html: string): string {
-  return html.replace(
-    /<input([^<>]*?)type="checkbox"([^<>]*?)>/gi,
-    (_match: string, before: string, after: string) => {
-      let tag = `<input${before}type="checkbox"${after}>`;
-      tag = tag.replace(/\sdisabled(?:="[^"]*")?/gi, '');
-      tag = tag.replace(/\scontenteditable(?:="[^"]*")?/gi, '');
-      if (!/data-task-checkbox/i.test(tag)) {
-        tag = tag.replace(/<input/i, '<input data-task-checkbox');
-      }
-      if (!/tabindex=/i.test(tag)) {
-        tag = tag.replace(/<input/i, '<input tabindex="-1"');
-      }
-      return tag;
-    },
-  );
+  // Public contract preserved. Structural transform (same behavior as the
+  // content policy pre-step): bare <img> with non-empty alt/src is wrapped
+  // in <figure data-image>; images without alt/src are dropped. Without a
+  // DOM (SSR) the input is returned unchanged; this transform is not a
+  // security boundary — sanitize before sinking.
+  if (typeof document === 'undefined') return html;
+  // SECURITY_EXCEPTION: parsing caller-provided HTML in an inert
+  // <template> for a structural transform; output is not a security
+  // boundary (callers must still sanitize before sinking).
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  const content = template.content;
+  for (const img of Array.from(content.querySelectorAll('img'))) {
+    if (img.closest('figure') !== null) continue;
+    const alt = (img.getAttribute('alt') ?? '').trim();
+    const src = (img.getAttribute('src') ?? '').trim();
+    if (alt.length === 0 || src.length === 0) {
+      img.remove();
+      continue;
+    }
+    const figure = document.createElement('figure');
+    figure.setAttribute('data-image', '');
+    img.replaceWith(figure);
+    figure.append(img);
+  }
+  // SECURITY_EXCEPTION: serializing the transformed inert fragment;
+  // read-only, nothing reaches the live DOM here.
+  return template.innerHTML;
 }
 
 export function createEmptyValue(): SolarisRichTextValue {
@@ -877,18 +838,7 @@ export function cleanCommittedHtml(html: string): string {
     .replace(
       /<span(?=[^<>]*data-highlight)[^<>]*>(?:\s|<br\s*\/?>)*<\/span>/gi,
       '',
-    )
-    .replace(/<span[^<>]*solaris-image-resize-handle[^<>]*><\/span>/gi, '')
-    .replace(/<span[^<>]*solaris-block-grip[^<>]*>[\s\S]*?<\/span>/gi, '')
-    .replace(/<div[^<>]*solaris-block-drop-line[^<>]*><\/div>/gi, '')
-    .replace(/<span[^<>]*solaris-image-size-badge[^<>]*>.*?<\/span>/gi, '')
-    .replace(/<div[^<>]*solaris-image-snap-guides[^<>]*>.*?<\/div>/gi, '')
-    .replace(/\sdata-selected(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/gi, '')
-    .replace(/\sdata-hover(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/gi, '')
-    .replace(/\sdata-resizing(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/gi, '')
-    .replace(/\sdata-snapped(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/gi, '')
-    .replace(/\sdata-dragging(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/gi, '')
-    .replace(/\sdata-hide-open(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/gi, '');
+    );
 }
 
 export function insertTableBlock(
