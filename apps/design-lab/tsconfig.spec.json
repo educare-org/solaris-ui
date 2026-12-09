@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../dist/out-tsc/design-lab-spec",
+    "types": ["vitest/globals"]
+  },
+  "include": ["src/**/*.ts"]
+}

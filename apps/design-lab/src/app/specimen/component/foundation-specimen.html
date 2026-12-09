@@ -1,0 +1,53 @@
+<div class="specimen">
+  <div class="specimen__context">{{ t('context') }}</div>
+  <h3>{{ t('title') }}</h3>
+  <p class="specimen__description">{{ t('description') }}</p>
+  <div class="specimen__metric">
+    <div>
+      <span class="specimen__context">{{ t('memberLabel') }}</span>
+      <div class="specimen__number">{{ t('memberValue') }}</div>
+    </div>
+    <span class="specimen__muted">{{ t('memberNote') }}</span>
+  </div>
+  <div class="specimen__field">
+    <label [for]="specimenId() + '-name'">{{ t('label') }}</label>
+    <input
+      [id]="specimenId() + '-name'"
+      [value]="t('value')"
+      [attr.aria-describedby]="specimenId() + '-hint'"
+      (input)="saved.set(false)"
+    />
+    <span class="specimen__hint" [id]="specimenId() + '-hint'"
+      >{{ t('hint') }}</span
+    >
+  </div>
+  <label class="specimen__check"
+    ><input type="checkbox" checked /><span>{{ t('checkbox') }}</span></label
+  >
+  <p class="specimen__status">
+    <span aria-hidden="true">✓</span> {{ t('status') }}
+  </p>
+  <div class="specimen__actions">
+    <button type="button" class="demo-button" (click)="saved.set(true)">
+      {{ saved() ? t('saved') : t('save') }}
+    </button>
+    <button
+      type="button"
+      class="demo-button"
+      data-variant="outline"
+      (click)="previewed.set(!previewed())"
+      [attr.aria-pressed]="previewed()"
+    >
+      {{ t('secondary') }}
+    </button>
+    <button type="button" class="demo-button" data-variant="outline" disabled>
+      {{ t('disabled') }}
+    </button>
+  </div>
+  <p class="specimen__feedback" role="status">
+    {{ saved() ? t('saved') : previewed() ? t('previewMessage') : '' }}
+  </p>
+  <div class="specimen__technical">
+    {{ t('technical') }} <span aria-hidden="true">↗</span>
+  </div>
+</div>

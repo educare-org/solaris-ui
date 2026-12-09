@@ -1,0 +1,79 @@
+html,
+.lab {
+  --solaris-lab-shell-bg: #ffffff;
+  --solaris-lab-shell-subtle: #f8f8f8;
+  --solaris-lab-shell-inset: #f1f1f1;
+  --solaris-lab-shell-text: #202020;
+  --solaris-lab-shell-muted: #666666;
+  --solaris-lab-shell-line: #e5e5e5;
+  --solaris-lab-shell-strong: #767676;
+  --solaris-lab-shell-accent: #39714f;
+  --solaris-lab-shell-font: 'Instrument Sans', sans-serif;
+  --solaris-lab-shell-mono: 'IBM Plex Mono', monospace;
+  --solaris-lab-shell-small: 11px;
+  --solaris-lab-shell-body: 13px;
+  --solaris-lab-shell-heading: 19px;
+  --solaris-lab-shell-display: 46px;
+  --solaris-lab-shell-space-1: 4px;
+  --solaris-lab-shell-space-2: 8px;
+  --solaris-lab-shell-space-3: 12px;
+  --solaris-lab-shell-space-4: 16px;
+  --solaris-lab-shell-space-5: 24px;
+  --solaris-lab-shell-space-6: 32px;
+  --solaris-lab-shell-space-7: 40px;
+  --solaris-lab-shell-radius: 5px;
+  --solaris-lab-shell-header: 64px;
+  --solaris-lab-nav-width: clamp(200px, 15vw, 224px);
+  --solaris-lab-inspector-width: clamp(300px, 23vw, 340px);
+  --solaris-lab-scroll-thumb: #888888;
+  --solaris-lab-scroll-hover: #616161;
+  --solaris-lab-caption-size: 10px;
+  --solaris-lab-detail-size: 12px;
+  --solaris-lab-display-size: 36px;
+  --solaris-lab-glyph-size: 88px;
+  --solaris-lab-touch-target: 44px;
+  --solaris-lab-checkbox-size: 16px;
+  --solaris-lab-feedback-height: 21px;
+}
+
+html[data-theme='dark'],
+html[data-theme='high-contrast-dark'],
+.lab[data-lab-appearance='dark'] {
+  --solaris-lab-shell-bg: #151515;
+  --solaris-lab-shell-subtle: #111111;
+  --solaris-lab-shell-inset: #252525;
+  --solaris-lab-shell-text: #f1f1f1;
+  --solaris-lab-shell-muted: #aaaaaa;
+  --solaris-lab-shell-line: #303030;
+  --solaris-lab-shell-strong: #8c8c8c;
+  --solaris-lab-shell-accent: #8bd0a3;
+  --solaris-lab-scroll-thumb: #777777;
+  --solaris-lab-scroll-hover: #aaaaaa;
+}
+
+html[data-theme='high-contrast'],
+html[data-theme='high-contrast-dark'],
+.lab[data-lab-contrast='high'] {
+  --solaris-lab-shell-bg: #ffffff;
+  --solaris-lab-shell-subtle: #ffffff;
+  --solaris-lab-shell-inset: #eeeeee;
+  --solaris-lab-shell-text: #000000;
+  --solaris-lab-shell-muted: #333333;
+  --solaris-lab-shell-line: #666666;
+  --solaris-lab-shell-strong: #000000;
+  --solaris-lab-scroll-thumb: #000000;
+  --solaris-lab-scroll-hover: #333333;
+}
+
+html[data-theme='high-contrast-dark'],
+.lab[data-lab-contrast='high'][data-lab-appearance='dark'] {
+  --solaris-lab-shell-bg: #000000;
+  --solaris-lab-shell-subtle: #000000;
+  --solaris-lab-shell-inset: #222222;
+  --solaris-lab-shell-text: #ffffff;
+  --solaris-lab-shell-muted: #eeeeee;
+  --solaris-lab-shell-line: #aaaaaa;
+  --solaris-lab-shell-strong: #ffffff;
+  --solaris-lab-scroll-thumb: #ffffff;
+  --solaris-lab-scroll-hover: #cccccc;
+}

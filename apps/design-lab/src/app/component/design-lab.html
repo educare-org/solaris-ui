@@ -1,0 +1,581 @@
+<div
+  class="lab"
+  [attr.data-lab-appearance]="shellDark() ? 'dark' : 'light'"
+  [attr.data-lab-contrast]="shellHighContrast() ? 'high' : 'standard'"
+>
+  <a class="skip-link" href="#overview">{{ t('skip') }}</a>
+  <header class="lab__header">
+    <div class="lab__identity">
+      <a class="brand" href="#overview" [attr.aria-label]="t('brandLabel')">
+        <picture>
+          <source
+            media="(forced-colors: active) and (prefers-color-scheme: dark)"
+            srcset="brand/lockup-horizontal-on-dark.svg"
+          />
+          <source
+            media="(forced-colors: active)"
+            srcset="brand/lockup-horizontal-on-light.svg"
+          />
+          <img
+            [src]="shellDark() ? 'brand/lockup-horizontal-on-dark.svg' : 'brand/lockup-horizontal-on-light.svg'"
+            width="101"
+            height="34"
+            alt=""
+          />
+        </picture>
+        <span class="brand__divider" aria-hidden="true">/</span>
+        <span class="brand__lab">{{ t('lab') }}</span>
+      </a>
+      <span class="experiment-tag">{{ t('experimental') }}</span>
+    </div>
+    <div class="lab__header-end">
+      <span id="lab-language-label" class="visually-hidden"
+        >{{ t('language') }}</span
+      >
+      <span id="lab-appearance-label" class="visually-hidden"
+        >{{ t('shellAppearance') }}</span
+      >
+      <solaris-select
+        id="lab-language"
+        class="header-locale"
+        size="sm"
+        ariaLabelledby="lab-language-label"
+        [value]="locale()"
+        (valueChange)="setLocale($event)"
+        [density]="controlDensity()"
+        [autoSize]="false"
+      >
+        @for (language of locales; track language) {
+        <solaris-option
+          selectionMode="single"
+          [showSelectionIndicator]="true"
+          [value]="language"
+          [label]="t('locale.' + language)"
+        />
+        }
+      </solaris-select>
+      <solaris-select
+        id="lab-appearance"
+        class="header-appearance"
+        size="sm"
+        ariaLabelledby="lab-appearance-label"
+        [value]="shellAppearance()"
+        (valueChange)="setShellAppearance($event)"
+        [density]="controlDensity()"
+        [autoSize]="false"
+      >
+        @for (option of options.appearance; track option) {
+        <solaris-option
+          selectionMode="single"
+          [showSelectionIndicator]="true"
+          [value]="option"
+          [label]="optionLabel(option)"
+        />
+        }
+      </solaris-select>
+      <solaris-checkbox
+        data-testid="lab-high-contrast"
+        class="header-contrast"
+        size="sm"
+        [ariaLabel]="t('shellContrast')"
+        [checked]="shellHighContrast()"
+        (checkedChange)="shellHighContrast.set($event)"
+        [density]="controlDensity()"
+        ><span class="lab-checkbox-label"
+          >{{ t('highContrast') }}</span
+        ></solaris-checkbox
+      >
+    </div>
+  </header>
+
+  <div class="mobile-toolbar">
+    <nav [attr.aria-label]="t('navigation')">
+      @for (item of navigation; track item.id) {
+      <a
+        solaris-button
+        appearance="ghost"
+        [density]="controlDensity()"
+        [href]="'#' + item.id"
+        >{{ navigationLabel(item.id) }}</a
+      >
+      }
+    </nav>
+    <button
+      solaris-button
+      appearance="outline"
+      [density]="controlDensity()"
+      type="button"
+      aria-controls="experiment-controls"
+      [attr.aria-expanded]="controlsOpen()"
+      (click)="controlsOpen.set(!controlsOpen())"
+    >
+      {{ t('tune') }}
+      <span aria-hidden="true">{{ controlsOpen() ? '−' : '+' }}</span>
+    </button>
+  </div>
+
+  <aside class="lab__navigation">
+    <div class="eyebrow">{{ t('workspace') }}</div>
+    <div class="lab__section-name">{{ t('foundations') }}</div>
+    <nav [attr.aria-label]="t('navigation')">
+      @for (item of navigation; track item.id) {
+      <a
+        solaris-button
+        appearance="ghost"
+        size="sm"
+        [density]="controlDensity()"
+        [href]="'#' + item.id"
+        ><span class="nav-index">{{ item.index }}</span>{{
+        navigationLabel(item.id) }}</a
+      >
+      }
+    </nav>
+    <div class="lab__isolation">
+      <span class="isolation-mark" aria-hidden="true">◇</span>
+      <strong>{{ t('isolated') }}</strong>
+      <p>{{ t('isolatedDetail') }}</p>
+      <span class="eyebrow">{{ t('experiment') }}</span>
+    </div>
+  </aside>
+
+  @if (mobileLayout()) {
+  <ng-container [ngTemplateOutlet]="inspector" />
+  }
+
+  <main
+    class="lab__main"
+    id="main"
+    tabindex="0"
+    [attr.aria-label]="t('foundations')"
+  >
+    <div class="intro">
+      <div class="eyebrow">{{ t('eyebrow') }}</div>
+      <h1>{{ t('title') }}</h1>
+      <p>{{ t('intro') }}</p>
+      <div class="intro__bottom">
+        <span class="direction-tag"
+          ><span aria-hidden="true">↗</span> {{ t('direction') }}</span
+        >
+        <button
+          solaris-button
+          appearance="outline"
+          [density]="controlDensity()"
+          type="button"
+          aria-controls="export-configuration"
+          [attr.aria-expanded]="exportOpen()"
+          (click)="exportOpen.set(true)"
+        >
+          {{ t('export') }} <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <div class="interface-note">
+        <strong>{{ t('labInterface') }}</strong
+        ><span>{{ t('labInterfaceNote') }}</span>
+      </div>
+    </div>
+
+    <section id="overview" class="study" tabindex="-1">
+      <div class="study__heading">
+        <span class="study__index">01</span>
+        <h2>{{ t('overview') }}</h2>
+      </div>
+      <p class="study__note">{{ t('overviewNote') }}</p>
+      <div class="comparison">
+        <div class="comparison__column">
+          <div class="comparison__label">
+            <strong>{{ t('current') }}</strong
+            ><span class="eyebrow">{{ t('baseline') }}</span>
+          </div>
+          <p class="comparison__note">{{ t('currentNote') }}</p>
+          <div
+            class="current-foundations"
+            [attr.data-theme]="currentTheme()"
+            [attr.data-density]="configuration().density"
+            [attr.data-preview-appearance]="dark() ? 'dark' : 'light'"
+          >
+            <app-foundation-specimen specimenId="current" />
+          </div>
+        </div>
+        <div class="comparison__column">
+          <div class="comparison__label">
+            <strong>{{ t('candidate') }}</strong
+            ><span class="live-tag"
+              ><span aria-hidden="true">●</span> {{ t('live') }}</span
+            >
+          </div>
+          <p class="comparison__note">{{ t('candidateNote') }}</p>
+          <div
+            class="candidate-foundations"
+            [ngStyle]="styles()"
+            [attr.data-preview-appearance]="dark() ? 'dark' : 'light'"
+          >
+            <app-foundation-specimen specimenId="candidate" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div
+      class="candidate-foundations"
+      [ngStyle]="styles()"
+      [attr.data-preview-appearance]="dark() ? 'dark' : 'light'"
+    >
+      <section id="color" class="study" tabindex="-1">
+        <div class="study__heading">
+          <span class="study__index">02</span>
+          <h2>{{ t('colorTitle') }}</h2>
+        </div>
+        <p class="study__note">{{ t('colorNote') }}</p>
+        <div class="color-study demo-surface">
+          <div class="demo-caption">{{ t('neutralRamp') }}</div>
+          <div class="neutral-ramp">
+            @for (swatch of neutralSwatches; track swatch.name) {
+            <div class="neutral-ramp__item">
+              <span
+                class="neutral-ramp__swatch"
+                [style.background]="swatch.color"
+                [attr.title]="swatch.name + ' ' + swatch.color"
+              ></span>
+              <span>{{ swatch.color }}</span>
+            </div>
+            }
+          </div>
+          <div class="demo-caption">{{ t('semantics') }}</div>
+          <div class="semantic-colors">
+            @for (color of contextualColors; track color.token) {
+            <div class="semantic-colors__item">
+              <span
+                class="semantic-colors__swatch"
+                [style.background]="colorValue(color.token)"
+              ></span>
+              <span
+                >{{ t(color.label) }}<code
+                  >{{ colorValue(color.token) }}</code
+                ></span
+              >
+            </div>
+            }
+          </div>
+        </div>
+        <div class="surface-study demo-surface">
+          <div>
+            <h3>{{ t('surfaceTitle') }}</h3>
+            <p>{{ t('surfaceNote') }}</p>
+          </div>
+          <div class="surface-study__samples">
+            <div data-surface="page">{{ t('page') }}</div>
+            <div data-surface="surface">{{ t('surface') }}</div>
+            <div data-surface="inset">{{ t('inset') }}</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="typography" class="study" tabindex="-1">
+        <div class="study__heading">
+          <span class="study__index">03</span>
+          <h2>{{ t('typeTitle') }}</h2>
+        </div>
+        <p class="study__note">{{ t('typeNote') }}</p>
+        <div class="type-study demo-surface">
+          <div class="type-study__top">
+            <div class="type-study__glyph" aria-hidden="true">
+              {{ t('technicalGlyph') }}
+            </div>
+            <div>
+              <div class="demo-caption">
+                {{ optionLabel(configuration().font) }} / {{
+                configuration().weight }}
+              </div>
+              <div class="type-study__alphabet">{{ t('typeAlphabet') }}</div>
+            </div>
+          </div>
+          <h3>{{ t('typeSpecimen') }}</h3>
+          <p>{{ t('typeBody') }}</p>
+          <div class="type-study__mono">
+            <span class="demo-caption"
+              >{{ t('fontMono') }} / {{ configuration().weight }}</span
+            ><code>{{ t('monoSpecimen') }}</code>
+          </div>
+        </div>
+      </section>
+
+      <section id="geometry" class="study" tabindex="-1">
+        <div class="study__heading">
+          <span class="study__index">04</span>
+          <h2>{{ t('scaleTitle') }}</h2>
+        </div>
+        <p class="study__note">{{ t('scaleNote') }}</p>
+        <div class="scale-study demo-surface">
+          <div>
+            <div class="demo-caption">{{ t('spacing') }}</div>
+            <div class="spacing-scale">
+              @for (space of spacing; track space) {
+              <div>
+                <span [style.height.px]="space" [style.width.px]="space"></span
+                ><code>{{ space }}</code>
+              </div>
+              }
+            </div>
+          </div>
+          <div>
+            <div class="demo-caption">{{ t('geometry') }}</div>
+            <div class="radius-scale">
+              @for (radius of radii; track radius) {
+              <div>
+                <span [style.border-radius.px]="radius"></span
+                ><code>{{ radius }}</code>
+              </div>
+              }
+            </div>
+          </div>
+        </div>
+        <p class="study__note">{{ t('densityNote') }}</p>
+      </section>
+
+      <section id="scope" class="study" tabindex="-1">
+        <div class="study__heading">
+          <span class="study__index">05</span>
+          <h2>{{ t('scopeTitle') }}</h2>
+        </div>
+        <p class="study__note">{{ t('scopeNote') }}</p>
+        <solaris-checkbox
+          class="scope-toggle"
+          [ariaLabel]="t('override')"
+          [checked]="localOverride()"
+          (checkedChange)="localOverride.set($event)"
+          [density]="controlDensity()"
+          ><span class="lab-checkbox-label"
+            >{{ t('override') }}</span
+          ></solaris-checkbox
+        >
+        <div class="scope-study">
+          <div class="demo-surface">
+            <div class="demo-caption">{{ t('inherited') }}</div>
+            <p>{{ t('scopeBody') }}</p>
+            <button type="button" class="demo-button">
+              {{ t('scopeAction') }}
+            </button>
+          </div>
+          <div
+            class="demo-surface"
+            [attr.data-instance-override]="localOverride()"
+            data-testid="local-scope"
+          >
+            <div class="demo-caption">{{ t('overridden') }}</div>
+            <p>{{ t('scopeBody') }}</p>
+            <button type="button" class="demo-button">
+              {{ t('scopeAction') }}
+            </button>
+          </div>
+        </div>
+        <div class="token-layers">
+          <span class="eyebrow">{{ t('tokenLayers') }}</span>
+          <ol>
+            <li>{{ t('primitive') }}<code>color.ink</code></li>
+            <li>{{ t('semantic') }}<code>action</code></li>
+            <li>{{ t('component') }}<code>button-bg</code></li>
+            <li>{{ t('instance') }}<code>local button-bg</code></li>
+          </ol>
+        </div>
+        <div class="contrast-study demo-surface">
+          <h3>{{ t('contrastTitle') }}</h3>
+          <p>{{ t('contrastNote') }}</p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{{ t('tokenPair') }}</th>
+                <th scope="col">{{ t('ratio') }}</th>
+                <th scope="col">{{ t('target') }}</th>
+                <th scope="col">{{ t('statusLabel') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (measurement of contrasts(); track measurement.label) {
+              <tr>
+                <th scope="row">{{ contrastLabel(measurement.label) }}</th>
+                <td>{{ formatRatio(measurement.ratio) }}:1</td>
+                <td>{{ measurement.minimum }}:1</td>
+                <td [attr.data-pass]="measurement.ratio >= measurement.minimum">
+                  {{ measurement.ratio >= measurement.minimum ? t('pass') :
+                  t('review') }}
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+          <div class="contrast-study__focus">
+            <button class="demo-button" data-variant="outline" type="button">
+              {{ t('focusAction') }}</button
+            ><span>{{ t('focusHelp') }}</span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <aside class="dtcg-note">
+      <span aria-hidden="true">◇</span>
+      <div>
+        <strong>{{ t('dtcgTitle') }}</strong>
+        <p>{{ t('dtcgNote') }}</p>
+      </div>
+    </aside>
+    <footer>
+      <span class="eyebrow">{{ t('footer') }}</span>
+      <p>{{ t('footerNote') }}</p>
+    </footer>
+  </main>
+
+  @if (!mobileLayout()) {
+  <ng-container [ngTemplateOutlet]="inspector" />
+  }
+
+  <ng-template #inspector>
+    <aside
+      id="experiment-controls"
+      class="inspector"
+      tabindex="0"
+      [attr.aria-label]="t('inspector')"
+      [attr.data-controls-open]="controlsOpen()"
+    >
+      <div class="inspector__heading">
+        <span class="eyebrow">{{ t('liveParameters') }}</span>
+        <h2>{{ t('inspector') }}</h2>
+        <p>{{ t('inspectorNote') }}</p>
+      </div>
+      <section class="inspector__group" aria-labelledby="appearance-group">
+        <h3 id="appearance-group">{{ t('previewGroup') }}</h3>
+        <div class="inspector__field">
+          <span id="preview-appearance-label" class="inspector__label"
+            >{{ t('mode') }}</span
+          >
+          <solaris-select
+            id="preview-appearance"
+            ariaLabelledby="preview-appearance-label"
+            [value]="configuration().appearance"
+            (valueChange)="change('appearance', $event)"
+            [density]="controlDensity()"
+            [autoSize]="false"
+          >
+            @for (option of options.appearance; track option) {
+            <solaris-option
+              selectionMode="single"
+              [showSelectionIndicator]="true"
+              [value]="option"
+              [label]="optionLabel(option)"
+            />
+            }
+          </solaris-select>
+        </div>
+        @if (configuration().appearance === 'system') {
+        <p>
+          {{ t('followsSystem') }} · {{ optionLabel(dark() ? 'dark' : 'light')
+          }}
+        </p>
+        }
+        <solaris-checkbox
+          [ariaLabel]="t('highContrast')"
+          [checked]="configuration().highContrast"
+          (checkedChange)="setHighContrast($event)"
+          [density]="controlDensity()"
+          ><span class="lab-checkbox-label"
+            >{{ t('highContrast') }}</span
+          ></solaris-checkbox
+        >
+      </section>
+      @for (group of inspectorGroups; track group.label) {
+      <section class="inspector__group" [attr.aria-labelledby]="group.label">
+        <h3 [id]="group.label">{{ t(group.label) }}</h3>
+        <div class="inspector__fields">
+          @for (field of group.fields; track field.key) {
+          <div class="inspector__field">
+            <span [id]="field.key + '-label'" class="inspector__label"
+              >{{ t(field.label) }}</span
+            >
+            <solaris-select
+              [id]="field.key === 'typography' ? 'type-scale' : field.key"
+              [ariaLabelledby]="field.key + '-label'"
+              [value]="configuration()[field.key]"
+              (valueChange)="change(field.key, $event)"
+              [density]="controlDensity()"
+              [autoSize]="false"
+            >
+              @for (option of options[field.key]; track option) {
+              <solaris-option
+                selectionMode="single"
+                [showSelectionIndicator]="true"
+                [value]="option"
+                [label]="optionLabel(option)"
+              />
+              }
+            </solaris-select>
+          </div>
+          }
+        </div>
+        @if (group.label === 'colorGroup') {
+        <p>{{ t('paletteNote') }} {{ t('accentNote') }}</p>
+        }
+      </section>
+      }
+      <p class="inspector__footnote">{{ t('candidateOnly') }}</p>
+      <button
+        solaris-button
+        class="inspector__reset"
+        appearance="outline"
+        [fullWidth]="true"
+        [density]="controlDensity()"
+        type="button"
+        (click)="reset()"
+      >
+        {{ t('reset') }}
+      </button>
+      <div role="status" class="feedback">{{ feedback() }}</div>
+    </aside>
+  </ng-template>
+
+  @if (exportOpen()) {
+  <div class="export-backdrop" role="presentation">
+    <section
+      id="export-configuration"
+      class="export-panel"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="t('exportTitle')"
+      cdkTrapFocus
+      [cdkTrapFocusAutoCapture]="true"
+      (keydown.escape)="exportOpen.set(false)"
+    >
+      <div class="export-panel__heading">
+        <h2>{{ t('exportTitle') }}</h2>
+        <button
+          solaris-button
+          appearance="ghost"
+          [density]="controlDensity()"
+          type="button"
+          (click)="exportOpen.set(false)"
+        >
+          {{ t('close') }}
+        </button>
+      </div>
+      <p>{{ t('exportNote') }}</p>
+      <label for="experiment-json">{{ t('exportLabel') }}</label>
+      <textarea
+        solaris-textarea
+        id="experiment-json"
+        cdkFocusInitial
+        readonly
+        [value]="exported()"
+        spellcheck="false"
+      ></textarea>
+      <div class="export-panel__actions">
+        <button
+          solaris-button
+          [density]="controlDensity()"
+          type="button"
+          (click)="copyConfiguration()"
+        >
+          {{ t('copy') }}</button
+        ><span role="status">{{ feedback() }}</span>
+      </div>
+    </section>
+  </div>
+  }
+</div>

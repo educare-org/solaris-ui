@@ -6,6 +6,7 @@
     "start": "node tools/scripts/check-workspace.mjs && node tools/scripts/check-package-manager.mjs && pnpm nx serve showcase --port=4300",
     "dev": "pnpm start",
     "showcase": "pnpm start",
+    "design-lab": "node tools/scripts/check-workspace.mjs && node tools/scripts/check-package-manager.mjs && pnpm nx serve design-lab --port=4400",
     "build": "pnpm nx run-many -t build",
     "build:lib": "pnpm nx build angular && pnpm build:schematics",
     "build:schematics": "pnpm nx run angular:build:schematics",
@@ -47,7 +48,7 @@
     "test:scope": "pnpm nx test angular --coverage=false --include",
     "test:coverage": "pnpm nx run-many -t test:coverage",
     "check": "node tools/scripts/run-checks.mjs",
-    "typecheck": "pnpm tsc --noEmit -p packages/angular/tsconfig.lib.json && pnpm tsc --noEmit -p apps/showcase/tsconfig.app.json",
+    "typecheck": "pnpm tsc --noEmit -p packages/angular/tsconfig.lib.json && pnpm tsc --noEmit -p apps/showcase/tsconfig.app.json && pnpm nx typecheck design-lab",
     "verify": "node tools/scripts/verify.mjs"
   },
   "packageManager": "pnpm@10.33.2",

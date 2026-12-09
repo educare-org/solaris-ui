@@ -1,0 +1,246 @@
+@use '../../../packages/angular/src/styles/theme' as solaris;
+@use '../../../packages/angular/src/styles/core' as solaris-core;
+@use '../../../packages/angular/src/styles/button';
+@use '../../../packages/angular/src/styles/form-field';
+@use '../../../packages/angular/src/styles/textarea';
+@use '../../../packages/angular/src/styles/popover';
+@use './app/token/lab-shell';
+
+@include solaris-core.core();
+@include solaris.theme(
+  (
+    color-scheme: light,
+    density: compact,
+    radius: md,
+  )
+);
+
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url('/fonts/instrument-sans-variable.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-400.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-500.ttf') format('truetype');
+}
+
+body {
+  margin: 0;
+  background: var(--solaris-neutral-page);
+  font-family: var(--solaris-font-family-sans), system-ui;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+html[data-theme='dark'],
+html[data-theme='high-contrast-dark'] {
+  color-scheme: dark;
+}
+
+@media (width <= 900px) {
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 156px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html[data-reduced-motion='true'] {
+  scroll-behavior: auto;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--solaris-lab-scroll-thumb) transparent;
+}
+
+.lab
+  :is(
+    .lab__main,
+    .inspector,
+    .lab__navigation nav,
+    .mobile-toolbar nav,
+    .export-panel
+  ) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--solaris-lab-scroll-thumb) transparent;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+html:hover,
+.lab
+  :is(
+    .lab__main,
+    .inspector,
+    .lab__navigation nav,
+    .mobile-toolbar nav,
+    .export-panel
+  ):hover {
+  scrollbar-color: var(--solaris-lab-scroll-hover) transparent;
+}
+
+html::-webkit-scrollbar,
+.lab ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-thumb,
+.lab ::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background: var(--solaris-lab-scroll-thumb);
+  background-clip: padding-box;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+.lab ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--solaris-lab-scroll-hover);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.current-foundations {
+  --solaris-lab-page: var(--solaris-neutral-page);
+  --solaris-lab-surface: var(--solaris-neutral-default);
+  --solaris-lab-panel-bg: var(--solaris-neutral-default);
+  --solaris-lab-inset: var(--solaris-neutral-sunken);
+  --solaris-lab-text: var(--solaris-neutral-text-heading);
+  --solaris-lab-muted: var(--solaris-neutral-text-secondary);
+  --solaris-lab-line: var(--solaris-neutral-border-default);
+  --solaris-lab-control-line: var(--solaris-neutral-border-strong);
+  --solaris-lab-action: var(--solaris-primary-solid);
+  --solaris-lab-on-action: var(--solaris-primary-on-solid);
+  --solaris-lab-button-bg: var(--solaris-primary-solid);
+  --solaris-lab-button-ink: var(--solaris-primary-on-solid);
+  --solaris-lab-button-radius: var(--solaris-radius-md);
+  --solaris-lab-field-bg: var(--solaris-neutral-default);
+  --solaris-lab-success: var(--solaris-success-foreground);
+  --solaris-lab-warning: var(--solaris-warning-foreground);
+  --solaris-lab-danger: var(--solaris-danger-foreground);
+  --solaris-lab-accent: var(--solaris-primary-solid);
+  --solaris-lab-on-accent: var(--solaris-primary-on-solid);
+  --solaris-lab-font: var(--solaris-font-family-sans);
+  --solaris-lab-mono: var(--solaris-font-family-mono);
+  --solaris-lab-weight: var(--solaris-font-weight-regular);
+  --solaris-lab-font-size: var(--solaris-font-size-xs);
+  --solaris-lab-heading-size: var(--solaris-font-size-xl);
+  --solaris-lab-gap: var(--solaris-density-gap-sm);
+  --solaris-lab-padding: var(--solaris-density-padding-xl);
+  --solaris-lab-control-height: var(--solaris-density-min-height);
+  --solaris-lab-radius: var(--solaris-radius-md);
+  --solaris-lab-border-width: 1px;
+  --solaris-lab-shadow: none;
+  --solaris-lab-focus: var(--solaris-primary-solid);
+  --solaris-lab-focus-width: 2px;
+  --solaris-lab-focus-offset: 2px;
+}
+
+.current-foundations[data-theme='high-contrast'],
+.current-foundations[data-theme='high-contrast-dark'] {
+  --solaris-lab-focus: var(--solaris-neutral-text-heading);
+  --solaris-lab-focus-width: 3px;
+}
+
+[data-preview-appearance='light'] {
+  color-scheme: light;
+}
+
+[data-preview-appearance='dark'] {
+  color-scheme: dark;
+}
+
+.demo-button {
+  min-height: var(--solaris-lab-control-height);
+  min-width: 24px;
+  padding: 2px var(--solaris-lab-gap);
+  border: var(--solaris-lab-border-width) solid var(--solaris-lab-button-bg);
+  border-radius: var(--solaris-lab-button-radius);
+  background: var(--solaris-lab-button-bg);
+  color: var(--solaris-lab-button-ink);
+  font: 500 var(--solaris-lab-font-size) / 1.5 var(--solaris-lab-font);
+  cursor: pointer;
+}
+
+.demo-button[data-variant='outline'] {
+  border-color: var(--solaris-lab-control-line);
+  color: var(--solaris-lab-text);
+  background: var(--solaris-lab-surface);
+}
+
+.demo-button:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.demo-button:active:not(:disabled) {
+  filter: brightness(0.9);
+}
+
+.demo-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.candidate-foundations .demo-button:focus-visible,
+.candidate-foundations .specimen input:focus-visible,
+.current-foundations .demo-button:focus-visible,
+.current-foundations .specimen input:focus-visible {
+  outline: var(--solaris-lab-focus-width) solid var(--solaris-lab-focus);
+  outline-offset: var(--solaris-lab-focus-offset);
+}
+
+[data-instance-override='true'] {
+  --solaris-lab-button-bg: var(--solaris-lab-accent);
+  --solaris-lab-button-ink: var(--solaris-lab-on-accent);
+  --solaris-lab-button-radius: 8px;
+}
+
+@media (width <= 760px), (pointer: coarse) {
+  .demo-button,
+  .specimen__field input {
+    min-height: max(44px, var(--solaris-lab-control-height));
+  }
+}
+
+@media (forced-colors: active) {
+  .demo-button {
+    border: 1px solid buttontext;
+  }
+}

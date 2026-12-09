@@ -1,0 +1,60 @@
+.export-panel {
+  width: min(640px, calc(100% - 48px));
+  max-height: 85dvh;
+  overflow-y: auto;
+  padding: var(--solaris-lab-shell-space-5);
+  background: var(--solaris-lab-shell-bg);
+  color: var(--solaris-lab-shell-text);
+  border: 1px solid var(--solaris-lab-shell-strong);
+  border-radius: var(--solaris-lab-shell-radius);
+  box-shadow: 0 16px 64px #00000033;
+}
+
+.export-backdrop {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #00000066;
+}
+
+.export-panel__heading,
+.export-panel__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--solaris-lab-shell-space-3);
+}
+
+.export-panel p {
+  margin-block: var(--solaris-lab-shell-space-4);
+  color: var(--solaris-lab-shell-muted);
+}
+
+.export-panel label {
+  display: block;
+  margin-bottom: var(--solaris-lab-shell-space-2);
+}
+
+.export-panel textarea {
+  width: 100%;
+  height: 260px;
+  resize: vertical;
+  padding: var(--solaris-lab-shell-space-3);
+  border: 1px solid var(--solaris-lab-shell-strong);
+  color: var(--solaris-lab-shell-text);
+  background: var(--solaris-lab-shell-subtle);
+  font: 400 var(--solaris-lab-shell-small) / 1.5 var(--solaris-lab-shell-mono);
+}
+
+.export-panel__actions {
+  justify-content: start;
+  margin-top: var(--solaris-lab-shell-space-3);
+}
+
+@media (width <= 760px) {
+  .export-panel {
+    width: calc(100% - 32px);
+  }
+}

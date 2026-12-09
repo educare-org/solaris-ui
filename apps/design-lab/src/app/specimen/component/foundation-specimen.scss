@@ -1,0 +1,137 @@
+:host {
+  display: block;
+  min-width: 0;
+  height: 100%;
+}
+
+.specimen {
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--solaris-lab-padding);
+  background: var(--solaris-lab-panel-bg);
+  color: var(--solaris-lab-text);
+  border: var(--solaris-lab-border-width) solid var(--solaris-lab-line);
+  border-radius: var(--solaris-lab-radius);
+  box-shadow: var(--solaris-lab-shadow);
+  font: var(--solaris-lab-weight) var(--solaris-lab-font-size) / 1.5
+    var(--solaris-lab-font);
+}
+
+h3 {
+  margin: var(--solaris-lab-gap) 0;
+  font-size: var(--solaris-lab-heading-size);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.specimen__context,
+.specimen__technical {
+  font-family: var(--solaris-lab-mono);
+  font-size: var(--solaris-lab-caption-size);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--solaris-lab-muted);
+}
+
+.specimen__description {
+  margin: 0 0 var(--solaris-lab-padding);
+  color: var(--solaris-lab-muted);
+  max-width: 32ch;
+}
+
+.specimen__metric {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--solaris-lab-gap);
+  background: var(--solaris-lab-inset);
+  border-radius: var(--solaris-lab-radius);
+  padding: var(--solaris-lab-padding);
+  margin-bottom: var(--solaris-lab-padding);
+}
+
+.specimen__number {
+  font-size: var(--solaris-lab-heading-size);
+  line-height: 1.2;
+  margin-top: var(--solaris-lab-gap);
+}
+
+.specimen__muted,
+.specimen__hint {
+  color: var(--solaris-lab-muted);
+  font-size: var(--solaris-lab-font-size);
+}
+
+.specimen__field {
+  display: grid;
+  gap: var(--solaris-lab-gap);
+}
+
+label {
+  font-weight: 500;
+}
+
+.specimen__field input {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  min-height: var(--solaris-lab-control-height);
+  padding: var(--solaris-lab-focus-offset) var(--solaris-lab-gap);
+  font: inherit;
+  color: var(--solaris-lab-text);
+  background: var(--solaris-lab-field-bg);
+  border: var(--solaris-lab-border-width) solid var(--solaris-lab-control-line);
+  border-radius: var(--solaris-lab-radius);
+}
+
+.specimen__check {
+  display: flex;
+  align-items: center;
+  gap: var(--solaris-lab-gap);
+  min-height: var(--solaris-lab-touch-target);
+  margin-top: var(--solaris-lab-gap);
+  font-weight: inherit;
+  cursor: pointer;
+}
+
+.specimen__check input {
+  width: var(--solaris-lab-checkbox-size);
+  height: var(--solaris-lab-checkbox-size);
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--solaris-lab-action);
+}
+
+.specimen__status {
+  color: var(--solaris-lab-success);
+  margin: var(--solaris-lab-gap) 0 var(--solaris-lab-padding);
+}
+
+.specimen__actions {
+  display: flex;
+  gap: var(--solaris-lab-gap);
+  flex-wrap: wrap;
+}
+
+.specimen__feedback {
+  min-height: var(--solaris-lab-feedback-height);
+  margin: var(--solaris-lab-gap) 0;
+  color: var(--solaris-lab-muted);
+}
+
+.specimen__technical {
+  border-top: 1px solid var(--solaris-lab-line);
+  padding-top: var(--solaris-lab-padding);
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (width <= 760px), (pointer: coarse) {
+  .specimen__field input {
+    min-height: max(
+      var(--solaris-lab-touch-target),
+      var(--solaris-lab-control-height)
+    );
+  }
+}

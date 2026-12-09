@@ -1,0 +1,100 @@
+{
+  "name": "design-lab",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/design-lab/src",
+  "tags": ["type:app", "scope:experimental"],
+  "implicitDependencies": ["angular"],
+  "namedInputs": {
+    "default": ["{projectRoot}/**/*", "sharedGlobals", "currentFoundations"],
+    "currentFoundations": [
+      "{workspaceRoot}/packages/angular/src/styles/**/*",
+      "{workspaceRoot}/docs/assets/brand/symbol-on-*.svg",
+      "{workspaceRoot}/docs/assets/brand/wordmark/lockup-horizontal-on-*.svg"
+    ]
+  },
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/design-lab",
+        "index": "apps/design-lab/src/index.html",
+        "browser": "apps/design-lab/src/main.ts",
+        "tsConfig": "apps/design-lab/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "stylePreprocessorOptions": {
+          "includePaths": ["packages/angular/src/styles"]
+        },
+        "assets": [
+          { "glob": "**/*", "input": "apps/design-lab/public" },
+          {
+            "glob": "symbol-on-*.svg",
+            "input": "docs/assets/brand",
+            "output": "brand"
+          },
+          {
+            "glob": "lockup-horizontal-on-*.svg",
+            "input": "docs/assets/brand/wordmark",
+            "output": "brand"
+          }
+        ],
+        "styles": [
+          "packages/angular/src/styles/fonts/geist/geist-fonts.css",
+          "apps/design-lab/src/styles.scss"
+        ]
+      },
+      "configurations": {
+        "production": {
+          "outputHashing": "all",
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "600kb",
+              "maximumError": "800kb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "16kb",
+              "maximumError": "24kb"
+            }
+          ]
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "dependsOn": ["^build"],
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "options": { "host": "127.0.0.1", "port": 4400 },
+      "configurations": {
+        "development": { "buildTarget": "design-lab:build:development" },
+        "production": { "buildTarget": "design-lab:build:production" }
+      }
+    },
+    "typecheck": {
+      "dependsOn": ["^build"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm exec ngc --noEmit -p apps/design-lab/tsconfig.app.json"
+      }
+    },
+    "lint": { "executor": "@nx/eslint:lint" },
+    "test": {
+      "dependsOn": ["^build"],
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "buildTarget": "design-lab:build:development",
+        "watch": false
+      }
+    }
+  }
+}
