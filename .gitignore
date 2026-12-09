@@ -76,3 +76,9 @@ apps/showcase-e2e/test-results/
 apps/showcase-e2e/playwright-report/
 # Codegraph local index (per-machine, regenerable via codegraph init)
 .codegraph/
+
+# Local SonarQube credentials auto-loaded by docker-compose.sonar.yml (never committed)
+.env.sonar
+
+# SonarScanner working directory (regenerable per analysis run)
+.scannerwork/

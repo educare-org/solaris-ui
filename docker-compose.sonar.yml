@@ -1,0 +1,63 @@
+# Solaris UI — local SonarQube Community Build + PostgreSQL for recurring analysis.
+# Starting containers requires explicit owner authorization and a running Docker daemon.
+# Image tags verified active on Docker Hub on 2026-12-09:
+# sonarqube 26.12.0.136340-community (Community Build, supports PostgreSQL 15-18),
+# postgres 17 (within the supported 15-18 range, UTF-8 by default).
+# Credentials are never stored in this repository. Copy `.env.sonar.example`
+# to `.env.sonar` once (gitignored) and fill in real values. That file feeds
+# the containers in TWO different ways — do not confuse them:
+# (1) `env_file:` below injects values INSIDE the containers at runtime only;
+# it is NEVER used for Compose-level `${VAR}` interpolation.
+# (2) `${VAR}` interpolation happens on the host before containers start and
+# reads ONLY the shell environment or the file passed via --env-file.
+# Reproducible start from a fresh session (no prior export needed):
+#   docker compose --env-file .env.sonar -f docker-compose.sonar.yml up -d
+# The scanner token (SONAR_TOKEN) always stays in the process environment
+# (e.g. setx SONAR_TOKEN "...") and is never read from that file.
+services:
+  db:
+    image: postgres:17
+    env_file:
+      - path: .env.sonar
+        required: false
+    environment:
+      POSTGRES_USER: ${SONAR_POSTGRES_USER:?Set SONAR_POSTGRES_USER in the environment.}
+      POSTGRES_PASSWORD: ${SONAR_POSTGRES_PASSWORD:?Set SONAR_POSTGRES_PASSWORD in the environment.}
+      POSTGRES_DB: ${SONAR_POSTGRES_DB:?Set SONAR_POSTGRES_DB in the environment.}
+    volumes:
+      - solaris_sonar_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  sonarqube:
+    image: sonarqube:26.12.0.136340-community
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - path: .env.sonar
+        required: false
+    environment:
+      SONAR_JDBC_URL: jdbc:postgresql://db:5432/${SONAR_POSTGRES_DB:?Set SONAR_POSTGRES_DB in the environment.}
+      SONAR_JDBC_USERNAME: ${SONAR_POSTGRES_USER:?Set SONAR_POSTGRES_USER in the environment.}
+      SONAR_JDBC_PASSWORD: ${SONAR_POSTGRES_PASSWORD:?Set SONAR_POSTGRES_PASSWORD in the environment.}
+    volumes:
+      - solaris_sonar_data:/opt/sonarqube/data
+      - solaris_sonar_logs:/opt/sonarqube/logs
+      - solaris_sonar_extensions:/opt/sonarqube/extensions
+    ports:
+      # Host port 9000 is occupied by an unrelated project (cohort-minio);
+      # that stack is never touched, so SonarQube listens on loopback 9002.
+      - '127.0.0.1:9002:9000'
+    restart: unless-stopped
+
+volumes:
+  solaris_sonar_postgres:
+  solaris_sonar_data:
+  solaris_sonar_logs:
+  solaris_sonar_extensions:
