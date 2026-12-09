@@ -1,5 +1,5 @@
 ---
-name: Solaris Design Review
+name: solaris-design-review
 description: Review rendered Solaris interfaces against Refined Precision using visual evidence. Cannot grant artistic approval.
 ---
 

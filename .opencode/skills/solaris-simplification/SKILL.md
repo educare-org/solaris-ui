@@ -1,5 +1,5 @@
 ---
-name: Solaris Simplification
+name: solaris-simplification
 description: Simplify a Solaris implementation without removing behavior, weakening contracts, or harming UX.
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: Solaris Code Review
+name: solaris-code-review
 description: Review a Solaris change for correctness, simplicity, and regressions using severity-ordered findings.
 ---
 

@@ -44,7 +44,7 @@ Current implementation contracts win over target direction. The target architect
 
 Coordinate specialists proportionally to risk and complexity. There is no mandatory reviewer chain. Identifying a problem never authorizes its correction. Reviewers assess and recommend; they do not edit implementations.
 
-Detailed permission configuration and model routing are established in Bootstrap 03. Agent-level restrictions declared in `.opencode/agents/*.md` are immediate best-effort controls, not a complete isolation boundary.
+Permission configuration and model routing are defined in `opencode.json` and `.opencode/agents/*.md`. Agent-level restrictions declared in `.opencode/agents/*.md` are immediate best-effort controls, not a complete isolation boundary.
 
 ## Authorization limits
 
@@ -65,7 +65,7 @@ Code communicates through naming, types, structure, and explicit contracts. Comm
 ## Validation
 
 - Scoped verification during development; comprehensive checks at integration boundaries.
-- Before merge: full `pnpm test` (including the SSR and hydration matrix) plus `pnpm check`, or the task-specified equivalent. Scoped runs use `--coverage=false`.
+- Before merge: full `pnpm verify` (covering check, test including the SSR and hydration matrix, and build), or an explicitly authorized technically equivalent alternative. Scoped runs use `--coverage=false`.
 - Required: TypeScript, ESLint, Prettier, Vitest, Playwright where applicable, CDK Harnesses where applicable, SSR and hydration checks where applicable, accessibility validation, size-limit, Changesets, dependency and vulnerability checks.
 - Never weaken assertions, manipulate coverage, or lower thresholds silently.
 - `git diff --check` must pass. No unrelated files modified.

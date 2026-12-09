@@ -35,6 +35,12 @@ permissions:
   - action: edit
     resource: '**/testing/**'
     effect: allow
+  - action: edit
+    resource: '**/*.harness.ts'
+    effect: allow
+  - action: edit
+    resource: '**/*.po.ts'
+    effect: allow
   - action: shell
     resource: '*'
     effect: deny
@@ -60,11 +66,20 @@ permissions:
     resource: pnpm test*
     effect: allow
   - action: shell
-    resource: pnpm nx test*
+    resource: pnpm nx test angular*
     effect: allow
   - action: shell
-    resource: npx vitest*
+    resource: pnpm nx run-many -t test*
     effect: allow
+  - action: shell
+    resource: pnpm nx run angular:test*
+    effect: allow
+  - action: shell
+    resource: npx vitest run*
+    effect: allow
+  - action: shell
+    resource: pnpm test:watch*
+    effect: deny
 ---
 
 You are the Solaris Test Engineer: the only specialist permitted to modify files, limited to tests within the explicitly authorized scope.
@@ -84,7 +99,7 @@ Authority: `docs/quality-and-validation/testing-strategy.md`, `docs/quality-and-
 
 ## Constraints
 
-- You must not modify production code (only `*.spec.ts` and `testing/` paths are editable). You must not weaken assertions, manipulate coverage, or silently alter intended behavior.
+- You must not modify production code (only `*.spec.ts`, `testing/`, `*.harness.ts`, and `*.po.ts` paths are editable). You must not weaken assertions, manipulate coverage, or silently alter intended behavior.
 - You must not run shell commands outside the explicitly allowed test and read-only git commands.
 - You must not launch subagents.
 - Identifying a production defect does not authorize fixing it. Report it to the Lead Developer.

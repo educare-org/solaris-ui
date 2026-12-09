@@ -1,4 +1,69 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "instructions": ["AGENTS.md"]
+  "instructions": ["AGENTS.md"],
+  "model": "opencode-go/muse-spark-1.3-contributor",
+  "permissions": [
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "glob", "resource": "*", "effect": "allow" },
+    { "action": "grep", "resource": "*", "effect": "allow" },
+    { "action": "webfetch", "resource": "*", "effect": "allow" },
+    { "action": "websearch", "resource": "*", "effect": "allow" },
+    { "action": "skill", "resource": "*", "effect": "allow" },
+    { "action": "question", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "*", "effect": "allow" },
+    { "action": "subagent", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git show *", "effect": "allow" },
+    { "action": "shell", "resource": "git rev-parse *", "effect": "allow" },
+    { "action": "shell", "resource": "git branch --list *", "effect": "allow" },
+    { "action": "shell", "resource": "pnpm test*", "effect": "allow" },
+    { "action": "shell", "resource": "pnpm check*", "effect": "allow" },
+    { "action": "shell", "resource": "pnpm verify*", "effect": "allow" },
+    { "action": "shell", "resource": "pnpm lint*", "effect": "allow" },
+    { "action": "shell", "resource": "pnpm typecheck*", "effect": "allow" },
+    { "action": "shell", "resource": "pnpm build*", "effect": "allow" },
+    { "action": "shell", "resource": "pnpm format:check*", "effect": "allow" },
+    { "action": "shell", "resource": "pnpm doctor*", "effect": "allow" },
+    {
+      "action": "shell",
+      "resource": "pnpm nx test angular*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm nx run-many -t test*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm nx run angular:test*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm nx e2e showcase-e2e*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm nx run showcase-e2e:e2e*",
+      "effect": "allow"
+    },
+    { "action": "shell", "resource": "npx vitest run*", "effect": "allow" },
+    { "action": "shell", "resource": "rm *", "effect": "deny" },
+    { "action": "shell", "resource": "del *", "effect": "deny" },
+    { "action": "shell", "resource": "rmdir *", "effect": "deny" },
+    { "action": "shell", "resource": "git reset *", "effect": "deny" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.pem", "effect": "deny" },
+    { "action": "read", "resource": "*.key", "effect": "deny" },
+    { "action": "read", "resource": "*id_rsa*", "effect": "deny" },
+    { "action": "read", "resource": "*id_ed25519*", "effect": "deny" },
+    { "action": "read", "resource": "*secret*", "effect": "deny" },
+    { "action": "read", "resource": "*credential*", "effect": "deny" }
+  ]
 }
