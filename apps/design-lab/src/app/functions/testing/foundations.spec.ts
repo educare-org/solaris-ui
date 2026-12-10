@@ -232,7 +232,7 @@ describe('experimental tokens', () => {
   );
 
   it.each([
-    ['compact', '13px'],
+    ['compact', '14px'],
     ['standard', '14px'],
     ['reading', '16px'],
   ] as const)('derives the %s type scale', (typography, size) => {
@@ -261,7 +261,7 @@ describe('experimental tokens', () => {
     expect(resolveToken(tokens, 'component.button-radius')).toBe(size);
   });
 
-  it('derives typeface, weight, borders and elevation from the candidate', () => {
+  it('derives typeface, weight, line height, borders and elevation from the candidate', () => {
     const tokens = createExperimentalTokens(
       {
         ...DEFAULT_CONFIGURATION,
@@ -277,11 +277,56 @@ describe('experimental tokens', () => {
       '"Geist Sans", sans-serif',
     );
     expect(resolveToken(tokens, 'semantic.weight')).toBe('500');
+    expect(resolveToken(tokens, 'semantic.font-size')).toBe('14px');
+    expect(resolveToken(tokens, 'semantic.line-height')).toBe('20px');
     expect(resolveToken(tokens, 'semantic.border-width')).toBe('2px');
     expect(resolveToken(tokens, 'semantic.focus-width')).toBe('2px');
     expect(resolveToken(tokens, 'semantic.shadow')).toBe(
       tokenCssValue(EXPERIMENTAL_PRIMITIVES['shadow-lifted']),
     );
+  });
+
+  it('keeps approved reference colors while foreground complements stay distinct', () => {
+    const light = createExperimentalTokens(DEFAULT_CONFIGURATION, false);
+    const dark = createExperimentalTokens(DEFAULT_CONFIGURATION, true);
+
+    expect(resolveToken(light, 'semantic.warning')).toBe('#facc15');
+    expect(resolveToken(dark, 'semantic.warning')).toBe('#f5bc3d');
+    expect(resolveToken(light, 'semantic.success')).toBe('#19734a');
+    expect(resolveToken(dark, 'semantic.success')).toBe('#4dd990');
+    expect(resolveToken(light, 'semantic.danger')).toBe('#b92b37');
+    expect(resolveToken(dark, 'semantic.danger')).toBe('#ff7885');
+    for (const name of ['success', 'warning', 'danger'] as const) {
+      expect(resolveToken(light, `semantic.${name}-ink`)).not.toBe(
+        resolveToken(light, `semantic.${name}`),
+      );
+    }
+    expect(resolveToken(light, 'semantic.on-warning')).toBe('#141414');
+    expect(resolveToken(dark, 'semantic.on-warning')).toBe('#000000');
+  });
+
+  it('derives high-contrast accent complements from the same hue', () => {
+    const light = createExperimentalTokens(
+      { ...DEFAULT_CONFIGURATION, accent: 'cobalt', highContrast: true },
+      false,
+    );
+    const dark = createExperimentalTokens(
+      { ...DEFAULT_CONFIGURATION, accent: 'cobalt', highContrast: true },
+      true,
+    );
+
+    expect(resolveToken(light, 'semantic.accent')).toBe('#1e40b8');
+    expect(resolveToken(dark, 'semantic.accent')).toBe('#8fb0ff');
+    const iris = createExperimentalTokens(
+      { ...DEFAULT_CONFIGURATION, accent: 'iris', highContrast: true },
+      false,
+    );
+    expect(resolveToken(iris, 'semantic.accent')).toBe('#5f36b4');
+    const vermilionDark = createExperimentalTokens(
+      { ...DEFAULT_CONFIGURATION, accent: 'vermilion', highContrast: true },
+      true,
+    );
+    expect(resolveToken(vermilionDark, 'semantic.accent')).toBe('#ff925c');
   });
 
   it('forces strong boundaries and flat elevation in high contrast', () => {
@@ -464,9 +509,10 @@ describe('foundation contrast', () => {
         ['text', 'page'],
         ['text', 'inset'],
         ['muted', 'inset'],
-        ['success', 'surface'],
-        ['warning', 'surface'],
-        ['danger', 'surface'],
+        ['success-ink', 'surface'],
+        ['warning-ink', 'surface'],
+        ['danger-ink', 'surface'],
+        ['on-warning', 'warning'],
         ['on-accent', 'accent'],
       ] as const;
 

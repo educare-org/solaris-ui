@@ -14,7 +14,7 @@
     );
   grid-template-rows: auto minmax(0, 1fr);
   height: 100dvh;
-  overflow: hidden;
+  overflow: clip;
   background: var(--solaris-lab-shell-bg);
   color: var(--solaris-lab-shell-text);
   font: 400 var(--solaris-lab-shell-body) / 1.55 var(--solaris-lab-shell-font);
@@ -144,6 +144,55 @@ nav {
   justify-content: start;
   text-align: start;
   white-space: normal;
+  color: var(--solaris-lab-shell-muted);
+  --solaris-button-background: transparent;
+  --solaris-button-hover-background: var(--solaris-lab-shell-inset);
+  --solaris-button-active-background: var(--solaris-lab-shell-line);
+}
+
+.lab__navigation nav a[data-active='true'] {
+  color: var(--solaris-lab-shell-text);
+  transform: none;
+}
+
+.lab__navigation nav a:hover {
+  color: var(--solaris-lab-shell-text);
+}
+
+.lab__navigation nav a:focus-visible,
+.mobile-toolbar nav a:focus-visible {
+  outline: 2px solid var(--solaris-lab-shell-text);
+  outline-offset: 3px;
+}
+
+.mobile-toolbar nav a {
+  --solaris-button-background: transparent;
+  --solaris-button-hover-background: var(--solaris-lab-shell-inset);
+  --solaris-button-active-background: var(--solaris-lab-shell-line);
+}
+
+.mobile-toolbar nav a[data-active='true'] {
+  color: var(--solaris-lab-shell-text);
+  transform: none;
+}
+
+/* High contrast: single-step wash for hover and selection; the text
+   color carries the selected state to preserve contrast. */
+.lab[data-lab-contrast='high'] .lab__navigation nav a,
+.lab[data-lab-contrast='high'] .mobile-toolbar nav a {
+  --solaris-button-active-background: var(--solaris-lab-shell-inset);
+}
+
+@media (forced-colors: active) {
+  .lab__navigation nav a[data-active='true'],
+  .mobile-toolbar nav a[data-active='true'] {
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .lab__navigation nav a[data-active='true'] .nav-index {
+    color: inherit;
+  }
 }
 
 .nav-index {
@@ -178,6 +227,7 @@ nav {
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   container-type: inline-size;
   padding: var(--solaris-lab-shell-space-5);
   scroll-padding-block: var(--solaris-lab-shell-space-4);

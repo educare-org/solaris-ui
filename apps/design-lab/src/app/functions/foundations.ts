@@ -63,18 +63,29 @@ export function createExperimentalTokens(
         ? dark
           ? 'white'
           : 'black'
-        : `${configuration.accent}-${dark ? 'dark' : 'light'}`,
+        : hc
+          ? dark
+            ? configuration.accent === 'vermilion'
+              ? 'vermilion-dark'
+              : `${configuration.accent}-hc-dark`
+            : `${configuration.accent}-hc-light`
+          : `${configuration.accent}-${dark ? 'dark' : 'light'}`,
     ),
     'on-accent': color(dark ? 'black' : 'white'),
     success: color(`success-${dark ? 'dark' : 'light'}`),
+    'success-ink': color(dark ? 'success-dark' : 'success-ink-light'),
     warning: color(`warning-${dark ? 'dark' : 'light'}`),
+    'warning-ink': color(dark ? 'warning-dark' : 'warning-ink-light'),
+    'on-warning': color(dark ? 'black' : 'ink'),
     danger: color(`danger-${dark ? 'dark' : 'light'}`),
+    'danger-ink': color(dark ? 'danger-ink-dark' : 'danger-ink-light'),
     font: alias('fontFamily', `primitive.font-${configuration.font}`),
     mono: alias('fontFamily', 'primitive.font-mono'),
     weight: alias('fontWeight', `primitive.weight-${configuration.weight}`),
     'font-size': dimension(
-      `size-${configuration.typography === 'compact' ? 13 : configuration.typography === 'reading' ? 16 : 14}`,
+      `size-${configuration.typography === 'reading' ? 16 : 14}`,
     ),
+    'line-height': dimension('leading-20'),
     'heading-size': dimension('size-28'),
     gap: dimension(
       `space-${density === 'compact' ? 2 : density === 'normal' ? 3 : 4}`,

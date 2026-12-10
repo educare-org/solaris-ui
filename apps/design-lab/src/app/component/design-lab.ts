@@ -1,12 +1,16 @@
 import { NgStyle, NgTemplateOutlet } from '@angular/common';
 import { CdkTrapFocus } from '@angular/cdk/a11y';
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
   computed,
   effect,
+  ElementRef,
   inject,
+  OnDestroy,
   signal,
+  viewChild,
 } from '@angular/core';
 import {
   SolarisButtonDirective,
@@ -30,6 +34,7 @@ import { FOUNDATION_NAVIGATION, LAB_OPTIONS } from '../model/lab.model';
 import { EXPERIMENTAL_PRIMITIVES } from '../model/primitive.tokens';
 import { LabBrowserService } from '../service/lab-browser.service';
 import { FoundationSpecimen } from '../specimen/component/foundation-specimen';
+import { IconographyStudy } from '../iconography/component/iconography-study';
 import {
   appearanceTheme,
   isLabAppearance,
@@ -51,6 +56,7 @@ import {
     NgTemplateOutlet,
     CdkTrapFocus,
     FoundationSpecimen,
+    IconographyStudy,
     SolarisButtonDirective,
     SolarisCheckboxComponent,
     SolarisOptionComponent,
@@ -61,10 +67,12 @@ import {
   styleUrls: ['./design-lab.scss', './design-lab-export.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DesignLab {
+export class DesignLab implements AfterViewInit, OnDestroy {
   private readonly browser = inject(LabBrowserService);
   private readonly translate = inject(SolarisTranslateService);
   private readonly initial = this.browser.initialPreferences;
+  private readonly host = inject(ElementRef);
+  private sectionObserver: IntersectionObserver | null = null;
   protected readonly mobileLayout = this.browser.mobileLayout;
   protected readonly options = LAB_OPTIONS;
   protected readonly navigation = FOUNDATION_NAVIGATION;
@@ -77,6 +85,8 @@ export class DesignLab {
   protected readonly exportOpen = signal(false);
   protected readonly controlsOpen = signal(false);
   protected readonly feedbackKey = signal('');
+  protected readonly activeSection = signal<string>('overview');
+  protected readonly labMain = viewChild<ElementRef<HTMLElement>>('labMain');
   protected readonly feedback = computed(() =>
     this.feedbackKey() ? this.t(this.feedbackKey()) : '',
   );
@@ -143,8 +153,11 @@ export class DesignLab {
   protected readonly radii = [0, 4, 8];
   protected readonly contextualColors = [
     { token: 'success', label: 'success' },
+    { token: 'success-ink', label: 'successInk' },
     { token: 'warning', label: 'warning' },
+    { token: 'warning-ink', label: 'warningInk' },
     { token: 'danger', label: 'danger' },
+    { token: 'danger-ink', label: 'dangerInk' },
     { token: 'accent', label: 'accentLabel' },
   ];
 
@@ -230,5 +243,114 @@ export class DesignLab {
     this.feedbackKey.set(
       (await this.browser.copyText(this.exported())) ? 'copied' : 'copyFailed',
     );
+  }
+
+  ngAfterViewInit(): void {
+    this.observeSections();
+  }
+
+  ngOnDestroy(): void {
+    this.sectionObserver?.disconnect();
+    this.sectionObserver = null;
+  }
+
+  protected isActiveSection(id: string): boolean {
+    return this.activeSection() === id;
+  }
+
+  protected navigateToSection(id: string, event?: Event): void {
+    event?.preventDefault();
+    this.activeSection.set(id);
+    const host: HTMLElement = this.host.nativeElement;
+    const main =
+      this.labMain()?.nativeElement ??
+      host.querySelector<HTMLElement>('.lab__main');
+    const escaped =
+      typeof CSS !== 'undefined' && typeof CSS.escape === 'function'
+        ? CSS.escape(id)
+        : id;
+    const section = main?.querySelector<HTMLElement>(`#${escaped}`);
+    if (!main || !section) return;
+    this.scrollSectionIntoMain(main, section);
+    section.focus({ preventScroll: true });
+  }
+
+  private scrollSectionIntoMain(main: HTMLElement, section: HTMLElement): void {
+    // Exception: desktop scrolls main manually to protect the shell header; scrollIntoView only when main cannot scroll (mobile document scroll).
+    try {
+      const behavior: ScrollBehavior = this.prefersReducedMotion()
+        ? 'auto'
+        : 'smooth';
+      if (main.scrollHeight <= main.clientHeight + 1) {
+        section.scrollIntoView({ behavior, block: 'start' });
+        return;
+      }
+      const delta =
+        section.getBoundingClientRect().top -
+        main.getBoundingClientRect().top -
+        this.sectionScrollMargin(section);
+      if (typeof main.scrollTo === 'function') {
+        main.scrollTo({ top: main.scrollTop + delta, behavior });
+        return;
+      }
+      main.scrollTop += delta;
+    } catch {
+      return;
+    }
+  }
+
+  private sectionScrollMargin(section: HTMLElement): number {
+    try {
+      const parsed = Number.parseFloat(
+        getComputedStyle(section).scrollMarginTop,
+      );
+      return Number.isFinite(parsed) ? parsed : 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  private observeSections(): void {
+    try {
+      const host: HTMLElement = this.host.nativeElement;
+      const main =
+        this.labMain()?.nativeElement ??
+        host.querySelector<HTMLElement>('.lab__main');
+      if (!main || typeof IntersectionObserver === 'undefined') return;
+      const sections = Array.from(
+        main.querySelectorAll<HTMLElement>('section.study[id]'),
+      );
+      if (sections.length === 0) return;
+      this.sectionObserver?.disconnect();
+      this.sectionObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort(
+              (a, b) =>
+                a.target.getBoundingClientRect().top -
+                b.target.getBoundingClientRect().top,
+            );
+          const current = visible[0]?.target.getAttribute('id');
+          if (current) this.activeSection.set(current);
+        },
+        { root: main, rootMargin: '-20% 0px -70% 0px', threshold: 0 },
+      );
+      for (const section of sections) this.sectionObserver.observe(section);
+    } catch {
+      return;
+    }
+  }
+
+  private prefersReducedMotion(): boolean {
+    try {
+      if (typeof window === 'undefined') return false;
+      return (
+        window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ??
+        false
+      );
+    } catch {
+      return false;
+    }
   }
 }

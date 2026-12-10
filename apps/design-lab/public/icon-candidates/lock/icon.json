@@ -1,0 +1,8 @@
+{
+  "concept": "Padlock with an open shackle arch and no keyhole",
+  "notes": "Original production geometry preserved, without a keyhole dot. Solid fills the body and keeps the shackle as a stroke.",
+  "provenance": "Solaris Design Lab iconography pilot",
+  "secondary": "Lock body mass",
+  "treatment": "preserved",
+  "variants": ["outline", "solid", "duotone"]
+}

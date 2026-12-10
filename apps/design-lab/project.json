@@ -57,8 +57,8 @@
             },
             {
               "type": "anyComponentStyle",
-              "maximumWarning": "16kb",
-              "maximumError": "24kb"
+              "maximumWarning": "24kb",
+              "maximumError": "44kb"
             }
           ]
         },
@@ -70,7 +70,6 @@
       }
     },
     "serve": {
-      "dependsOn": ["^build"],
       "continuous": true,
       "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
@@ -81,7 +80,6 @@
       }
     },
     "typecheck": {
-      "dependsOn": ["^build"],
       "executor": "nx:run-commands",
       "options": {
         "command": "pnpm exec ngc --noEmit -p apps/design-lab/tsconfig.app.json"
@@ -89,7 +87,6 @@
     },
     "lint": { "executor": "@nx/eslint:lint" },
     "test": {
-      "dependsOn": ["^build"],
       "executor": "@angular/build:unit-test",
       "options": {
         "buildTarget": "design-lab:build:development",

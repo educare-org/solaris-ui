@@ -128,6 +128,12 @@ describe('DesignLab', () => {
 
   beforeEach(async () => {
     exportGeometryInstalled = false;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        throw new Error('offline in unit tests');
+      }),
+    );
     browser = {
       systemDark: signal(false),
       touchLayout: signal(false),
@@ -797,7 +803,7 @@ describe('DesignLab', () => {
 
     expect(selectedLabel('accent')).toBe('Cobalt');
     expect(candidate.style.getPropertyValue('--solaris-lab-accent')).toBe(
-      '#214acc',
+      '#2956de',
     );
     expect(candidate.style.getPropertyValue('--solaris-lab-button-bg')).toBe(
       primaryFill,

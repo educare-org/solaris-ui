@@ -1,0 +1,8 @@
+{
+  "concept": "House with an integrated roof and a precise doorway",
+  "notes": "Outline preserves the original production geometry literally. Solid fills the original silhouette and keeps the precise doorway as a real void; duotone integrates the house fill under the primary contour. Secondary opacity follows the 20% pilot standard.",
+  "provenance": "Solaris Design Lab iconography pilot",
+  "secondary": "House body",
+  "treatment": "redesigned",
+  "variants": ["outline", "solid", "duotone"]
+}

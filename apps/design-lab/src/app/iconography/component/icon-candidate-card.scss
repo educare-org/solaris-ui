@@ -1,0 +1,188 @@
+:host {
+  display: block;
+}
+
+.candidate-card {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--solaris-lab-gap);
+  height: 100%;
+  padding: var(--solaris-lab-padding);
+  background: var(--solaris-lab-surface);
+  border: var(--solaris-lab-border-width) solid var(--solaris-lab-line);
+  border-radius: var(--solaris-lab-radius);
+}
+
+.candidate-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--solaris-lab-gap);
+}
+
+.candidate-card__header h4 {
+  margin: 0;
+  font-size: var(--solaris-lab-font-size);
+  font-weight: 500;
+}
+
+.candidate-card__concept {
+  margin: 0;
+  color: var(--solaris-lab-muted);
+  font-size: var(--solaris-lab-font-size);
+}
+
+.candidate-card__treatment {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--solaris-lab-muted);
+}
+
+.candidate-card__status {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border: 1px solid var(--solaris-lab-control-line);
+  border-radius: var(--solaris-lab-radius);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--solaris-lab-muted);
+}
+
+.candidate-card__status[data-status='dedicated'] {
+  color: var(--solaris-lab-success-ink);
+  border-color: var(--solaris-lab-success-ink);
+}
+
+.candidate-card__status[data-status='absent'] {
+  color: var(--solaris-lab-text);
+  border-color: var(--solaris-lab-text);
+}
+
+.candidate-card__variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.candidate-card__variant {
+  min-height: 28px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--solaris-lab-muted);
+  background: transparent;
+  border: 1px solid var(--solaris-lab-control-line);
+  border-radius: var(--solaris-lab-radius);
+  cursor: pointer;
+}
+
+.candidate-card__variant[aria-pressed='true'] {
+  color: var(--solaris-lab-text);
+  border-color: var(--solaris-lab-text);
+}
+
+.candidate-card__panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--solaris-lab-gap);
+}
+
+.candidate-card__pane {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 8px 4px;
+  background: var(--solaris-lab-inset);
+  border-radius: var(--solaris-lab-radius);
+}
+
+.candidate-card__pane figcaption {
+  font-size: 12px;
+  color: var(--solaris-lab-muted);
+}
+
+.candidate-card__preview {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  color: var(--solaris-lab-text);
+}
+
+.candidate-card__art {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.candidate-card__grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.candidate-card__grid .grid-minor {
+  stroke: var(--solaris-lab-control-line);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+
+.candidate-card__grid .grid-major {
+  stroke: var(--solaris-lab-control-line);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.candidate-card__grid .grid-center {
+  stroke: var(--solaris-lab-text);
+  stroke-width: 1;
+  opacity: 0.45;
+}
+
+.candidate-card__grid .grid-optical {
+  fill: none;
+  stroke: var(--solaris-lab-text);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+  opacity: 0.35;
+}
+
+.candidate-card__grid .grid-frame {
+  fill: none;
+  stroke: var(--solaris-lab-control-line);
+  stroke-width: 1;
+  opacity: 0.8;
+}
+
+.candidate-card__missing {
+  max-width: 16ch;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  color: var(--solaris-lab-muted);
+}
+
+.candidate-card__notes {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--solaris-lab-muted);
+}
+
+.candidate-card__notes p {
+  margin: 0;
+}
+
+.candidate-card__notes strong {
+  font-weight: 500;
+  color: var(--solaris-lab-text);
+}

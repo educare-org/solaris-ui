@@ -45,6 +45,7 @@ export const FOUNDATION_NAVIGATION = [
   { id: 'typography', index: '03', label: 'Typography' },
   { id: 'geometry', index: '04', label: 'Scale & geometry' },
   { id: 'scope', index: '05', label: 'Scope & contrast' },
+  { id: 'iconography', index: '06', label: 'Iconography' },
 ] as const;
 
 export interface ExperimentalToken {
