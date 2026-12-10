@@ -1,0 +1,5062 @@
+{
+  "version": 1,
+  "generator": "tools/icons/build-icons.mjs",
+  "locale": "en-US",
+  "icons": [
+    {
+      "name": "analytics",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Bar and line chart",
+      "keywords": [
+        "chart",
+        "graph",
+        "analytics",
+        "statistics"
+      ],
+      "normalized": [
+        "analytics",
+        "chart",
+        "graph",
+        "statistics",
+        "navigation",
+        "bar",
+        "and",
+        "line"
+      ]
+    },
+    {
+      "name": "android",
+      "aliases": [],
+      "categories": [
+        "brands"
+      ],
+      "description": "Android robot logo",
+      "keywords": [
+        "android",
+        "logo",
+        "brand",
+        "robot"
+      ],
+      "normalized": [
+        "android",
+        "logo",
+        "brand",
+        "robot",
+        "brands"
+      ]
+    },
+    {
+      "name": "angular",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Angular shield logo",
+      "keywords": [
+        "angular",
+        "framework",
+        "logo"
+      ],
+      "normalized": [
+        "angular",
+        "framework",
+        "logo",
+        "languages",
+        "shield"
+      ]
+    },
+    {
+      "name": "apple",
+      "aliases": [],
+      "categories": [
+        "brands"
+      ],
+      "description": "Apple logo",
+      "keywords": [
+        "apple",
+        "logo",
+        "brand"
+      ],
+      "normalized": [
+        "apple",
+        "logo",
+        "brand",
+        "brands"
+      ]
+    },
+    {
+      "name": "archives",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Archive storage box",
+      "keywords": [
+        "archive",
+        "box",
+        "storage"
+      ],
+      "normalized": [
+        "archives",
+        "archive",
+        "box",
+        "storage",
+        "navigation"
+      ]
+    },
+    {
+      "name": "arrow-left-right",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Two-way horizontal arrow",
+      "keywords": [
+        "swap",
+        "arrow",
+        "exchange"
+      ],
+      "normalized": [
+        "arrow-left-right",
+        "arrow",
+        "left",
+        "right",
+        "swap",
+        "exchange",
+        "navigation",
+        "two",
+        "way",
+        "horizontal"
+      ]
+    },
+    {
+      "name": "arrow-left-to-line",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Arrow to the left edge line",
+      "keywords": [
+        "align",
+        "left",
+        "start",
+        "arrow"
+      ],
+      "normalized": [
+        "arrow-left-to-line",
+        "arrow",
+        "left",
+        "to",
+        "line",
+        "align",
+        "start",
+        "text",
+        "the",
+        "edge"
+      ]
+    },
+    {
+      "name": "arrow-right-to-line",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Arrow to the right edge line",
+      "keywords": [
+        "align",
+        "right",
+        "end",
+        "arrow"
+      ],
+      "normalized": [
+        "arrow-right-to-line",
+        "arrow",
+        "right",
+        "to",
+        "line",
+        "align",
+        "end",
+        "text",
+        "the",
+        "edge"
+      ]
+    },
+    {
+      "name": "backpack",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Backpack with pockets",
+      "keywords": [
+        "backpack",
+        "bag",
+        "school"
+      ],
+      "normalized": [
+        "backpack",
+        "bag",
+        "school",
+        "data",
+        "with",
+        "pockets"
+      ]
+    },
+    {
+      "name": "badge-check",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Badge with check mark",
+      "keywords": [
+        "verified",
+        "badge",
+        "check"
+      ],
+      "normalized": [
+        "badge-check",
+        "badge",
+        "check",
+        "verified",
+        "status",
+        "with",
+        "mark"
+      ]
+    },
+    {
+      "name": "badge",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "ID badge emblem",
+      "keywords": [
+        "badge",
+        "emblem",
+        "id"
+      ],
+      "normalized": [
+        "badge",
+        "emblem",
+        "id",
+        "data"
+      ]
+    },
+    {
+      "name": "balance",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Justice balance scale",
+      "keywords": [
+        "balance",
+        "scale",
+        "justice",
+        "law"
+      ],
+      "normalized": [
+        "balance",
+        "scale",
+        "justice",
+        "law",
+        "data"
+      ]
+    },
+    {
+      "name": "bash",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Bash terminal window",
+      "keywords": [
+        "bash",
+        "terminal",
+        "cli",
+        "shell"
+      ],
+      "normalized": [
+        "bash",
+        "terminal",
+        "cli",
+        "shell",
+        "languages",
+        "window"
+      ]
+    },
+    {
+      "name": "blocks",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Stacked building blocks",
+      "keywords": [
+        "blocks",
+        "components",
+        "squares"
+      ],
+      "normalized": [
+        "blocks",
+        "components",
+        "squares",
+        "data",
+        "stacked",
+        "building"
+      ]
+    },
+    {
+      "name": "book-user",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Address book with contact",
+      "keywords": [
+        "contacts",
+        "address-book",
+        "user"
+      ],
+      "normalized": [
+        "book-user",
+        "book",
+        "user",
+        "contacts",
+        "address-book",
+        "address",
+        "documents",
+        "with",
+        "contact"
+      ]
+    },
+    {
+      "name": "book",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Closed book",
+      "keywords": [
+        "book",
+        "read",
+        "library"
+      ],
+      "normalized": [
+        "book",
+        "read",
+        "library",
+        "documents",
+        "closed"
+      ]
+    },
+    {
+      "name": "bookmark",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Bookmark ribbon",
+      "keywords": [
+        "bookmark",
+        "save",
+        "favorite"
+      ],
+      "normalized": [
+        "bookmark",
+        "save",
+        "favorite",
+        "actions",
+        "ribbon"
+      ]
+    },
+    {
+      "name": "building",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Office building",
+      "keywords": [
+        "building",
+        "office",
+        "company"
+      ],
+      "normalized": [
+        "building",
+        "office",
+        "company",
+        "data"
+      ]
+    },
+    {
+      "name": "calendar-sync",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Calendar with sync arrows",
+      "keywords": [
+        "calendar",
+        "sync",
+        "schedule"
+      ],
+      "normalized": [
+        "calendar-sync",
+        "calendar",
+        "sync",
+        "schedule",
+        "data",
+        "with",
+        "arrows"
+      ]
+    },
+    {
+      "name": "calendar",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Calendar with day grid",
+      "keywords": [
+        "calendar",
+        "date",
+        "schedule"
+      ],
+      "normalized": [
+        "calendar",
+        "date",
+        "schedule",
+        "data",
+        "with",
+        "day",
+        "grid"
+      ]
+    },
+    {
+      "name": "camera",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "description": "Photo camera",
+      "keywords": [
+        "camera",
+        "photo"
+      ],
+      "normalized": [
+        "camera",
+        "photo",
+        "media"
+      ]
+    },
+    {
+      "name": "cancel",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Circle with diagonal slash",
+      "keywords": [
+        "cancel",
+        "close",
+        "block"
+      ],
+      "normalized": [
+        "cancel",
+        "close",
+        "block",
+        "status",
+        "circle",
+        "with",
+        "diagonal",
+        "slash"
+      ]
+    },
+    {
+      "name": "caret-down",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Down-pointing triangle",
+      "keywords": [
+        "triangle",
+        "caret",
+        "down",
+        "dropdown"
+      ],
+      "normalized": [
+        "caret-down",
+        "caret",
+        "down",
+        "triangle",
+        "dropdown",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "caret-left",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Left-pointing triangle",
+      "keywords": [
+        "triangle",
+        "caret",
+        "left"
+      ],
+      "normalized": [
+        "caret-left",
+        "caret",
+        "left",
+        "triangle",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "caret-right",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Right-pointing triangle",
+      "keywords": [
+        "triangle",
+        "caret",
+        "right"
+      ],
+      "normalized": [
+        "caret-right",
+        "caret",
+        "right",
+        "triangle",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "caret-up",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Up-pointing triangle",
+      "keywords": [
+        "triangle",
+        "caret",
+        "up"
+      ],
+      "normalized": [
+        "caret-up",
+        "caret",
+        "up",
+        "triangle",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "case-sensitive",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Case-sensitivity option glyph",
+      "keywords": [
+        "case",
+        "sensitive",
+        "case-sensitive",
+        "plain",
+        "formatting"
+      ],
+      "normalized": [
+        "case-sensitive",
+        "case",
+        "sensitive",
+        "plain",
+        "formatting",
+        "text",
+        "sensitivity",
+        "option",
+        "glyph"
+      ]
+    },
+    {
+      "name": "caution",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Octagon caution sign",
+      "keywords": [
+        "caution",
+        "alert",
+        "octagon"
+      ],
+      "normalized": [
+        "caution",
+        "alert",
+        "octagon",
+        "status",
+        "sign"
+      ]
+    },
+    {
+      "name": "chart-spline",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Smooth trend line chart",
+      "keywords": [
+        "chart",
+        "trend",
+        "line-chart",
+        "spline"
+      ],
+      "normalized": [
+        "chart-spline",
+        "chart",
+        "spline",
+        "trend",
+        "line-chart",
+        "line",
+        "navigation",
+        "smooth"
+      ]
+    },
+    {
+      "name": "check-check",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Double check mark",
+      "keywords": [
+        "check",
+        "done-all",
+        "double-check",
+        "read"
+      ],
+      "normalized": [
+        "check-check",
+        "check",
+        "done-all",
+        "done",
+        "all",
+        "double-check",
+        "double",
+        "read",
+        "status",
+        "mark"
+      ]
+    },
+    {
+      "name": "check",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Check mark",
+      "keywords": [
+        "check",
+        "done",
+        "tick",
+        "ok"
+      ],
+      "normalized": [
+        "check",
+        "done",
+        "tick",
+        "ok",
+        "status",
+        "mark"
+      ]
+    },
+    {
+      "name": "chevron-backward",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Double chevron pointing left",
+      "keywords": [
+        "chevron",
+        "arrow",
+        "double",
+        "left",
+        "previous"
+      ],
+      "normalized": [
+        "chevron-backward",
+        "chevron",
+        "backward",
+        "arrow",
+        "double",
+        "left",
+        "previous",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "chevron-down",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Chevron pointing down",
+      "keywords": [
+        "chevron",
+        "arrow",
+        "down"
+      ],
+      "normalized": [
+        "chevron-down",
+        "chevron",
+        "down",
+        "arrow",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "chevron-first",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Chevron with bar to the start",
+      "keywords": [
+        "chevron",
+        "arrow",
+        "first",
+        "start"
+      ],
+      "normalized": [
+        "chevron-first",
+        "chevron",
+        "first",
+        "arrow",
+        "start",
+        "navigation",
+        "with",
+        "bar",
+        "to",
+        "the"
+      ]
+    },
+    {
+      "name": "chevron-forward",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Double chevron pointing right",
+      "keywords": [
+        "chevron",
+        "arrow",
+        "double",
+        "right",
+        "next"
+      ],
+      "normalized": [
+        "chevron-forward",
+        "chevron",
+        "forward",
+        "arrow",
+        "double",
+        "right",
+        "next",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "chevron-last",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Chevron with bar to the end",
+      "keywords": [
+        "chevron",
+        "arrow",
+        "last",
+        "end"
+      ],
+      "normalized": [
+        "chevron-last",
+        "chevron",
+        "last",
+        "arrow",
+        "end",
+        "navigation",
+        "with",
+        "bar",
+        "to",
+        "the"
+      ]
+    },
+    {
+      "name": "chevron-left",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Chevron pointing left",
+      "keywords": [
+        "chevron",
+        "arrow",
+        "left"
+      ],
+      "normalized": [
+        "chevron-left",
+        "chevron",
+        "left",
+        "arrow",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "chevron-right",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Chevron pointing right",
+      "keywords": [
+        "chevron",
+        "arrow",
+        "right"
+      ],
+      "normalized": [
+        "chevron-right",
+        "chevron",
+        "right",
+        "arrow",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "chevron-up",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Chevron pointing up",
+      "keywords": [
+        "chevron",
+        "arrow",
+        "up"
+      ],
+      "normalized": [
+        "chevron-up",
+        "chevron",
+        "up",
+        "arrow",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "circle-question-mark",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Question mark in a circle",
+      "keywords": [
+        "help",
+        "question",
+        "support",
+        "tooltip"
+      ],
+      "normalized": [
+        "circle-question-mark",
+        "circle",
+        "question",
+        "mark",
+        "help",
+        "support",
+        "tooltip",
+        "status",
+        "in",
+        "a"
+      ]
+    },
+    {
+      "name": "city",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "City buildings skyline",
+      "keywords": [
+        "city",
+        "urban",
+        "buildings"
+      ],
+      "normalized": [
+        "city",
+        "urban",
+        "buildings",
+        "data",
+        "skyline"
+      ]
+    },
+    {
+      "name": "claude-code",
+      "aliases": [],
+      "categories": [
+        "brands"
+      ],
+      "description": "Claude Code starburst logo",
+      "keywords": [
+        "claude",
+        "logo",
+        "ai",
+        "assistant"
+      ],
+      "normalized": [
+        "claude-code",
+        "claude",
+        "code",
+        "logo",
+        "ai",
+        "assistant",
+        "brands",
+        "starburst"
+      ]
+    },
+    {
+      "name": "cli",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Command-line terminal window",
+      "keywords": [
+        "cli",
+        "terminal",
+        "command",
+        "shell"
+      ],
+      "normalized": [
+        "cli",
+        "terminal",
+        "command",
+        "shell",
+        "languages",
+        "line",
+        "window"
+      ]
+    },
+    {
+      "name": "clipboard",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Clipboard with clip",
+      "keywords": [
+        "clipboard",
+        "paste",
+        "board"
+      ],
+      "normalized": [
+        "clipboard",
+        "paste",
+        "board",
+        "documents",
+        "with",
+        "clip"
+      ]
+    },
+    {
+      "name": "clock-arrow-right",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Clock with history arrow",
+      "keywords": [
+        "history",
+        "clock",
+        "time"
+      ],
+      "normalized": [
+        "clock-arrow-right",
+        "clock",
+        "arrow",
+        "right",
+        "history",
+        "time",
+        "data",
+        "with"
+      ]
+    },
+    {
+      "name": "code-xml",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "XML code tag",
+      "keywords": [
+        "code",
+        "xml",
+        "markup",
+        "tag"
+      ],
+      "normalized": [
+        "code-xml",
+        "code",
+        "xml",
+        "markup",
+        "tag",
+        "navigation"
+      ]
+    },
+    {
+      "name": "code",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Angle-bracket code symbol",
+      "keywords": [
+        "code",
+        "brackets",
+        "dev"
+      ],
+      "normalized": [
+        "code",
+        "brackets",
+        "dev",
+        "navigation",
+        "angle",
+        "bracket",
+        "symbol"
+      ]
+    },
+    {
+      "name": "columns",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Uneven column blocks",
+      "keywords": [
+        "columns",
+        "layout",
+        "blocks"
+      ],
+      "normalized": [
+        "columns",
+        "layout",
+        "blocks",
+        "uneven",
+        "column"
+      ]
+    },
+    {
+      "name": "command",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Command loop symbol",
+      "keywords": [
+        "command",
+        "cmd",
+        "shortcut"
+      ],
+      "normalized": [
+        "command",
+        "cmd",
+        "shortcut",
+        "actions",
+        "loop",
+        "symbol"
+      ]
+    },
+    {
+      "name": "compass",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Magnetic compass",
+      "keywords": [
+        "compass",
+        "explore",
+        "navigate",
+        "direction"
+      ],
+      "normalized": [
+        "compass",
+        "explore",
+        "navigate",
+        "direction",
+        "navigation",
+        "magnetic"
+      ]
+    },
+    {
+      "name": "contrast",
+      "aliases": [],
+      "categories": [
+        "theme"
+      ],
+      "description": "Half-filled contrast circle",
+      "keywords": [
+        "contrast",
+        "accessibility",
+        "theme"
+      ],
+      "normalized": [
+        "contrast",
+        "accessibility",
+        "theme",
+        "half",
+        "filled",
+        "circle"
+      ]
+    },
+    {
+      "name": "cookie",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Cookie with a bite",
+      "keywords": [
+        "cookie",
+        "privacy",
+        "consent"
+      ],
+      "normalized": [
+        "cookie",
+        "privacy",
+        "consent",
+        "data",
+        "with",
+        "a",
+        "bite"
+      ]
+    },
+    {
+      "name": "copy",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Overlapping copy rectangles",
+      "keywords": [
+        "copy",
+        "duplicate",
+        "clone"
+      ],
+      "normalized": [
+        "copy",
+        "duplicate",
+        "clone",
+        "actions",
+        "overlapping",
+        "rectangles"
+      ]
+    },
+    {
+      "name": "crown",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Royal crown",
+      "keywords": [
+        "crown",
+        "premium",
+        "vip"
+      ],
+      "normalized": [
+        "crown",
+        "premium",
+        "vip",
+        "status",
+        "royal"
+      ]
+    },
+    {
+      "name": "danger",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Error circle with exclamation",
+      "keywords": [
+        "danger",
+        "error",
+        "stop"
+      ],
+      "normalized": [
+        "danger",
+        "error",
+        "stop",
+        "status",
+        "circle",
+        "with",
+        "exclamation"
+      ]
+    },
+    {
+      "name": "dot",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Small filled dot",
+      "keywords": [
+        "dot",
+        "point",
+        "bullet"
+      ],
+      "normalized": [
+        "dot",
+        "point",
+        "bullet",
+        "navigation",
+        "small",
+        "filled"
+      ]
+    },
+    {
+      "name": "down-arrow",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Arrow pointing down",
+      "keywords": [
+        "arrow",
+        "arrow-down",
+        "down"
+      ],
+      "normalized": [
+        "down-arrow",
+        "down",
+        "arrow",
+        "arrow-down",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "down-left-arrow",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Arrow pointing down-left",
+      "keywords": [
+        "arrow",
+        "down",
+        "left",
+        "diagonal"
+      ],
+      "normalized": [
+        "down-left-arrow",
+        "down",
+        "left",
+        "arrow",
+        "diagonal",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "down-right-arrow",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Arrow pointing down-right",
+      "keywords": [
+        "arrow",
+        "down",
+        "right",
+        "diagonal"
+      ],
+      "normalized": [
+        "down-right-arrow",
+        "down",
+        "right",
+        "arrow",
+        "diagonal",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "download",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Arrow downloading into a tray",
+      "keywords": [
+        "download",
+        "arrow",
+        "tray"
+      ],
+      "normalized": [
+        "download",
+        "arrow",
+        "tray",
+        "actions",
+        "downloading",
+        "into",
+        "a"
+      ]
+    },
+    {
+      "name": "edit",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Pencil editing a document",
+      "keywords": [
+        "edit",
+        "pen",
+        "write",
+        "pencil"
+      ],
+      "normalized": [
+        "edit",
+        "pen",
+        "write",
+        "pencil",
+        "actions",
+        "editing",
+        "a",
+        "document"
+      ]
+    },
+    {
+      "name": "eject",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "description": "Eject triangle over a bar",
+      "keywords": [
+        "eject",
+        "remove",
+        "media"
+      ],
+      "normalized": [
+        "eject",
+        "remove",
+        "media",
+        "triangle",
+        "over",
+        "a",
+        "bar"
+      ]
+    },
+    {
+      "name": "ellipsis-vertical",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Three vertical dots",
+      "keywords": [
+        "more",
+        "menu",
+        "ellipsis",
+        "dots",
+        "vertical"
+      ],
+      "normalized": [
+        "ellipsis-vertical",
+        "ellipsis",
+        "vertical",
+        "more",
+        "menu",
+        "dots",
+        "navigation",
+        "three"
+      ]
+    },
+    {
+      "name": "ellipsis",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Three horizontal dots",
+      "keywords": [
+        "more",
+        "menu",
+        "ellipsis",
+        "dots"
+      ],
+      "normalized": [
+        "ellipsis",
+        "more",
+        "menu",
+        "dots",
+        "navigation",
+        "three",
+        "horizontal"
+      ]
+    },
+    {
+      "name": "expand",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Arrows expanding outward",
+      "keywords": [
+        "expand",
+        "fullscreen",
+        "arrows"
+      ],
+      "normalized": [
+        "expand",
+        "fullscreen",
+        "arrows",
+        "layout",
+        "expanding",
+        "outward"
+      ]
+    },
+    {
+      "name": "export",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Arrow exporting from a tray",
+      "keywords": [
+        "export",
+        "upload",
+        "share",
+        "arrow"
+      ],
+      "normalized": [
+        "export",
+        "upload",
+        "share",
+        "arrow",
+        "actions",
+        "exporting",
+        "from",
+        "a",
+        "tray"
+      ]
+    },
+    {
+      "name": "eye-off",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Eye crossed by a slash",
+      "keywords": [
+        "hide",
+        "eye-off",
+        "invisible"
+      ],
+      "normalized": [
+        "eye-off",
+        "eye",
+        "off",
+        "hide",
+        "invisible",
+        "data",
+        "crossed",
+        "by",
+        "a",
+        "slash"
+      ]
+    },
+    {
+      "name": "eye",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Open eye with pupil",
+      "keywords": [
+        "eye",
+        "view",
+        "watch"
+      ],
+      "normalized": [
+        "eye",
+        "view",
+        "watch",
+        "data",
+        "open",
+        "with",
+        "pupil"
+      ]
+    },
+    {
+      "name": "file-text",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Document with text lines",
+      "keywords": [
+        "file",
+        "document",
+        "text"
+      ],
+      "normalized": [
+        "file-text",
+        "file",
+        "text",
+        "document",
+        "documents",
+        "with",
+        "lines"
+      ]
+    },
+    {
+      "name": "file",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Single document sheet",
+      "keywords": [
+        "file",
+        "document",
+        "page"
+      ],
+      "normalized": [
+        "file",
+        "document",
+        "page",
+        "navigation",
+        "single",
+        "sheet"
+      ]
+    },
+    {
+      "name": "files",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Stacked document sheets",
+      "keywords": [
+        "files",
+        "documents",
+        "stack"
+      ],
+      "normalized": [
+        "files",
+        "documents",
+        "stack",
+        "navigation",
+        "stacked",
+        "document",
+        "sheets"
+      ]
+    },
+    {
+      "name": "filter",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Filter funnel",
+      "keywords": [
+        "filter",
+        "funnel",
+        "refine"
+      ],
+      "normalized": [
+        "filter",
+        "funnel",
+        "refine",
+        "actions"
+      ]
+    },
+    {
+      "name": "folder",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "File folder",
+      "keywords": [
+        "folder",
+        "directory",
+        "files"
+      ],
+      "normalized": [
+        "folder",
+        "directory",
+        "files",
+        "navigation",
+        "file"
+      ]
+    },
+    {
+      "name": "gear",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Mechanical cogwheel",
+      "keywords": [
+        "gear",
+        "cog",
+        "settings",
+        "mechanical"
+      ],
+      "normalized": [
+        "gear",
+        "cog",
+        "settings",
+        "mechanical",
+        "actions",
+        "cogwheel"
+      ]
+    },
+    {
+      "name": "github",
+      "aliases": [],
+      "categories": [
+        "brands"
+      ],
+      "description": "GitHub octocat mark",
+      "keywords": [
+        "github",
+        "logo",
+        "brand",
+        "code"
+      ],
+      "normalized": [
+        "github",
+        "logo",
+        "brand",
+        "code",
+        "brands",
+        "octocat",
+        "mark"
+      ]
+    },
+    {
+      "name": "globe-off",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Globe crossed by a slash",
+      "keywords": [
+        "offline",
+        "globe-off",
+        "disconnected"
+      ],
+      "normalized": [
+        "globe-off",
+        "globe",
+        "off",
+        "offline",
+        "disconnected",
+        "data",
+        "crossed",
+        "by",
+        "a",
+        "slash"
+      ]
+    },
+    {
+      "name": "globe",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Globe with meridians",
+      "keywords": [
+        "globe",
+        "world",
+        "earth",
+        "global"
+      ],
+      "normalized": [
+        "globe",
+        "world",
+        "earth",
+        "global",
+        "data",
+        "with",
+        "meridians"
+      ]
+    },
+    {
+      "name": "google",
+      "aliases": [],
+      "categories": [
+        "brands"
+      ],
+      "description": "Google G logo",
+      "keywords": [
+        "google",
+        "logo",
+        "brand"
+      ],
+      "normalized": [
+        "google",
+        "logo",
+        "brand",
+        "brands",
+        "g"
+      ]
+    },
+    {
+      "name": "graduation-cap",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Graduation mortarboard",
+      "keywords": [
+        "graduation",
+        "education",
+        "cap",
+        "degree"
+      ],
+      "normalized": [
+        "graduation-cap",
+        "graduation",
+        "cap",
+        "education",
+        "degree",
+        "data",
+        "mortarboard"
+      ]
+    },
+    {
+      "name": "grid",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Four-square grid",
+      "keywords": [
+        "grid",
+        "layout",
+        "squares"
+      ],
+      "normalized": [
+        "grid",
+        "layout",
+        "squares",
+        "four",
+        "square"
+      ]
+    },
+    {
+      "name": "grip-vertical",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Six-dot drag handle",
+      "keywords": [
+        "grip",
+        "drag",
+        "handle",
+        "dots"
+      ],
+      "normalized": [
+        "grip-vertical",
+        "grip",
+        "vertical",
+        "drag",
+        "handle",
+        "dots",
+        "actions",
+        "six",
+        "dot"
+      ]
+    },
+    {
+      "name": "handshake",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Handshake deal",
+      "keywords": [
+        "handshake",
+        "deal",
+        "agreement"
+      ],
+      "normalized": [
+        "handshake",
+        "deal",
+        "agreement",
+        "data"
+      ]
+    },
+    {
+      "name": "hash",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Hash crosshatch symbol",
+      "keywords": [
+        "hash",
+        "hashtag",
+        "tag",
+        "number"
+      ],
+      "normalized": [
+        "hash",
+        "hashtag",
+        "tag",
+        "number",
+        "data",
+        "crosshatch",
+        "symbol"
+      ]
+    },
+    {
+      "name": "headphones-off",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "description": "Muted headphones with slash",
+      "keywords": [
+        "mute",
+        "headphones-off",
+        "silent"
+      ],
+      "normalized": [
+        "headphones-off",
+        "headphones",
+        "off",
+        "mute",
+        "silent",
+        "media",
+        "muted",
+        "with",
+        "slash"
+      ]
+    },
+    {
+      "name": "headphones",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "description": "Over-ear headphones",
+      "keywords": [
+        "headphones",
+        "audio",
+        "music"
+      ],
+      "normalized": [
+        "headphones",
+        "audio",
+        "music",
+        "media",
+        "over",
+        "ear"
+      ]
+    },
+    {
+      "name": "home",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "House with doorway",
+      "keywords": [
+        "home",
+        "house",
+        "start"
+      ],
+      "normalized": [
+        "home",
+        "house",
+        "start",
+        "navigation",
+        "with",
+        "doorway"
+      ]
+    },
+    {
+      "name": "html",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "HTML5 shield logo",
+      "keywords": [
+        "html",
+        "markup",
+        "code",
+        "web"
+      ],
+      "normalized": [
+        "html",
+        "markup",
+        "code",
+        "web",
+        "languages",
+        "html5",
+        "shield",
+        "logo"
+      ]
+    },
+    {
+      "name": "id-card",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "ID card with photo and lines",
+      "keywords": [
+        "id",
+        "card",
+        "identity",
+        "badge"
+      ],
+      "normalized": [
+        "id-card",
+        "id",
+        "card",
+        "identity",
+        "badge",
+        "data",
+        "with",
+        "photo",
+        "and",
+        "lines"
+      ]
+    },
+    {
+      "name": "image",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "description": "Picture with sun and mountains",
+      "keywords": [
+        "image",
+        "photo",
+        "picture"
+      ],
+      "normalized": [
+        "image",
+        "photo",
+        "picture",
+        "media",
+        "with",
+        "sun",
+        "and",
+        "mountains"
+      ]
+    },
+    {
+      "name": "inbox",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Inbox tray with flap",
+      "keywords": [
+        "inbox",
+        "email",
+        "tray"
+      ],
+      "normalized": [
+        "inbox",
+        "email",
+        "tray",
+        "communication",
+        "with",
+        "flap"
+      ]
+    },
+    {
+      "name": "info",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Information circle with i",
+      "keywords": [
+        "info",
+        "information",
+        "help"
+      ],
+      "normalized": [
+        "info",
+        "information",
+        "help",
+        "status",
+        "circle",
+        "with",
+        "i"
+      ]
+    },
+    {
+      "name": "issue",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Ticket stub with notch",
+      "keywords": [
+        "issue",
+        "ticket",
+        "task"
+      ],
+      "normalized": [
+        "issue",
+        "ticket",
+        "task",
+        "navigation",
+        "stub",
+        "with",
+        "notch"
+      ]
+    },
+    {
+      "name": "italic",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Italic letter I",
+      "keywords": [
+        "italic",
+        "formatting",
+        "text",
+        "slant"
+      ],
+      "normalized": [
+        "italic",
+        "formatting",
+        "text",
+        "slant",
+        "letter",
+        "i"
+      ]
+    },
+    {
+      "name": "java",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Java coffee-cup logo",
+      "keywords": [
+        "java",
+        "code",
+        "coffee",
+        "programming"
+      ],
+      "normalized": [
+        "java",
+        "code",
+        "coffee",
+        "programming",
+        "languages",
+        "cup",
+        "logo"
+      ]
+    },
+    {
+      "name": "javascript",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "JavaScript square logo",
+      "keywords": [
+        "javascript",
+        "js",
+        "code"
+      ],
+      "normalized": [
+        "javascript",
+        "js",
+        "code",
+        "languages",
+        "square",
+        "logo"
+      ]
+    },
+    {
+      "name": "json",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "JSON curly braces",
+      "keywords": [
+        "json",
+        "data",
+        "braces"
+      ],
+      "normalized": [
+        "json",
+        "data",
+        "braces",
+        "languages",
+        "curly"
+      ]
+    },
+    {
+      "name": "key",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Round bow key",
+      "keywords": [
+        "key",
+        "password",
+        "lock",
+        "access"
+      ],
+      "normalized": [
+        "key",
+        "password",
+        "lock",
+        "access",
+        "actions",
+        "round",
+        "bow"
+      ]
+    },
+    {
+      "name": "layers",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Three stacked layers",
+      "keywords": [
+        "layers",
+        "stack",
+        "levels"
+      ],
+      "normalized": [
+        "layers",
+        "stack",
+        "levels",
+        "layout",
+        "three",
+        "stacked"
+      ]
+    },
+    {
+      "name": "leaf",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "description": "Leaf with vein",
+      "keywords": [
+        "leaf",
+        "eco",
+        "nature"
+      ],
+      "normalized": [
+        "leaf",
+        "eco",
+        "nature",
+        "media",
+        "with",
+        "vein"
+      ]
+    },
+    {
+      "name": "left-arrow",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Arrow pointing left",
+      "keywords": [
+        "arrow",
+        "left",
+        "back"
+      ],
+      "normalized": [
+        "left-arrow",
+        "left",
+        "arrow",
+        "back",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "letter-b",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Bold letter B",
+      "keywords": [
+        "bold",
+        "letter-b",
+        "formatting",
+        "text"
+      ],
+      "normalized": [
+        "letter-b",
+        "letter",
+        "b",
+        "bold",
+        "formatting",
+        "text"
+      ]
+    },
+    {
+      "name": "link-2",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Two interlocked chain links",
+      "keywords": [
+        "link",
+        "url",
+        "hyperlink",
+        "chain"
+      ],
+      "normalized": [
+        "link-2",
+        "link",
+        "2",
+        "url",
+        "hyperlink",
+        "chain",
+        "navigation",
+        "two",
+        "interlocked",
+        "links"
+      ]
+    },
+    {
+      "name": "link",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Single chain link",
+      "keywords": [
+        "link",
+        "url",
+        "hyperlink",
+        "chain"
+      ],
+      "normalized": [
+        "link",
+        "url",
+        "hyperlink",
+        "chain",
+        "navigation",
+        "single"
+      ]
+    },
+    {
+      "name": "list-ordered",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Numbered list",
+      "keywords": [
+        "list",
+        "ordered",
+        "numbered"
+      ],
+      "normalized": [
+        "list-ordered",
+        "list",
+        "ordered",
+        "numbered",
+        "layout"
+      ]
+    },
+    {
+      "name": "list-todo",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Checklist with checkbox",
+      "keywords": [
+        "todo",
+        "list",
+        "check",
+        "task",
+        "checklist"
+      ],
+      "normalized": [
+        "list-todo",
+        "list",
+        "todo",
+        "check",
+        "task",
+        "checklist",
+        "text",
+        "with",
+        "checkbox"
+      ]
+    },
+    {
+      "name": "list",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Bulleted task list",
+      "keywords": [
+        "list",
+        "bullets",
+        "tasks"
+      ],
+      "normalized": [
+        "list",
+        "bullets",
+        "tasks",
+        "layout",
+        "bulleted",
+        "task"
+      ]
+    },
+    {
+      "name": "loader",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Circular loading arc",
+      "keywords": [
+        "loader",
+        "loading",
+        "spinner"
+      ],
+      "normalized": [
+        "loader",
+        "loading",
+        "spinner",
+        "actions",
+        "circular",
+        "arc"
+      ]
+    },
+    {
+      "name": "lock",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Locked padlock",
+      "keywords": [
+        "lock",
+        "locked",
+        "secure"
+      ],
+      "normalized": [
+        "lock",
+        "locked",
+        "secure",
+        "actions",
+        "padlock"
+      ]
+    },
+    {
+      "name": "log-in",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Arrow entering a doorway",
+      "keywords": [
+        "login",
+        "signin",
+        "enter",
+        "log-in"
+      ],
+      "normalized": [
+        "log-in",
+        "log",
+        "in",
+        "login",
+        "signin",
+        "enter",
+        "actions",
+        "arrow",
+        "entering",
+        "a",
+        "doorway"
+      ]
+    },
+    {
+      "name": "log-out",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Arrow leaving a doorway",
+      "keywords": [
+        "logout",
+        "signout",
+        "exit",
+        "log-out"
+      ],
+      "normalized": [
+        "log-out",
+        "log",
+        "out",
+        "logout",
+        "signout",
+        "exit",
+        "actions",
+        "arrow",
+        "leaving",
+        "a",
+        "doorway"
+      ]
+    },
+    {
+      "name": "mail-open",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Open envelope",
+      "keywords": [
+        "mail",
+        "email",
+        "email-read",
+        "open"
+      ],
+      "normalized": [
+        "mail-open",
+        "mail",
+        "open",
+        "email",
+        "email-read",
+        "read",
+        "communication",
+        "envelope"
+      ]
+    },
+    {
+      "name": "mail-plus",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Envelope with a plus sign",
+      "keywords": [
+        "mail",
+        "email",
+        "email-new",
+        "compose"
+      ],
+      "normalized": [
+        "mail-plus",
+        "mail",
+        "plus",
+        "email",
+        "email-new",
+        "new",
+        "compose",
+        "communication",
+        "envelope",
+        "with",
+        "a",
+        "sign"
+      ]
+    },
+    {
+      "name": "mail",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Closed envelope",
+      "keywords": [
+        "mail",
+        "email",
+        "envelope",
+        "letter"
+      ],
+      "normalized": [
+        "mail",
+        "email",
+        "envelope",
+        "letter",
+        "communication",
+        "closed"
+      ]
+    },
+    {
+      "name": "map-pin",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Map location pin",
+      "keywords": [
+        "map",
+        "pin",
+        "location"
+      ],
+      "normalized": [
+        "map-pin",
+        "map",
+        "pin",
+        "location",
+        "data"
+      ]
+    },
+    {
+      "name": "markdown",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Markdown M logo",
+      "keywords": [
+        "markdown",
+        "md",
+        "docs"
+      ],
+      "normalized": [
+        "markdown",
+        "md",
+        "docs",
+        "languages",
+        "m",
+        "logo"
+      ]
+    },
+    {
+      "name": "maximize",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Corners expanding to fullscreen",
+      "keywords": [
+        "maximize",
+        "fullscreen",
+        "expand"
+      ],
+      "normalized": [
+        "maximize",
+        "fullscreen",
+        "expand",
+        "layout",
+        "corners",
+        "expanding",
+        "to"
+      ]
+    },
+    {
+      "name": "message-circle-2",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Speech bubble with typing dots",
+      "keywords": [
+        "message",
+        "chat",
+        "typing"
+      ],
+      "normalized": [
+        "message-circle-2",
+        "message",
+        "circle",
+        "2",
+        "chat",
+        "typing",
+        "communication",
+        "speech",
+        "bubble",
+        "with",
+        "dots"
+      ]
+    },
+    {
+      "name": "message-circle-off",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Muted speech bubble with slash",
+      "keywords": [
+        "mute",
+        "message",
+        "silent"
+      ],
+      "normalized": [
+        "message-circle-off",
+        "message",
+        "circle",
+        "off",
+        "mute",
+        "silent",
+        "communication",
+        "muted",
+        "speech",
+        "bubble",
+        "with",
+        "slash"
+      ]
+    },
+    {
+      "name": "message-circle-question-mark",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Speech bubble with question mark",
+      "keywords": [
+        "message",
+        "help",
+        "question",
+        "support"
+      ],
+      "normalized": [
+        "message-circle-question-mark",
+        "message",
+        "circle",
+        "question",
+        "mark",
+        "help",
+        "support",
+        "communication",
+        "speech",
+        "bubble",
+        "with"
+      ]
+    },
+    {
+      "name": "message-circle",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Round speech bubble",
+      "keywords": [
+        "message",
+        "chat",
+        "bubble"
+      ],
+      "normalized": [
+        "message-circle",
+        "message",
+        "circle",
+        "chat",
+        "bubble",
+        "communication",
+        "round",
+        "speech"
+      ]
+    },
+    {
+      "name": "message-square-2",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Square bubble with typing dots",
+      "keywords": [
+        "message",
+        "chat",
+        "typing"
+      ],
+      "normalized": [
+        "message-square-2",
+        "message",
+        "square",
+        "2",
+        "chat",
+        "typing",
+        "communication",
+        "bubble",
+        "with",
+        "dots"
+      ]
+    },
+    {
+      "name": "message-square-off",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Muted square bubble with slash",
+      "keywords": [
+        "mute",
+        "message",
+        "silent"
+      ],
+      "normalized": [
+        "message-square-off",
+        "message",
+        "square",
+        "off",
+        "mute",
+        "silent",
+        "communication",
+        "muted",
+        "bubble",
+        "with",
+        "slash"
+      ]
+    },
+    {
+      "name": "message-square",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Square speech bubble",
+      "keywords": [
+        "message",
+        "chat",
+        "bubble"
+      ],
+      "normalized": [
+        "message-square",
+        "message",
+        "square",
+        "chat",
+        "bubble",
+        "communication",
+        "speech"
+      ]
+    },
+    {
+      "name": "mic",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "description": "Studio microphone",
+      "keywords": [
+        "mic",
+        "microphone",
+        "audio",
+        "record"
+      ],
+      "normalized": [
+        "mic",
+        "microphone",
+        "audio",
+        "record",
+        "media",
+        "studio"
+      ]
+    },
+    {
+      "name": "microsoft",
+      "aliases": [],
+      "categories": [
+        "brands"
+      ],
+      "description": "Microsoft four-square logo",
+      "keywords": [
+        "microsoft",
+        "logo",
+        "brand",
+        "windows"
+      ],
+      "normalized": [
+        "microsoft",
+        "logo",
+        "brand",
+        "windows",
+        "brands",
+        "four",
+        "square"
+      ]
+    },
+    {
+      "name": "minus",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Horizontal minus bar",
+      "keywords": [
+        "minus",
+        "remove",
+        "subtract",
+        "less"
+      ],
+      "normalized": [
+        "minus",
+        "remove",
+        "subtract",
+        "less",
+        "actions",
+        "horizontal",
+        "bar"
+      ]
+    },
+    {
+      "name": "monitor",
+      "aliases": [],
+      "categories": [
+        "theme"
+      ],
+      "description": "Desktop monitor screen",
+      "keywords": [
+        "monitor",
+        "screen",
+        "desktop",
+        "display"
+      ],
+      "normalized": [
+        "monitor",
+        "screen",
+        "desktop",
+        "display",
+        "theme"
+      ]
+    },
+    {
+      "name": "moon",
+      "aliases": [],
+      "categories": [
+        "theme"
+      ],
+      "description": "Crescent moon",
+      "keywords": [
+        "moon",
+        "dark",
+        "night"
+      ],
+      "normalized": [
+        "moon",
+        "dark",
+        "night",
+        "theme",
+        "crescent"
+      ]
+    },
+    {
+      "name": "mouse-pointer-click",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Cursor arrow with click burst",
+      "keywords": [
+        "cursor",
+        "click",
+        "pointer",
+        "mouse"
+      ],
+      "normalized": [
+        "mouse-pointer-click",
+        "mouse",
+        "pointer",
+        "click",
+        "cursor",
+        "actions",
+        "arrow",
+        "with",
+        "burst"
+      ]
+    },
+    {
+      "name": "move",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Four-direction move arrows",
+      "keywords": [
+        "move",
+        "drag",
+        "arrows"
+      ],
+      "normalized": [
+        "move",
+        "drag",
+        "arrows",
+        "actions",
+        "four",
+        "direction"
+      ]
+    },
+    {
+      "name": "neighborhood",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Houses with a plus sign",
+      "keywords": [
+        "neighborhood",
+        "houses",
+        "community"
+      ],
+      "normalized": [
+        "neighborhood",
+        "houses",
+        "community",
+        "data",
+        "with",
+        "a",
+        "plus",
+        "sign"
+      ]
+    },
+    {
+      "name": "notebook-pen",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Spiral notebook with pen",
+      "keywords": [
+        "notebook",
+        "pen",
+        "notes",
+        "write"
+      ],
+      "normalized": [
+        "notebook-pen",
+        "notebook",
+        "pen",
+        "notes",
+        "write",
+        "documents",
+        "spiral",
+        "with"
+      ]
+    },
+    {
+      "name": "notebook-text",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Spiral notebook with text lines",
+      "keywords": [
+        "notebook",
+        "notes",
+        "text"
+      ],
+      "normalized": [
+        "notebook-text",
+        "notebook",
+        "text",
+        "notes",
+        "documents",
+        "spiral",
+        "with",
+        "lines"
+      ]
+    },
+    {
+      "name": "notepad",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Top-bound notepad",
+      "keywords": [
+        "notepad",
+        "notes",
+        "pad"
+      ],
+      "normalized": [
+        "notepad",
+        "notes",
+        "pad",
+        "documents",
+        "top",
+        "bound"
+      ]
+    },
+    {
+      "name": "notification",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Notification bell",
+      "keywords": [
+        "notification",
+        "bell",
+        "alert"
+      ],
+      "normalized": [
+        "notification",
+        "bell",
+        "alert",
+        "navigation"
+      ]
+    },
+    {
+      "name": "open-ai",
+      "aliases": [],
+      "categories": [
+        "brands"
+      ],
+      "description": "OpenAI knot logo",
+      "keywords": [
+        "openai",
+        "logo",
+        "ai"
+      ],
+      "normalized": [
+        "open-ai",
+        "open",
+        "ai",
+        "openai",
+        "logo",
+        "brands",
+        "knot"
+      ]
+    },
+    {
+      "name": "open-folder",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Open file folder",
+      "keywords": [
+        "folder",
+        "open",
+        "files"
+      ],
+      "normalized": [
+        "open-folder",
+        "open",
+        "folder",
+        "files",
+        "navigation",
+        "file"
+      ]
+    },
+    {
+      "name": "package",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Cardboard delivery box",
+      "keywords": [
+        "package",
+        "box",
+        "delivery"
+      ],
+      "normalized": [
+        "package",
+        "box",
+        "delivery",
+        "data",
+        "cardboard"
+      ]
+    },
+    {
+      "name": "panel-right",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Rectangle with right sidebar",
+      "keywords": [
+        "panel",
+        "sidebar",
+        "layout",
+        "right"
+      ],
+      "normalized": [
+        "panel-right",
+        "panel",
+        "right",
+        "sidebar",
+        "layout",
+        "rectangle",
+        "with"
+      ]
+    },
+    {
+      "name": "plane",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Airplane in flight",
+      "keywords": [
+        "plane",
+        "send",
+        "travel",
+        "flight"
+      ],
+      "normalized": [
+        "plane",
+        "send",
+        "travel",
+        "flight",
+        "navigation",
+        "airplane",
+        "in"
+      ]
+    },
+    {
+      "name": "plus",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Plus sign",
+      "keywords": [
+        "plus",
+        "add",
+        "more",
+        "new"
+      ],
+      "normalized": [
+        "plus",
+        "add",
+        "more",
+        "new",
+        "actions",
+        "sign"
+      ]
+    },
+    {
+      "name": "podium",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Winner podium steps",
+      "keywords": [
+        "podium",
+        "ranking",
+        "winner"
+      ],
+      "normalized": [
+        "podium",
+        "ranking",
+        "winner",
+        "data",
+        "steps"
+      ]
+    },
+    {
+      "name": "powershell",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "PowerShell terminal window",
+      "keywords": [
+        "powershell",
+        "terminal",
+        "shell"
+      ],
+      "normalized": [
+        "powershell",
+        "terminal",
+        "shell",
+        "languages",
+        "window"
+      ]
+    },
+    {
+      "name": "pull-request",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Pull-request merge branches",
+      "keywords": [
+        "pull-request",
+        "pr",
+        "merge"
+      ],
+      "normalized": [
+        "pull-request",
+        "pull",
+        "request",
+        "pr",
+        "merge",
+        "navigation",
+        "branches"
+      ]
+    },
+    {
+      "name": "receipt",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Receipt with zigzag edge",
+      "keywords": [
+        "receipt",
+        "bill",
+        "invoice"
+      ],
+      "normalized": [
+        "receipt",
+        "bill",
+        "invoice",
+        "documents",
+        "with",
+        "zigzag",
+        "edge"
+      ]
+    },
+    {
+      "name": "redo-2",
+      "aliases": [],
+      "categories": [
+        "arrows"
+      ],
+      "description": "Curved redo arrow",
+      "keywords": [
+        "redo",
+        "forward",
+        "arrow"
+      ],
+      "normalized": [
+        "redo-2",
+        "redo",
+        "2",
+        "forward",
+        "arrow",
+        "arrows",
+        "curved"
+      ]
+    },
+    {
+      "name": "refresh-back",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Bidirectional reload arrows",
+      "keywords": [
+        "refresh",
+        "reload",
+        "sync"
+      ],
+      "normalized": [
+        "refresh-back",
+        "refresh",
+        "back",
+        "reload",
+        "sync",
+        "actions",
+        "bidirectional",
+        "arrows"
+      ]
+    },
+    {
+      "name": "refresh",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Circular reload arrow",
+      "keywords": [
+        "refresh",
+        "reload",
+        "update",
+        "sync"
+      ],
+      "normalized": [
+        "refresh",
+        "reload",
+        "update",
+        "sync",
+        "actions",
+        "circular",
+        "arrow"
+      ]
+    },
+    {
+      "name": "repeat-1",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Repeat-once arrow",
+      "keywords": [
+        "repeat",
+        "replay-once",
+        "once"
+      ],
+      "normalized": [
+        "repeat-1",
+        "repeat",
+        "1",
+        "replay-once",
+        "replay",
+        "once",
+        "actions",
+        "arrow"
+      ]
+    },
+    {
+      "name": "repeat-2",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Rectangular repeat arrows",
+      "keywords": [
+        "repeat",
+        "replay",
+        "loop"
+      ],
+      "normalized": [
+        "repeat-2",
+        "repeat",
+        "2",
+        "replay",
+        "loop",
+        "actions",
+        "rectangular",
+        "arrows"
+      ]
+    },
+    {
+      "name": "repeat-off",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Repeat disabled with slash",
+      "keywords": [
+        "repeat",
+        "no-repeat",
+        "off"
+      ],
+      "normalized": [
+        "repeat-off",
+        "repeat",
+        "off",
+        "no-repeat",
+        "no",
+        "actions",
+        "disabled",
+        "with",
+        "slash"
+      ]
+    },
+    {
+      "name": "repeat",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Circular repeat arrows",
+      "keywords": [
+        "repeat",
+        "replay",
+        "loop"
+      ],
+      "normalized": [
+        "repeat",
+        "replay",
+        "loop",
+        "actions",
+        "circular",
+        "arrows"
+      ]
+    },
+    {
+      "name": "right-arrow",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Arrow pointing right",
+      "keywords": [
+        "arrow",
+        "right",
+        "forward"
+      ],
+      "normalized": [
+        "right-arrow",
+        "right",
+        "arrow",
+        "forward",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "rocket",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Launching rocket",
+      "keywords": [
+        "rocket",
+        "launch",
+        "startup"
+      ],
+      "normalized": [
+        "rocket",
+        "launch",
+        "startup",
+        "actions",
+        "launching"
+      ]
+    },
+    {
+      "name": "rotate-ccw",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Counterclockwise rotation arrow",
+      "keywords": [
+        "rotate",
+        "undo",
+        "reload",
+        "counterclockwise"
+      ],
+      "normalized": [
+        "rotate-ccw",
+        "rotate",
+        "ccw",
+        "undo",
+        "reload",
+        "counterclockwise",
+        "actions",
+        "rotation",
+        "arrow"
+      ]
+    },
+    {
+      "name": "route",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Route between two points",
+      "keywords": [
+        "route",
+        "path",
+        "journey"
+      ],
+      "normalized": [
+        "route",
+        "path",
+        "journey",
+        "data",
+        "between",
+        "two",
+        "points"
+      ]
+    },
+    {
+      "name": "rss",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "RSS feed waves with dot",
+      "keywords": [
+        "rss",
+        "feed",
+        "news",
+        "blog"
+      ],
+      "normalized": [
+        "rss",
+        "feed",
+        "news",
+        "blog",
+        "communication",
+        "waves",
+        "with",
+        "dot"
+      ]
+    },
+    {
+      "name": "save",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Floppy disk",
+      "keywords": [
+        "save",
+        "bookmark",
+        "floppy"
+      ],
+      "normalized": [
+        "save",
+        "bookmark",
+        "floppy",
+        "actions",
+        "disk"
+      ]
+    },
+    {
+      "name": "school",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Schoolhouse building",
+      "keywords": [
+        "school",
+        "education",
+        "building"
+      ],
+      "normalized": [
+        "school",
+        "education",
+        "building",
+        "data",
+        "schoolhouse"
+      ]
+    },
+    {
+      "name": "scss",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Sass stylesheet logo",
+      "keywords": [
+        "scss",
+        "sass",
+        "css",
+        "style"
+      ],
+      "normalized": [
+        "scss",
+        "sass",
+        "css",
+        "style",
+        "languages",
+        "stylesheet",
+        "logo"
+      ]
+    },
+    {
+      "name": "search",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Magnifying glass",
+      "keywords": [
+        "search",
+        "find",
+        "magnifier"
+      ],
+      "normalized": [
+        "search",
+        "find",
+        "magnifier",
+        "actions",
+        "magnifying",
+        "glass"
+      ]
+    },
+    {
+      "name": "security",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Protective shield",
+      "keywords": [
+        "security",
+        "shield",
+        "protect"
+      ],
+      "normalized": [
+        "security",
+        "shield",
+        "protect",
+        "navigation",
+        "protective"
+      ]
+    },
+    {
+      "name": "send",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Paper plane in flight",
+      "keywords": [
+        "send",
+        "paper-plane",
+        "message"
+      ],
+      "normalized": [
+        "send",
+        "paper-plane",
+        "paper",
+        "plane",
+        "message",
+        "communication",
+        "in",
+        "flight"
+      ]
+    },
+    {
+      "name": "server",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Stacked server rack",
+      "keywords": [
+        "server",
+        "host",
+        "rack"
+      ],
+      "normalized": [
+        "server",
+        "host",
+        "rack",
+        "data",
+        "stacked"
+      ]
+    },
+    {
+      "name": "settings",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Sliders adjustment control",
+      "keywords": [
+        "settings",
+        "sliders",
+        "adjust",
+        "cog",
+        "config"
+      ],
+      "normalized": [
+        "settings",
+        "sliders",
+        "adjust",
+        "cog",
+        "config",
+        "actions",
+        "adjustment",
+        "control"
+      ]
+    },
+    {
+      "name": "share-2",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Arrow uploading from a tray",
+      "keywords": [
+        "share",
+        "upload",
+        "export"
+      ],
+      "normalized": [
+        "share-2",
+        "share",
+        "2",
+        "upload",
+        "export",
+        "actions",
+        "arrow",
+        "uploading",
+        "from",
+        "a",
+        "tray"
+      ]
+    },
+    {
+      "name": "share",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Connected share nodes",
+      "keywords": [
+        "share",
+        "nodes",
+        "social"
+      ],
+      "normalized": [
+        "share",
+        "nodes",
+        "social",
+        "actions",
+        "connected"
+      ]
+    },
+    {
+      "name": "shell",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "System shell terminal window",
+      "keywords": [
+        "shell",
+        "terminal",
+        "cli"
+      ],
+      "normalized": [
+        "shell",
+        "terminal",
+        "cli",
+        "languages",
+        "system",
+        "window"
+      ]
+    },
+    {
+      "name": "shield-check",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Shield with check mark",
+      "keywords": [
+        "shield",
+        "check",
+        "secure",
+        "verified"
+      ],
+      "normalized": [
+        "shield-check",
+        "shield",
+        "check",
+        "secure",
+        "verified",
+        "status",
+        "with",
+        "mark"
+      ]
+    },
+    {
+      "name": "shopping-bag",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Shopping bag with handles",
+      "keywords": [
+        "shopping",
+        "bag",
+        "store"
+      ],
+      "normalized": [
+        "shopping-bag",
+        "shopping",
+        "bag",
+        "store",
+        "data",
+        "with",
+        "handles"
+      ]
+    },
+    {
+      "name": "shopping-basket",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Shopping basket",
+      "keywords": [
+        "shopping",
+        "basket",
+        "store"
+      ],
+      "normalized": [
+        "shopping-basket",
+        "shopping",
+        "basket",
+        "store",
+        "data"
+      ]
+    },
+    {
+      "name": "shopping-cart",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Shopping cart",
+      "keywords": [
+        "shopping",
+        "cart",
+        "store"
+      ],
+      "normalized": [
+        "shopping-cart",
+        "shopping",
+        "cart",
+        "store",
+        "data"
+      ]
+    },
+    {
+      "name": "signature",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Handwritten signature stroke",
+      "keywords": [
+        "signature",
+        "sign",
+        "handwriting"
+      ],
+      "normalized": [
+        "signature",
+        "sign",
+        "handwriting",
+        "data",
+        "handwritten",
+        "stroke"
+      ]
+    },
+    {
+      "name": "slash",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Diagonal slash line",
+      "keywords": [
+        "slash",
+        "ban",
+        "diagonal"
+      ],
+      "normalized": [
+        "slash",
+        "ban",
+        "diagonal",
+        "navigation",
+        "line"
+      ]
+    },
+    {
+      "name": "sort-asc",
+      "aliases": [],
+      "categories": [
+        "table"
+      ],
+      "description": "Ascending sort arrow",
+      "keywords": [
+        "sort",
+        "ascending",
+        "up"
+      ],
+      "normalized": [
+        "sort-asc",
+        "sort",
+        "asc",
+        "ascending",
+        "up",
+        "table",
+        "arrow"
+      ]
+    },
+    {
+      "name": "sort-desc",
+      "aliases": [],
+      "categories": [
+        "table"
+      ],
+      "description": "Descending sort arrow",
+      "keywords": [
+        "sort",
+        "descending",
+        "down"
+      ],
+      "normalized": [
+        "sort-desc",
+        "sort",
+        "desc",
+        "descending",
+        "down",
+        "table",
+        "arrow"
+      ]
+    },
+    {
+      "name": "sort",
+      "aliases": [],
+      "categories": [
+        "table"
+      ],
+      "description": "Up and down sort arrows",
+      "keywords": [
+        "sort",
+        "order",
+        "arrows"
+      ],
+      "normalized": [
+        "sort",
+        "order",
+        "arrows",
+        "table",
+        "up",
+        "and",
+        "down"
+      ]
+    },
+    {
+      "name": "sparkles",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Magic sparkle stars",
+      "keywords": [
+        "sparkles",
+        "ai",
+        "magic",
+        "new"
+      ],
+      "normalized": [
+        "sparkles",
+        "ai",
+        "magic",
+        "new",
+        "data",
+        "sparkle",
+        "stars"
+      ]
+    },
+    {
+      "name": "square-plus",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Plus sign in a square",
+      "keywords": [
+        "add",
+        "plus",
+        "square",
+        "new"
+      ],
+      "normalized": [
+        "square-plus",
+        "square",
+        "plus",
+        "add",
+        "new",
+        "actions",
+        "sign",
+        "in",
+        "a"
+      ]
+    },
+    {
+      "name": "square-stack",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Overlapping rounded squares",
+      "keywords": [
+        "stack",
+        "squares",
+        "layers"
+      ],
+      "normalized": [
+        "square-stack",
+        "square",
+        "stack",
+        "squares",
+        "layers",
+        "layout",
+        "overlapping",
+        "rounded"
+      ]
+    },
+    {
+      "name": "squared-text",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Text lines in a square",
+      "keywords": [
+        "text",
+        "square",
+        "paragraph"
+      ],
+      "normalized": [
+        "squared-text",
+        "squared",
+        "text",
+        "square",
+        "paragraph",
+        "documents",
+        "lines",
+        "in",
+        "a"
+      ]
+    },
+    {
+      "name": "star-plus",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Star with a plus sign",
+      "keywords": [
+        "star",
+        "favorite",
+        "favorite-add",
+        "add",
+        "new"
+      ],
+      "normalized": [
+        "star-plus",
+        "star",
+        "plus",
+        "favorite",
+        "favorite-add",
+        "add",
+        "new",
+        "actions",
+        "with",
+        "a",
+        "sign"
+      ]
+    },
+    {
+      "name": "star",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Five-pointed star",
+      "keywords": [
+        "star",
+        "favorite",
+        "rating"
+      ],
+      "normalized": [
+        "star",
+        "favorite",
+        "rating",
+        "actions",
+        "five",
+        "pointed"
+      ]
+    },
+    {
+      "name": "sticky-note",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Sticky note with folded corner",
+      "keywords": [
+        "note",
+        "sticky",
+        "reminder",
+        "post-it"
+      ],
+      "normalized": [
+        "sticky-note",
+        "sticky",
+        "note",
+        "reminder",
+        "post-it",
+        "post",
+        "it",
+        "documents",
+        "with",
+        "folded",
+        "corner"
+      ]
+    },
+    {
+      "name": "storage",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Database cylinder",
+      "keywords": [
+        "storage",
+        "database",
+        "data"
+      ],
+      "normalized": [
+        "storage",
+        "database",
+        "data",
+        "cylinder"
+      ]
+    },
+    {
+      "name": "strikethrough",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Letter S with strikethrough",
+      "keywords": [
+        "strikethrough",
+        "formatting",
+        "text",
+        "strike"
+      ],
+      "normalized": [
+        "strikethrough",
+        "formatting",
+        "text",
+        "strike",
+        "letter",
+        "s",
+        "with"
+      ]
+    },
+    {
+      "name": "subscript",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Subscript baseline shift",
+      "keywords": [
+        "subscript",
+        "sub",
+        "formatting"
+      ],
+      "normalized": [
+        "subscript",
+        "sub",
+        "formatting",
+        "text",
+        "baseline",
+        "shift"
+      ]
+    },
+    {
+      "name": "success",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Success circle with check",
+      "keywords": [
+        "success",
+        "check",
+        "ok"
+      ],
+      "normalized": [
+        "success",
+        "check",
+        "ok",
+        "status",
+        "circle",
+        "with"
+      ]
+    },
+    {
+      "name": "sun",
+      "aliases": [],
+      "categories": [
+        "theme"
+      ],
+      "description": "Sun with rays",
+      "keywords": [
+        "sun",
+        "light",
+        "day"
+      ],
+      "normalized": [
+        "sun",
+        "light",
+        "day",
+        "theme",
+        "with",
+        "rays"
+      ]
+    },
+    {
+      "name": "superscript",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Superscript baseline shift",
+      "keywords": [
+        "superscript",
+        "super",
+        "formatting"
+      ],
+      "normalized": [
+        "superscript",
+        "super",
+        "formatting",
+        "text",
+        "baseline",
+        "shift"
+      ]
+    },
+    {
+      "name": "table",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Grid table with rows",
+      "keywords": [
+        "table",
+        "grid",
+        "rows",
+        "data"
+      ],
+      "normalized": [
+        "table",
+        "grid",
+        "rows",
+        "data",
+        "layout",
+        "with"
+      ]
+    },
+    {
+      "name": "text-align-center",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Centered text lines",
+      "keywords": [
+        "align",
+        "center",
+        "text"
+      ],
+      "normalized": [
+        "text-align-center",
+        "text",
+        "align",
+        "center",
+        "centered",
+        "lines"
+      ]
+    },
+    {
+      "name": "text-align-end",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Right-aligned text lines",
+      "keywords": [
+        "align",
+        "right",
+        "end",
+        "text"
+      ],
+      "normalized": [
+        "text-align-end",
+        "text",
+        "align",
+        "end",
+        "right",
+        "aligned",
+        "lines"
+      ]
+    },
+    {
+      "name": "text-align-justify",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Justified text lines",
+      "keywords": [
+        "align",
+        "justify",
+        "text"
+      ],
+      "normalized": [
+        "text-align-justify",
+        "text",
+        "align",
+        "justify",
+        "justified",
+        "lines"
+      ]
+    },
+    {
+      "name": "text-align-start",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Left-aligned text lines",
+      "keywords": [
+        "align",
+        "left",
+        "start",
+        "text"
+      ],
+      "normalized": [
+        "text-align-start",
+        "text",
+        "align",
+        "start",
+        "left",
+        "aligned",
+        "lines"
+      ]
+    },
+    {
+      "name": "timer",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Stopwatch timer",
+      "keywords": [
+        "timer",
+        "time",
+        "stopwatch"
+      ],
+      "normalized": [
+        "timer",
+        "time",
+        "stopwatch",
+        "data"
+      ]
+    },
+    {
+      "name": "trash",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Trash can with lid",
+      "keywords": [
+        "trash",
+        "delete",
+        "remove"
+      ],
+      "normalized": [
+        "trash",
+        "delete",
+        "remove",
+        "actions",
+        "can",
+        "with",
+        "lid"
+      ]
+    },
+    {
+      "name": "trophy",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Winner trophy cup",
+      "keywords": [
+        "trophy",
+        "winner",
+        "award"
+      ],
+      "normalized": [
+        "trophy",
+        "winner",
+        "award",
+        "data",
+        "cup"
+      ]
+    },
+    {
+      "name": "truck",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Delivery truck",
+      "keywords": [
+        "truck",
+        "delivery",
+        "shipping"
+      ],
+      "normalized": [
+        "truck",
+        "delivery",
+        "shipping",
+        "data"
+      ]
+    },
+    {
+      "name": "typescript",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "TypeScript square logo",
+      "keywords": [
+        "typescript",
+        "ts",
+        "code"
+      ],
+      "normalized": [
+        "typescript",
+        "ts",
+        "code",
+        "languages",
+        "square",
+        "logo"
+      ]
+    },
+    {
+      "name": "underline",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Letter U with underline",
+      "keywords": [
+        "underline",
+        "formatting",
+        "text"
+      ],
+      "normalized": [
+        "underline",
+        "formatting",
+        "text",
+        "letter",
+        "u",
+        "with"
+      ]
+    },
+    {
+      "name": "undo-2",
+      "aliases": [],
+      "categories": [
+        "arrows"
+      ],
+      "description": "Curved undo arrow",
+      "keywords": [
+        "undo",
+        "back",
+        "arrow"
+      ],
+      "normalized": [
+        "undo-2",
+        "undo",
+        "2",
+        "back",
+        "arrow",
+        "arrows",
+        "curved"
+      ]
+    },
+    {
+      "name": "unlink",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Broken chain link",
+      "keywords": [
+        "unlink",
+        "broken-link",
+        "disconnect"
+      ],
+      "normalized": [
+        "unlink",
+        "broken-link",
+        "broken",
+        "link",
+        "disconnect",
+        "actions",
+        "chain"
+      ]
+    },
+    {
+      "name": "unlock",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Open-shackle padlock",
+      "keywords": [
+        "unlock",
+        "unlocked",
+        "open"
+      ],
+      "normalized": [
+        "unlock",
+        "unlocked",
+        "open",
+        "actions",
+        "shackle",
+        "padlock"
+      ]
+    },
+    {
+      "name": "up-arrow",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Arrow pointing up",
+      "keywords": [
+        "arrow",
+        "arrow-up",
+        "up"
+      ],
+      "normalized": [
+        "up-arrow",
+        "up",
+        "arrow",
+        "arrow-up",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "up-left-arrow",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Arrow pointing up-left",
+      "keywords": [
+        "arrow",
+        "up",
+        "left",
+        "diagonal"
+      ],
+      "normalized": [
+        "up-left-arrow",
+        "up",
+        "left",
+        "arrow",
+        "diagonal",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "up-right-arrow",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Arrow pointing up-right",
+      "keywords": [
+        "arrow",
+        "up",
+        "right",
+        "diagonal"
+      ],
+      "normalized": [
+        "up-right-arrow",
+        "up",
+        "right",
+        "arrow",
+        "diagonal",
+        "navigation",
+        "pointing"
+      ]
+    },
+    {
+      "name": "upload",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Arrow uploading from a tray",
+      "keywords": [
+        "upload",
+        "arrow",
+        "tray"
+      ],
+      "normalized": [
+        "upload",
+        "arrow",
+        "tray",
+        "actions",
+        "uploading",
+        "from",
+        "a"
+      ]
+    },
+    {
+      "name": "user-add",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Person with a plus sign",
+      "keywords": [
+        "user",
+        "add",
+        "new",
+        "invite"
+      ],
+      "normalized": [
+        "user-add",
+        "user",
+        "add",
+        "new",
+        "invite",
+        "people",
+        "person",
+        "with",
+        "a",
+        "plus",
+        "sign"
+      ]
+    },
+    {
+      "name": "user-check",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Person with a check mark",
+      "keywords": [
+        "user",
+        "verified",
+        "check"
+      ],
+      "normalized": [
+        "user-check",
+        "user",
+        "check",
+        "verified",
+        "people",
+        "person",
+        "with",
+        "a",
+        "mark"
+      ]
+    },
+    {
+      "name": "user-circle",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Person in a circle",
+      "keywords": [
+        "user",
+        "avatar",
+        "circle",
+        "profile"
+      ],
+      "normalized": [
+        "user-circle",
+        "user",
+        "circle",
+        "avatar",
+        "profile",
+        "people",
+        "person",
+        "in",
+        "a"
+      ]
+    },
+    {
+      "name": "user-delete",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Person with a cross mark",
+      "keywords": [
+        "user",
+        "delete",
+        "remove",
+        "ban"
+      ],
+      "normalized": [
+        "user-delete",
+        "user",
+        "delete",
+        "remove",
+        "ban",
+        "people",
+        "person",
+        "with",
+        "a",
+        "cross",
+        "mark"
+      ]
+    },
+    {
+      "name": "user-edit",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Person with a pencil",
+      "keywords": [
+        "user",
+        "edit",
+        "pencil"
+      ],
+      "normalized": [
+        "user-edit",
+        "user",
+        "edit",
+        "pencil",
+        "people",
+        "person",
+        "with",
+        "a"
+      ]
+    },
+    {
+      "name": "user-file",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Document with a person",
+      "keywords": [
+        "user",
+        "file",
+        "profile",
+        "resume"
+      ],
+      "normalized": [
+        "user-file",
+        "user",
+        "file",
+        "profile",
+        "resume",
+        "people",
+        "document",
+        "with",
+        "a",
+        "person"
+      ]
+    },
+    {
+      "name": "user-gear",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Person with a settings cog",
+      "keywords": [
+        "user",
+        "settings",
+        "config",
+        "gear"
+      ],
+      "normalized": [
+        "user-gear",
+        "user",
+        "gear",
+        "settings",
+        "config",
+        "people",
+        "person",
+        "with",
+        "a",
+        "cog"
+      ]
+    },
+    {
+      "name": "user-group",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Group of people",
+      "keywords": [
+        "users",
+        "group",
+        "team"
+      ],
+      "normalized": [
+        "user-group",
+        "user",
+        "group",
+        "users",
+        "team",
+        "people",
+        "of"
+      ]
+    },
+    {
+      "name": "user-remove",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Person with a minus bar",
+      "keywords": [
+        "user",
+        "remove",
+        "delete"
+      ],
+      "normalized": [
+        "user-remove",
+        "user",
+        "remove",
+        "delete",
+        "people",
+        "person",
+        "with",
+        "a",
+        "minus",
+        "bar"
+      ]
+    },
+    {
+      "name": "user-square",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Person in a rounded square",
+      "keywords": [
+        "user",
+        "avatar",
+        "square",
+        "profile"
+      ],
+      "normalized": [
+        "user-square",
+        "user",
+        "square",
+        "avatar",
+        "profile",
+        "people",
+        "person",
+        "in",
+        "a",
+        "rounded"
+      ]
+    },
+    {
+      "name": "user-star",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Person with a star",
+      "keywords": [
+        "user",
+        "star",
+        "favorite",
+        "vip"
+      ],
+      "normalized": [
+        "user-star",
+        "user",
+        "star",
+        "favorite",
+        "vip",
+        "people",
+        "person",
+        "with",
+        "a"
+      ]
+    },
+    {
+      "name": "user",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Single person bust",
+      "keywords": [
+        "user",
+        "person",
+        "profile",
+        "account"
+      ],
+      "normalized": [
+        "user",
+        "person",
+        "profile",
+        "account",
+        "people",
+        "single",
+        "bust"
+      ]
+    },
+    {
+      "name": "users",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Two people busts",
+      "keywords": [
+        "users",
+        "people",
+        "group",
+        "team"
+      ],
+      "normalized": [
+        "users",
+        "people",
+        "group",
+        "team",
+        "two",
+        "busts"
+      ]
+    },
+    {
+      "name": "video",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "description": "Video camera",
+      "keywords": [
+        "video",
+        "camera",
+        "record",
+        "film"
+      ],
+      "normalized": [
+        "video",
+        "camera",
+        "record",
+        "film",
+        "media"
+      ]
+    },
+    {
+      "name": "wallet",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Leather wallet with clasp",
+      "keywords": [
+        "wallet",
+        "money",
+        "payment"
+      ],
+      "normalized": [
+        "wallet",
+        "money",
+        "payment",
+        "data",
+        "leather",
+        "with",
+        "clasp"
+      ]
+    },
+    {
+      "name": "warning",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Warning triangle with exclamation",
+      "keywords": [
+        "warning",
+        "alert",
+        "caution"
+      ],
+      "normalized": [
+        "warning",
+        "alert",
+        "caution",
+        "status",
+        "triangle",
+        "with",
+        "exclamation"
+      ]
+    },
+    {
+      "name": "wrench",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Adjustable wrench tool",
+      "keywords": [
+        "wrench",
+        "tool",
+        "settings"
+      ],
+      "normalized": [
+        "wrench",
+        "tool",
+        "settings",
+        "actions",
+        "adjustable"
+      ]
+    },
+    {
+      "name": "x",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Cross mark",
+      "keywords": [
+        "close",
+        "x",
+        "cross",
+        "cancel"
+      ],
+      "normalized": [
+        "x",
+        "close",
+        "cross",
+        "cancel",
+        "actions",
+        "mark"
+      ]
+    }
+  ]
+}

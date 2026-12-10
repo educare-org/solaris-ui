@@ -1,0 +1,2858 @@
+{
+  "version": 1,
+  "generator": "tools/icons/build-icons.mjs",
+  "icons": [
+    {
+      "name": "analytics",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "android",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "angular",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "apple",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "archives",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "arrow-left-right",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "arrow-left-to-line",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "arrow-right-to-line",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "backpack",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "badge-check",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "badge",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "balance",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "bash",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "blocks",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "book-user",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "book",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "bookmark",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "synthetic",
+        "duotone": "synthetic"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "building",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "calendar-sync",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "calendar",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "camera",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "cancel",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "caret-down",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "caret-left",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "caret-right",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "caret-up",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "case-sensitive",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "caution",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "chart-spline",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "check-check",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "check",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "chevron-backward",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "chevron-down",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "chevron-first",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "chevron-forward",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "chevron-last",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "chevron-left",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "chevron-right",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "chevron-up",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "circle-question-mark",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "city",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "claude-code",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "cli",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "clipboard",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "clock-arrow-right",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "code-xml",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "code",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "columns",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "command",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "compass",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "contrast",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "synthetic",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "cookie",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "copy",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "crown",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "danger",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "dot",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "down-arrow",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "down-left-arrow",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "down-right-arrow",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "download",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "edit",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "eject",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "ellipsis-vertical",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "ellipsis",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "expand",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "export",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "eye-off",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "eye",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "file-text",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "file",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "files",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "filter",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "folder",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "gear",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "github",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "globe-off",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "globe",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "google",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "graduation-cap",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "grid",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "grip-vertical",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "handshake",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "hash",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "headphones-off",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "headphones",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "home",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "html",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "id-card",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "image",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "inbox",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "info",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "issue",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "italic",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "java",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "javascript",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "json",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "key",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "layers",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "leaf",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "left-arrow",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "letter-b",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "link-2",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "link",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "list-ordered",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "list-todo",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "list",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "loader",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "lock",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "log-in",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "log-out",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "mail-open",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "mail-plus",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "mail",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "map-pin",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "markdown",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "maximize",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "message-circle-2",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "message-circle-off",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "message-circle-question-mark",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "message-circle",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "message-square-2",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "message-square-off",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "message-square",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "mic",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "microsoft",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "minus",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "monitor",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "moon",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "mouse-pointer-click",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "move",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "neighborhood",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "notebook-pen",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "notebook-text",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "notepad",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "notification",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "open-ai",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "open-folder",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "package",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "panel-right",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "plane",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "plus",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "podium",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "powershell",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "pull-request",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "receipt",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "redo-2",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "refresh-back",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "refresh",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "repeat-1",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "repeat-2",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "repeat-off",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "repeat",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "right-arrow",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "rocket",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "rotate-ccw",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "route",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "rss",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "save",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "school",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "scss",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "search",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "security",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "send",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "server",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "settings",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "share-2",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "share",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "shell",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "shield-check",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "shopping-bag",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "shopping-basket",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "shopping-cart",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "signature",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "slash",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "sort-asc",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "sort-desc",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "sort",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "sparkles",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "square-plus",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "square-stack",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "squared-text",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "star-plus",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "star",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "sticky-note",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "storage",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "strikethrough",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "subscript",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "success",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "sun",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "superscript",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "table",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "text-align-center",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "text-align-end",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "text-align-justify",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "text-align-start",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "timer",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "trash",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "trophy",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "truck",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "typescript",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "underline",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "undo-2",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "absent",
+        "duotone": "absent"
+      },
+      "effectiveVariants": [
+        "outline"
+      ]
+    },
+    {
+      "name": "unlink",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "unlock",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "up-arrow",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "up-left-arrow",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "up-right-arrow",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "upload",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "user-add",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "user-check",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "user-circle",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "user-delete",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "user-edit",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "user-file",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "user-gear",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "user-group",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "user-remove",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "user-square",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "user-star",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "user",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "users",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "video",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "wallet",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "warning",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "wrench",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "x",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "isolatedModules": true,
+    "target": "es2022",
+    "lib": ["es2022"],
+    "moduleResolution": "bundler",
+    "module": "preserve",
+    "strict": true,
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": ["**/*.mjs"]
+}

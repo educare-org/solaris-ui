@@ -1,0 +1,9139 @@
+{
+  "version": 1,
+  "generator": "tools/icons/build-icons.mjs",
+  "icons": [
+    {
+      "name": "analytics",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Bar and line chart",
+        "pt-BR": "Gráfico de barras e linhas",
+        "es-419": "Gráfico de barras y líneas"
+      },
+      "keywords": {
+        "en-US": [
+          "chart",
+          "graph",
+          "analytics",
+          "statistics"
+        ],
+        "pt-BR": [
+          "gráfico",
+          "grafico",
+          "estatísticas"
+        ],
+        "es-419": [
+          "gráfico",
+          "estadísticas",
+          "analítica"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "fillable",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "chart",
+          "graph",
+          "grafico"
+        ]
+      }
+    },
+    {
+      "name": "android",
+      "categories": [
+        "brands"
+      ],
+      "description": {
+        "en-US": "Android robot logo",
+        "pt-BR": "Logotipo do robô Android",
+        "es-419": "Logotipo del robot Android"
+      },
+      "keywords": {
+        "en-US": [
+          "android",
+          "logo",
+          "brand",
+          "robot"
+        ],
+        "pt-BR": [
+          "android",
+          "logotipo",
+          "marca",
+          "robô"
+        ],
+        "es-419": [
+          "android",
+          "logotipo",
+          "marca",
+          "robot"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Brand artwork with own colors; non-24 viewBox (413.137).",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 413.137 413.137",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "logo",
+          "brand"
+        ]
+      }
+    },
+    {
+      "name": "angular",
+      "categories": [
+        "languages"
+      ],
+      "description": {
+        "en-US": "Angular shield logo",
+        "pt-BR": "Logotipo escudo do Angular",
+        "es-419": "Logotipo de escudo de Angular"
+      },
+      "keywords": {
+        "en-US": [
+          "angular",
+          "framework",
+          "logo"
+        ],
+        "pt-BR": [
+          "angular",
+          "framework",
+          "logotipo"
+        ],
+        "es-419": [
+          "angular",
+          "framework",
+          "logotipo"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Brand artwork; non-24 viewBox (15).",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 15 15",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "framework"
+        ]
+      }
+    },
+    {
+      "name": "apple",
+      "categories": [
+        "brands"
+      ],
+      "description": {
+        "en-US": "Apple logo",
+        "pt-BR": "Logotipo da Apple",
+        "es-419": "Logotipo de Apple"
+      },
+      "keywords": {
+        "en-US": [
+          "apple",
+          "logo",
+          "brand"
+        ],
+        "pt-BR": [
+          "apple",
+          "logotipo",
+          "marca"
+        ],
+        "es-419": [
+          "apple",
+          "logotipo",
+          "marca"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Brand artwork.",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "logo",
+          "brand"
+        ]
+      }
+    },
+    {
+      "name": "archives",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Archive storage box",
+        "pt-BR": "Caixa de arquivo",
+        "es-419": "Caja de archivo"
+      },
+      "keywords": {
+        "en-US": [
+          "archive",
+          "box",
+          "storage"
+        ],
+        "pt-BR": [
+          "arquivo",
+          "caixa",
+          "arquivar"
+        ],
+        "es-419": [
+          "archivo",
+          "caja"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "fillable",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "box",
+          "caixa",
+          "arquivo"
+        ]
+      }
+    },
+    {
+      "name": "arrow-left-right",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Two-way horizontal arrow",
+        "pt-BR": "Seta horizontal de duas direções",
+        "es-419": "Flecha horizontal de dos direcciones"
+      },
+      "keywords": {
+        "en-US": [
+          "swap",
+          "arrow",
+          "exchange"
+        ],
+        "pt-BR": [
+          "trocar",
+          "seta",
+          "inverter"
+        ],
+        "es-419": [
+          "intercambiar",
+          "flecha"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "swap",
+          "trocar"
+        ]
+      }
+    },
+    {
+      "name": "arrow-left-to-line",
+      "categories": [
+        "text"
+      ],
+      "description": {
+        "en-US": "Arrow to the left edge line",
+        "pt-BR": "Seta para a linha da borda esquerda",
+        "es-419": "Flecha hacia la línea del borde izquierdo"
+      },
+      "keywords": {
+        "en-US": [
+          "align",
+          "left",
+          "start",
+          "arrow"
+        ],
+        "pt-BR": [
+          "alinhar",
+          "esquerda",
+          "início",
+          "seta"
+        ],
+        "es-419": [
+          "alinear",
+          "izquierda",
+          "inicio",
+          "flecha"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "align",
+          "left",
+          "start",
+          "alinhar"
+        ]
+      }
+    },
+    {
+      "name": "arrow-right-to-line",
+      "categories": [
+        "text"
+      ],
+      "description": {
+        "en-US": "Arrow to the right edge line",
+        "pt-BR": "Seta para a linha da borda direita",
+        "es-419": "Flecha hacia la línea del borde derecho"
+      },
+      "keywords": {
+        "en-US": [
+          "align",
+          "right",
+          "end",
+          "arrow"
+        ],
+        "pt-BR": [
+          "alinhar",
+          "direita",
+          "fim",
+          "seta"
+        ],
+        "es-419": [
+          "alinear",
+          "derecha",
+          "fin",
+          "flecha"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "align",
+          "right",
+          "end",
+          "alinhar"
+        ]
+      }
+    },
+    {
+      "name": "backpack",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Backpack with pockets",
+        "pt-BR": "Mochila com bolsos",
+        "es-419": "Mochila con bolsillos"
+      },
+      "keywords": {
+        "en-US": [
+          "backpack",
+          "bag",
+          "school"
+        ],
+        "pt-BR": [
+          "mochila",
+          "bolsa",
+          "escola"
+        ],
+        "es-419": [
+          "mochila",
+          "bolsa",
+          "escuela"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "mochila"
+        ]
+      }
+    },
+    {
+      "name": "badge-check",
+      "categories": [
+        "status"
+      ],
+      "description": {
+        "en-US": "Badge with check mark",
+        "pt-BR": "Emblema com marca de verificação",
+        "es-419": "Emblema con marca de verificación"
+      },
+      "keywords": {
+        "en-US": [
+          "verified",
+          "badge",
+          "check"
+        ],
+        "pt-BR": [
+          "verificado",
+          "emblema"
+        ],
+        "es-419": [
+          "verificado",
+          "emblema"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "verified",
+          "verificado"
+        ]
+      }
+    },
+    {
+      "name": "badge",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "ID badge emblem",
+        "pt-BR": "Emblema de identificação",
+        "es-419": "Emblema de identificación"
+      },
+      "keywords": {
+        "en-US": [
+          "badge",
+          "emblem",
+          "id"
+        ],
+        "pt-BR": [
+          "emblema",
+          "identificação",
+          "crachá"
+        ],
+        "es-419": [
+          "emblema",
+          "identificación"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "emblema"
+        ]
+      }
+    },
+    {
+      "name": "balance",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Justice balance scale",
+        "pt-BR": "Balança da justiça",
+        "es-419": "Balanza de la justicia"
+      },
+      "keywords": {
+        "en-US": [
+          "balance",
+          "scale",
+          "justice",
+          "law"
+        ],
+        "pt-BR": [
+          "balança",
+          "justiça",
+          "justica",
+          "direito"
+        ],
+        "es-419": [
+          "balanza",
+          "justicia",
+          "derecho"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "scale",
+          "justica"
+        ]
+      }
+    },
+    {
+      "name": "bash",
+      "categories": [
+        "languages"
+      ],
+      "description": {
+        "en-US": "Bash terminal window",
+        "pt-BR": "Janela de terminal Bash",
+        "es-419": "Ventana de terminal Bash"
+      },
+      "keywords": {
+        "en-US": [
+          "bash",
+          "terminal",
+          "cli",
+          "shell"
+        ],
+        "pt-BR": [
+          "bash",
+          "terminal"
+        ],
+        "es-419": [
+          "bash",
+          "terminal"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Terminal artwork shared with cli and shell; non-24 viewBox (36).",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 36 36",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "terminal",
+          "cli"
+        ]
+      }
+    },
+    {
+      "name": "blocks",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Stacked building blocks",
+        "pt-BR": "Blocos de construção empilhados",
+        "es-419": "Bloques de construcción apilados"
+      },
+      "keywords": {
+        "en-US": [
+          "blocks",
+          "components",
+          "squares"
+        ],
+        "pt-BR": [
+          "blocos",
+          "componentes"
+        ],
+        "es-419": [
+          "bloques",
+          "componentes"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "components",
+          "blocos"
+        ]
+      }
+    },
+    {
+      "name": "book-user",
+      "categories": [
+        "documents"
+      ],
+      "description": {
+        "en-US": "Address book with contact",
+        "pt-BR": "Agenda com contato",
+        "es-419": "Agenda con contacto"
+      },
+      "keywords": {
+        "en-US": [
+          "contacts",
+          "address-book",
+          "user"
+        ],
+        "pt-BR": [
+          "contatos",
+          "agenda",
+          "usuário"
+        ],
+        "es-419": [
+          "contactos",
+          "agenda",
+          "usuario"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "contacts",
+          "contatos"
+        ]
+      }
+    },
+    {
+      "name": "book",
+      "categories": [
+        "documents"
+      ],
+      "description": {
+        "en-US": "Closed book",
+        "pt-BR": "Livro fechado",
+        "es-419": "Libro cerrado"
+      },
+      "keywords": {
+        "en-US": [
+          "book",
+          "read",
+          "library"
+        ],
+        "pt-BR": [
+          "livro",
+          "leitura",
+          "ler"
+        ],
+        "es-419": [
+          "libro",
+          "lectura",
+          "leer"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "livro",
+          "read"
+        ]
+      }
+    },
+    {
+      "name": "bookmark",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Bookmark ribbon",
+        "pt-BR": "Fita de favorito",
+        "es-419": "Cinta de marcador"
+      },
+      "keywords": {
+        "en-US": [
+          "bookmark",
+          "save",
+          "favorite"
+        ],
+        "pt-BR": [
+          "favorito",
+          "salvar",
+          "marcador"
+        ],
+        "es-419": [
+          "marcador",
+          "guardar",
+          "favorito"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "fillable",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "save",
+          "favorite",
+          "salvar",
+          "favorito"
+        ]
+      }
+    },
+    {
+      "name": "building",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Office building",
+        "pt-BR": "Prédio de escritórios",
+        "es-419": "Edificio de oficinas"
+      },
+      "keywords": {
+        "en-US": [
+          "building",
+          "office",
+          "company"
+        ],
+        "pt-BR": [
+          "prédio",
+          "predio",
+          "empresa",
+          "escritório"
+        ],
+        "es-419": [
+          "edificio",
+          "empresa",
+          "oficina"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "predio",
+          "empresa",
+          "office"
+        ]
+      }
+    },
+    {
+      "name": "calendar-sync",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Calendar with sync arrows",
+        "pt-BR": "Calendário com setas de sincronização",
+        "es-419": "Calendario con flechas de sincronización"
+      },
+      "keywords": {
+        "en-US": [
+          "calendar",
+          "sync",
+          "schedule"
+        ],
+        "pt-BR": [
+          "calendário",
+          "sincronizar",
+          "agenda"
+        ],
+        "es-419": [
+          "calendario",
+          "sincronizar",
+          "agenda"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "schedule",
+          "agenda"
+        ]
+      }
+    },
+    {
+      "name": "calendar",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Calendar with day grid",
+        "pt-BR": "Calendário com grade de dias",
+        "es-419": "Calendario con cuadrícula de días"
+      },
+      "keywords": {
+        "en-US": [
+          "calendar",
+          "date",
+          "schedule"
+        ],
+        "pt-BR": [
+          "calendário",
+          "calendario",
+          "data",
+          "agenda"
+        ],
+        "es-419": [
+          "calendario",
+          "fecha",
+          "agenda"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "date",
+          "calendario",
+          "data"
+        ]
+      }
+    },
+    {
+      "name": "camera",
+      "categories": [
+        "media"
+      ],
+      "description": {
+        "en-US": "Photo camera",
+        "pt-BR": "Câmera fotográfica",
+        "es-419": "Cámara fotográfica"
+      },
+      "keywords": {
+        "en-US": [
+          "camera",
+          "photo"
+        ],
+        "pt-BR": [
+          "câmera",
+          "camera",
+          "foto"
+        ],
+        "es-419": [
+          "cámara",
+          "foto"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "photo",
+          "foto"
+        ]
+      }
+    },
+    {
+      "name": "cancel",
+      "categories": [
+        "status"
+      ],
+      "description": {
+        "en-US": "Circle with diagonal slash",
+        "pt-BR": "Círculo com barra diagonal",
+        "es-419": "Círculo con barra diagonal"
+      },
+      "keywords": {
+        "en-US": [
+          "cancel",
+          "close",
+          "block"
+        ],
+        "pt-BR": [
+          "cancelar",
+          "fechar",
+          "bloquear"
+        ],
+        "es-419": [
+          "cancelar",
+          "cerrar",
+          "bloquear"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "close",
+          "cancelar"
+        ]
+      }
+    },
+    {
+      "name": "caret-down",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Down-pointing triangle",
+        "pt-BR": "Triângulo para baixo",
+        "es-419": "Triángulo hacia abajo"
+      },
+      "keywords": {
+        "en-US": [
+          "triangle",
+          "caret",
+          "down",
+          "dropdown"
+        ],
+        "pt-BR": [
+          "triângulo",
+          "triangulo",
+          "baixo"
+        ],
+        "es-419": [
+          "triángulo",
+          "abajo"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "fillable",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "triangle",
+          "triangulo"
+        ]
+      }
+    },
+    {
+      "name": "caret-left",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Left-pointing triangle",
+        "pt-BR": "Triângulo para a esquerda",
+        "es-419": "Triángulo hacia la izquierda"
+      },
+      "keywords": {
+        "en-US": [
+          "triangle",
+          "caret",
+          "left"
+        ],
+        "pt-BR": [
+          "triângulo",
+          "triangulo",
+          "esquerda"
+        ],
+        "es-419": [
+          "triángulo",
+          "izquierda"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "fillable",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "triangle",
+          "triangulo"
+        ]
+      }
+    },
+    {
+      "name": "caret-right",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Right-pointing triangle",
+        "pt-BR": "Triângulo para a direita",
+        "es-419": "Triángulo hacia la derecha"
+      },
+      "keywords": {
+        "en-US": [
+          "triangle",
+          "caret",
+          "right"
+        ],
+        "pt-BR": [
+          "triângulo",
+          "triangulo",
+          "direita"
+        ],
+        "es-419": [
+          "triángulo",
+          "derecha"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "fillable",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "triangle",
+          "triangulo"
+        ]
+      }
+    },
+    {
+      "name": "caret-up",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Up-pointing triangle",
+        "pt-BR": "Triângulo para cima",
+        "es-419": "Triángulo hacia arriba"
+      },
+      "keywords": {
+        "en-US": [
+          "triangle",
+          "caret",
+          "up"
+        ],
+        "pt-BR": [
+          "triângulo",
+          "triangulo",
+          "cima"
+        ],
+        "es-419": [
+          "triángulo",
+          "arriba"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "fillable",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "triangle",
+          "triangulo"
+        ]
+      }
+    },
+    {
+      "name": "case-sensitive",
+      "categories": [
+        "text"
+      ],
+      "description": {
+        "en-US": "Case-sensitivity option glyph",
+        "pt-BR": "Opção de diferenciar maiúsculas e minúsculas",
+        "es-419": "Opción de distinguir mayúsculas y minúsculas"
+      },
+      "keywords": {
+        "en-US": [
+          "case",
+          "sensitive",
+          "case-sensitive",
+          "plain",
+          "formatting"
+        ],
+        "pt-BR": [
+          "maiúsculas",
+          "minúsculas",
+          "formatação"
+        ],
+        "es-419": [
+          "mayúsculas",
+          "minúsculas",
+          "formato"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "case",
+          "sensitive",
+          "plain",
+          "formatting"
+        ]
+      }
+    },
+    {
+      "name": "caution",
+      "categories": [
+        "status"
+      ],
+      "description": {
+        "en-US": "Octagon caution sign",
+        "pt-BR": "Sinal de atenção em octógono",
+        "es-419": "Señal de atención en octágono"
+      },
+      "keywords": {
+        "en-US": [
+          "caution",
+          "alert",
+          "octagon"
+        ],
+        "pt-BR": [
+          "atenção",
+          "atencao",
+          "cuidado"
+        ],
+        "es-419": [
+          "atención",
+          "precaución",
+          "cuidado"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "alert",
+          "atencao"
+        ]
+      }
+    },
+    {
+      "name": "chart-spline",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Smooth trend line chart",
+        "pt-BR": "Gráfico de tendência em curva suave",
+        "es-419": "Gráfico de tendencia en curva suave"
+      },
+      "keywords": {
+        "en-US": [
+          "chart",
+          "trend",
+          "line-chart",
+          "spline"
+        ],
+        "pt-BR": [
+          "gráfico",
+          "tendência"
+        ],
+        "es-419": [
+          "gráfico",
+          "tendencia"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "line-chart",
+          "trend"
+        ]
+      }
+    },
+    {
+      "name": "check-check",
+      "categories": [
+        "status"
+      ],
+      "description": {
+        "en-US": "Double check mark",
+        "pt-BR": "Marca de verificação dupla",
+        "es-419": "Doble marca de verificación"
+      },
+      "keywords": {
+        "en-US": [
+          "check",
+          "done-all",
+          "double-check",
+          "read"
+        ],
+        "pt-BR": [
+          "lido",
+          "verificação-dupla"
+        ],
+        "es-419": [
+          "leído",
+          "doble-verificación"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "done-all",
+          "read",
+          "lido"
+        ]
+      }
+    },
+    {
+      "name": "check",
+      "categories": [
+        "status"
+      ],
+      "description": {
+        "en-US": "Check mark",
+        "pt-BR": "Marca de verificação",
+        "es-419": "Marca de verificación"
+      },
+      "keywords": {
+        "en-US": [
+          "check",
+          "done",
+          "tick",
+          "ok"
+        ],
+        "pt-BR": [
+          "confirmar",
+          "ok",
+          "verificação"
+        ],
+        "es-419": [
+          "confirmar",
+          "verificación",
+          "listo"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "done",
+          "tick",
+          "ok",
+          "confirmar"
+        ]
+      }
+    },
+    {
+      "name": "chevron-backward",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Double chevron pointing left",
+        "pt-BR": "Chevron duplo para a esquerda",
+        "es-419": "Chevrón doble hacia la izquierda"
+      },
+      "keywords": {
+        "en-US": [
+          "chevron",
+          "arrow",
+          "double",
+          "left",
+          "previous"
+        ],
+        "pt-BR": [
+          "chevron",
+          "seta",
+          "esquerda",
+          "anterior"
+        ],
+        "es-419": [
+          "chevrón",
+          "flecha",
+          "izquierda",
+          "anterior"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "arrow",
+          "double"
+        ]
+      }
+    },
+    {
+      "name": "chevron-down",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Chevron pointing down",
+        "pt-BR": "Chevron para baixo",
+        "es-419": "Chevrón hacia abajo"
+      },
+      "keywords": {
+        "en-US": [
+          "chevron",
+          "arrow",
+          "down"
+        ],
+        "pt-BR": [
+          "chevron",
+          "seta",
+          "baixo"
+        ],
+        "es-419": [
+          "chevrón",
+          "flecha",
+          "abajo"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "arrow",
+          "seta"
+        ]
+      }
+    },
+    {
+      "name": "chevron-first",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Chevron with bar to the start",
+        "pt-BR": "Chevron com barra para o início",
+        "es-419": "Chevrón con barra hacia el inicio"
+      },
+      "keywords": {
+        "en-US": [
+          "chevron",
+          "arrow",
+          "first",
+          "start"
+        ],
+        "pt-BR": [
+          "chevron",
+          "seta",
+          "primeiro",
+          "início"
+        ],
+        "es-419": [
+          "chevrón",
+          "flecha",
+          "primero",
+          "inicio"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "arrow",
+          "first"
+        ]
+      }
+    },
+    {
+      "name": "chevron-forward",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Double chevron pointing right",
+        "pt-BR": "Chevron duplo para a direita",
+        "es-419": "Chevrón doble hacia la derecha"
+      },
+      "keywords": {
+        "en-US": [
+          "chevron",
+          "arrow",
+          "double",
+          "right",
+          "next"
+        ],
+        "pt-BR": [
+          "chevron",
+          "seta",
+          "direita",
+          "próximo"
+        ],
+        "es-419": [
+          "chevrón",
+          "flecha",
+          "derecha",
+          "siguiente"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "arrow",
+          "double"
+        ]
+      }
+    },
+    {
+      "name": "chevron-last",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Chevron with bar to the end",
+        "pt-BR": "Chevron com barra para o fim",
+        "es-419": "Chevrón con barra hacia el final"
+      },
+      "keywords": {
+        "en-US": [
+          "chevron",
+          "arrow",
+          "last",
+          "end"
+        ],
+        "pt-BR": [
+          "chevron",
+          "seta",
+          "último",
+          "fim"
+        ],
+        "es-419": [
+          "chevrón",
+          "flecha",
+          "último",
+          "fin"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "arrow",
+          "last"
+        ]
+      }
+    },
+    {
+      "name": "chevron-left",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Chevron pointing left",
+        "pt-BR": "Chevron para a esquerda",
+        "es-419": "Chevrón hacia la izquierda"
+      },
+      "keywords": {
+        "en-US": [
+          "chevron",
+          "arrow",
+          "left"
+        ],
+        "pt-BR": [
+          "chevron",
+          "seta",
+          "esquerda"
+        ],
+        "es-419": [
+          "chevrón",
+          "flecha",
+          "izquierda"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "arrow",
+          "seta"
+        ]
+      }
+    },
+    {
+      "name": "chevron-right",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Chevron pointing right",
+        "pt-BR": "Chevron para a direita",
+        "es-419": "Chevrón hacia la derecha"
+      },
+      "keywords": {
+        "en-US": [
+          "chevron",
+          "arrow",
+          "right"
+        ],
+        "pt-BR": [
+          "chevron",
+          "seta",
+          "direita"
+        ],
+        "es-419": [
+          "chevrón",
+          "flecha",
+          "derecha"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "arrow",
+          "seta"
+        ]
+      }
+    },
+    {
+      "name": "chevron-up",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Chevron pointing up",
+        "pt-BR": "Chevron para cima",
+        "es-419": "Chevrón hacia arriba"
+      },
+      "keywords": {
+        "en-US": [
+          "chevron",
+          "arrow",
+          "up"
+        ],
+        "pt-BR": [
+          "chevron",
+          "seta",
+          "cima"
+        ],
+        "es-419": [
+          "chevrón",
+          "flecha",
+          "arriba"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "arrow",
+          "seta"
+        ]
+      }
+    },
+    {
+      "name": "circle-question-mark",
+      "categories": [
+        "status"
+      ],
+      "description": {
+        "en-US": "Question mark in a circle",
+        "pt-BR": "Ponto de interrogação em círculo",
+        "es-419": "Signo de interrogación en círculo"
+      },
+      "keywords": {
+        "en-US": [
+          "help",
+          "question",
+          "support",
+          "tooltip"
+        ],
+        "pt-BR": [
+          "ajuda",
+          "pergunta",
+          "dúvida"
+        ],
+        "es-419": [
+          "ayuda",
+          "pregunta",
+          "duda"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "help",
+          "ajuda",
+          "question",
+          "pergunta",
+          "tooltip"
+        ]
+      }
+    },
+    {
+      "name": "city",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "City buildings skyline",
+        "pt-BR": "Prédios da cidade",
+        "es-419": "Edificios de la ciudad"
+      },
+      "keywords": {
+        "en-US": [
+          "city",
+          "urban",
+          "buildings"
+        ],
+        "pt-BR": [
+          "cidade",
+          "urbano",
+          "prédios"
+        ],
+        "es-419": [
+          "ciudad",
+          "urbano",
+          "edificios"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "cidade",
+          "urban"
+        ]
+      }
+    },
+    {
+      "name": "claude-code",
+      "categories": [
+        "brands"
+      ],
+      "description": {
+        "en-US": "Claude Code starburst logo",
+        "pt-BR": "Logotipo estrela do Claude Code",
+        "es-419": "Logotipo de estrella de Claude Code"
+      },
+      "keywords": {
+        "en-US": [
+          "claude",
+          "logo",
+          "ai",
+          "assistant"
+        ],
+        "pt-BR": [
+          "claude",
+          "logotipo",
+          "ia"
+        ],
+        "es-419": [
+          "claude",
+          "logotipo",
+          "ia"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Brand artwork.",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "logo",
+          "ai"
+        ]
+      }
+    },
+    {
+      "name": "cli",
+      "categories": [
+        "languages"
+      ],
+      "description": {
+        "en-US": "Command-line terminal window",
+        "pt-BR": "Janela de terminal de linha de comando",
+        "es-419": "Ventana de terminal de línea de comandos"
+      },
+      "keywords": {
+        "en-US": [
+          "cli",
+          "terminal",
+          "command",
+          "shell"
+        ],
+        "pt-BR": [
+          "terminal",
+          "comando"
+        ],
+        "es-419": [
+          "terminal",
+          "comando"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Terminal artwork shared with bash and shell; non-24 viewBox (36).",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 36 36",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "terminal",
+          "command"
+        ]
+      }
+    },
+    {
+      "name": "clipboard",
+      "categories": [
+        "documents"
+      ],
+      "description": {
+        "en-US": "Clipboard with clip",
+        "pt-BR": "Prancheta com prendedor",
+        "es-419": "Portapapeles con sujetador"
+      },
+      "keywords": {
+        "en-US": [
+          "clipboard",
+          "paste",
+          "board"
+        ],
+        "pt-BR": [
+          "prancheta",
+          "área-de-transferência"
+        ],
+        "es-419": [
+          "portapapeles"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "prancheta"
+        ]
+      }
+    },
+    {
+      "name": "clock-arrow-right",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Clock with history arrow",
+        "pt-BR": "Relógio com seta de histórico",
+        "es-419": "Reloj con flecha de historial"
+      },
+      "keywords": {
+        "en-US": [
+          "history",
+          "clock",
+          "time"
+        ],
+        "pt-BR": [
+          "histórico",
+          "historico",
+          "relógio"
+        ],
+        "es-419": [
+          "historial",
+          "reloj"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "history",
+          "historico"
+        ]
+      }
+    },
+    {
+      "name": "code-xml",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "XML code tag",
+        "pt-BR": "Tag de código XML",
+        "es-419": "Etiqueta de código XML"
+      },
+      "keywords": {
+        "en-US": [
+          "code",
+          "xml",
+          "markup",
+          "tag"
+        ],
+        "pt-BR": [
+          "código",
+          "codigo",
+          "xml",
+          "marcação"
+        ],
+        "es-419": [
+          "código",
+          "xml",
+          "etiqueta"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "codigo",
+          "markup"
+        ]
+      }
+    },
+    {
+      "name": "code",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Angle-bracket code symbol",
+        "pt-BR": "Símbolo de código com colchetes angulares",
+        "es-419": "Símbolo de código con corchetes angulares"
+      },
+      "keywords": {
+        "en-US": [
+          "code",
+          "brackets",
+          "dev"
+        ],
+        "pt-BR": [
+          "código",
+          "codigo",
+          "desenvolvimento"
+        ],
+        "es-419": [
+          "código",
+          "desarrollo"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "codigo",
+          "dev"
+        ]
+      }
+    },
+    {
+      "name": "columns",
+      "categories": [
+        "layout"
+      ],
+      "description": {
+        "en-US": "Uneven column blocks",
+        "pt-BR": "Blocos de colunas irregulares",
+        "es-419": "Bloques de columnas irregulares"
+      },
+      "keywords": {
+        "en-US": [
+          "columns",
+          "layout",
+          "blocks"
+        ],
+        "pt-BR": [
+          "colunas",
+          "layout"
+        ],
+        "es-419": [
+          "columnas",
+          "diseño"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "colunas"
+        ]
+      }
+    },
+    {
+      "name": "command",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Command loop symbol",
+        "pt-BR": "Símbolo de comando em laço",
+        "es-419": "Símbolo de comando en bucle"
+      },
+      "keywords": {
+        "en-US": [
+          "command",
+          "cmd",
+          "shortcut"
+        ],
+        "pt-BR": [
+          "comando",
+          "atalho",
+          "cmd"
+        ],
+        "es-419": [
+          "comando",
+          "atajo"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "cmd",
+          "comando"
+        ]
+      }
+    },
+    {
+      "name": "compass",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Magnetic compass",
+        "pt-BR": "Bússola magnética",
+        "es-419": "Brújula magnética"
+      },
+      "keywords": {
+        "en-US": [
+          "compass",
+          "explore",
+          "navigate",
+          "direction"
+        ],
+        "pt-BR": [
+          "bússola",
+          "bussola",
+          "explorar"
+        ],
+        "es-419": [
+          "brújula",
+          "explorar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "bussola",
+          "explore"
+        ]
+      }
+    },
+    {
+      "name": "contrast",
+      "categories": [
+        "theme"
+      ],
+      "description": {
+        "en-US": "Half-filled contrast circle",
+        "pt-BR": "Círculo de contraste meio preenchido",
+        "es-419": "Círculo de contraste medio lleno"
+      },
+      "keywords": {
+        "en-US": [
+          "contrast",
+          "accessibility",
+          "theme"
+        ],
+        "pt-BR": [
+          "contraste",
+          "acessibilidade"
+        ],
+        "es-419": [
+          "contraste",
+          "accesibilidad"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Accessibility artwork; non-24 viewBox (122.88).",
+      "legacy": {
+        "class": "fillable",
+        "viewBox": "0 0 122.88 122.88",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "acessibilidade",
+          "accessibility"
+        ]
+      }
+    },
+    {
+      "name": "cookie",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Cookie with a bite",
+        "pt-BR": "Cookie mordido",
+        "es-419": "Galleta mordida"
+      },
+      "keywords": {
+        "en-US": [
+          "cookie",
+          "privacy",
+          "consent"
+        ],
+        "pt-BR": [
+          "cookie",
+          "privacidade",
+          "consentimento",
+          "lgpd"
+        ],
+        "es-419": [
+          "cookie",
+          "galleta",
+          "privacidad",
+          "consentimiento"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "lgpd",
+          "privacy",
+          "privacidade"
+        ]
+      }
+    },
+    {
+      "name": "copy",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Overlapping copy rectangles",
+        "pt-BR": "Retângulos de cópia sobrepostos",
+        "es-419": "Rectángulos de copia superpuestos"
+      },
+      "keywords": {
+        "en-US": [
+          "copy",
+          "duplicate",
+          "clone"
+        ],
+        "pt-BR": [
+          "copiar",
+          "duplicar"
+        ],
+        "es-419": [
+          "copiar",
+          "duplicar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "duplicate",
+          "copiar",
+          "duplicar"
+        ]
+      }
+    },
+    {
+      "name": "crown",
+      "categories": [
+        "status"
+      ],
+      "description": {
+        "en-US": "Royal crown",
+        "pt-BR": "Coroa real",
+        "es-419": "Corona real"
+      },
+      "keywords": {
+        "en-US": [
+          "crown",
+          "premium",
+          "vip"
+        ],
+        "pt-BR": [
+          "coroa",
+          "premium"
+        ],
+        "es-419": [
+          "corona",
+          "premium"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "premium",
+          "coroa"
+        ]
+      }
+    },
+    {
+      "name": "danger",
+      "categories": [
+        "status"
+      ],
+      "description": {
+        "en-US": "Error circle with exclamation",
+        "pt-BR": "Círculo de erro com exclamação",
+        "es-419": "Círculo de error con exclamación"
+      },
+      "keywords": {
+        "en-US": [
+          "danger",
+          "error",
+          "stop"
+        ],
+        "pt-BR": [
+          "erro",
+          "perigo"
+        ],
+        "es-419": [
+          "error",
+          "peligro"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "error",
+          "erro"
+        ]
+      }
+    },
+    {
+      "name": "dot",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Small filled dot",
+        "pt-BR": "Ponto pequeno preenchido",
+        "es-419": "Punto pequeño relleno"
+      },
+      "keywords": {
+        "en-US": [
+          "dot",
+          "point",
+          "bullet"
+        ],
+        "pt-BR": [
+          "ponto"
+        ],
+        "es-419": [
+          "punto"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "point",
+          "ponto"
+        ]
+      }
+    },
+    {
+      "name": "down-arrow",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Arrow pointing down",
+        "pt-BR": "Seta para baixo",
+        "es-419": "Flecha hacia abajo"
+      },
+      "keywords": {
+        "en-US": [
+          "arrow",
+          "arrow-down",
+          "down"
+        ],
+        "pt-BR": [
+          "seta",
+          "baixo"
+        ],
+        "es-419": [
+          "flecha",
+          "abajo"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "seta",
+          "arrow-down"
+        ]
+      }
+    },
+    {
+      "name": "down-left-arrow",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Arrow pointing down-left",
+        "pt-BR": "Seta para baixo e esquerda",
+        "es-419": "Flecha hacia abajo a la izquierda"
+      },
+      "keywords": {
+        "en-US": [
+          "arrow",
+          "down",
+          "left",
+          "diagonal"
+        ],
+        "pt-BR": [
+          "seta",
+          "baixo",
+          "esquerda"
+        ],
+        "es-419": [
+          "flecha",
+          "abajo",
+          "izquierda"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "seta"
+        ]
+      }
+    },
+    {
+      "name": "down-right-arrow",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Arrow pointing down-right",
+        "pt-BR": "Seta para baixo e direita",
+        "es-419": "Flecha hacia abajo a la derecha"
+      },
+      "keywords": {
+        "en-US": [
+          "arrow",
+          "down",
+          "right",
+          "diagonal"
+        ],
+        "pt-BR": [
+          "seta",
+          "baixo",
+          "direita"
+        ],
+        "es-419": [
+          "flecha",
+          "abajo",
+          "derecha"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "seta"
+        ]
+      }
+    },
+    {
+      "name": "download",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Arrow downloading into a tray",
+        "pt-BR": "Seta baixando para a bandeja",
+        "es-419": "Flecha descargando en la bandeja"
+      },
+      "keywords": {
+        "en-US": [
+          "download",
+          "arrow",
+          "tray"
+        ],
+        "pt-BR": [
+          "baixar",
+          "download",
+          "seta"
+        ],
+        "es-419": [
+          "descargar",
+          "flecha"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "baixar"
+        ]
+      }
+    },
+    {
+      "name": "edit",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Pencil editing a document",
+        "pt-BR": "Lápis editando um documento",
+        "es-419": "Lápiz editando un documento"
+      },
+      "keywords": {
+        "en-US": [
+          "edit",
+          "pen",
+          "write",
+          "pencil"
+        ],
+        "pt-BR": [
+          "editar",
+          "lápis",
+          "escrever"
+        ],
+        "es-419": [
+          "editar",
+          "lápiz",
+          "escribir"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "pen",
+          "write",
+          "editar"
+        ]
+      }
+    },
+    {
+      "name": "eject",
+      "categories": [
+        "media"
+      ],
+      "description": {
+        "en-US": "Eject triangle over a bar",
+        "pt-BR": "Triângulo de ejetar sobre barra",
+        "es-419": "Triángulo de expulsar sobre barra"
+      },
+      "keywords": {
+        "en-US": [
+          "eject",
+          "remove",
+          "media"
+        ],
+        "pt-BR": [
+          "ejetar",
+          "remover",
+          "mídia"
+        ],
+        "es-419": [
+          "expulsar",
+          "quitar",
+          "medios"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "remove"
+        ]
+      }
+    },
+    {
+      "name": "ellipsis-vertical",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Three vertical dots",
+        "pt-BR": "Três pontos verticais",
+        "es-419": "Tres puntos verticales"
+      },
+      "keywords": {
+        "en-US": [
+          "more",
+          "menu",
+          "ellipsis",
+          "dots",
+          "vertical"
+        ],
+        "pt-BR": [
+          "mais",
+          "menu",
+          "vertical"
+        ],
+        "es-419": [
+          "más",
+          "menú",
+          "vertical"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "more",
+          "menu"
+        ]
+      }
+    },
+    {
+      "name": "ellipsis",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Three horizontal dots",
+        "pt-BR": "Três pontos horizontais",
+        "es-419": "Tres puntos horizontales"
+      },
+      "keywords": {
+        "en-US": [
+          "more",
+          "menu",
+          "ellipsis",
+          "dots"
+        ],
+        "pt-BR": [
+          "mais",
+          "menu",
+          "reticências",
+          "reticencias"
+        ],
+        "es-419": [
+          "más",
+          "menú",
+          "puntos"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "more",
+          "menu",
+          "mais",
+          "reticencias"
+        ]
+      }
+    },
+    {
+      "name": "expand",
+      "categories": [
+        "layout"
+      ],
+      "description": {
+        "en-US": "Arrows expanding outward",
+        "pt-BR": "Setas expandindo para fora",
+        "es-419": "Flechas expandiéndose hacia afuera"
+      },
+      "keywords": {
+        "en-US": [
+          "expand",
+          "fullscreen",
+          "arrows"
+        ],
+        "pt-BR": [
+          "expandir",
+          "tela-cheia"
+        ],
+        "es-419": [
+          "expandir",
+          "pantalla-completa"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "fullscreen",
+          "tela-cheia"
+        ]
+      }
+    },
+    {
+      "name": "export",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Arrow exporting from a tray",
+        "pt-BR": "Seta exportando da bandeja",
+        "es-419": "Flecha exportando desde la bandeja"
+      },
+      "keywords": {
+        "en-US": [
+          "export",
+          "upload",
+          "share",
+          "arrow"
+        ],
+        "pt-BR": [
+          "exportar",
+          "enviar",
+          "compartilhar"
+        ],
+        "es-419": [
+          "exportar",
+          "enviar",
+          "compartir"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "upload",
+          "compartilhar"
+        ]
+      }
+    },
+    {
+      "name": "eye-off",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Eye crossed by a slash",
+        "pt-BR": "Olho cortado por barra",
+        "es-419": "Ojo cortado por barra"
+      },
+      "keywords": {
+        "en-US": [
+          "hide",
+          "eye-off",
+          "invisible"
+        ],
+        "pt-BR": [
+          "ocultar",
+          "invisível"
+        ],
+        "es-419": [
+          "ocultar",
+          "invisible"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "hide",
+          "ocultar"
+        ]
+      }
+    },
+    {
+      "name": "eye",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Open eye with pupil",
+        "pt-BR": "Olho aberto com pupila",
+        "es-419": "Ojo abierto con pupila"
+      },
+      "keywords": {
+        "en-US": [
+          "eye",
+          "view",
+          "watch"
+        ],
+        "pt-BR": [
+          "olho",
+          "ver"
+        ],
+        "es-419": [
+          "ojo",
+          "ver"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "view",
+          "ver",
+          "olho"
+        ]
+      }
+    },
+    {
+      "name": "file-text",
+      "categories": [
+        "documents"
+      ],
+      "description": {
+        "en-US": "Document with text lines",
+        "pt-BR": "Documento com linhas de texto",
+        "es-419": "Documento con líneas de texto"
+      },
+      "keywords": {
+        "en-US": [
+          "file",
+          "document",
+          "text"
+        ],
+        "pt-BR": [
+          "documento",
+          "texto",
+          "arquivo"
+        ],
+        "es-419": [
+          "documento",
+          "texto",
+          "archivo"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "document",
+          "documento"
+        ]
+      }
+    },
+    {
+      "name": "file",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Single document sheet",
+        "pt-BR": "Folha de documento avulsa",
+        "es-419": "Hoja de documento individual"
+      },
+      "keywords": {
+        "en-US": [
+          "file",
+          "document",
+          "page"
+        ],
+        "pt-BR": [
+          "arquivo",
+          "documento"
+        ],
+        "es-419": [
+          "archivo",
+          "documento"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "arquivo",
+          "document"
+        ]
+      }
+    },
+    {
+      "name": "files",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Stacked document sheets",
+        "pt-BR": "Folhas de documento empilhadas",
+        "es-419": "Hojas de documento apiladas"
+      },
+      "keywords": {
+        "en-US": [
+          "files",
+          "documents",
+          "stack"
+        ],
+        "pt-BR": [
+          "arquivos",
+          "documentos"
+        ],
+        "es-419": [
+          "archivos",
+          "documentos"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "arquivos"
+        ]
+      }
+    },
+    {
+      "name": "filter",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Filter funnel",
+        "pt-BR": "Funil de filtro",
+        "es-419": "Embudo de filtro"
+      },
+      "keywords": {
+        "en-US": [
+          "filter",
+          "funnel",
+          "refine"
+        ],
+        "pt-BR": [
+          "filtro",
+          "funil",
+          "refinar"
+        ],
+        "es-419": [
+          "filtro",
+          "embudo"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "filtro"
+        ]
+      }
+    },
+    {
+      "name": "folder",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "File folder",
+        "pt-BR": "Pasta de arquivos",
+        "es-419": "Carpeta de archivos"
+      },
+      "keywords": {
+        "en-US": [
+          "folder",
+          "directory",
+          "files"
+        ],
+        "pt-BR": [
+          "pasta",
+          "diretório",
+          "arquivos"
+        ],
+        "es-419": [
+          "carpeta",
+          "directorio",
+          "archivos"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "fillable",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "pasta",
+          "directory"
+        ]
+      }
+    },
+    {
+      "name": "gear",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Mechanical cogwheel",
+        "pt-BR": "Engrenagem mecânica",
+        "es-419": "Engranaje mecánico"
+      },
+      "keywords": {
+        "en-US": [
+          "gear",
+          "cog",
+          "settings",
+          "mechanical"
+        ],
+        "pt-BR": [
+          "engrenagem",
+          "config",
+          "configurações"
+        ],
+        "es-419": [
+          "engranaje",
+          "configuración",
+          "ajustes"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "cog",
+          "config"
+        ]
+      }
+    },
+    {
+      "name": "github",
+      "categories": [
+        "brands"
+      ],
+      "description": {
+        "en-US": "GitHub octocat mark",
+        "pt-BR": "Marca octocat do GitHub",
+        "es-419": "Marca octocat de GitHub"
+      },
+      "keywords": {
+        "en-US": [
+          "github",
+          "logo",
+          "brand",
+          "code"
+        ],
+        "pt-BR": [
+          "github",
+          "logotipo",
+          "marca",
+          "código"
+        ],
+        "es-419": [
+          "github",
+          "logotipo",
+          "marca",
+          "código"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Brand artwork.",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "logo",
+          "brand",
+          "code"
+        ]
+      }
+    },
+    {
+      "name": "globe-off",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Globe crossed by a slash",
+        "pt-BR": "Globo cortado por barra",
+        "es-419": "Globo cortado por barra"
+      },
+      "keywords": {
+        "en-US": [
+          "offline",
+          "globe-off",
+          "disconnected"
+        ],
+        "pt-BR": [
+          "offline",
+          "desconectado",
+          "sem-conexão"
+        ],
+        "es-419": [
+          "sin-conexión",
+          "desconectado"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "offline"
+        ]
+      }
+    },
+    {
+      "name": "globe",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Globe with meridians",
+        "pt-BR": "Globo com meridianos",
+        "es-419": "Globo con meridianos"
+      },
+      "keywords": {
+        "en-US": [
+          "globe",
+          "world",
+          "earth",
+          "global"
+        ],
+        "pt-BR": [
+          "globo",
+          "mundo",
+          "terra"
+        ],
+        "es-419": [
+          "globo",
+          "mundo",
+          "tierra"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "world",
+          "mundo"
+        ]
+      }
+    },
+    {
+      "name": "google",
+      "categories": [
+        "brands"
+      ],
+      "description": {
+        "en-US": "Google G logo",
+        "pt-BR": "Logotipo G do Google",
+        "es-419": "Logotipo G de Google"
+      },
+      "keywords": {
+        "en-US": [
+          "google",
+          "logo",
+          "brand"
+        ],
+        "pt-BR": [
+          "google",
+          "logotipo",
+          "marca"
+        ],
+        "es-419": [
+          "google",
+          "logotipo",
+          "marca"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Brand artwork with own colors.",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 16 16",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "logo",
+          "brand",
+          "marca"
+        ]
+      }
+    },
+    {
+      "name": "graduation-cap",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Graduation mortarboard",
+        "pt-BR": "Capelo de formatura",
+        "es-419": "Birrete de graduación"
+      },
+      "keywords": {
+        "en-US": [
+          "graduation",
+          "education",
+          "cap",
+          "degree"
+        ],
+        "pt-BR": [
+          "formatura",
+          "educacao",
+          "educação",
+          "capelo"
+        ],
+        "es-419": [
+          "graduación",
+          "educación",
+          "birrete"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "education",
+          "educacao"
+        ]
+      }
+    },
+    {
+      "name": "grid",
+      "categories": [
+        "layout"
+      ],
+      "description": {
+        "en-US": "Four-square grid",
+        "pt-BR": "Grade de quatro quadrados",
+        "es-419": "Cuadrícula de cuatro cuadrados"
+      },
+      "keywords": {
+        "en-US": [
+          "grid",
+          "layout",
+          "squares"
+        ],
+        "pt-BR": [
+          "grade",
+          "layout"
+        ],
+        "es-419": [
+          "cuadrícula",
+          "diseño"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "grade"
+        ]
+      }
+    },
+    {
+      "name": "grip-vertical",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Six-dot drag handle",
+        "pt-BR": "Alça de arraste com seis pontos",
+        "es-419": "Asa de arrastre con seis puntos"
+      },
+      "keywords": {
+        "en-US": [
+          "grip",
+          "drag",
+          "handle",
+          "dots"
+        ],
+        "pt-BR": [
+          "arrastar",
+          "alça",
+          "pontos"
+        ],
+        "es-419": [
+          "arrastrar",
+          "asa",
+          "puntos"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "name": "handshake",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Handshake deal",
+        "pt-BR": "Aperto de mãos em acordo",
+        "es-419": "Apretón de manos en acuerdo"
+      },
+      "keywords": {
+        "en-US": [
+          "handshake",
+          "deal",
+          "agreement"
+        ],
+        "pt-BR": [
+          "acordo",
+          "aperto-de-mãos",
+          "negócio"
+        ],
+        "es-419": [
+          "acuerdo",
+          "apretón-de-manos",
+          "trato"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "deal",
+          "acordo"
+        ]
+      }
+    },
+    {
+      "name": "hash",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Hash crosshatch symbol",
+        "pt-BR": "Símbolo de hashtag",
+        "es-419": "Símbolo de hashtag"
+      },
+      "keywords": {
+        "en-US": [
+          "hash",
+          "hashtag",
+          "tag",
+          "number"
+        ],
+        "pt-BR": [
+          "hashtag",
+          "tag",
+          "jogo-da-velha"
+        ],
+        "es-419": [
+          "hashtag",
+          "etiqueta",
+          "numeral"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "hashtag",
+          "tag"
+        ]
+      }
+    },
+    {
+      "name": "headphones-off",
+      "categories": [
+        "media"
+      ],
+      "description": {
+        "en-US": "Muted headphones with slash",
+        "pt-BR": "Fones de ouvido silenciados",
+        "es-419": "Audífonos silenciados"
+      },
+      "keywords": {
+        "en-US": [
+          "mute",
+          "headphones-off",
+          "silent"
+        ],
+        "pt-BR": [
+          "mudo",
+          "silenciado",
+          "sem-áudio"
+        ],
+        "es-419": [
+          "silenciado",
+          "sin-audio"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "mute",
+          "mudo"
+        ]
+      }
+    },
+    {
+      "name": "headphones",
+      "categories": [
+        "media"
+      ],
+      "description": {
+        "en-US": "Over-ear headphones",
+        "pt-BR": "Fones de ouvido",
+        "es-419": "Audífonos de diadema"
+      },
+      "keywords": {
+        "en-US": [
+          "headphones",
+          "audio",
+          "music"
+        ],
+        "pt-BR": [
+          "fone",
+          "fones",
+          "áudio",
+          "música"
+        ],
+        "es-419": [
+          "audífonos",
+          "audio",
+          "música"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "fone",
+          "audio"
+        ]
+      }
+    },
+    {
+      "name": "home",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "House with doorway",
+        "pt-BR": "Casa com porta de entrada",
+        "es-419": "Casa con puerta de entrada"
+      },
+      "keywords": {
+        "en-US": [
+          "home",
+          "house",
+          "start"
+        ],
+        "pt-BR": [
+          "casa",
+          "início",
+          "inicio"
+        ],
+        "es-419": [
+          "casa",
+          "inicio"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "house",
+          "inicio",
+          "casa"
+        ]
+      }
+    },
+    {
+      "name": "html",
+      "categories": [
+        "languages"
+      ],
+      "description": {
+        "en-US": "HTML5 shield logo",
+        "pt-BR": "Logotipo escudo do HTML5",
+        "es-419": "Logotipo de escudo de HTML5"
+      },
+      "keywords": {
+        "en-US": [
+          "html",
+          "markup",
+          "code",
+          "web"
+        ],
+        "pt-BR": [
+          "html",
+          "marcação",
+          "código",
+          "web"
+        ],
+        "es-419": [
+          "html",
+          "marcado",
+          "código",
+          "web"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Brand artwork; non-24 viewBox (299.215).",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 299.215 299.215",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "markup",
+          "code"
+        ]
+      }
+    },
+    {
+      "name": "id-card",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "ID card with photo and lines",
+        "pt-BR": "Carteira de identidade com foto e linhas",
+        "es-419": "Tarjeta de identidad con foto y líneas"
+      },
+      "keywords": {
+        "en-US": [
+          "id",
+          "card",
+          "identity",
+          "badge"
+        ],
+        "pt-BR": [
+          "identidade",
+          "carteira",
+          "cartão"
+        ],
+        "es-419": [
+          "identidad",
+          "tarjeta"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "identity",
+          "identidade"
+        ]
+      }
+    },
+    {
+      "name": "image",
+      "categories": [
+        "media"
+      ],
+      "description": {
+        "en-US": "Picture with sun and mountains",
+        "pt-BR": "Imagem com sol e montanhas",
+        "es-419": "Imagen con sol y montañas"
+      },
+      "keywords": {
+        "en-US": [
+          "image",
+          "photo",
+          "picture"
+        ],
+        "pt-BR": [
+          "imagem",
+          "foto",
+          "camera"
+        ],
+        "es-419": [
+          "imagen",
+          "foto"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "photo",
+          "picture",
+          "foto",
+          "imagem"
+        ]
+      }
+    },
+    {
+      "name": "inbox",
+      "categories": [
+        "communication"
+      ],
+      "description": {
+        "en-US": "Inbox tray with flap",
+        "pt-BR": "Bandeja de entrada com aba",
+        "es-419": "Bandeja de entrada con solapa"
+      },
+      "keywords": {
+        "en-US": [
+          "inbox",
+          "email",
+          "tray"
+        ],
+        "pt-BR": [
+          "caixa-de-entrada",
+          "email",
+          "bandeja"
+        ],
+        "es-419": [
+          "bandeja-de-entrada",
+          "correo",
+          "bandeja"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "email",
+          "caixa-de-entrada"
+        ]
+      }
+    },
+    {
+      "name": "info",
+      "categories": [
+        "status"
+      ],
+      "description": {
+        "en-US": "Information circle with i",
+        "pt-BR": "Círculo de informação com i",
+        "es-419": "Círculo de información con i"
+      },
+      "keywords": {
+        "en-US": [
+          "info",
+          "information",
+          "help"
+        ],
+        "pt-BR": [
+          "informação",
+          "informacao",
+          "ajuda"
+        ],
+        "es-419": [
+          "información",
+          "ayuda"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "information",
+          "informacao"
+        ]
+      }
+    },
+    {
+      "name": "issue",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Ticket stub with notch",
+        "pt-BR": "Tíquete com recorte",
+        "es-419": "Boleto con recorte"
+      },
+      "keywords": {
+        "en-US": [
+          "issue",
+          "ticket",
+          "task"
+        ],
+        "pt-BR": [
+          "tarefa",
+          "chamado",
+          "tíquete"
+        ],
+        "es-419": [
+          "tarea",
+          "boleto",
+          "incidencia"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "ticket",
+          "task"
+        ]
+      }
+    },
+    {
+      "name": "italic",
+      "categories": [
+        "text"
+      ],
+      "description": {
+        "en-US": "Italic letter I",
+        "pt-BR": "Letra I em itálico",
+        "es-419": "Letra I en cursiva"
+      },
+      "keywords": {
+        "en-US": [
+          "italic",
+          "formatting",
+          "text",
+          "slant"
+        ],
+        "pt-BR": [
+          "itálico",
+          "italico",
+          "formatação"
+        ],
+        "es-419": [
+          "cursiva",
+          "formato"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "italic",
+          "italico",
+          "formatting"
+        ]
+      }
+    },
+    {
+      "name": "java",
+      "categories": [
+        "languages"
+      ],
+      "description": {
+        "en-US": "Java coffee-cup logo",
+        "pt-BR": "Logotipo xícara de café do Java",
+        "es-419": "Logotipo de taza de café de Java"
+      },
+      "keywords": {
+        "en-US": [
+          "java",
+          "code",
+          "coffee",
+          "programming"
+        ],
+        "pt-BR": [
+          "java",
+          "código",
+          "programação"
+        ],
+        "es-419": [
+          "java",
+          "código",
+          "programación"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Brand artwork; non-24 viewBox (485).",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 485 485",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "code"
+        ]
+      }
+    },
+    {
+      "name": "javascript",
+      "categories": [
+        "languages"
+      ],
+      "description": {
+        "en-US": "JavaScript square logo",
+        "pt-BR": "Logotipo quadrado do JavaScript",
+        "es-419": "Logotipo cuadrado de JavaScript"
+      },
+      "keywords": {
+        "en-US": [
+          "javascript",
+          "js",
+          "code"
+        ],
+        "pt-BR": [
+          "javascript",
+          "js",
+          "código"
+        ],
+        "es-419": [
+          "javascript",
+          "js",
+          "código"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Brand artwork; non-24 viewBox (-10 -5 1034 1034).",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "-10 -5 1034 1034",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "js",
+          "code"
+        ]
+      }
+    },
+    {
+      "name": "json",
+      "categories": [
+        "languages"
+      ],
+      "description": {
+        "en-US": "JSON curly braces",
+        "pt-BR": "Chaves do JSON",
+        "es-419": "Llaves de JSON"
+      },
+      "keywords": {
+        "en-US": [
+          "json",
+          "data",
+          "braces"
+        ],
+        "pt-BR": [
+          "json",
+          "dados",
+          "chaves"
+        ],
+        "es-419": [
+          "json",
+          "datos",
+          "llaves"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Brand artwork; non-24 viewBox (16).",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 16 16",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "data"
+        ]
+      }
+    },
+    {
+      "name": "key",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Round bow key",
+        "pt-BR": "Chave de arco redondo",
+        "es-419": "Llave de arco redondo"
+      },
+      "keywords": {
+        "en-US": [
+          "key",
+          "password",
+          "lock",
+          "access"
+        ],
+        "pt-BR": [
+          "chave",
+          "senha",
+          "acesso"
+        ],
+        "es-419": [
+          "llave",
+          "contraseña",
+          "acceso"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "chave",
+          "password"
+        ]
+      }
+    },
+    {
+      "name": "layers",
+      "categories": [
+        "layout"
+      ],
+      "description": {
+        "en-US": "Three stacked layers",
+        "pt-BR": "Três camadas empilhadas",
+        "es-419": "Tres capas apiladas"
+      },
+      "keywords": {
+        "en-US": [
+          "layers",
+          "stack",
+          "levels"
+        ],
+        "pt-BR": [
+          "camadas",
+          "pilha",
+          "níveis"
+        ],
+        "es-419": [
+          "capas",
+          "pila",
+          "niveles"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "camadas"
+        ]
+      }
+    },
+    {
+      "name": "leaf",
+      "categories": [
+        "media"
+      ],
+      "description": {
+        "en-US": "Leaf with vein",
+        "pt-BR": "Folha com nervura",
+        "es-419": "Hoja con nervadura"
+      },
+      "keywords": {
+        "en-US": [
+          "leaf",
+          "eco",
+          "nature"
+        ],
+        "pt-BR": [
+          "folha",
+          "eco",
+          "natureza",
+          "sustentável",
+          "sustentavel"
+        ],
+        "es-419": [
+          "hoja",
+          "eco",
+          "naturaleza"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "eco",
+          "nature",
+          "sustentavel"
+        ]
+      }
+    },
+    {
+      "name": "left-arrow",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Arrow pointing left",
+        "pt-BR": "Seta para a esquerda",
+        "es-419": "Flecha hacia la izquierda"
+      },
+      "keywords": {
+        "en-US": [
+          "arrow",
+          "left",
+          "back"
+        ],
+        "pt-BR": [
+          "seta",
+          "esquerda",
+          "voltar"
+        ],
+        "es-419": [
+          "flecha",
+          "izquierda",
+          "atrás"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "seta"
+        ]
+      }
+    },
+    {
+      "name": "letter-b",
+      "categories": [
+        "text"
+      ],
+      "description": {
+        "en-US": "Bold letter B",
+        "pt-BR": "Letra B em negrito",
+        "es-419": "Letra B en negrita"
+      },
+      "keywords": {
+        "en-US": [
+          "bold",
+          "letter-b",
+          "formatting",
+          "text"
+        ],
+        "pt-BR": [
+          "negrito",
+          "formatação"
+        ],
+        "es-419": [
+          "negrita",
+          "formato"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "bold",
+          "negrito",
+          "formatting"
+        ]
+      }
+    },
+    {
+      "name": "link-2",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Two interlocked chain links",
+        "pt-BR": "Dois elos de corrente entrelaçados",
+        "es-419": "Dos eslabones de cadena entrelazados"
+      },
+      "keywords": {
+        "en-US": [
+          "link",
+          "url",
+          "hyperlink",
+          "chain"
+        ],
+        "pt-BR": [
+          "link",
+          "url",
+          "hiperlink",
+          "corrente"
+        ],
+        "es-419": [
+          "enlace",
+          "url",
+          "hipervínculo",
+          "cadena"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "url",
+          "hyperlink"
+        ]
+      }
+    },
+    {
+      "name": "link",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Single chain link",
+        "pt-BR": "Elo de corrente avulso",
+        "es-419": "Eslabón de cadena individual"
+      },
+      "keywords": {
+        "en-US": [
+          "link",
+          "url",
+          "hyperlink",
+          "chain"
+        ],
+        "pt-BR": [
+          "link",
+          "url",
+          "hiperlink"
+        ],
+        "es-419": [
+          "enlace",
+          "url",
+          "hipervínculo"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "url",
+          "hyperlink"
+        ]
+      }
+    },
+    {
+      "name": "list-ordered",
+      "categories": [
+        "layout"
+      ],
+      "description": {
+        "en-US": "Numbered list",
+        "pt-BR": "Lista numerada",
+        "es-419": "Lista numerada"
+      },
+      "keywords": {
+        "en-US": [
+          "list",
+          "ordered",
+          "numbered"
+        ],
+        "pt-BR": [
+          "lista",
+          "lista-ordenada",
+          "numerada"
+        ],
+        "es-419": [
+          "lista",
+          "ordenada",
+          "numerada"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "lista-ordenada",
+          "numbered"
+        ]
+      }
+    },
+    {
+      "name": "list-todo",
+      "categories": [
+        "text"
+      ],
+      "description": {
+        "en-US": "Checklist with checkbox",
+        "pt-BR": "Lista de tarefas com caixa de seleção",
+        "es-419": "Lista de tareas con casilla"
+      },
+      "keywords": {
+        "en-US": [
+          "todo",
+          "list",
+          "check",
+          "task",
+          "checklist"
+        ],
+        "pt-BR": [
+          "tarefa",
+          "lista",
+          "afazeres"
+        ],
+        "es-419": [
+          "tarea",
+          "lista",
+          "pendientes"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "list",
+          "todo",
+          "task",
+          "check",
+          "tarefa"
+        ]
+      }
+    },
+    {
+      "name": "list",
+      "categories": [
+        "layout"
+      ],
+      "description": {
+        "en-US": "Bulleted task list",
+        "pt-BR": "Lista de tarefas com marcadores",
+        "es-419": "Lista de tareas con viñetas"
+      },
+      "keywords": {
+        "en-US": [
+          "list",
+          "bullets",
+          "tasks"
+        ],
+        "pt-BR": [
+          "lista",
+          "marcadores",
+          "tarefas"
+        ],
+        "es-419": [
+          "lista",
+          "viñetas",
+          "tareas"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "lista"
+        ]
+      }
+    },
+    {
+      "name": "loader",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Circular loading arc",
+        "pt-BR": "Arco de carregamento circular",
+        "es-419": "Arco de carga circular"
+      },
+      "keywords": {
+        "en-US": [
+          "loader",
+          "loading",
+          "spinner"
+        ],
+        "pt-BR": [
+          "carregando",
+          "carregador",
+          "girando"
+        ],
+        "es-419": [
+          "cargando",
+          "cargador"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "loading",
+          "spinner",
+          "carregando"
+        ]
+      }
+    },
+    {
+      "name": "lock",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Locked padlock",
+        "pt-BR": "Cadeado fechado",
+        "es-419": "Candado cerrado"
+      },
+      "keywords": {
+        "en-US": [
+          "lock",
+          "locked",
+          "secure"
+        ],
+        "pt-BR": [
+          "cadeado",
+          "bloqueado",
+          "trancado"
+        ],
+        "es-419": [
+          "candado",
+          "bloqueado",
+          "cerrado"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "locked",
+          "cadeado",
+          "bloqueado"
+        ]
+      }
+    },
+    {
+      "name": "log-in",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Arrow entering a doorway",
+        "pt-BR": "Seta entrando pela porta",
+        "es-419": "Flecha entrando por la puerta"
+      },
+      "keywords": {
+        "en-US": [
+          "login",
+          "signin",
+          "enter",
+          "log-in"
+        ],
+        "pt-BR": [
+          "entrar",
+          "login"
+        ],
+        "es-419": [
+          "iniciar-sesión",
+          "entrar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "login",
+          "signin",
+          "entrar"
+        ]
+      }
+    },
+    {
+      "name": "log-out",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Arrow leaving a doorway",
+        "pt-BR": "Seta saindo pela porta",
+        "es-419": "Flecha saliendo por la puerta"
+      },
+      "keywords": {
+        "en-US": [
+          "logout",
+          "signout",
+          "exit",
+          "log-out"
+        ],
+        "pt-BR": [
+          "sair",
+          "logout"
+        ],
+        "es-419": [
+          "cerrar-sesión",
+          "salir"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "logout",
+          "signout",
+          "sair"
+        ]
+      }
+    },
+    {
+      "name": "mail-open",
+      "categories": [
+        "communication"
+      ],
+      "description": {
+        "en-US": "Open envelope",
+        "pt-BR": "Envelope aberto",
+        "es-419": "Sobre abierto"
+      },
+      "keywords": {
+        "en-US": [
+          "mail",
+          "email",
+          "email-read",
+          "open"
+        ],
+        "pt-BR": [
+          "email",
+          "lido",
+          "aberto"
+        ],
+        "es-419": [
+          "correo",
+          "leído",
+          "abierto"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "email-read",
+          "lido"
+        ]
+      }
+    },
+    {
+      "name": "mail-plus",
+      "categories": [
+        "communication"
+      ],
+      "description": {
+        "en-US": "Envelope with a plus sign",
+        "pt-BR": "Envelope com sinal de adição",
+        "es-419": "Sobre con signo de suma"
+      },
+      "keywords": {
+        "en-US": [
+          "mail",
+          "email",
+          "email-new",
+          "compose"
+        ],
+        "pt-BR": [
+          "email",
+          "novo",
+          "escrever"
+        ],
+        "es-419": [
+          "correo",
+          "nuevo",
+          "redactar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "email-new",
+          "novo"
+        ]
+      }
+    },
+    {
+      "name": "mail",
+      "categories": [
+        "communication"
+      ],
+      "description": {
+        "en-US": "Closed envelope",
+        "pt-BR": "Envelope fechado",
+        "es-419": "Sobre cerrado"
+      },
+      "keywords": {
+        "en-US": [
+          "mail",
+          "email",
+          "envelope",
+          "letter"
+        ],
+        "pt-BR": [
+          "email",
+          "envelope",
+          "correio"
+        ],
+        "es-419": [
+          "correo",
+          "sobre",
+          "carta"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "email",
+          "envelope"
+        ]
+      }
+    },
+    {
+      "name": "map-pin",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Map location pin",
+        "pt-BR": "Marcador de localização no mapa",
+        "es-419": "Marcador de ubicación en el mapa"
+      },
+      "keywords": {
+        "en-US": [
+          "map",
+          "pin",
+          "location"
+        ],
+        "pt-BR": [
+          "mapa",
+          "local",
+          "localização"
+        ],
+        "es-419": [
+          "mapa",
+          "ubicación"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "location",
+          "pin",
+          "local"
+        ]
+      }
+    },
+    {
+      "name": "markdown",
+      "categories": [
+        "languages"
+      ],
+      "description": {
+        "en-US": "Markdown M logo",
+        "pt-BR": "Logotipo M do Markdown",
+        "es-419": "Logotipo M de Markdown"
+      },
+      "keywords": {
+        "en-US": [
+          "markdown",
+          "md",
+          "docs"
+        ],
+        "pt-BR": [
+          "markdown",
+          "md",
+          "documentação"
+        ],
+        "es-419": [
+          "markdown",
+          "md",
+          "documentación"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Brand artwork; non-24 viewBox (-10 -5 1034 1034).",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "-10 -5 1034 1034",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "md",
+          "docs"
+        ]
+      }
+    },
+    {
+      "name": "maximize",
+      "categories": [
+        "layout"
+      ],
+      "description": {
+        "en-US": "Corners expanding to fullscreen",
+        "pt-BR": "Cantos expandindo para tela cheia",
+        "es-419": "Esquinas expandiéndose a pantalla completa"
+      },
+      "keywords": {
+        "en-US": [
+          "maximize",
+          "fullscreen",
+          "expand"
+        ],
+        "pt-BR": [
+          "maximizar",
+          "tela-cheia"
+        ],
+        "es-419": [
+          "maximizar",
+          "pantalla-completa"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "fullscreen"
+        ]
+      }
+    },
+    {
+      "name": "message-circle-2",
+      "categories": [
+        "communication"
+      ],
+      "description": {
+        "en-US": "Speech bubble with typing dots",
+        "pt-BR": "Balão de fala com pontos de digitação",
+        "es-419": "Globo de diálogo con puntos de escritura"
+      },
+      "keywords": {
+        "en-US": [
+          "message",
+          "chat",
+          "typing"
+        ],
+        "pt-BR": [
+          "mensagem",
+          "conversa",
+          "chat",
+          "digitando"
+        ],
+        "es-419": [
+          "mensaje",
+          "conversación",
+          "chat",
+          "escribiendo"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "name": "message-circle-off",
+      "categories": [
+        "communication"
+      ],
+      "description": {
+        "en-US": "Muted speech bubble with slash",
+        "pt-BR": "Balão de fala silenciado",
+        "es-419": "Globo de diálogo silenciado"
+      },
+      "keywords": {
+        "en-US": [
+          "mute",
+          "message",
+          "silent"
+        ],
+        "pt-BR": [
+          "silenciado",
+          "mudo",
+          "mensagem"
+        ],
+        "es-419": [
+          "silenciado",
+          "mensaje"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "mute"
+        ]
+      }
+    },
+    {
+      "name": "message-circle-question-mark",
+      "categories": [
+        "communication"
+      ],
+      "description": {
+        "en-US": "Speech bubble with question mark",
+        "pt-BR": "Balão de fala com interrogação",
+        "es-419": "Globo de diálogo con interrogación"
+      },
+      "keywords": {
+        "en-US": [
+          "message",
+          "help",
+          "question",
+          "support"
+        ],
+        "pt-BR": [
+          "mensagem",
+          "ajuda",
+          "pergunta"
+        ],
+        "es-419": [
+          "mensaje",
+          "ayuda",
+          "pregunta"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "help",
+          "ajuda"
+        ]
+      }
+    },
+    {
+      "name": "message-circle",
+      "categories": [
+        "communication"
+      ],
+      "description": {
+        "en-US": "Round speech bubble",
+        "pt-BR": "Balão de fala redondo",
+        "es-419": "Globo de diálogo redondo"
+      },
+      "keywords": {
+        "en-US": [
+          "message",
+          "chat",
+          "bubble"
+        ],
+        "pt-BR": [
+          "mensagem",
+          "conversa",
+          "chat",
+          "balão"
+        ],
+        "es-419": [
+          "mensaje",
+          "conversación",
+          "chat",
+          "globo"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "chat",
+          "conversa"
+        ]
+      }
+    },
+    {
+      "name": "message-square-2",
+      "categories": [
+        "communication"
+      ],
+      "description": {
+        "en-US": "Square bubble with typing dots",
+        "pt-BR": "Balão quadrado com pontos de digitação",
+        "es-419": "Globo cuadrado con puntos de escritura"
+      },
+      "keywords": {
+        "en-US": [
+          "message",
+          "chat",
+          "typing"
+        ],
+        "pt-BR": [
+          "mensagem",
+          "conversa",
+          "chat"
+        ],
+        "es-419": [
+          "mensaje",
+          "conversación",
+          "chat"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "chat"
+        ]
+      }
+    },
+    {
+      "name": "message-square-off",
+      "categories": [
+        "communication"
+      ],
+      "description": {
+        "en-US": "Muted square bubble with slash",
+        "pt-BR": "Balão quadrado silenciado",
+        "es-419": "Globo cuadrado silenciado"
+      },
+      "keywords": {
+        "en-US": [
+          "mute",
+          "message",
+          "silent"
+        ],
+        "pt-BR": [
+          "silenciado",
+          "mudo",
+          "mensagem"
+        ],
+        "es-419": [
+          "silenciado",
+          "mensaje"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "mute"
+        ]
+      }
+    },
+    {
+      "name": "message-square",
+      "categories": [
+        "communication"
+      ],
+      "description": {
+        "en-US": "Square speech bubble",
+        "pt-BR": "Balão de fala quadrado",
+        "es-419": "Globo de diálogo cuadrado"
+      },
+      "keywords": {
+        "en-US": [
+          "message",
+          "chat",
+          "bubble"
+        ],
+        "pt-BR": [
+          "mensagem",
+          "conversa",
+          "chat"
+        ],
+        "es-419": [
+          "mensaje",
+          "conversación",
+          "chat"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "fillable",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "chat",
+          "conversa"
+        ]
+      }
+    },
+    {
+      "name": "mic",
+      "categories": [
+        "media"
+      ],
+      "description": {
+        "en-US": "Studio microphone",
+        "pt-BR": "Microfone de estúdio",
+        "es-419": "Micrófono de estudio"
+      },
+      "keywords": {
+        "en-US": [
+          "mic",
+          "microphone",
+          "audio",
+          "record"
+        ],
+        "pt-BR": [
+          "microfone",
+          "áudio",
+          "gravar"
+        ],
+        "es-419": [
+          "micrófono",
+          "audio",
+          "grabar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "microphone",
+          "microfone",
+          "audio"
+        ]
+      }
+    },
+    {
+      "name": "microsoft",
+      "categories": [
+        "brands"
+      ],
+      "description": {
+        "en-US": "Microsoft four-square logo",
+        "pt-BR": "Logotipo de quatro quadrados da Microsoft",
+        "es-419": "Logotipo de cuatro cuadrados de Microsoft"
+      },
+      "keywords": {
+        "en-US": [
+          "microsoft",
+          "logo",
+          "brand",
+          "windows"
+        ],
+        "pt-BR": [
+          "microsoft",
+          "logotipo",
+          "marca"
+        ],
+        "es-419": [
+          "microsoft",
+          "logotipo",
+          "marca"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Brand artwork with own colors; non-24 viewBox (16).",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 16 16",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "logo",
+          "brand"
+        ]
+      }
+    },
+    {
+      "name": "minus",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Horizontal minus bar",
+        "pt-BR": "Barra horizontal de menos",
+        "es-419": "Barra horizontal de menos"
+      },
+      "keywords": {
+        "en-US": [
+          "minus",
+          "remove",
+          "subtract",
+          "less"
+        ],
+        "pt-BR": [
+          "menos",
+          "remover",
+          "subtrair"
+        ],
+        "es-419": [
+          "menos",
+          "quitar",
+          "restar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "remove",
+          "menos"
+        ]
+      }
+    },
+    {
+      "name": "monitor",
+      "categories": [
+        "theme"
+      ],
+      "description": {
+        "en-US": "Desktop monitor screen",
+        "pt-BR": "Tela de monitor de mesa",
+        "es-419": "Pantalla de monitor de escritorio"
+      },
+      "keywords": {
+        "en-US": [
+          "monitor",
+          "screen",
+          "desktop",
+          "display"
+        ],
+        "pt-BR": [
+          "monitor",
+          "tela",
+          "computador"
+        ],
+        "es-419": [
+          "monitor",
+          "pantalla",
+          "computadora"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "screen",
+          "desktop",
+          "tela"
+        ]
+      }
+    },
+    {
+      "name": "moon",
+      "categories": [
+        "theme"
+      ],
+      "description": {
+        "en-US": "Crescent moon",
+        "pt-BR": "Lua crescente",
+        "es-419": "Luna creciente"
+      },
+      "keywords": {
+        "en-US": [
+          "moon",
+          "dark",
+          "night"
+        ],
+        "pt-BR": [
+          "lua",
+          "escuro",
+          "noite"
+        ],
+        "es-419": [
+          "luna",
+          "oscuro",
+          "noche"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "fillable",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "dark",
+          "night",
+          "escuro",
+          "noite"
+        ]
+      }
+    },
+    {
+      "name": "mouse-pointer-click",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Cursor arrow with click burst",
+        "pt-BR": "Seta de cursor com estouro de clique",
+        "es-419": "Flecha de cursor con estallido de clic"
+      },
+      "keywords": {
+        "en-US": [
+          "cursor",
+          "click",
+          "pointer",
+          "mouse"
+        ],
+        "pt-BR": [
+          "cursor",
+          "clique",
+          "mouse"
+        ],
+        "es-419": [
+          "cursor",
+          "clic",
+          "ratón"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "cursor",
+          "click",
+          "clique"
+        ]
+      }
+    },
+    {
+      "name": "move",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Four-direction move arrows",
+        "pt-BR": "Setas de mover em quatro direções",
+        "es-419": "Flechas de mover en cuatro direcciones"
+      },
+      "keywords": {
+        "en-US": [
+          "move",
+          "drag",
+          "arrows"
+        ],
+        "pt-BR": [
+          "mover",
+          "arrastar",
+          "setas"
+        ],
+        "es-419": [
+          "mover",
+          "arrastrar",
+          "flechas"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "mover",
+          "drag"
+        ]
+      }
+    },
+    {
+      "name": "neighborhood",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Houses with a plus sign",
+        "pt-BR": "Casas com sinal de adição",
+        "es-419": "Casas con signo de suma"
+      },
+      "keywords": {
+        "en-US": [
+          "neighborhood",
+          "houses",
+          "community"
+        ],
+        "pt-BR": [
+          "bairro",
+          "casas",
+          "vizinhança"
+        ],
+        "es-419": [
+          "barrio",
+          "vecindario",
+          "casas"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "bairro"
+        ]
+      }
+    },
+    {
+      "name": "notebook-pen",
+      "categories": [
+        "documents"
+      ],
+      "description": {
+        "en-US": "Spiral notebook with pen",
+        "pt-BR": "Caderno espiral com caneta",
+        "es-419": "Cuaderno de espiral con bolígrafo"
+      },
+      "keywords": {
+        "en-US": [
+          "notebook",
+          "pen",
+          "notes",
+          "write"
+        ],
+        "pt-BR": [
+          "caderno",
+          "caneta",
+          "notas"
+        ],
+        "es-419": [
+          "cuaderno",
+          "bolígrafo",
+          "notas"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "caderno",
+          "notes"
+        ]
+      }
+    },
+    {
+      "name": "notebook-text",
+      "categories": [
+        "documents"
+      ],
+      "description": {
+        "en-US": "Spiral notebook with text lines",
+        "pt-BR": "Caderno espiral com linhas de texto",
+        "es-419": "Cuaderno de espiral con líneas de texto"
+      },
+      "keywords": {
+        "en-US": [
+          "notebook",
+          "notes",
+          "text"
+        ],
+        "pt-BR": [
+          "caderno",
+          "notas",
+          "texto"
+        ],
+        "es-419": [
+          "cuaderno",
+          "notas",
+          "texto"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "caderno"
+        ]
+      }
+    },
+    {
+      "name": "notepad",
+      "categories": [
+        "documents"
+      ],
+      "description": {
+        "en-US": "Top-bound notepad",
+        "pt-BR": "Bloco de notas com espiral superior",
+        "es-419": "Bloc de notas con espiral superior"
+      },
+      "keywords": {
+        "en-US": [
+          "notepad",
+          "notes",
+          "pad"
+        ],
+        "pt-BR": [
+          "bloco",
+          "notas"
+        ],
+        "es-419": [
+          "bloc",
+          "notas"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "notes",
+          "notas"
+        ]
+      }
+    },
+    {
+      "name": "notification",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Notification bell",
+        "pt-BR": "Sino de notificação",
+        "es-419": "Campana de notificación"
+      },
+      "keywords": {
+        "en-US": [
+          "notification",
+          "bell",
+          "alert"
+        ],
+        "pt-BR": [
+          "notificação",
+          "notificacao",
+          "sino",
+          "alerta"
+        ],
+        "es-419": [
+          "notificación",
+          "campana",
+          "alerta"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "bell",
+          "sino",
+          "notificacao"
+        ]
+      }
+    },
+    {
+      "name": "open-ai",
+      "categories": [
+        "brands"
+      ],
+      "description": {
+        "en-US": "OpenAI knot logo",
+        "pt-BR": "Logotipo nó da OpenAI",
+        "es-419": "Logotipo de nudo de OpenAI"
+      },
+      "keywords": {
+        "en-US": [
+          "openai",
+          "logo",
+          "ai"
+        ],
+        "pt-BR": [
+          "openai",
+          "logotipo",
+          "ia"
+        ],
+        "es-419": [
+          "openai",
+          "logotipo",
+          "ia"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Brand artwork.",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "logo",
+          "ai"
+        ]
+      }
+    },
+    {
+      "name": "open-folder",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Open file folder",
+        "pt-BR": "Pasta de arquivos aberta",
+        "es-419": "Carpeta de archivos abierta"
+      },
+      "keywords": {
+        "en-US": [
+          "folder",
+          "open",
+          "files"
+        ],
+        "pt-BR": [
+          "pasta",
+          "pasta-aberta",
+          "aberta"
+        ],
+        "es-419": [
+          "carpeta",
+          "abierta"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "pasta-aberta"
+        ]
+      }
+    },
+    {
+      "name": "package",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Cardboard delivery box",
+        "pt-BR": "Caixa de papelão para entrega",
+        "es-419": "Caja de cartón para entrega"
+      },
+      "keywords": {
+        "en-US": [
+          "package",
+          "box",
+          "delivery"
+        ],
+        "pt-BR": [
+          "pacote",
+          "caixa",
+          "entrega"
+        ],
+        "es-419": [
+          "paquete",
+          "caja",
+          "entrega"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "box",
+          "caixa"
+        ]
+      }
+    },
+    {
+      "name": "panel-right",
+      "categories": [
+        "layout"
+      ],
+      "description": {
+        "en-US": "Rectangle with right sidebar",
+        "pt-BR": "Retângulo com barra lateral direita",
+        "es-419": "Rectángulo con barra lateral derecha"
+      },
+      "keywords": {
+        "en-US": [
+          "panel",
+          "sidebar",
+          "layout",
+          "right"
+        ],
+        "pt-BR": [
+          "painel",
+          "barra-lateral",
+          "layout"
+        ],
+        "es-419": [
+          "panel",
+          "barra-lateral",
+          "diseño"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "sidebar",
+          "painel"
+        ]
+      }
+    },
+    {
+      "name": "plane",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Airplane in flight",
+        "pt-BR": "Avião em voo",
+        "es-419": "Avión en vuelo"
+      },
+      "keywords": {
+        "en-US": [
+          "plane",
+          "send",
+          "travel",
+          "flight"
+        ],
+        "pt-BR": [
+          "avião",
+          "enviar",
+          "viagem"
+        ],
+        "es-419": [
+          "avión",
+          "enviar",
+          "viaje"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "fillable",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "send",
+          "travel",
+          "viagem"
+        ]
+      }
+    },
+    {
+      "name": "plus",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Plus sign",
+        "pt-BR": "Sinal de adição",
+        "es-419": "Signo de suma"
+      },
+      "keywords": {
+        "en-US": [
+          "plus",
+          "add",
+          "more",
+          "new"
+        ],
+        "pt-BR": [
+          "adicionar",
+          "mais",
+          "novo",
+          "soma"
+        ],
+        "es-419": [
+          "agregar",
+          "más",
+          "nuevo",
+          "suma"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "add",
+          "adicionar",
+          "mais"
+        ]
+      }
+    },
+    {
+      "name": "podium",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Winner podium steps",
+        "pt-BR": "Pódio de vencedores",
+        "es-419": "Podio de ganadores"
+      },
+      "keywords": {
+        "en-US": [
+          "podium",
+          "ranking",
+          "winner"
+        ],
+        "pt-BR": [
+          "pódio",
+          "ranking",
+          "vencedor"
+        ],
+        "es-419": [
+          "podio",
+          "clasificación",
+          "ganador"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "ranking"
+        ]
+      }
+    },
+    {
+      "name": "powershell",
+      "categories": [
+        "languages"
+      ],
+      "description": {
+        "en-US": "PowerShell terminal window",
+        "pt-BR": "Janela de terminal PowerShell",
+        "es-419": "Ventana de terminal PowerShell"
+      },
+      "keywords": {
+        "en-US": [
+          "powershell",
+          "terminal",
+          "shell"
+        ],
+        "pt-BR": [
+          "powershell",
+          "terminal"
+        ],
+        "es-419": [
+          "powershell",
+          "terminal"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Brand artwork; non-24 viewBox (32).",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 32 32",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "terminal"
+        ]
+      }
+    },
+    {
+      "name": "pull-request",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Pull-request merge branches",
+        "pt-BR": "Ramificações de pull request para mesclar",
+        "es-419": "Ramas de pull request para fusionar"
+      },
+      "keywords": {
+        "en-US": [
+          "pull-request",
+          "pr",
+          "merge"
+        ],
+        "pt-BR": [
+          "pull-request",
+          "pr",
+          "mesclar"
+        ],
+        "es-419": [
+          "pull-request",
+          "pr",
+          "fusionar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "pr",
+          "merge"
+        ]
+      }
+    },
+    {
+      "name": "receipt",
+      "categories": [
+        "documents"
+      ],
+      "description": {
+        "en-US": "Receipt with zigzag edge",
+        "pt-BR": "Recibo com borda em zigue-zague",
+        "es-419": "Recibo con borde en zigzag"
+      },
+      "keywords": {
+        "en-US": [
+          "receipt",
+          "bill",
+          "invoice"
+        ],
+        "pt-BR": [
+          "recibo",
+          "nota",
+          "fiscal"
+        ],
+        "es-419": [
+          "recibo",
+          "factura",
+          "nota"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "recibo",
+          "nota"
+        ]
+      }
+    },
+    {
+      "name": "redo-2",
+      "categories": [
+        "arrows"
+      ],
+      "description": {
+        "en-US": "Curved redo arrow",
+        "pt-BR": "Seta curva de refazer",
+        "es-419": "Flecha curva de rehacer"
+      },
+      "keywords": {
+        "en-US": [
+          "redo",
+          "forward",
+          "arrow"
+        ],
+        "pt-BR": [
+          "refazer",
+          "seta",
+          "avançar"
+        ],
+        "es-419": [
+          "rehacer",
+          "flecha",
+          "avanzar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "redo",
+          "forward",
+          "arrow",
+          "refazer"
+        ]
+      }
+    },
+    {
+      "name": "refresh-back",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Bidirectional reload arrows",
+        "pt-BR": "Setas bidirecionais de recarregar",
+        "es-419": "Flechas bidireccionales de recargar"
+      },
+      "keywords": {
+        "en-US": [
+          "refresh",
+          "reload",
+          "sync"
+        ],
+        "pt-BR": [
+          "recarregar",
+          "sincronizar",
+          "atualizar"
+        ],
+        "es-419": [
+          "recargar",
+          "sincronizar",
+          "actualizar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "reload",
+          "recarregar"
+        ]
+      }
+    },
+    {
+      "name": "refresh",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Circular reload arrow",
+        "pt-BR": "Seta circular de recarregar",
+        "es-419": "Flecha circular de recargar"
+      },
+      "keywords": {
+        "en-US": [
+          "refresh",
+          "reload",
+          "update",
+          "sync"
+        ],
+        "pt-BR": [
+          "atualizar",
+          "recarregar",
+          "sincronizar"
+        ],
+        "es-419": [
+          "actualizar",
+          "recargar",
+          "sincronizar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "reload",
+          "recarregar",
+          "atualizar"
+        ]
+      }
+    },
+    {
+      "name": "repeat-1",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Repeat-once arrow",
+        "pt-BR": "Seta de repetir uma vez",
+        "es-419": "Flecha de repetir una vez"
+      },
+      "keywords": {
+        "en-US": [
+          "repeat",
+          "replay-once",
+          "once"
+        ],
+        "pt-BR": [
+          "repetir",
+          "uma-vez"
+        ],
+        "es-419": [
+          "repetir",
+          "una-vez"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "replay-once"
+        ]
+      }
+    },
+    {
+      "name": "repeat-2",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Rectangular repeat arrows",
+        "pt-BR": "Setas retangulares de repetição",
+        "es-419": "Flechas rectangulares de repetición"
+      },
+      "keywords": {
+        "en-US": [
+          "repeat",
+          "replay",
+          "loop"
+        ],
+        "pt-BR": [
+          "repetir",
+          "replay"
+        ],
+        "es-419": [
+          "repetir",
+          "bucle"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "name": "repeat-off",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Repeat disabled with slash",
+        "pt-BR": "Repetição desativada com barra",
+        "es-419": "Repetición desactivada con barra"
+      },
+      "keywords": {
+        "en-US": [
+          "repeat",
+          "no-repeat",
+          "off"
+        ],
+        "pt-BR": [
+          "repetir",
+          "desativado"
+        ],
+        "es-419": [
+          "repetir",
+          "desactivado"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "no-repeat"
+        ]
+      }
+    },
+    {
+      "name": "repeat",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Circular repeat arrows",
+        "pt-BR": "Setas circulares de repetição",
+        "es-419": "Flechas circulares de repetición"
+      },
+      "keywords": {
+        "en-US": [
+          "repeat",
+          "replay",
+          "loop"
+        ],
+        "pt-BR": [
+          "repetir",
+          "replay",
+          "repetição"
+        ],
+        "es-419": [
+          "repetir",
+          "bucle"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "replay",
+          "repetir"
+        ]
+      }
+    },
+    {
+      "name": "right-arrow",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Arrow pointing right",
+        "pt-BR": "Seta para a direita",
+        "es-419": "Flecha hacia la derecha"
+      },
+      "keywords": {
+        "en-US": [
+          "arrow",
+          "right",
+          "forward"
+        ],
+        "pt-BR": [
+          "seta",
+          "direita"
+        ],
+        "es-419": [
+          "flecha",
+          "derecha"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "seta"
+        ]
+      }
+    },
+    {
+      "name": "rocket",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Launching rocket",
+        "pt-BR": "Foguete decolando",
+        "es-419": "Cohete despegando"
+      },
+      "keywords": {
+        "en-US": [
+          "rocket",
+          "launch",
+          "startup"
+        ],
+        "pt-BR": [
+          "foguete",
+          "lançar",
+          "startup"
+        ],
+        "es-419": [
+          "cohete",
+          "lanzar",
+          "startup"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "launch",
+          "startup"
+        ]
+      }
+    },
+    {
+      "name": "rotate-ccw",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Counterclockwise rotation arrow",
+        "pt-BR": "Seta de rotação anti-horária",
+        "es-419": "Flecha de rotación antihoraria"
+      },
+      "keywords": {
+        "en-US": [
+          "rotate",
+          "undo",
+          "reload",
+          "counterclockwise"
+        ],
+        "pt-BR": [
+          "girar",
+          "desfazer",
+          "recarregar",
+          "anti-horário"
+        ],
+        "es-419": [
+          "girar",
+          "deshacer",
+          "antihorario"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "reload",
+          "recarregar",
+          "undo"
+        ]
+      }
+    },
+    {
+      "name": "route",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Route between two points",
+        "pt-BR": "Rota entre dois pontos",
+        "es-419": "Ruta entre dos puntos"
+      },
+      "keywords": {
+        "en-US": [
+          "route",
+          "path",
+          "journey"
+        ],
+        "pt-BR": [
+          "rota",
+          "caminho",
+          "trajeto"
+        ],
+        "es-419": [
+          "ruta",
+          "camino",
+          "trayecto"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "rota",
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "rss",
+      "categories": [
+        "communication"
+      ],
+      "description": {
+        "en-US": "RSS feed waves with dot",
+        "pt-BR": "Ondas de feed RSS com ponto",
+        "es-419": "Ondas de feed RSS con punto"
+      },
+      "keywords": {
+        "en-US": [
+          "rss",
+          "feed",
+          "news",
+          "blog"
+        ],
+        "pt-BR": [
+          "rss",
+          "feed",
+          "notícias",
+          "blog"
+        ],
+        "es-419": [
+          "rss",
+          "feed",
+          "noticias",
+          "blog"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "redrawable",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "feed",
+          "news",
+          "blog"
+        ]
+      }
+    },
+    {
+      "name": "save",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Floppy disk",
+        "pt-BR": "Disquete",
+        "es-419": "Disquete"
+      },
+      "keywords": {
+        "en-US": [
+          "save",
+          "bookmark",
+          "floppy"
+        ],
+        "pt-BR": [
+          "salvar",
+          "disquete"
+        ],
+        "es-419": [
+          "guardar",
+          "disquete"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "bookmark",
+          "salvar"
+        ]
+      }
+    },
+    {
+      "name": "school",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Schoolhouse building",
+        "pt-BR": "Prédio de escola",
+        "es-419": "Edificio de escuela"
+      },
+      "keywords": {
+        "en-US": [
+          "school",
+          "education",
+          "building"
+        ],
+        "pt-BR": [
+          "escola",
+          "educação",
+          "prédio"
+        ],
+        "es-419": [
+          "escuela",
+          "educación",
+          "edificio"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "escola"
+        ]
+      }
+    },
+    {
+      "name": "scss",
+      "categories": [
+        "languages"
+      ],
+      "description": {
+        "en-US": "Sass stylesheet logo",
+        "pt-BR": "Logotipo de folha de estilo Sass",
+        "es-419": "Logotipo de hoja de estilo Sass"
+      },
+      "keywords": {
+        "en-US": [
+          "scss",
+          "sass",
+          "css",
+          "style"
+        ],
+        "pt-BR": [
+          "scss",
+          "sass",
+          "css",
+          "estilo"
+        ],
+        "es-419": [
+          "scss",
+          "sass",
+          "css",
+          "estilo"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Brand artwork; non-24 viewBox (32).",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 32 32",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "css",
+          "style"
+        ]
+      }
+    },
+    {
+      "name": "search",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Magnifying glass",
+        "pt-BR": "Lupa de pesquisa",
+        "es-419": "Lupa de búsqueda"
+      },
+      "keywords": {
+        "en-US": [
+          "search",
+          "find",
+          "magnifier"
+        ],
+        "pt-BR": [
+          "buscar",
+          "procurar",
+          "lupa"
+        ],
+        "es-419": [
+          "buscar",
+          "lupa"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "find",
+          "buscar",
+          "procurar"
+        ]
+      }
+    },
+    {
+      "name": "security",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Protective shield",
+        "pt-BR": "Escudo de proteção",
+        "es-419": "Escudo de protección"
+      },
+      "keywords": {
+        "en-US": [
+          "security",
+          "shield",
+          "protect"
+        ],
+        "pt-BR": [
+          "segurança",
+          "escudo",
+          "proteção"
+        ],
+        "es-419": [
+          "seguridad",
+          "escudo",
+          "protección"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "fillable",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "shield",
+          "escudo"
+        ]
+      }
+    },
+    {
+      "name": "send",
+      "categories": [
+        "communication"
+      ],
+      "description": {
+        "en-US": "Paper plane in flight",
+        "pt-BR": "Avião de papel em voo",
+        "es-419": "Avión de papel en vuelo"
+      },
+      "keywords": {
+        "en-US": [
+          "send",
+          "paper-plane",
+          "message"
+        ],
+        "pt-BR": [
+          "enviar",
+          "avião-de-papel",
+          "mensagem"
+        ],
+        "es-419": [
+          "enviar",
+          "avión-de-papel",
+          "mensaje"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "paper-plane",
+          "enviar"
+        ]
+      }
+    },
+    {
+      "name": "server",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Stacked server rack",
+        "pt-BR": "Rack de servidores empilhados",
+        "es-419": "Rack de servidores apilados"
+      },
+      "keywords": {
+        "en-US": [
+          "server",
+          "host",
+          "rack"
+        ],
+        "pt-BR": [
+          "servidor",
+          "hospedagem"
+        ],
+        "es-419": [
+          "servidor",
+          "alojamiento"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "servidor",
+          "host"
+        ]
+      }
+    },
+    {
+      "name": "settings",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Sliders adjustment control",
+        "pt-BR": "Controle de ajuste deslizante",
+        "es-419": "Control de ajuste deslizante"
+      },
+      "keywords": {
+        "en-US": [
+          "settings",
+          "sliders",
+          "adjust",
+          "cog",
+          "config"
+        ],
+        "pt-BR": [
+          "configurações",
+          "configuracoes",
+          "config",
+          "ajustes"
+        ],
+        "es-419": [
+          "ajustes",
+          "configuración",
+          "deslizadores"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Sliders control, distinct from the gear icon.",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "cog",
+          "config",
+          "configuracoes"
+        ]
+      }
+    },
+    {
+      "name": "share-2",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Arrow uploading from a tray",
+        "pt-BR": "Seta enviando da bandeja",
+        "es-419": "Flecha subiendo desde la bandeja"
+      },
+      "keywords": {
+        "en-US": [
+          "share",
+          "upload",
+          "export"
+        ],
+        "pt-BR": [
+          "compartilhar",
+          "enviar",
+          "upload"
+        ],
+        "es-419": [
+          "compartir",
+          "enviar",
+          "subir"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "upload",
+          "enviar"
+        ]
+      }
+    },
+    {
+      "name": "share",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Connected share nodes",
+        "pt-BR": "Nós de compartilhamento conectados",
+        "es-419": "Nodos de compartir conectados"
+      },
+      "keywords": {
+        "en-US": [
+          "share",
+          "nodes",
+          "social"
+        ],
+        "pt-BR": [
+          "compartilhar",
+          "social"
+        ],
+        "es-419": [
+          "compartir",
+          "social"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "compartilhar"
+        ]
+      }
+    },
+    {
+      "name": "shell",
+      "categories": [
+        "languages"
+      ],
+      "description": {
+        "en-US": "System shell terminal window",
+        "pt-BR": "Janela de terminal do shell do sistema",
+        "es-419": "Ventana de terminal del shell del sistema"
+      },
+      "keywords": {
+        "en-US": [
+          "shell",
+          "terminal",
+          "cli"
+        ],
+        "pt-BR": [
+          "shell",
+          "terminal"
+        ],
+        "es-419": [
+          "shell",
+          "terminal"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Terminal artwork shared with bash and cli; non-24 viewBox (36).",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 36 36",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "terminal",
+          "cli"
+        ]
+      }
+    },
+    {
+      "name": "shield-check",
+      "categories": [
+        "status"
+      ],
+      "description": {
+        "en-US": "Shield with check mark",
+        "pt-BR": "Escudo com marca de verificação",
+        "es-419": "Escudo con marca de verificación"
+      },
+      "keywords": {
+        "en-US": [
+          "shield",
+          "check",
+          "secure",
+          "verified"
+        ],
+        "pt-BR": [
+          "escudo",
+          "seguro",
+          "verificado"
+        ],
+        "es-419": [
+          "escudo",
+          "seguro",
+          "verificado"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "secure",
+          "seguro"
+        ]
+      }
+    },
+    {
+      "name": "shopping-bag",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Shopping bag with handles",
+        "pt-BR": "Sacola de compras com alças",
+        "es-419": "Bolsa de compras con asas"
+      },
+      "keywords": {
+        "en-US": [
+          "shopping",
+          "bag",
+          "store"
+        ],
+        "pt-BR": [
+          "compras",
+          "sacola",
+          "loja"
+        ],
+        "es-419": [
+          "compras",
+          "bolsa",
+          "tienda"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "sacola",
+          "loja"
+        ]
+      }
+    },
+    {
+      "name": "shopping-basket",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Shopping basket",
+        "pt-BR": "Cesta de compras",
+        "es-419": "Cesta de compras"
+      },
+      "keywords": {
+        "en-US": [
+          "shopping",
+          "basket",
+          "store"
+        ],
+        "pt-BR": [
+          "compras",
+          "cesta",
+          "loja"
+        ],
+        "es-419": [
+          "compras",
+          "cesta",
+          "tienda"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "cesta",
+          "loja"
+        ]
+      }
+    },
+    {
+      "name": "shopping-cart",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Shopping cart",
+        "pt-BR": "Carrinho de compras",
+        "es-419": "Carrito de compras"
+      },
+      "keywords": {
+        "en-US": [
+          "shopping",
+          "cart",
+          "store"
+        ],
+        "pt-BR": [
+          "compras",
+          "carrinho",
+          "loja"
+        ],
+        "es-419": [
+          "compras",
+          "carrito",
+          "tienda"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "cart",
+          "carrinho",
+          "loja"
+        ]
+      }
+    },
+    {
+      "name": "signature",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Handwritten signature stroke",
+        "pt-BR": "Traço de assinatura manuscrita",
+        "es-419": "Trazo de firma manuscrita"
+      },
+      "keywords": {
+        "en-US": [
+          "signature",
+          "sign",
+          "handwriting"
+        ],
+        "pt-BR": [
+          "assinatura",
+          "manuscrita"
+        ],
+        "es-419": [
+          "firma",
+          "manuscrita"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "assinatura"
+        ]
+      }
+    },
+    {
+      "name": "slash",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Diagonal slash line",
+        "pt-BR": "Linha diagonal simples",
+        "es-419": "Línea diagonal simple"
+      },
+      "keywords": {
+        "en-US": [
+          "slash",
+          "ban",
+          "diagonal"
+        ],
+        "pt-BR": [
+          "barra",
+          "proibido"
+        ],
+        "es-419": [
+          "barra",
+          "prohibido"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "ban",
+          "proibido"
+        ]
+      }
+    },
+    {
+      "name": "sort-asc",
+      "categories": [
+        "table"
+      ],
+      "description": {
+        "en-US": "Ascending sort arrow",
+        "pt-BR": "Seta de ordenação crescente",
+        "es-419": "Flecha de ordenación ascendente"
+      },
+      "keywords": {
+        "en-US": [
+          "sort",
+          "ascending",
+          "up"
+        ],
+        "pt-BR": [
+          "ordenar",
+          "crescente",
+          "ordem"
+        ],
+        "es-419": [
+          "ordenar",
+          "ascendente"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "ascending",
+          "crescente"
+        ]
+      }
+    },
+    {
+      "name": "sort-desc",
+      "categories": [
+        "table"
+      ],
+      "description": {
+        "en-US": "Descending sort arrow",
+        "pt-BR": "Seta de ordenação decrescente",
+        "es-419": "Flecha de ordenación descendente"
+      },
+      "keywords": {
+        "en-US": [
+          "sort",
+          "descending",
+          "down"
+        ],
+        "pt-BR": [
+          "ordenar",
+          "decrescente",
+          "ordem"
+        ],
+        "es-419": [
+          "ordenar",
+          "descendente"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "descending",
+          "decrescente"
+        ]
+      }
+    },
+    {
+      "name": "sort",
+      "categories": [
+        "table"
+      ],
+      "description": {
+        "en-US": "Up and down sort arrows",
+        "pt-BR": "Setas de ordenação para cima e baixo",
+        "es-419": "Flechas de ordenación hacia arriba y abajo"
+      },
+      "keywords": {
+        "en-US": [
+          "sort",
+          "order",
+          "arrows"
+        ],
+        "pt-BR": [
+          "ordenar",
+          "ordem",
+          "classificar"
+        ],
+        "es-419": [
+          "ordenar",
+          "orden"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "order",
+          "ordenar"
+        ]
+      }
+    },
+    {
+      "name": "sparkles",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Magic sparkle stars",
+        "pt-BR": "Estrelas de brilho mágico",
+        "es-419": "Estrellas de brillo mágico"
+      },
+      "keywords": {
+        "en-US": [
+          "sparkles",
+          "ai",
+          "magic",
+          "new"
+        ],
+        "pt-BR": [
+          "brilho",
+          "magia",
+          "ia",
+          "novo"
+        ],
+        "es-419": [
+          "brillo",
+          "magia",
+          "ia",
+          "nuevo"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "ai",
+          "magia",
+          "new"
+        ]
+      }
+    },
+    {
+      "name": "square-plus",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Plus sign in a square",
+        "pt-BR": "Sinal de adição em quadrado",
+        "es-419": "Signo de suma en cuadrado"
+      },
+      "keywords": {
+        "en-US": [
+          "add",
+          "plus",
+          "square",
+          "new"
+        ],
+        "pt-BR": [
+          "adicionar",
+          "quadrado",
+          "novo"
+        ],
+        "es-419": [
+          "agregar",
+          "cuadrado",
+          "nuevo"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "add",
+          "adicionar"
+        ]
+      }
+    },
+    {
+      "name": "square-stack",
+      "categories": [
+        "layout"
+      ],
+      "description": {
+        "en-US": "Overlapping rounded squares",
+        "pt-BR": "Quadrados arredondados sobrepostos",
+        "es-419": "Cuadrados redondeados superpuestos"
+      },
+      "keywords": {
+        "en-US": [
+          "stack",
+          "squares",
+          "layers"
+        ],
+        "pt-BR": [
+          "pilha",
+          "quadrados",
+          "camadas"
+        ],
+        "es-419": [
+          "pila",
+          "cuadrados",
+          "capas"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "layers",
+          "camadas"
+        ]
+      }
+    },
+    {
+      "name": "squared-text",
+      "categories": [
+        "documents"
+      ],
+      "description": {
+        "en-US": "Text lines in a square",
+        "pt-BR": "Linhas de texto em quadrado",
+        "es-419": "Líneas de texto en cuadrado"
+      },
+      "keywords": {
+        "en-US": [
+          "text",
+          "square",
+          "paragraph"
+        ],
+        "pt-BR": [
+          "texto",
+          "quadrado"
+        ],
+        "es-419": [
+          "texto",
+          "cuadrado"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "text",
+          "texto"
+        ]
+      }
+    },
+    {
+      "name": "star-plus",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Star with a plus sign",
+        "pt-BR": "Estrela com sinal de adição",
+        "es-419": "Estrella con signo de suma"
+      },
+      "keywords": {
+        "en-US": [
+          "star",
+          "favorite",
+          "favorite-add",
+          "add",
+          "new"
+        ],
+        "pt-BR": [
+          "estrela",
+          "favorito",
+          "favoritar",
+          "adicionar"
+        ],
+        "es-419": [
+          "estrella",
+          "favorito",
+          "agregar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "favorite-add",
+          "favoritar"
+        ]
+      }
+    },
+    {
+      "name": "star",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Five-pointed star",
+        "pt-BR": "Estrela de cinco pontas",
+        "es-419": "Estrella de cinco puntas"
+      },
+      "keywords": {
+        "en-US": [
+          "star",
+          "favorite",
+          "rating"
+        ],
+        "pt-BR": [
+          "estrela",
+          "favorito",
+          "avaliação"
+        ],
+        "es-419": [
+          "estrella",
+          "favorito",
+          "valoración"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "fillable",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "favorite",
+          "favorito",
+          "rating"
+        ]
+      }
+    },
+    {
+      "name": "sticky-note",
+      "categories": [
+        "documents"
+      ],
+      "description": {
+        "en-US": "Sticky note with folded corner",
+        "pt-BR": "Nota adesiva com canto dobrado",
+        "es-419": "Nota adhesiva con esquina doblada"
+      },
+      "keywords": {
+        "en-US": [
+          "note",
+          "sticky",
+          "reminder",
+          "post-it"
+        ],
+        "pt-BR": [
+          "nota",
+          "lembrete",
+          "adesiva"
+        ],
+        "es-419": [
+          "nota",
+          "recordatorio",
+          "adhesiva"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "post-it",
+          "lembrete"
+        ]
+      }
+    },
+    {
+      "name": "storage",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Database cylinder",
+        "pt-BR": "Cilindro de banco de dados",
+        "es-419": "Cilindro de base de datos"
+      },
+      "keywords": {
+        "en-US": [
+          "storage",
+          "database",
+          "data"
+        ],
+        "pt-BR": [
+          "armazenamento",
+          "banco-de-dados",
+          "dados"
+        ],
+        "es-419": [
+          "almacenamiento",
+          "base-de-datos",
+          "datos"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "database",
+          "banco-de-dados"
+        ]
+      }
+    },
+    {
+      "name": "strikethrough",
+      "categories": [
+        "text"
+      ],
+      "description": {
+        "en-US": "Letter S with strikethrough",
+        "pt-BR": "Letra S tachada",
+        "es-419": "Letra S tachada"
+      },
+      "keywords": {
+        "en-US": [
+          "strikethrough",
+          "formatting",
+          "text",
+          "strike"
+        ],
+        "pt-BR": [
+          "tachado",
+          "formatação",
+          "texto"
+        ],
+        "es-419": [
+          "tachado",
+          "formato",
+          "texto"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "strikethrough",
+          "tachado",
+          "formatting"
+        ]
+      }
+    },
+    {
+      "name": "subscript",
+      "categories": [
+        "text"
+      ],
+      "description": {
+        "en-US": "Subscript baseline shift",
+        "pt-BR": "Deslocamento de linha de base inferior",
+        "es-419": "Desplazamiento de línea base inferior"
+      },
+      "keywords": {
+        "en-US": [
+          "subscript",
+          "sub",
+          "formatting"
+        ],
+        "pt-BR": [
+          "subscrito",
+          "formatação"
+        ],
+        "es-419": [
+          "subíndice",
+          "formato"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "subscript",
+          "sub",
+          "subscrito",
+          "formatting"
+        ]
+      }
+    },
+    {
+      "name": "success",
+      "categories": [
+        "status"
+      ],
+      "description": {
+        "en-US": "Success circle with check",
+        "pt-BR": "Círculo de sucesso com verificação",
+        "es-419": "Círculo de éxito con verificación"
+      },
+      "keywords": {
+        "en-US": [
+          "success",
+          "check",
+          "ok"
+        ],
+        "pt-BR": [
+          "sucesso",
+          "ok",
+          "êxito"
+        ],
+        "es-419": [
+          "éxito",
+          "ok"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "check",
+          "sucesso"
+        ]
+      }
+    },
+    {
+      "name": "sun",
+      "categories": [
+        "theme"
+      ],
+      "description": {
+        "en-US": "Sun with rays",
+        "pt-BR": "Sol com raios",
+        "es-419": "Sol con rayos"
+      },
+      "keywords": {
+        "en-US": [
+          "sun",
+          "light",
+          "day"
+        ],
+        "pt-BR": [
+          "sol",
+          "claro",
+          "dia"
+        ],
+        "es-419": [
+          "sol",
+          "claro",
+          "día"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "light",
+          "day",
+          "claro",
+          "dia"
+        ]
+      }
+    },
+    {
+      "name": "superscript",
+      "categories": [
+        "text"
+      ],
+      "description": {
+        "en-US": "Superscript baseline shift",
+        "pt-BR": "Deslocamento de linha de base superior",
+        "es-419": "Desplazamiento de línea base superior"
+      },
+      "keywords": {
+        "en-US": [
+          "superscript",
+          "super",
+          "formatting"
+        ],
+        "pt-BR": [
+          "sobrescrito",
+          "formatação"
+        ],
+        "es-419": [
+          "superíndice",
+          "formato"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "superscript",
+          "super",
+          "sobrescrito",
+          "formatting"
+        ]
+      }
+    },
+    {
+      "name": "table",
+      "categories": [
+        "layout"
+      ],
+      "description": {
+        "en-US": "Grid table with rows",
+        "pt-BR": "Tabela de grade com linhas",
+        "es-419": "Tabla de cuadrícula con filas"
+      },
+      "keywords": {
+        "en-US": [
+          "table",
+          "grid",
+          "rows",
+          "data"
+        ],
+        "pt-BR": [
+          "tabela",
+          "grade",
+          "dados"
+        ],
+        "es-419": [
+          "tabla",
+          "cuadrícula",
+          "datos"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "tabela",
+          "data"
+        ]
+      }
+    },
+    {
+      "name": "text-align-center",
+      "categories": [
+        "text"
+      ],
+      "description": {
+        "en-US": "Centered text lines",
+        "pt-BR": "Linhas de texto centralizadas",
+        "es-419": "Líneas de texto centradas"
+      },
+      "keywords": {
+        "en-US": [
+          "align",
+          "center",
+          "text"
+        ],
+        "pt-BR": [
+          "alinhar",
+          "centralizar",
+          "texto"
+        ],
+        "es-419": [
+          "alinear",
+          "centrar",
+          "texto"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "align",
+          "center",
+          "centralizar",
+          "texto"
+        ]
+      }
+    },
+    {
+      "name": "text-align-end",
+      "categories": [
+        "text"
+      ],
+      "description": {
+        "en-US": "Right-aligned text lines",
+        "pt-BR": "Linhas de texto alinhadas à direita",
+        "es-419": "Líneas de texto alineadas a la derecha"
+      },
+      "keywords": {
+        "en-US": [
+          "align",
+          "right",
+          "end",
+          "text"
+        ],
+        "pt-BR": [
+          "alinhar",
+          "direita",
+          "texto"
+        ],
+        "es-419": [
+          "alinear",
+          "derecha",
+          "texto"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "align",
+          "right",
+          "end",
+          "alinhar",
+          "texto"
+        ]
+      }
+    },
+    {
+      "name": "text-align-justify",
+      "categories": [
+        "text"
+      ],
+      "description": {
+        "en-US": "Justified text lines",
+        "pt-BR": "Linhas de texto justificadas",
+        "es-419": "Líneas de texto justificadas"
+      },
+      "keywords": {
+        "en-US": [
+          "align",
+          "justify",
+          "text"
+        ],
+        "pt-BR": [
+          "justificar",
+          "texto",
+          "alinhar"
+        ],
+        "es-419": [
+          "justificar",
+          "texto",
+          "alinear"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "align",
+          "justify",
+          "justificar",
+          "texto"
+        ]
+      }
+    },
+    {
+      "name": "text-align-start",
+      "categories": [
+        "text"
+      ],
+      "description": {
+        "en-US": "Left-aligned text lines",
+        "pt-BR": "Linhas de texto alinhadas à esquerda",
+        "es-419": "Líneas de texto alineadas a la izquierda"
+      },
+      "keywords": {
+        "en-US": [
+          "align",
+          "left",
+          "start",
+          "text"
+        ],
+        "pt-BR": [
+          "alinhar",
+          "esquerda",
+          "texto"
+        ],
+        "es-419": [
+          "alinear",
+          "izquierda",
+          "texto"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "align",
+          "left",
+          "start",
+          "alinhar",
+          "texto"
+        ]
+      }
+    },
+    {
+      "name": "timer",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Stopwatch timer",
+        "pt-BR": "Cronômetro",
+        "es-419": "Cronómetro"
+      },
+      "keywords": {
+        "en-US": [
+          "timer",
+          "time",
+          "stopwatch"
+        ],
+        "pt-BR": [
+          "cronômetro",
+          "cronometro",
+          "tempo",
+          "time"
+        ],
+        "es-419": [
+          "cronómetro",
+          "tiempo"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "time",
+          "cronometro"
+        ]
+      }
+    },
+    {
+      "name": "trash",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Trash can with lid",
+        "pt-BR": "Lixeira com tampa",
+        "es-419": "Papelera con tapa"
+      },
+      "keywords": {
+        "en-US": [
+          "trash",
+          "delete",
+          "remove"
+        ],
+        "pt-BR": [
+          "lixeira",
+          "excluir",
+          "apagar"
+        ],
+        "es-419": [
+          "papelera",
+          "eliminar",
+          "borrar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "delete",
+          "remove",
+          "excluir",
+          "lixeira"
+        ]
+      }
+    },
+    {
+      "name": "trophy",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Winner trophy cup",
+        "pt-BR": "Taça de troféu",
+        "es-419": "Copa de trofeo"
+      },
+      "keywords": {
+        "en-US": [
+          "trophy",
+          "winner",
+          "award"
+        ],
+        "pt-BR": [
+          "troféu",
+          "trofeu",
+          "vencedor"
+        ],
+        "es-419": [
+          "trofeo",
+          "ganador",
+          "premio"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "trofeu",
+          "winner"
+        ]
+      }
+    },
+    {
+      "name": "truck",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Delivery truck",
+        "pt-BR": "Caminhão de entrega",
+        "es-419": "Camión de reparto"
+      },
+      "keywords": {
+        "en-US": [
+          "truck",
+          "delivery",
+          "shipping"
+        ],
+        "pt-BR": [
+          "caminhão",
+          "caminhao",
+          "entrega",
+          "frete"
+        ],
+        "es-419": [
+          "camión",
+          "reparto",
+          "entrega",
+          "envío"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "delivery",
+          "caminhao",
+          "entrega"
+        ]
+      }
+    },
+    {
+      "name": "typescript",
+      "categories": [
+        "languages"
+      ],
+      "description": {
+        "en-US": "TypeScript square logo",
+        "pt-BR": "Logotipo quadrado do TypeScript",
+        "es-419": "Logotipo cuadrado de TypeScript"
+      },
+      "keywords": {
+        "en-US": [
+          "typescript",
+          "ts",
+          "code"
+        ],
+        "pt-BR": [
+          "typescript",
+          "ts",
+          "código"
+        ],
+        "es-419": [
+          "typescript",
+          "ts",
+          "código"
+        ]
+      },
+      "provenance": "unknown",
+      "artworkNotes": "Brand artwork; non-24 viewBox (15).",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 15 15",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "ts",
+          "code"
+        ]
+      }
+    },
+    {
+      "name": "underline",
+      "categories": [
+        "text"
+      ],
+      "description": {
+        "en-US": "Letter U with underline",
+        "pt-BR": "Letra U sublinhada",
+        "es-419": "Letra U subrayada"
+      },
+      "keywords": {
+        "en-US": [
+          "underline",
+          "formatting",
+          "text"
+        ],
+        "pt-BR": [
+          "sublinhado",
+          "formatação",
+          "texto"
+        ],
+        "es-419": [
+          "subrayado",
+          "formato",
+          "texto"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "underline",
+          "sublinhado",
+          "formatting"
+        ]
+      }
+    },
+    {
+      "name": "undo-2",
+      "categories": [
+        "arrows"
+      ],
+      "description": {
+        "en-US": "Curved undo arrow",
+        "pt-BR": "Seta curva de desfazer",
+        "es-419": "Flecha curva de deshacer"
+      },
+      "keywords": {
+        "en-US": [
+          "undo",
+          "back",
+          "arrow"
+        ],
+        "pt-BR": [
+          "desfazer",
+          "seta",
+          "voltar"
+        ],
+        "es-419": [
+          "deshacer",
+          "flecha",
+          "atrás"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "undo",
+          "back",
+          "arrow",
+          "desfazer"
+        ]
+      }
+    },
+    {
+      "name": "unlink",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Broken chain link",
+        "pt-BR": "Elo de corrente rompido",
+        "es-419": "Eslabón de cadena roto"
+      },
+      "keywords": {
+        "en-US": [
+          "unlink",
+          "broken-link",
+          "disconnect"
+        ],
+        "pt-BR": [
+          "desvincular",
+          "rompido",
+          "desconectar"
+        ],
+        "es-419": [
+          "desvincular",
+          "roto",
+          "desconectar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "broken-link"
+        ]
+      }
+    },
+    {
+      "name": "unlock",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Open-shackle padlock",
+        "pt-BR": "Cadeado com arco aberto",
+        "es-419": "Candado con arco abierto"
+      },
+      "keywords": {
+        "en-US": [
+          "unlock",
+          "unlocked",
+          "open"
+        ],
+        "pt-BR": [
+          "desbloquear",
+          "cadeado-aberto",
+          "aberto"
+        ],
+        "es-419": [
+          "desbloquear",
+          "abierto"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "unlocked",
+          "cadeado-aberto"
+        ]
+      }
+    },
+    {
+      "name": "up-arrow",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Arrow pointing up",
+        "pt-BR": "Seta para cima",
+        "es-419": "Flecha hacia arriba"
+      },
+      "keywords": {
+        "en-US": [
+          "arrow",
+          "arrow-up",
+          "up"
+        ],
+        "pt-BR": [
+          "seta",
+          "cima"
+        ],
+        "es-419": [
+          "flecha",
+          "arriba"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "seta",
+          "arrow-up"
+        ]
+      }
+    },
+    {
+      "name": "up-left-arrow",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Arrow pointing up-left",
+        "pt-BR": "Seta para cima e esquerda",
+        "es-419": "Flecha hacia arriba a la izquierda"
+      },
+      "keywords": {
+        "en-US": [
+          "arrow",
+          "up",
+          "left",
+          "diagonal"
+        ],
+        "pt-BR": [
+          "seta",
+          "cima",
+          "esquerda"
+        ],
+        "es-419": [
+          "flecha",
+          "arriba",
+          "izquierda"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "seta"
+        ]
+      }
+    },
+    {
+      "name": "up-right-arrow",
+      "categories": [
+        "navigation"
+      ],
+      "description": {
+        "en-US": "Arrow pointing up-right",
+        "pt-BR": "Seta para cima e direita",
+        "es-419": "Flecha hacia arriba a la derecha"
+      },
+      "keywords": {
+        "en-US": [
+          "arrow",
+          "up",
+          "right",
+          "diagonal"
+        ],
+        "pt-BR": [
+          "seta",
+          "cima",
+          "direita"
+        ],
+        "es-419": [
+          "flecha",
+          "arriba",
+          "derecha"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "seta"
+        ]
+      }
+    },
+    {
+      "name": "upload",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Arrow uploading from a tray",
+        "pt-BR": "Seta enviando da bandeja",
+        "es-419": "Flecha subiendo desde la bandeja"
+      },
+      "keywords": {
+        "en-US": [
+          "upload",
+          "arrow",
+          "tray"
+        ],
+        "pt-BR": [
+          "enviar",
+          "subir",
+          "upload"
+        ],
+        "es-419": [
+          "subir",
+          "enviar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "enviar",
+          "subir"
+        ]
+      }
+    },
+    {
+      "name": "user-add",
+      "categories": [
+        "people"
+      ],
+      "description": {
+        "en-US": "Person with a plus sign",
+        "pt-BR": "Pessoa com sinal de adição",
+        "es-419": "Persona con signo de suma"
+      },
+      "keywords": {
+        "en-US": [
+          "user",
+          "add",
+          "new",
+          "invite"
+        ],
+        "pt-BR": [
+          "usuário",
+          "adicionar",
+          "novo",
+          "convidar"
+        ],
+        "es-419": [
+          "usuario",
+          "agregar",
+          "nuevo",
+          "invitar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "add",
+          "novo",
+          "adicionar"
+        ]
+      }
+    },
+    {
+      "name": "user-check",
+      "categories": [
+        "people"
+      ],
+      "description": {
+        "en-US": "Person with a check mark",
+        "pt-BR": "Pessoa com marca de verificação",
+        "es-419": "Persona con marca de verificación"
+      },
+      "keywords": {
+        "en-US": [
+          "user",
+          "verified",
+          "check"
+        ],
+        "pt-BR": [
+          "usuário",
+          "verificado"
+        ],
+        "es-419": [
+          "usuario",
+          "verificado"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "verified",
+          "verificado"
+        ]
+      }
+    },
+    {
+      "name": "user-circle",
+      "categories": [
+        "people"
+      ],
+      "description": {
+        "en-US": "Person in a circle",
+        "pt-BR": "Pessoa em círculo",
+        "es-419": "Persona en círculo"
+      },
+      "keywords": {
+        "en-US": [
+          "user",
+          "avatar",
+          "circle",
+          "profile"
+        ],
+        "pt-BR": [
+          "usuário",
+          "avatar",
+          "perfil",
+          "círculo"
+        ],
+        "es-419": [
+          "usuario",
+          "avatar",
+          "perfil",
+          "círculo"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "avatar",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "name": "user-delete",
+      "categories": [
+        "people"
+      ],
+      "description": {
+        "en-US": "Person with a cross mark",
+        "pt-BR": "Pessoa com marca de X",
+        "es-419": "Persona con marca de X"
+      },
+      "keywords": {
+        "en-US": [
+          "user",
+          "delete",
+          "remove",
+          "ban"
+        ],
+        "pt-BR": [
+          "usuário",
+          "excluir",
+          "remover",
+          "banir"
+        ],
+        "es-419": [
+          "usuario",
+          "eliminar",
+          "quitar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "delete",
+          "remover"
+        ]
+      }
+    },
+    {
+      "name": "user-edit",
+      "categories": [
+        "people"
+      ],
+      "description": {
+        "en-US": "Person with a pencil",
+        "pt-BR": "Pessoa com lápis",
+        "es-419": "Persona con lápiz"
+      },
+      "keywords": {
+        "en-US": [
+          "user",
+          "edit",
+          "pencil"
+        ],
+        "pt-BR": [
+          "usuário",
+          "editar",
+          "lápis"
+        ],
+        "es-419": [
+          "usuario",
+          "editar",
+          "lápiz"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "editar"
+        ]
+      }
+    },
+    {
+      "name": "user-file",
+      "categories": [
+        "people"
+      ],
+      "description": {
+        "en-US": "Document with a person",
+        "pt-BR": "Documento com pessoa",
+        "es-419": "Documento con persona"
+      },
+      "keywords": {
+        "en-US": [
+          "user",
+          "file",
+          "profile",
+          "resume"
+        ],
+        "pt-BR": [
+          "usuário",
+          "perfil",
+          "arquivo",
+          "currículo"
+        ],
+        "es-419": [
+          "usuario",
+          "perfil",
+          "archivo",
+          "currículum"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "profile",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "name": "user-gear",
+      "categories": [
+        "people"
+      ],
+      "description": {
+        "en-US": "Person with a settings cog",
+        "pt-BR": "Pessoa com engrenagem de configuração",
+        "es-419": "Persona con engranaje de ajustes"
+      },
+      "keywords": {
+        "en-US": [
+          "user",
+          "settings",
+          "config",
+          "gear"
+        ],
+        "pt-BR": [
+          "usuário",
+          "config",
+          "configurações",
+          "engrenagem"
+        ],
+        "es-419": [
+          "usuario",
+          "ajustes",
+          "configuración",
+          "engranaje"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "settings",
+          "config"
+        ]
+      }
+    },
+    {
+      "name": "user-group",
+      "categories": [
+        "people"
+      ],
+      "description": {
+        "en-US": "Group of people",
+        "pt-BR": "Grupo de pessoas",
+        "es-419": "Grupo de personas"
+      },
+      "keywords": {
+        "en-US": [
+          "users",
+          "group",
+          "team"
+        ],
+        "pt-BR": [
+          "equipe",
+          "grupo",
+          "pessoas"
+        ],
+        "es-419": [
+          "equipo",
+          "grupo",
+          "personas"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "team",
+          "equipe"
+        ]
+      }
+    },
+    {
+      "name": "user-remove",
+      "categories": [
+        "people"
+      ],
+      "description": {
+        "en-US": "Person with a minus bar",
+        "pt-BR": "Pessoa com barra de menos",
+        "es-419": "Persona con barra de menos"
+      },
+      "keywords": {
+        "en-US": [
+          "user",
+          "remove",
+          "delete"
+        ],
+        "pt-BR": [
+          "usuário",
+          "remover",
+          "excluir"
+        ],
+        "es-419": [
+          "usuario",
+          "quitar",
+          "eliminar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "remove",
+          "remover"
+        ]
+      }
+    },
+    {
+      "name": "user-square",
+      "categories": [
+        "people"
+      ],
+      "description": {
+        "en-US": "Person in a rounded square",
+        "pt-BR": "Pessoa em quadrado arredondado",
+        "es-419": "Persona en cuadrado redondeado"
+      },
+      "keywords": {
+        "en-US": [
+          "user",
+          "avatar",
+          "square",
+          "profile"
+        ],
+        "pt-BR": [
+          "usuário",
+          "avatar",
+          "perfil"
+        ],
+        "es-419": [
+          "usuario",
+          "avatar",
+          "perfil"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "avatar"
+        ]
+      }
+    },
+    {
+      "name": "user-star",
+      "categories": [
+        "people"
+      ],
+      "description": {
+        "en-US": "Person with a star",
+        "pt-BR": "Pessoa com estrela",
+        "es-419": "Persona con estrella"
+      },
+      "keywords": {
+        "en-US": [
+          "user",
+          "star",
+          "favorite",
+          "vip"
+        ],
+        "pt-BR": [
+          "usuário",
+          "estrela",
+          "favorito"
+        ],
+        "es-419": [
+          "usuario",
+          "estrella",
+          "favorito"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "favorite",
+          "favorito"
+        ]
+      }
+    },
+    {
+      "name": "user",
+      "categories": [
+        "people"
+      ],
+      "description": {
+        "en-US": "Single person bust",
+        "pt-BR": "Busto de pessoa",
+        "es-419": "Busto de persona"
+      },
+      "keywords": {
+        "en-US": [
+          "user",
+          "person",
+          "profile",
+          "account"
+        ],
+        "pt-BR": [
+          "usuário",
+          "usuario",
+          "pessoa",
+          "perfil"
+        ],
+        "es-419": [
+          "usuario",
+          "persona",
+          "perfil"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "person",
+          "usuario",
+          "pessoa"
+        ]
+      }
+    },
+    {
+      "name": "users",
+      "categories": [
+        "people"
+      ],
+      "description": {
+        "en-US": "Two people busts",
+        "pt-BR": "Bustos de duas pessoas",
+        "es-419": "Bustos de dos personas"
+      },
+      "keywords": {
+        "en-US": [
+          "users",
+          "people",
+          "group",
+          "team"
+        ],
+        "pt-BR": [
+          "usuários",
+          "usuarios",
+          "pessoas",
+          "equipe"
+        ],
+        "es-419": [
+          "usuarios",
+          "personas",
+          "equipo"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "people",
+          "usuarios",
+          "pessoas"
+        ]
+      }
+    },
+    {
+      "name": "video",
+      "categories": [
+        "media"
+      ],
+      "description": {
+        "en-US": "Video camera",
+        "pt-BR": "Câmera de vídeo",
+        "es-419": "Cámara de video"
+      },
+      "keywords": {
+        "en-US": [
+          "video",
+          "camera",
+          "record",
+          "film"
+        ],
+        "pt-BR": [
+          "vídeo",
+          "video",
+          "câmera",
+          "camera",
+          "filme"
+        ],
+        "es-419": [
+          "video",
+          "cámara",
+          "grabar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "film",
+          "camera"
+        ]
+      }
+    },
+    {
+      "name": "wallet",
+      "categories": [
+        "data"
+      ],
+      "description": {
+        "en-US": "Leather wallet with clasp",
+        "pt-BR": "Carteira de couro com fecho",
+        "es-419": "Billetera de cuero con broche"
+      },
+      "keywords": {
+        "en-US": [
+          "wallet",
+          "money",
+          "payment"
+        ],
+        "pt-BR": [
+          "carteira",
+          "dinheiro",
+          "pagamento"
+        ],
+        "es-419": [
+          "billetera",
+          "dinero",
+          "pago"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "carteira",
+          "money"
+        ]
+      }
+    },
+    {
+      "name": "warning",
+      "categories": [
+        "status"
+      ],
+      "description": {
+        "en-US": "Warning triangle with exclamation",
+        "pt-BR": "Triângulo de aviso com exclamação",
+        "es-419": "Triángulo de advertencia con exclamación"
+      },
+      "keywords": {
+        "en-US": [
+          "warning",
+          "alert",
+          "caution"
+        ],
+        "pt-BR": [
+          "aviso",
+          "alerta",
+          "atenção"
+        ],
+        "es-419": [
+          "advertencia",
+          "alerta",
+          "aviso"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "alert",
+          "aviso",
+          "alerta"
+        ]
+      }
+    },
+    {
+      "name": "wrench",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Adjustable wrench tool",
+        "pt-BR": "Chave inglesa ajustável",
+        "es-419": "Llave inglesa ajustable"
+      },
+      "keywords": {
+        "en-US": [
+          "wrench",
+          "tool",
+          "settings"
+        ],
+        "pt-BR": [
+          "chave-inglesa",
+          "ferramenta",
+          "ajuste"
+        ],
+        "es-419": [
+          "llave-inglesa",
+          "herramienta",
+          "ajuste"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "fillable",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "tool",
+          "ferramenta"
+        ]
+      }
+    },
+    {
+      "name": "x",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Cross mark",
+        "pt-BR": "Marca de X",
+        "es-419": "Marca de X"
+      },
+      "keywords": {
+        "en-US": [
+          "close",
+          "x",
+          "cross",
+          "cancel"
+        ],
+        "pt-BR": [
+          "fechar",
+          "x",
+          "cancelar"
+        ],
+        "es-419": [
+          "cerrar",
+          "x",
+          "cancelar"
+        ]
+      },
+      "provenance": "unknown",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline"
+        ],
+        "keywords": [
+          "close",
+          "fechar"
+        ]
+      }
+    }
+  ]
+}

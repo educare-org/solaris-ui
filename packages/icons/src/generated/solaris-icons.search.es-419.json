@@ -1,0 +1,5270 @@
+{
+  "version": 1,
+  "generator": "tools/icons/build-icons.mjs",
+  "locale": "es-419",
+  "icons": [
+    {
+      "name": "analytics",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Gráfico de barras y líneas",
+      "keywords": [
+        "gráfico",
+        "estadísticas",
+        "analítica"
+      ],
+      "normalized": [
+        "analytics",
+        "grafico",
+        "estadisticas",
+        "analitica",
+        "navigation",
+        "de",
+        "barras",
+        "y",
+        "lineas"
+      ]
+    },
+    {
+      "name": "android",
+      "aliases": [],
+      "categories": [
+        "brands"
+      ],
+      "description": "Logotipo del robot Android",
+      "keywords": [
+        "android",
+        "logotipo",
+        "marca",
+        "robot"
+      ],
+      "normalized": [
+        "android",
+        "logotipo",
+        "marca",
+        "robot",
+        "brands",
+        "del"
+      ]
+    },
+    {
+      "name": "angular",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Logotipo de escudo de Angular",
+      "keywords": [
+        "angular",
+        "framework",
+        "logotipo"
+      ],
+      "normalized": [
+        "angular",
+        "framework",
+        "logotipo",
+        "languages",
+        "de",
+        "escudo"
+      ]
+    },
+    {
+      "name": "apple",
+      "aliases": [],
+      "categories": [
+        "brands"
+      ],
+      "description": "Logotipo de Apple",
+      "keywords": [
+        "apple",
+        "logotipo",
+        "marca"
+      ],
+      "normalized": [
+        "apple",
+        "logotipo",
+        "marca",
+        "brands",
+        "de"
+      ]
+    },
+    {
+      "name": "archives",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Caja de archivo",
+      "keywords": [
+        "archivo",
+        "caja"
+      ],
+      "normalized": [
+        "archives",
+        "archivo",
+        "caja",
+        "navigation",
+        "de"
+      ]
+    },
+    {
+      "name": "arrow-left-right",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Flecha horizontal de dos direcciones",
+      "keywords": [
+        "intercambiar",
+        "flecha"
+      ],
+      "normalized": [
+        "arrow-left-right",
+        "arrow",
+        "left",
+        "right",
+        "intercambiar",
+        "flecha",
+        "navigation",
+        "horizontal",
+        "de",
+        "dos",
+        "direcciones"
+      ]
+    },
+    {
+      "name": "arrow-left-to-line",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Flecha hacia la línea del borde izquierdo",
+      "keywords": [
+        "alinear",
+        "izquierda",
+        "inicio",
+        "flecha"
+      ],
+      "normalized": [
+        "arrow-left-to-line",
+        "arrow",
+        "left",
+        "to",
+        "line",
+        "alinear",
+        "izquierda",
+        "inicio",
+        "flecha",
+        "text",
+        "hacia",
+        "la",
+        "linea",
+        "del",
+        "borde",
+        "izquierdo"
+      ]
+    },
+    {
+      "name": "arrow-right-to-line",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Flecha hacia la línea del borde derecho",
+      "keywords": [
+        "alinear",
+        "derecha",
+        "fin",
+        "flecha"
+      ],
+      "normalized": [
+        "arrow-right-to-line",
+        "arrow",
+        "right",
+        "to",
+        "line",
+        "alinear",
+        "derecha",
+        "fin",
+        "flecha",
+        "text",
+        "hacia",
+        "la",
+        "linea",
+        "del",
+        "borde",
+        "derecho"
+      ]
+    },
+    {
+      "name": "backpack",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Mochila con bolsillos",
+      "keywords": [
+        "mochila",
+        "bolsa",
+        "escuela"
+      ],
+      "normalized": [
+        "backpack",
+        "mochila",
+        "bolsa",
+        "escuela",
+        "data",
+        "con",
+        "bolsillos"
+      ]
+    },
+    {
+      "name": "badge-check",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Emblema con marca de verificación",
+      "keywords": [
+        "verificado",
+        "emblema"
+      ],
+      "normalized": [
+        "badge-check",
+        "badge",
+        "check",
+        "verificado",
+        "emblema",
+        "status",
+        "con",
+        "marca",
+        "de",
+        "verificacion"
+      ]
+    },
+    {
+      "name": "badge",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Emblema de identificación",
+      "keywords": [
+        "emblema",
+        "identificación"
+      ],
+      "normalized": [
+        "badge",
+        "emblema",
+        "identificacion",
+        "data",
+        "de"
+      ]
+    },
+    {
+      "name": "balance",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Balanza de la justicia",
+      "keywords": [
+        "balanza",
+        "justicia",
+        "derecho"
+      ],
+      "normalized": [
+        "balance",
+        "balanza",
+        "justicia",
+        "derecho",
+        "data",
+        "de",
+        "la"
+      ]
+    },
+    {
+      "name": "bash",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Ventana de terminal Bash",
+      "keywords": [
+        "bash",
+        "terminal"
+      ],
+      "normalized": [
+        "bash",
+        "terminal",
+        "languages",
+        "ventana",
+        "de"
+      ]
+    },
+    {
+      "name": "blocks",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Bloques de construcción apilados",
+      "keywords": [
+        "bloques",
+        "componentes"
+      ],
+      "normalized": [
+        "blocks",
+        "bloques",
+        "componentes",
+        "data",
+        "de",
+        "construccion",
+        "apilados"
+      ]
+    },
+    {
+      "name": "book-user",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Agenda con contacto",
+      "keywords": [
+        "contactos",
+        "agenda",
+        "usuario"
+      ],
+      "normalized": [
+        "book-user",
+        "book",
+        "user",
+        "contactos",
+        "agenda",
+        "usuario",
+        "documents",
+        "con",
+        "contacto"
+      ]
+    },
+    {
+      "name": "book",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Libro cerrado",
+      "keywords": [
+        "libro",
+        "lectura",
+        "leer"
+      ],
+      "normalized": [
+        "book",
+        "libro",
+        "lectura",
+        "leer",
+        "documents",
+        "cerrado"
+      ]
+    },
+    {
+      "name": "bookmark",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Cinta de marcador",
+      "keywords": [
+        "marcador",
+        "guardar",
+        "favorito"
+      ],
+      "normalized": [
+        "bookmark",
+        "marcador",
+        "guardar",
+        "favorito",
+        "actions",
+        "cinta",
+        "de"
+      ]
+    },
+    {
+      "name": "building",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Edificio de oficinas",
+      "keywords": [
+        "edificio",
+        "empresa",
+        "oficina"
+      ],
+      "normalized": [
+        "building",
+        "edificio",
+        "empresa",
+        "oficina",
+        "data",
+        "de",
+        "oficinas"
+      ]
+    },
+    {
+      "name": "calendar-sync",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Calendario con flechas de sincronización",
+      "keywords": [
+        "calendario",
+        "sincronizar",
+        "agenda"
+      ],
+      "normalized": [
+        "calendar-sync",
+        "calendar",
+        "sync",
+        "calendario",
+        "sincronizar",
+        "agenda",
+        "data",
+        "con",
+        "flechas",
+        "de",
+        "sincronizacion"
+      ]
+    },
+    {
+      "name": "calendar",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Calendario con cuadrícula de días",
+      "keywords": [
+        "calendario",
+        "fecha",
+        "agenda"
+      ],
+      "normalized": [
+        "calendar",
+        "calendario",
+        "fecha",
+        "agenda",
+        "data",
+        "con",
+        "cuadricula",
+        "de",
+        "dias"
+      ]
+    },
+    {
+      "name": "camera",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "description": "Cámara fotográfica",
+      "keywords": [
+        "cámara",
+        "foto"
+      ],
+      "normalized": [
+        "camera",
+        "camara",
+        "foto",
+        "media",
+        "fotografica"
+      ]
+    },
+    {
+      "name": "cancel",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Círculo con barra diagonal",
+      "keywords": [
+        "cancelar",
+        "cerrar",
+        "bloquear"
+      ],
+      "normalized": [
+        "cancel",
+        "cancelar",
+        "cerrar",
+        "bloquear",
+        "status",
+        "circulo",
+        "con",
+        "barra",
+        "diagonal"
+      ]
+    },
+    {
+      "name": "caret-down",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Triángulo hacia abajo",
+      "keywords": [
+        "triángulo",
+        "abajo"
+      ],
+      "normalized": [
+        "caret-down",
+        "caret",
+        "down",
+        "triangulo",
+        "abajo",
+        "navigation",
+        "hacia"
+      ]
+    },
+    {
+      "name": "caret-left",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Triángulo hacia la izquierda",
+      "keywords": [
+        "triángulo",
+        "izquierda"
+      ],
+      "normalized": [
+        "caret-left",
+        "caret",
+        "left",
+        "triangulo",
+        "izquierda",
+        "navigation",
+        "hacia",
+        "la"
+      ]
+    },
+    {
+      "name": "caret-right",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Triángulo hacia la derecha",
+      "keywords": [
+        "triángulo",
+        "derecha"
+      ],
+      "normalized": [
+        "caret-right",
+        "caret",
+        "right",
+        "triangulo",
+        "derecha",
+        "navigation",
+        "hacia",
+        "la"
+      ]
+    },
+    {
+      "name": "caret-up",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Triángulo hacia arriba",
+      "keywords": [
+        "triángulo",
+        "arriba"
+      ],
+      "normalized": [
+        "caret-up",
+        "caret",
+        "up",
+        "triangulo",
+        "arriba",
+        "navigation",
+        "hacia"
+      ]
+    },
+    {
+      "name": "case-sensitive",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Opción de distinguir mayúsculas y minúsculas",
+      "keywords": [
+        "mayúsculas",
+        "minúsculas",
+        "formato"
+      ],
+      "normalized": [
+        "case-sensitive",
+        "case",
+        "sensitive",
+        "mayusculas",
+        "minusculas",
+        "formato",
+        "text",
+        "opcion",
+        "de",
+        "distinguir",
+        "y"
+      ]
+    },
+    {
+      "name": "caution",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Señal de atención en octágono",
+      "keywords": [
+        "atención",
+        "precaución",
+        "cuidado"
+      ],
+      "normalized": [
+        "caution",
+        "atencion",
+        "precaucion",
+        "cuidado",
+        "status",
+        "senal",
+        "de",
+        "en",
+        "octagono"
+      ]
+    },
+    {
+      "name": "chart-spline",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Gráfico de tendencia en curva suave",
+      "keywords": [
+        "gráfico",
+        "tendencia"
+      ],
+      "normalized": [
+        "chart-spline",
+        "chart",
+        "spline",
+        "grafico",
+        "tendencia",
+        "navigation",
+        "de",
+        "en",
+        "curva",
+        "suave"
+      ]
+    },
+    {
+      "name": "check-check",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Doble marca de verificación",
+      "keywords": [
+        "leído",
+        "doble-verificación"
+      ],
+      "normalized": [
+        "check-check",
+        "check",
+        "leido",
+        "doble-verificacion",
+        "doble",
+        "verificacion",
+        "status",
+        "marca",
+        "de"
+      ]
+    },
+    {
+      "name": "check",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Marca de verificación",
+      "keywords": [
+        "confirmar",
+        "verificación",
+        "listo"
+      ],
+      "normalized": [
+        "check",
+        "confirmar",
+        "verificacion",
+        "listo",
+        "status",
+        "marca",
+        "de"
+      ]
+    },
+    {
+      "name": "chevron-backward",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Chevrón doble hacia la izquierda",
+      "keywords": [
+        "chevrón",
+        "flecha",
+        "izquierda",
+        "anterior"
+      ],
+      "normalized": [
+        "chevron-backward",
+        "chevron",
+        "backward",
+        "flecha",
+        "izquierda",
+        "anterior",
+        "navigation",
+        "doble",
+        "hacia",
+        "la"
+      ]
+    },
+    {
+      "name": "chevron-down",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Chevrón hacia abajo",
+      "keywords": [
+        "chevrón",
+        "flecha",
+        "abajo"
+      ],
+      "normalized": [
+        "chevron-down",
+        "chevron",
+        "down",
+        "flecha",
+        "abajo",
+        "navigation",
+        "hacia"
+      ]
+    },
+    {
+      "name": "chevron-first",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Chevrón con barra hacia el inicio",
+      "keywords": [
+        "chevrón",
+        "flecha",
+        "primero",
+        "inicio"
+      ],
+      "normalized": [
+        "chevron-first",
+        "chevron",
+        "first",
+        "flecha",
+        "primero",
+        "inicio",
+        "navigation",
+        "con",
+        "barra",
+        "hacia",
+        "el"
+      ]
+    },
+    {
+      "name": "chevron-forward",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Chevrón doble hacia la derecha",
+      "keywords": [
+        "chevrón",
+        "flecha",
+        "derecha",
+        "siguiente"
+      ],
+      "normalized": [
+        "chevron-forward",
+        "chevron",
+        "forward",
+        "flecha",
+        "derecha",
+        "siguiente",
+        "navigation",
+        "doble",
+        "hacia",
+        "la"
+      ]
+    },
+    {
+      "name": "chevron-last",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Chevrón con barra hacia el final",
+      "keywords": [
+        "chevrón",
+        "flecha",
+        "último",
+        "fin"
+      ],
+      "normalized": [
+        "chevron-last",
+        "chevron",
+        "last",
+        "flecha",
+        "ultimo",
+        "fin",
+        "navigation",
+        "con",
+        "barra",
+        "hacia",
+        "el",
+        "final"
+      ]
+    },
+    {
+      "name": "chevron-left",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Chevrón hacia la izquierda",
+      "keywords": [
+        "chevrón",
+        "flecha",
+        "izquierda"
+      ],
+      "normalized": [
+        "chevron-left",
+        "chevron",
+        "left",
+        "flecha",
+        "izquierda",
+        "navigation",
+        "hacia",
+        "la"
+      ]
+    },
+    {
+      "name": "chevron-right",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Chevrón hacia la derecha",
+      "keywords": [
+        "chevrón",
+        "flecha",
+        "derecha"
+      ],
+      "normalized": [
+        "chevron-right",
+        "chevron",
+        "right",
+        "flecha",
+        "derecha",
+        "navigation",
+        "hacia",
+        "la"
+      ]
+    },
+    {
+      "name": "chevron-up",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Chevrón hacia arriba",
+      "keywords": [
+        "chevrón",
+        "flecha",
+        "arriba"
+      ],
+      "normalized": [
+        "chevron-up",
+        "chevron",
+        "up",
+        "flecha",
+        "arriba",
+        "navigation",
+        "hacia"
+      ]
+    },
+    {
+      "name": "circle-question-mark",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Signo de interrogación en círculo",
+      "keywords": [
+        "ayuda",
+        "pregunta",
+        "duda"
+      ],
+      "normalized": [
+        "circle-question-mark",
+        "circle",
+        "question",
+        "mark",
+        "ayuda",
+        "pregunta",
+        "duda",
+        "status",
+        "signo",
+        "de",
+        "interrogacion",
+        "en",
+        "circulo"
+      ]
+    },
+    {
+      "name": "city",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Edificios de la ciudad",
+      "keywords": [
+        "ciudad",
+        "urbano",
+        "edificios"
+      ],
+      "normalized": [
+        "city",
+        "ciudad",
+        "urbano",
+        "edificios",
+        "data",
+        "de",
+        "la"
+      ]
+    },
+    {
+      "name": "claude-code",
+      "aliases": [],
+      "categories": [
+        "brands"
+      ],
+      "description": "Logotipo de estrella de Claude Code",
+      "keywords": [
+        "claude",
+        "logotipo",
+        "ia"
+      ],
+      "normalized": [
+        "claude-code",
+        "claude",
+        "code",
+        "logotipo",
+        "ia",
+        "brands",
+        "de",
+        "estrella"
+      ]
+    },
+    {
+      "name": "cli",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Ventana de terminal de línea de comandos",
+      "keywords": [
+        "terminal",
+        "comando"
+      ],
+      "normalized": [
+        "cli",
+        "terminal",
+        "comando",
+        "languages",
+        "ventana",
+        "de",
+        "linea",
+        "comandos"
+      ]
+    },
+    {
+      "name": "clipboard",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Portapapeles con sujetador",
+      "keywords": [
+        "portapapeles"
+      ],
+      "normalized": [
+        "clipboard",
+        "portapapeles",
+        "documents",
+        "con",
+        "sujetador"
+      ]
+    },
+    {
+      "name": "clock-arrow-right",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Reloj con flecha de historial",
+      "keywords": [
+        "historial",
+        "reloj"
+      ],
+      "normalized": [
+        "clock-arrow-right",
+        "clock",
+        "arrow",
+        "right",
+        "historial",
+        "reloj",
+        "data",
+        "con",
+        "flecha",
+        "de"
+      ]
+    },
+    {
+      "name": "code-xml",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Etiqueta de código XML",
+      "keywords": [
+        "código",
+        "xml",
+        "etiqueta"
+      ],
+      "normalized": [
+        "code-xml",
+        "code",
+        "xml",
+        "codigo",
+        "etiqueta",
+        "navigation",
+        "de"
+      ]
+    },
+    {
+      "name": "code",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Símbolo de código con corchetes angulares",
+      "keywords": [
+        "código",
+        "desarrollo"
+      ],
+      "normalized": [
+        "code",
+        "codigo",
+        "desarrollo",
+        "navigation",
+        "simbolo",
+        "de",
+        "con",
+        "corchetes",
+        "angulares"
+      ]
+    },
+    {
+      "name": "columns",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Bloques de columnas irregulares",
+      "keywords": [
+        "columnas",
+        "diseño"
+      ],
+      "normalized": [
+        "columns",
+        "columnas",
+        "diseno",
+        "layout",
+        "bloques",
+        "de",
+        "irregulares"
+      ]
+    },
+    {
+      "name": "command",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Símbolo de comando en bucle",
+      "keywords": [
+        "comando",
+        "atajo"
+      ],
+      "normalized": [
+        "command",
+        "comando",
+        "atajo",
+        "actions",
+        "simbolo",
+        "de",
+        "en",
+        "bucle"
+      ]
+    },
+    {
+      "name": "compass",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Brújula magnética",
+      "keywords": [
+        "brújula",
+        "explorar"
+      ],
+      "normalized": [
+        "compass",
+        "brujula",
+        "explorar",
+        "navigation",
+        "magnetica"
+      ]
+    },
+    {
+      "name": "contrast",
+      "aliases": [],
+      "categories": [
+        "theme"
+      ],
+      "description": "Círculo de contraste medio lleno",
+      "keywords": [
+        "contraste",
+        "accesibilidad"
+      ],
+      "normalized": [
+        "contrast",
+        "contraste",
+        "accesibilidad",
+        "theme",
+        "circulo",
+        "de",
+        "medio",
+        "lleno"
+      ]
+    },
+    {
+      "name": "cookie",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Galleta mordida",
+      "keywords": [
+        "cookie",
+        "galleta",
+        "privacidad",
+        "consentimiento"
+      ],
+      "normalized": [
+        "cookie",
+        "galleta",
+        "privacidad",
+        "consentimiento",
+        "data",
+        "mordida"
+      ]
+    },
+    {
+      "name": "copy",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Rectángulos de copia superpuestos",
+      "keywords": [
+        "copiar",
+        "duplicar"
+      ],
+      "normalized": [
+        "copy",
+        "copiar",
+        "duplicar",
+        "actions",
+        "rectangulos",
+        "de",
+        "copia",
+        "superpuestos"
+      ]
+    },
+    {
+      "name": "crown",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Corona real",
+      "keywords": [
+        "corona",
+        "premium"
+      ],
+      "normalized": [
+        "crown",
+        "corona",
+        "premium",
+        "status",
+        "real"
+      ]
+    },
+    {
+      "name": "danger",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Círculo de error con exclamación",
+      "keywords": [
+        "error",
+        "peligro"
+      ],
+      "normalized": [
+        "danger",
+        "error",
+        "peligro",
+        "status",
+        "circulo",
+        "de",
+        "con",
+        "exclamacion"
+      ]
+    },
+    {
+      "name": "dot",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Punto pequeño relleno",
+      "keywords": [
+        "punto"
+      ],
+      "normalized": [
+        "dot",
+        "punto",
+        "navigation",
+        "pequeno",
+        "relleno"
+      ]
+    },
+    {
+      "name": "down-arrow",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Flecha hacia abajo",
+      "keywords": [
+        "flecha",
+        "abajo"
+      ],
+      "normalized": [
+        "down-arrow",
+        "down",
+        "arrow",
+        "flecha",
+        "abajo",
+        "navigation",
+        "hacia"
+      ]
+    },
+    {
+      "name": "down-left-arrow",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Flecha hacia abajo a la izquierda",
+      "keywords": [
+        "flecha",
+        "abajo",
+        "izquierda"
+      ],
+      "normalized": [
+        "down-left-arrow",
+        "down",
+        "left",
+        "arrow",
+        "flecha",
+        "abajo",
+        "izquierda",
+        "navigation",
+        "hacia",
+        "a",
+        "la"
+      ]
+    },
+    {
+      "name": "down-right-arrow",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Flecha hacia abajo a la derecha",
+      "keywords": [
+        "flecha",
+        "abajo",
+        "derecha"
+      ],
+      "normalized": [
+        "down-right-arrow",
+        "down",
+        "right",
+        "arrow",
+        "flecha",
+        "abajo",
+        "derecha",
+        "navigation",
+        "hacia",
+        "a",
+        "la"
+      ]
+    },
+    {
+      "name": "download",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Flecha descargando en la bandeja",
+      "keywords": [
+        "descargar",
+        "flecha"
+      ],
+      "normalized": [
+        "download",
+        "descargar",
+        "flecha",
+        "actions",
+        "descargando",
+        "en",
+        "la",
+        "bandeja"
+      ]
+    },
+    {
+      "name": "edit",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Lápiz editando un documento",
+      "keywords": [
+        "editar",
+        "lápiz",
+        "escribir"
+      ],
+      "normalized": [
+        "edit",
+        "editar",
+        "lapiz",
+        "escribir",
+        "actions",
+        "editando",
+        "un",
+        "documento"
+      ]
+    },
+    {
+      "name": "eject",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "description": "Triángulo de expulsar sobre barra",
+      "keywords": [
+        "expulsar",
+        "quitar",
+        "medios"
+      ],
+      "normalized": [
+        "eject",
+        "expulsar",
+        "quitar",
+        "medios",
+        "media",
+        "triangulo",
+        "de",
+        "sobre",
+        "barra"
+      ]
+    },
+    {
+      "name": "ellipsis-vertical",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Tres puntos verticales",
+      "keywords": [
+        "más",
+        "menú",
+        "vertical"
+      ],
+      "normalized": [
+        "ellipsis-vertical",
+        "ellipsis",
+        "vertical",
+        "mas",
+        "menu",
+        "navigation",
+        "tres",
+        "puntos",
+        "verticales"
+      ]
+    },
+    {
+      "name": "ellipsis",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Tres puntos horizontales",
+      "keywords": [
+        "más",
+        "menú",
+        "puntos"
+      ],
+      "normalized": [
+        "ellipsis",
+        "mas",
+        "menu",
+        "puntos",
+        "navigation",
+        "tres",
+        "horizontales"
+      ]
+    },
+    {
+      "name": "expand",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Flechas expandiéndose hacia afuera",
+      "keywords": [
+        "expandir",
+        "pantalla-completa"
+      ],
+      "normalized": [
+        "expand",
+        "expandir",
+        "pantalla-completa",
+        "pantalla",
+        "completa",
+        "layout",
+        "flechas",
+        "expandiendose",
+        "hacia",
+        "afuera"
+      ]
+    },
+    {
+      "name": "export",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Flecha exportando desde la bandeja",
+      "keywords": [
+        "exportar",
+        "enviar",
+        "compartir"
+      ],
+      "normalized": [
+        "export",
+        "exportar",
+        "enviar",
+        "compartir",
+        "actions",
+        "flecha",
+        "exportando",
+        "desde",
+        "la",
+        "bandeja"
+      ]
+    },
+    {
+      "name": "eye-off",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Ojo cortado por barra",
+      "keywords": [
+        "ocultar",
+        "invisible"
+      ],
+      "normalized": [
+        "eye-off",
+        "eye",
+        "off",
+        "ocultar",
+        "invisible",
+        "data",
+        "ojo",
+        "cortado",
+        "por",
+        "barra"
+      ]
+    },
+    {
+      "name": "eye",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Ojo abierto con pupila",
+      "keywords": [
+        "ojo",
+        "ver"
+      ],
+      "normalized": [
+        "eye",
+        "ojo",
+        "ver",
+        "data",
+        "abierto",
+        "con",
+        "pupila"
+      ]
+    },
+    {
+      "name": "file-text",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Documento con líneas de texto",
+      "keywords": [
+        "documento",
+        "texto",
+        "archivo"
+      ],
+      "normalized": [
+        "file-text",
+        "file",
+        "text",
+        "documento",
+        "texto",
+        "archivo",
+        "documents",
+        "con",
+        "lineas",
+        "de"
+      ]
+    },
+    {
+      "name": "file",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Hoja de documento individual",
+      "keywords": [
+        "archivo",
+        "documento"
+      ],
+      "normalized": [
+        "file",
+        "archivo",
+        "documento",
+        "navigation",
+        "hoja",
+        "de",
+        "individual"
+      ]
+    },
+    {
+      "name": "files",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Hojas de documento apiladas",
+      "keywords": [
+        "archivos",
+        "documentos"
+      ],
+      "normalized": [
+        "files",
+        "archivos",
+        "documentos",
+        "navigation",
+        "hojas",
+        "de",
+        "documento",
+        "apiladas"
+      ]
+    },
+    {
+      "name": "filter",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Embudo de filtro",
+      "keywords": [
+        "filtro",
+        "embudo"
+      ],
+      "normalized": [
+        "filter",
+        "filtro",
+        "embudo",
+        "actions",
+        "de"
+      ]
+    },
+    {
+      "name": "folder",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Carpeta de archivos",
+      "keywords": [
+        "carpeta",
+        "directorio",
+        "archivos"
+      ],
+      "normalized": [
+        "folder",
+        "carpeta",
+        "directorio",
+        "archivos",
+        "navigation",
+        "de"
+      ]
+    },
+    {
+      "name": "gear",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Engranaje mecánico",
+      "keywords": [
+        "engranaje",
+        "configuración",
+        "ajustes"
+      ],
+      "normalized": [
+        "gear",
+        "engranaje",
+        "configuracion",
+        "ajustes",
+        "actions",
+        "mecanico"
+      ]
+    },
+    {
+      "name": "github",
+      "aliases": [],
+      "categories": [
+        "brands"
+      ],
+      "description": "Marca octocat de GitHub",
+      "keywords": [
+        "github",
+        "logotipo",
+        "marca",
+        "código"
+      ],
+      "normalized": [
+        "github",
+        "logotipo",
+        "marca",
+        "codigo",
+        "brands",
+        "octocat",
+        "de"
+      ]
+    },
+    {
+      "name": "globe-off",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Globo cortado por barra",
+      "keywords": [
+        "sin-conexión",
+        "desconectado"
+      ],
+      "normalized": [
+        "globe-off",
+        "globe",
+        "off",
+        "sin-conexion",
+        "sin",
+        "conexion",
+        "desconectado",
+        "data",
+        "globo",
+        "cortado",
+        "por",
+        "barra"
+      ]
+    },
+    {
+      "name": "globe",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Globo con meridianos",
+      "keywords": [
+        "globo",
+        "mundo",
+        "tierra"
+      ],
+      "normalized": [
+        "globe",
+        "globo",
+        "mundo",
+        "tierra",
+        "data",
+        "con",
+        "meridianos"
+      ]
+    },
+    {
+      "name": "google",
+      "aliases": [],
+      "categories": [
+        "brands"
+      ],
+      "description": "Logotipo G de Google",
+      "keywords": [
+        "google",
+        "logotipo",
+        "marca"
+      ],
+      "normalized": [
+        "google",
+        "logotipo",
+        "marca",
+        "brands",
+        "g",
+        "de"
+      ]
+    },
+    {
+      "name": "graduation-cap",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Birrete de graduación",
+      "keywords": [
+        "graduación",
+        "educación",
+        "birrete"
+      ],
+      "normalized": [
+        "graduation-cap",
+        "graduation",
+        "cap",
+        "graduacion",
+        "educacion",
+        "birrete",
+        "data",
+        "de"
+      ]
+    },
+    {
+      "name": "grid",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Cuadrícula de cuatro cuadrados",
+      "keywords": [
+        "cuadrícula",
+        "diseño"
+      ],
+      "normalized": [
+        "grid",
+        "cuadricula",
+        "diseno",
+        "layout",
+        "de",
+        "cuatro",
+        "cuadrados"
+      ]
+    },
+    {
+      "name": "grip-vertical",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Asa de arrastre con seis puntos",
+      "keywords": [
+        "arrastrar",
+        "asa",
+        "puntos"
+      ],
+      "normalized": [
+        "grip-vertical",
+        "grip",
+        "vertical",
+        "arrastrar",
+        "asa",
+        "puntos",
+        "actions",
+        "de",
+        "arrastre",
+        "con",
+        "seis"
+      ]
+    },
+    {
+      "name": "handshake",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Apretón de manos en acuerdo",
+      "keywords": [
+        "acuerdo",
+        "apretón-de-manos",
+        "trato"
+      ],
+      "normalized": [
+        "handshake",
+        "acuerdo",
+        "apreton-de-manos",
+        "apreton",
+        "de",
+        "manos",
+        "trato",
+        "data",
+        "en"
+      ]
+    },
+    {
+      "name": "hash",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Símbolo de hashtag",
+      "keywords": [
+        "hashtag",
+        "etiqueta",
+        "numeral"
+      ],
+      "normalized": [
+        "hash",
+        "hashtag",
+        "etiqueta",
+        "numeral",
+        "data",
+        "simbolo",
+        "de"
+      ]
+    },
+    {
+      "name": "headphones-off",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "description": "Audífonos silenciados",
+      "keywords": [
+        "silenciado",
+        "sin-audio"
+      ],
+      "normalized": [
+        "headphones-off",
+        "headphones",
+        "off",
+        "silenciado",
+        "sin-audio",
+        "sin",
+        "audio",
+        "media",
+        "audifonos",
+        "silenciados"
+      ]
+    },
+    {
+      "name": "headphones",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "description": "Audífonos de diadema",
+      "keywords": [
+        "audífonos",
+        "audio",
+        "música"
+      ],
+      "normalized": [
+        "headphones",
+        "audifonos",
+        "audio",
+        "musica",
+        "media",
+        "de",
+        "diadema"
+      ]
+    },
+    {
+      "name": "home",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Casa con puerta de entrada",
+      "keywords": [
+        "casa",
+        "inicio"
+      ],
+      "normalized": [
+        "home",
+        "casa",
+        "inicio",
+        "navigation",
+        "con",
+        "puerta",
+        "de",
+        "entrada"
+      ]
+    },
+    {
+      "name": "html",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Logotipo de escudo de HTML5",
+      "keywords": [
+        "html",
+        "marcado",
+        "código",
+        "web"
+      ],
+      "normalized": [
+        "html",
+        "marcado",
+        "codigo",
+        "web",
+        "languages",
+        "logotipo",
+        "de",
+        "escudo",
+        "html5"
+      ]
+    },
+    {
+      "name": "id-card",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Tarjeta de identidad con foto y líneas",
+      "keywords": [
+        "identidad",
+        "tarjeta"
+      ],
+      "normalized": [
+        "id-card",
+        "id",
+        "card",
+        "identidad",
+        "tarjeta",
+        "data",
+        "de",
+        "con",
+        "foto",
+        "y",
+        "lineas"
+      ]
+    },
+    {
+      "name": "image",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "description": "Imagen con sol y montañas",
+      "keywords": [
+        "imagen",
+        "foto"
+      ],
+      "normalized": [
+        "image",
+        "imagen",
+        "foto",
+        "media",
+        "con",
+        "sol",
+        "y",
+        "montanas"
+      ]
+    },
+    {
+      "name": "inbox",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Bandeja de entrada con solapa",
+      "keywords": [
+        "bandeja-de-entrada",
+        "correo",
+        "bandeja"
+      ],
+      "normalized": [
+        "inbox",
+        "bandeja-de-entrada",
+        "bandeja",
+        "de",
+        "entrada",
+        "correo",
+        "communication",
+        "con",
+        "solapa"
+      ]
+    },
+    {
+      "name": "info",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Círculo de información con i",
+      "keywords": [
+        "información",
+        "ayuda"
+      ],
+      "normalized": [
+        "info",
+        "informacion",
+        "ayuda",
+        "status",
+        "circulo",
+        "de",
+        "con",
+        "i"
+      ]
+    },
+    {
+      "name": "issue",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Boleto con recorte",
+      "keywords": [
+        "tarea",
+        "boleto",
+        "incidencia"
+      ],
+      "normalized": [
+        "issue",
+        "tarea",
+        "boleto",
+        "incidencia",
+        "navigation",
+        "con",
+        "recorte"
+      ]
+    },
+    {
+      "name": "italic",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Letra I en cursiva",
+      "keywords": [
+        "cursiva",
+        "formato"
+      ],
+      "normalized": [
+        "italic",
+        "cursiva",
+        "formato",
+        "text",
+        "letra",
+        "i",
+        "en"
+      ]
+    },
+    {
+      "name": "java",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Logotipo de taza de café de Java",
+      "keywords": [
+        "java",
+        "código",
+        "programación"
+      ],
+      "normalized": [
+        "java",
+        "codigo",
+        "programacion",
+        "languages",
+        "logotipo",
+        "de",
+        "taza",
+        "cafe"
+      ]
+    },
+    {
+      "name": "javascript",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Logotipo cuadrado de JavaScript",
+      "keywords": [
+        "javascript",
+        "js",
+        "código"
+      ],
+      "normalized": [
+        "javascript",
+        "js",
+        "codigo",
+        "languages",
+        "logotipo",
+        "cuadrado",
+        "de"
+      ]
+    },
+    {
+      "name": "json",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Llaves de JSON",
+      "keywords": [
+        "json",
+        "datos",
+        "llaves"
+      ],
+      "normalized": [
+        "json",
+        "datos",
+        "llaves",
+        "languages",
+        "de"
+      ]
+    },
+    {
+      "name": "key",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Llave de arco redondo",
+      "keywords": [
+        "llave",
+        "contraseña",
+        "acceso"
+      ],
+      "normalized": [
+        "key",
+        "llave",
+        "contrasena",
+        "acceso",
+        "actions",
+        "de",
+        "arco",
+        "redondo"
+      ]
+    },
+    {
+      "name": "layers",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Tres capas apiladas",
+      "keywords": [
+        "capas",
+        "pila",
+        "niveles"
+      ],
+      "normalized": [
+        "layers",
+        "capas",
+        "pila",
+        "niveles",
+        "layout",
+        "tres",
+        "apiladas"
+      ]
+    },
+    {
+      "name": "leaf",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "description": "Hoja con nervadura",
+      "keywords": [
+        "hoja",
+        "eco",
+        "naturaleza"
+      ],
+      "normalized": [
+        "leaf",
+        "hoja",
+        "eco",
+        "naturaleza",
+        "media",
+        "con",
+        "nervadura"
+      ]
+    },
+    {
+      "name": "left-arrow",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Flecha hacia la izquierda",
+      "keywords": [
+        "flecha",
+        "izquierda",
+        "atrás"
+      ],
+      "normalized": [
+        "left-arrow",
+        "left",
+        "arrow",
+        "flecha",
+        "izquierda",
+        "atras",
+        "navigation",
+        "hacia",
+        "la"
+      ]
+    },
+    {
+      "name": "letter-b",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Letra B en negrita",
+      "keywords": [
+        "negrita",
+        "formato"
+      ],
+      "normalized": [
+        "letter-b",
+        "letter",
+        "b",
+        "negrita",
+        "formato",
+        "text",
+        "letra",
+        "en"
+      ]
+    },
+    {
+      "name": "link-2",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Dos eslabones de cadena entrelazados",
+      "keywords": [
+        "enlace",
+        "url",
+        "hipervínculo",
+        "cadena"
+      ],
+      "normalized": [
+        "link-2",
+        "link",
+        "2",
+        "enlace",
+        "url",
+        "hipervinculo",
+        "cadena",
+        "navigation",
+        "dos",
+        "eslabones",
+        "de",
+        "entrelazados"
+      ]
+    },
+    {
+      "name": "link",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Eslabón de cadena individual",
+      "keywords": [
+        "enlace",
+        "url",
+        "hipervínculo"
+      ],
+      "normalized": [
+        "link",
+        "enlace",
+        "url",
+        "hipervinculo",
+        "navigation",
+        "eslabon",
+        "de",
+        "cadena",
+        "individual"
+      ]
+    },
+    {
+      "name": "list-ordered",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Lista numerada",
+      "keywords": [
+        "lista",
+        "ordenada",
+        "numerada"
+      ],
+      "normalized": [
+        "list-ordered",
+        "list",
+        "ordered",
+        "lista",
+        "ordenada",
+        "numerada",
+        "layout"
+      ]
+    },
+    {
+      "name": "list-todo",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Lista de tareas con casilla",
+      "keywords": [
+        "tarea",
+        "lista",
+        "pendientes"
+      ],
+      "normalized": [
+        "list-todo",
+        "list",
+        "todo",
+        "tarea",
+        "lista",
+        "pendientes",
+        "text",
+        "de",
+        "tareas",
+        "con",
+        "casilla"
+      ]
+    },
+    {
+      "name": "list",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Lista de tareas con viñetas",
+      "keywords": [
+        "lista",
+        "viñetas",
+        "tareas"
+      ],
+      "normalized": [
+        "list",
+        "lista",
+        "vinetas",
+        "tareas",
+        "layout",
+        "de",
+        "con"
+      ]
+    },
+    {
+      "name": "loader",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Arco de carga circular",
+      "keywords": [
+        "cargando",
+        "cargador"
+      ],
+      "normalized": [
+        "loader",
+        "cargando",
+        "cargador",
+        "actions",
+        "arco",
+        "de",
+        "carga",
+        "circular"
+      ]
+    },
+    {
+      "name": "lock",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Candado cerrado",
+      "keywords": [
+        "candado",
+        "bloqueado",
+        "cerrado"
+      ],
+      "normalized": [
+        "lock",
+        "candado",
+        "bloqueado",
+        "cerrado",
+        "actions"
+      ]
+    },
+    {
+      "name": "log-in",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Flecha entrando por la puerta",
+      "keywords": [
+        "iniciar-sesión",
+        "entrar"
+      ],
+      "normalized": [
+        "log-in",
+        "log",
+        "in",
+        "iniciar-sesion",
+        "iniciar",
+        "sesion",
+        "entrar",
+        "actions",
+        "flecha",
+        "entrando",
+        "por",
+        "la",
+        "puerta"
+      ]
+    },
+    {
+      "name": "log-out",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Flecha saliendo por la puerta",
+      "keywords": [
+        "cerrar-sesión",
+        "salir"
+      ],
+      "normalized": [
+        "log-out",
+        "log",
+        "out",
+        "cerrar-sesion",
+        "cerrar",
+        "sesion",
+        "salir",
+        "actions",
+        "flecha",
+        "saliendo",
+        "por",
+        "la",
+        "puerta"
+      ]
+    },
+    {
+      "name": "mail-open",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Sobre abierto",
+      "keywords": [
+        "correo",
+        "leído",
+        "abierto"
+      ],
+      "normalized": [
+        "mail-open",
+        "mail",
+        "open",
+        "correo",
+        "leido",
+        "abierto",
+        "communication",
+        "sobre"
+      ]
+    },
+    {
+      "name": "mail-plus",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Sobre con signo de suma",
+      "keywords": [
+        "correo",
+        "nuevo",
+        "redactar"
+      ],
+      "normalized": [
+        "mail-plus",
+        "mail",
+        "plus",
+        "correo",
+        "nuevo",
+        "redactar",
+        "communication",
+        "sobre",
+        "con",
+        "signo",
+        "de",
+        "suma"
+      ]
+    },
+    {
+      "name": "mail",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Sobre cerrado",
+      "keywords": [
+        "correo",
+        "sobre",
+        "carta"
+      ],
+      "normalized": [
+        "mail",
+        "correo",
+        "sobre",
+        "carta",
+        "communication",
+        "cerrado"
+      ]
+    },
+    {
+      "name": "map-pin",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Marcador de ubicación en el mapa",
+      "keywords": [
+        "mapa",
+        "ubicación"
+      ],
+      "normalized": [
+        "map-pin",
+        "map",
+        "pin",
+        "mapa",
+        "ubicacion",
+        "data",
+        "marcador",
+        "de",
+        "en",
+        "el"
+      ]
+    },
+    {
+      "name": "markdown",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Logotipo M de Markdown",
+      "keywords": [
+        "markdown",
+        "md",
+        "documentación"
+      ],
+      "normalized": [
+        "markdown",
+        "md",
+        "documentacion",
+        "languages",
+        "logotipo",
+        "m",
+        "de"
+      ]
+    },
+    {
+      "name": "maximize",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Esquinas expandiéndose a pantalla completa",
+      "keywords": [
+        "maximizar",
+        "pantalla-completa"
+      ],
+      "normalized": [
+        "maximize",
+        "maximizar",
+        "pantalla-completa",
+        "pantalla",
+        "completa",
+        "layout",
+        "esquinas",
+        "expandiendose",
+        "a"
+      ]
+    },
+    {
+      "name": "message-circle-2",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Globo de diálogo con puntos de escritura",
+      "keywords": [
+        "mensaje",
+        "conversación",
+        "chat",
+        "escribiendo"
+      ],
+      "normalized": [
+        "message-circle-2",
+        "message",
+        "circle",
+        "2",
+        "mensaje",
+        "conversacion",
+        "chat",
+        "escribiendo",
+        "communication",
+        "globo",
+        "de",
+        "dialogo",
+        "con",
+        "puntos",
+        "escritura"
+      ]
+    },
+    {
+      "name": "message-circle-off",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Globo de diálogo silenciado",
+      "keywords": [
+        "silenciado",
+        "mensaje"
+      ],
+      "normalized": [
+        "message-circle-off",
+        "message",
+        "circle",
+        "off",
+        "silenciado",
+        "mensaje",
+        "communication",
+        "globo",
+        "de",
+        "dialogo"
+      ]
+    },
+    {
+      "name": "message-circle-question-mark",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Globo de diálogo con interrogación",
+      "keywords": [
+        "mensaje",
+        "ayuda",
+        "pregunta"
+      ],
+      "normalized": [
+        "message-circle-question-mark",
+        "message",
+        "circle",
+        "question",
+        "mark",
+        "mensaje",
+        "ayuda",
+        "pregunta",
+        "communication",
+        "globo",
+        "de",
+        "dialogo",
+        "con",
+        "interrogacion"
+      ]
+    },
+    {
+      "name": "message-circle",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Globo de diálogo redondo",
+      "keywords": [
+        "mensaje",
+        "conversación",
+        "chat",
+        "globo"
+      ],
+      "normalized": [
+        "message-circle",
+        "message",
+        "circle",
+        "mensaje",
+        "conversacion",
+        "chat",
+        "globo",
+        "communication",
+        "de",
+        "dialogo",
+        "redondo"
+      ]
+    },
+    {
+      "name": "message-square-2",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Globo cuadrado con puntos de escritura",
+      "keywords": [
+        "mensaje",
+        "conversación",
+        "chat"
+      ],
+      "normalized": [
+        "message-square-2",
+        "message",
+        "square",
+        "2",
+        "mensaje",
+        "conversacion",
+        "chat",
+        "communication",
+        "globo",
+        "cuadrado",
+        "con",
+        "puntos",
+        "de",
+        "escritura"
+      ]
+    },
+    {
+      "name": "message-square-off",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Globo cuadrado silenciado",
+      "keywords": [
+        "silenciado",
+        "mensaje"
+      ],
+      "normalized": [
+        "message-square-off",
+        "message",
+        "square",
+        "off",
+        "silenciado",
+        "mensaje",
+        "communication",
+        "globo",
+        "cuadrado"
+      ]
+    },
+    {
+      "name": "message-square",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Globo de diálogo cuadrado",
+      "keywords": [
+        "mensaje",
+        "conversación",
+        "chat"
+      ],
+      "normalized": [
+        "message-square",
+        "message",
+        "square",
+        "mensaje",
+        "conversacion",
+        "chat",
+        "communication",
+        "globo",
+        "de",
+        "dialogo",
+        "cuadrado"
+      ]
+    },
+    {
+      "name": "mic",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "description": "Micrófono de estudio",
+      "keywords": [
+        "micrófono",
+        "audio",
+        "grabar"
+      ],
+      "normalized": [
+        "mic",
+        "microfono",
+        "audio",
+        "grabar",
+        "media",
+        "de",
+        "estudio"
+      ]
+    },
+    {
+      "name": "microsoft",
+      "aliases": [],
+      "categories": [
+        "brands"
+      ],
+      "description": "Logotipo de cuatro cuadrados de Microsoft",
+      "keywords": [
+        "microsoft",
+        "logotipo",
+        "marca"
+      ],
+      "normalized": [
+        "microsoft",
+        "logotipo",
+        "marca",
+        "brands",
+        "de",
+        "cuatro",
+        "cuadrados"
+      ]
+    },
+    {
+      "name": "minus",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Barra horizontal de menos",
+      "keywords": [
+        "menos",
+        "quitar",
+        "restar"
+      ],
+      "normalized": [
+        "minus",
+        "menos",
+        "quitar",
+        "restar",
+        "actions",
+        "barra",
+        "horizontal",
+        "de"
+      ]
+    },
+    {
+      "name": "monitor",
+      "aliases": [],
+      "categories": [
+        "theme"
+      ],
+      "description": "Pantalla de monitor de escritorio",
+      "keywords": [
+        "monitor",
+        "pantalla",
+        "computadora"
+      ],
+      "normalized": [
+        "monitor",
+        "pantalla",
+        "computadora",
+        "theme",
+        "de",
+        "escritorio"
+      ]
+    },
+    {
+      "name": "moon",
+      "aliases": [],
+      "categories": [
+        "theme"
+      ],
+      "description": "Luna creciente",
+      "keywords": [
+        "luna",
+        "oscuro",
+        "noche"
+      ],
+      "normalized": [
+        "moon",
+        "luna",
+        "oscuro",
+        "noche",
+        "theme",
+        "creciente"
+      ]
+    },
+    {
+      "name": "mouse-pointer-click",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Flecha de cursor con estallido de clic",
+      "keywords": [
+        "cursor",
+        "clic",
+        "ratón"
+      ],
+      "normalized": [
+        "mouse-pointer-click",
+        "mouse",
+        "pointer",
+        "click",
+        "cursor",
+        "clic",
+        "raton",
+        "actions",
+        "flecha",
+        "de",
+        "con",
+        "estallido"
+      ]
+    },
+    {
+      "name": "move",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Flechas de mover en cuatro direcciones",
+      "keywords": [
+        "mover",
+        "arrastrar",
+        "flechas"
+      ],
+      "normalized": [
+        "move",
+        "mover",
+        "arrastrar",
+        "flechas",
+        "actions",
+        "de",
+        "en",
+        "cuatro",
+        "direcciones"
+      ]
+    },
+    {
+      "name": "neighborhood",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Casas con signo de suma",
+      "keywords": [
+        "barrio",
+        "vecindario",
+        "casas"
+      ],
+      "normalized": [
+        "neighborhood",
+        "barrio",
+        "vecindario",
+        "casas",
+        "data",
+        "con",
+        "signo",
+        "de",
+        "suma"
+      ]
+    },
+    {
+      "name": "notebook-pen",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Cuaderno de espiral con bolígrafo",
+      "keywords": [
+        "cuaderno",
+        "bolígrafo",
+        "notas"
+      ],
+      "normalized": [
+        "notebook-pen",
+        "notebook",
+        "pen",
+        "cuaderno",
+        "boligrafo",
+        "notas",
+        "documents",
+        "de",
+        "espiral",
+        "con"
+      ]
+    },
+    {
+      "name": "notebook-text",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Cuaderno de espiral con líneas de texto",
+      "keywords": [
+        "cuaderno",
+        "notas",
+        "texto"
+      ],
+      "normalized": [
+        "notebook-text",
+        "notebook",
+        "text",
+        "cuaderno",
+        "notas",
+        "texto",
+        "documents",
+        "de",
+        "espiral",
+        "con",
+        "lineas"
+      ]
+    },
+    {
+      "name": "notepad",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Bloc de notas con espiral superior",
+      "keywords": [
+        "bloc",
+        "notas"
+      ],
+      "normalized": [
+        "notepad",
+        "bloc",
+        "notas",
+        "documents",
+        "de",
+        "con",
+        "espiral",
+        "superior"
+      ]
+    },
+    {
+      "name": "notification",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Campana de notificación",
+      "keywords": [
+        "notificación",
+        "campana",
+        "alerta"
+      ],
+      "normalized": [
+        "notification",
+        "notificacion",
+        "campana",
+        "alerta",
+        "navigation",
+        "de"
+      ]
+    },
+    {
+      "name": "open-ai",
+      "aliases": [],
+      "categories": [
+        "brands"
+      ],
+      "description": "Logotipo de nudo de OpenAI",
+      "keywords": [
+        "openai",
+        "logotipo",
+        "ia"
+      ],
+      "normalized": [
+        "open-ai",
+        "open",
+        "ai",
+        "openai",
+        "logotipo",
+        "ia",
+        "brands",
+        "de",
+        "nudo"
+      ]
+    },
+    {
+      "name": "open-folder",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Carpeta de archivos abierta",
+      "keywords": [
+        "carpeta",
+        "abierta"
+      ],
+      "normalized": [
+        "open-folder",
+        "open",
+        "folder",
+        "carpeta",
+        "abierta",
+        "navigation",
+        "de",
+        "archivos"
+      ]
+    },
+    {
+      "name": "package",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Caja de cartón para entrega",
+      "keywords": [
+        "paquete",
+        "caja",
+        "entrega"
+      ],
+      "normalized": [
+        "package",
+        "paquete",
+        "caja",
+        "entrega",
+        "data",
+        "de",
+        "carton",
+        "para"
+      ]
+    },
+    {
+      "name": "panel-right",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Rectángulo con barra lateral derecha",
+      "keywords": [
+        "panel",
+        "barra-lateral",
+        "diseño"
+      ],
+      "normalized": [
+        "panel-right",
+        "panel",
+        "right",
+        "barra-lateral",
+        "barra",
+        "lateral",
+        "diseno",
+        "layout",
+        "rectangulo",
+        "con",
+        "derecha"
+      ]
+    },
+    {
+      "name": "plane",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Avión en vuelo",
+      "keywords": [
+        "avión",
+        "enviar",
+        "viaje"
+      ],
+      "normalized": [
+        "plane",
+        "avion",
+        "enviar",
+        "viaje",
+        "navigation",
+        "en",
+        "vuelo"
+      ]
+    },
+    {
+      "name": "plus",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Signo de suma",
+      "keywords": [
+        "agregar",
+        "más",
+        "nuevo",
+        "suma"
+      ],
+      "normalized": [
+        "plus",
+        "agregar",
+        "mas",
+        "nuevo",
+        "suma",
+        "actions",
+        "signo",
+        "de"
+      ]
+    },
+    {
+      "name": "podium",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Podio de ganadores",
+      "keywords": [
+        "podio",
+        "clasificación",
+        "ganador"
+      ],
+      "normalized": [
+        "podium",
+        "podio",
+        "clasificacion",
+        "ganador",
+        "data",
+        "de",
+        "ganadores"
+      ]
+    },
+    {
+      "name": "powershell",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Ventana de terminal PowerShell",
+      "keywords": [
+        "powershell",
+        "terminal"
+      ],
+      "normalized": [
+        "powershell",
+        "terminal",
+        "languages",
+        "ventana",
+        "de"
+      ]
+    },
+    {
+      "name": "pull-request",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Ramas de pull request para fusionar",
+      "keywords": [
+        "pull-request",
+        "pr",
+        "fusionar"
+      ],
+      "normalized": [
+        "pull-request",
+        "pull",
+        "request",
+        "pr",
+        "fusionar",
+        "navigation",
+        "ramas",
+        "de",
+        "para"
+      ]
+    },
+    {
+      "name": "receipt",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Recibo con borde en zigzag",
+      "keywords": [
+        "recibo",
+        "factura",
+        "nota"
+      ],
+      "normalized": [
+        "receipt",
+        "recibo",
+        "factura",
+        "nota",
+        "documents",
+        "con",
+        "borde",
+        "en",
+        "zigzag"
+      ]
+    },
+    {
+      "name": "redo-2",
+      "aliases": [],
+      "categories": [
+        "arrows"
+      ],
+      "description": "Flecha curva de rehacer",
+      "keywords": [
+        "rehacer",
+        "flecha",
+        "avanzar"
+      ],
+      "normalized": [
+        "redo-2",
+        "redo",
+        "2",
+        "rehacer",
+        "flecha",
+        "avanzar",
+        "arrows",
+        "curva",
+        "de"
+      ]
+    },
+    {
+      "name": "refresh-back",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Flechas bidireccionales de recargar",
+      "keywords": [
+        "recargar",
+        "sincronizar",
+        "actualizar"
+      ],
+      "normalized": [
+        "refresh-back",
+        "refresh",
+        "back",
+        "recargar",
+        "sincronizar",
+        "actualizar",
+        "actions",
+        "flechas",
+        "bidireccionales",
+        "de"
+      ]
+    },
+    {
+      "name": "refresh",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Flecha circular de recargar",
+      "keywords": [
+        "actualizar",
+        "recargar",
+        "sincronizar"
+      ],
+      "normalized": [
+        "refresh",
+        "actualizar",
+        "recargar",
+        "sincronizar",
+        "actions",
+        "flecha",
+        "circular",
+        "de"
+      ]
+    },
+    {
+      "name": "repeat-1",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Flecha de repetir una vez",
+      "keywords": [
+        "repetir",
+        "una-vez"
+      ],
+      "normalized": [
+        "repeat-1",
+        "repeat",
+        "1",
+        "repetir",
+        "una-vez",
+        "una",
+        "vez",
+        "actions",
+        "flecha",
+        "de"
+      ]
+    },
+    {
+      "name": "repeat-2",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Flechas rectangulares de repetición",
+      "keywords": [
+        "repetir",
+        "bucle"
+      ],
+      "normalized": [
+        "repeat-2",
+        "repeat",
+        "2",
+        "repetir",
+        "bucle",
+        "actions",
+        "flechas",
+        "rectangulares",
+        "de",
+        "repeticion"
+      ]
+    },
+    {
+      "name": "repeat-off",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Repetición desactivada con barra",
+      "keywords": [
+        "repetir",
+        "desactivado"
+      ],
+      "normalized": [
+        "repeat-off",
+        "repeat",
+        "off",
+        "repetir",
+        "desactivado",
+        "actions",
+        "repeticion",
+        "desactivada",
+        "con",
+        "barra"
+      ]
+    },
+    {
+      "name": "repeat",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Flechas circulares de repetición",
+      "keywords": [
+        "repetir",
+        "bucle"
+      ],
+      "normalized": [
+        "repeat",
+        "repetir",
+        "bucle",
+        "actions",
+        "flechas",
+        "circulares",
+        "de",
+        "repeticion"
+      ]
+    },
+    {
+      "name": "right-arrow",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Flecha hacia la derecha",
+      "keywords": [
+        "flecha",
+        "derecha"
+      ],
+      "normalized": [
+        "right-arrow",
+        "right",
+        "arrow",
+        "flecha",
+        "derecha",
+        "navigation",
+        "hacia",
+        "la"
+      ]
+    },
+    {
+      "name": "rocket",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Cohete despegando",
+      "keywords": [
+        "cohete",
+        "lanzar",
+        "startup"
+      ],
+      "normalized": [
+        "rocket",
+        "cohete",
+        "lanzar",
+        "startup",
+        "actions",
+        "despegando"
+      ]
+    },
+    {
+      "name": "rotate-ccw",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Flecha de rotación antihoraria",
+      "keywords": [
+        "girar",
+        "deshacer",
+        "antihorario"
+      ],
+      "normalized": [
+        "rotate-ccw",
+        "rotate",
+        "ccw",
+        "girar",
+        "deshacer",
+        "antihorario",
+        "actions",
+        "flecha",
+        "de",
+        "rotacion",
+        "antihoraria"
+      ]
+    },
+    {
+      "name": "route",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Ruta entre dos puntos",
+      "keywords": [
+        "ruta",
+        "camino",
+        "trayecto"
+      ],
+      "normalized": [
+        "route",
+        "ruta",
+        "camino",
+        "trayecto",
+        "data",
+        "entre",
+        "dos",
+        "puntos"
+      ]
+    },
+    {
+      "name": "rss",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Ondas de feed RSS con punto",
+      "keywords": [
+        "rss",
+        "feed",
+        "noticias",
+        "blog"
+      ],
+      "normalized": [
+        "rss",
+        "feed",
+        "noticias",
+        "blog",
+        "communication",
+        "ondas",
+        "de",
+        "con",
+        "punto"
+      ]
+    },
+    {
+      "name": "save",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Disquete",
+      "keywords": [
+        "guardar",
+        "disquete"
+      ],
+      "normalized": [
+        "save",
+        "guardar",
+        "disquete",
+        "actions"
+      ]
+    },
+    {
+      "name": "school",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Edificio de escuela",
+      "keywords": [
+        "escuela",
+        "educación",
+        "edificio"
+      ],
+      "normalized": [
+        "school",
+        "escuela",
+        "educacion",
+        "edificio",
+        "data",
+        "de"
+      ]
+    },
+    {
+      "name": "scss",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Logotipo de hoja de estilo Sass",
+      "keywords": [
+        "scss",
+        "sass",
+        "css",
+        "estilo"
+      ],
+      "normalized": [
+        "scss",
+        "sass",
+        "css",
+        "estilo",
+        "languages",
+        "logotipo",
+        "de",
+        "hoja"
+      ]
+    },
+    {
+      "name": "search",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Lupa de búsqueda",
+      "keywords": [
+        "buscar",
+        "lupa"
+      ],
+      "normalized": [
+        "search",
+        "buscar",
+        "lupa",
+        "actions",
+        "de",
+        "busqueda"
+      ]
+    },
+    {
+      "name": "security",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Escudo de protección",
+      "keywords": [
+        "seguridad",
+        "escudo",
+        "protección"
+      ],
+      "normalized": [
+        "security",
+        "seguridad",
+        "escudo",
+        "proteccion",
+        "navigation",
+        "de"
+      ]
+    },
+    {
+      "name": "send",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "description": "Avión de papel en vuelo",
+      "keywords": [
+        "enviar",
+        "avión-de-papel",
+        "mensaje"
+      ],
+      "normalized": [
+        "send",
+        "enviar",
+        "avion-de-papel",
+        "avion",
+        "de",
+        "papel",
+        "mensaje",
+        "communication",
+        "en",
+        "vuelo"
+      ]
+    },
+    {
+      "name": "server",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Rack de servidores apilados",
+      "keywords": [
+        "servidor",
+        "alojamiento"
+      ],
+      "normalized": [
+        "server",
+        "servidor",
+        "alojamiento",
+        "data",
+        "rack",
+        "de",
+        "servidores",
+        "apilados"
+      ]
+    },
+    {
+      "name": "settings",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Control de ajuste deslizante",
+      "keywords": [
+        "ajustes",
+        "configuración",
+        "deslizadores"
+      ],
+      "normalized": [
+        "settings",
+        "ajustes",
+        "configuracion",
+        "deslizadores",
+        "actions",
+        "control",
+        "de",
+        "ajuste",
+        "deslizante"
+      ]
+    },
+    {
+      "name": "share-2",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Flecha subiendo desde la bandeja",
+      "keywords": [
+        "compartir",
+        "enviar",
+        "subir"
+      ],
+      "normalized": [
+        "share-2",
+        "share",
+        "2",
+        "compartir",
+        "enviar",
+        "subir",
+        "actions",
+        "flecha",
+        "subiendo",
+        "desde",
+        "la",
+        "bandeja"
+      ]
+    },
+    {
+      "name": "share",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Nodos de compartir conectados",
+      "keywords": [
+        "compartir",
+        "social"
+      ],
+      "normalized": [
+        "share",
+        "compartir",
+        "social",
+        "actions",
+        "nodos",
+        "de",
+        "conectados"
+      ]
+    },
+    {
+      "name": "shell",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Ventana de terminal del shell del sistema",
+      "keywords": [
+        "shell",
+        "terminal"
+      ],
+      "normalized": [
+        "shell",
+        "terminal",
+        "languages",
+        "ventana",
+        "de",
+        "del",
+        "sistema"
+      ]
+    },
+    {
+      "name": "shield-check",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Escudo con marca de verificación",
+      "keywords": [
+        "escudo",
+        "seguro",
+        "verificado"
+      ],
+      "normalized": [
+        "shield-check",
+        "shield",
+        "check",
+        "escudo",
+        "seguro",
+        "verificado",
+        "status",
+        "con",
+        "marca",
+        "de",
+        "verificacion"
+      ]
+    },
+    {
+      "name": "shopping-bag",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Bolsa de compras con asas",
+      "keywords": [
+        "compras",
+        "bolsa",
+        "tienda"
+      ],
+      "normalized": [
+        "shopping-bag",
+        "shopping",
+        "bag",
+        "compras",
+        "bolsa",
+        "tienda",
+        "data",
+        "de",
+        "con",
+        "asas"
+      ]
+    },
+    {
+      "name": "shopping-basket",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Cesta de compras",
+      "keywords": [
+        "compras",
+        "cesta",
+        "tienda"
+      ],
+      "normalized": [
+        "shopping-basket",
+        "shopping",
+        "basket",
+        "compras",
+        "cesta",
+        "tienda",
+        "data",
+        "de"
+      ]
+    },
+    {
+      "name": "shopping-cart",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Carrito de compras",
+      "keywords": [
+        "compras",
+        "carrito",
+        "tienda"
+      ],
+      "normalized": [
+        "shopping-cart",
+        "shopping",
+        "cart",
+        "compras",
+        "carrito",
+        "tienda",
+        "data",
+        "de"
+      ]
+    },
+    {
+      "name": "signature",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Trazo de firma manuscrita",
+      "keywords": [
+        "firma",
+        "manuscrita"
+      ],
+      "normalized": [
+        "signature",
+        "firma",
+        "manuscrita",
+        "data",
+        "trazo",
+        "de"
+      ]
+    },
+    {
+      "name": "slash",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Línea diagonal simple",
+      "keywords": [
+        "barra",
+        "prohibido"
+      ],
+      "normalized": [
+        "slash",
+        "barra",
+        "prohibido",
+        "navigation",
+        "linea",
+        "diagonal",
+        "simple"
+      ]
+    },
+    {
+      "name": "sort-asc",
+      "aliases": [],
+      "categories": [
+        "table"
+      ],
+      "description": "Flecha de ordenación ascendente",
+      "keywords": [
+        "ordenar",
+        "ascendente"
+      ],
+      "normalized": [
+        "sort-asc",
+        "sort",
+        "asc",
+        "ordenar",
+        "ascendente",
+        "table",
+        "flecha",
+        "de",
+        "ordenacion"
+      ]
+    },
+    {
+      "name": "sort-desc",
+      "aliases": [],
+      "categories": [
+        "table"
+      ],
+      "description": "Flecha de ordenación descendente",
+      "keywords": [
+        "ordenar",
+        "descendente"
+      ],
+      "normalized": [
+        "sort-desc",
+        "sort",
+        "desc",
+        "ordenar",
+        "descendente",
+        "table",
+        "flecha",
+        "de",
+        "ordenacion"
+      ]
+    },
+    {
+      "name": "sort",
+      "aliases": [],
+      "categories": [
+        "table"
+      ],
+      "description": "Flechas de ordenación hacia arriba y abajo",
+      "keywords": [
+        "ordenar",
+        "orden"
+      ],
+      "normalized": [
+        "sort",
+        "ordenar",
+        "orden",
+        "table",
+        "flechas",
+        "de",
+        "ordenacion",
+        "hacia",
+        "arriba",
+        "y",
+        "abajo"
+      ]
+    },
+    {
+      "name": "sparkles",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Estrellas de brillo mágico",
+      "keywords": [
+        "brillo",
+        "magia",
+        "ia",
+        "nuevo"
+      ],
+      "normalized": [
+        "sparkles",
+        "brillo",
+        "magia",
+        "ia",
+        "nuevo",
+        "data",
+        "estrellas",
+        "de",
+        "magico"
+      ]
+    },
+    {
+      "name": "square-plus",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Signo de suma en cuadrado",
+      "keywords": [
+        "agregar",
+        "cuadrado",
+        "nuevo"
+      ],
+      "normalized": [
+        "square-plus",
+        "square",
+        "plus",
+        "agregar",
+        "cuadrado",
+        "nuevo",
+        "actions",
+        "signo",
+        "de",
+        "suma",
+        "en"
+      ]
+    },
+    {
+      "name": "square-stack",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Cuadrados redondeados superpuestos",
+      "keywords": [
+        "pila",
+        "cuadrados",
+        "capas"
+      ],
+      "normalized": [
+        "square-stack",
+        "square",
+        "stack",
+        "pila",
+        "cuadrados",
+        "capas",
+        "layout",
+        "redondeados",
+        "superpuestos"
+      ]
+    },
+    {
+      "name": "squared-text",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Líneas de texto en cuadrado",
+      "keywords": [
+        "texto",
+        "cuadrado"
+      ],
+      "normalized": [
+        "squared-text",
+        "squared",
+        "text",
+        "texto",
+        "cuadrado",
+        "documents",
+        "lineas",
+        "de",
+        "en"
+      ]
+    },
+    {
+      "name": "star-plus",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Estrella con signo de suma",
+      "keywords": [
+        "estrella",
+        "favorito",
+        "agregar"
+      ],
+      "normalized": [
+        "star-plus",
+        "star",
+        "plus",
+        "estrella",
+        "favorito",
+        "agregar",
+        "actions",
+        "con",
+        "signo",
+        "de",
+        "suma"
+      ]
+    },
+    {
+      "name": "star",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Estrella de cinco puntas",
+      "keywords": [
+        "estrella",
+        "favorito",
+        "valoración"
+      ],
+      "normalized": [
+        "star",
+        "estrella",
+        "favorito",
+        "valoracion",
+        "actions",
+        "de",
+        "cinco",
+        "puntas"
+      ]
+    },
+    {
+      "name": "sticky-note",
+      "aliases": [],
+      "categories": [
+        "documents"
+      ],
+      "description": "Nota adhesiva con esquina doblada",
+      "keywords": [
+        "nota",
+        "recordatorio",
+        "adhesiva"
+      ],
+      "normalized": [
+        "sticky-note",
+        "sticky",
+        "note",
+        "nota",
+        "recordatorio",
+        "adhesiva",
+        "documents",
+        "con",
+        "esquina",
+        "doblada"
+      ]
+    },
+    {
+      "name": "storage",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Cilindro de base de datos",
+      "keywords": [
+        "almacenamiento",
+        "base-de-datos",
+        "datos"
+      ],
+      "normalized": [
+        "storage",
+        "almacenamiento",
+        "base-de-datos",
+        "base",
+        "de",
+        "datos",
+        "data",
+        "cilindro"
+      ]
+    },
+    {
+      "name": "strikethrough",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Letra S tachada",
+      "keywords": [
+        "tachado",
+        "formato",
+        "texto"
+      ],
+      "normalized": [
+        "strikethrough",
+        "tachado",
+        "formato",
+        "texto",
+        "text",
+        "letra",
+        "s",
+        "tachada"
+      ]
+    },
+    {
+      "name": "subscript",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Desplazamiento de línea base inferior",
+      "keywords": [
+        "subíndice",
+        "formato"
+      ],
+      "normalized": [
+        "subscript",
+        "subindice",
+        "formato",
+        "text",
+        "desplazamiento",
+        "de",
+        "linea",
+        "base",
+        "inferior"
+      ]
+    },
+    {
+      "name": "success",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Círculo de éxito con verificación",
+      "keywords": [
+        "éxito",
+        "ok"
+      ],
+      "normalized": [
+        "success",
+        "exito",
+        "ok",
+        "status",
+        "circulo",
+        "de",
+        "con",
+        "verificacion"
+      ]
+    },
+    {
+      "name": "sun",
+      "aliases": [],
+      "categories": [
+        "theme"
+      ],
+      "description": "Sol con rayos",
+      "keywords": [
+        "sol",
+        "claro",
+        "día"
+      ],
+      "normalized": [
+        "sun",
+        "sol",
+        "claro",
+        "dia",
+        "theme",
+        "con",
+        "rayos"
+      ]
+    },
+    {
+      "name": "superscript",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Desplazamiento de línea base superior",
+      "keywords": [
+        "superíndice",
+        "formato"
+      ],
+      "normalized": [
+        "superscript",
+        "superindice",
+        "formato",
+        "text",
+        "desplazamiento",
+        "de",
+        "linea",
+        "base",
+        "superior"
+      ]
+    },
+    {
+      "name": "table",
+      "aliases": [],
+      "categories": [
+        "layout"
+      ],
+      "description": "Tabla de cuadrícula con filas",
+      "keywords": [
+        "tabla",
+        "cuadrícula",
+        "datos"
+      ],
+      "normalized": [
+        "table",
+        "tabla",
+        "cuadricula",
+        "datos",
+        "layout",
+        "de",
+        "con",
+        "filas"
+      ]
+    },
+    {
+      "name": "text-align-center",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Líneas de texto centradas",
+      "keywords": [
+        "alinear",
+        "centrar",
+        "texto"
+      ],
+      "normalized": [
+        "text-align-center",
+        "text",
+        "align",
+        "center",
+        "alinear",
+        "centrar",
+        "texto",
+        "lineas",
+        "de",
+        "centradas"
+      ]
+    },
+    {
+      "name": "text-align-end",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Líneas de texto alineadas a la derecha",
+      "keywords": [
+        "alinear",
+        "derecha",
+        "texto"
+      ],
+      "normalized": [
+        "text-align-end",
+        "text",
+        "align",
+        "end",
+        "alinear",
+        "derecha",
+        "texto",
+        "lineas",
+        "de",
+        "alineadas",
+        "a",
+        "la"
+      ]
+    },
+    {
+      "name": "text-align-justify",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Líneas de texto justificadas",
+      "keywords": [
+        "justificar",
+        "texto",
+        "alinear"
+      ],
+      "normalized": [
+        "text-align-justify",
+        "text",
+        "align",
+        "justify",
+        "justificar",
+        "texto",
+        "alinear",
+        "lineas",
+        "de",
+        "justificadas"
+      ]
+    },
+    {
+      "name": "text-align-start",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Líneas de texto alineadas a la izquierda",
+      "keywords": [
+        "alinear",
+        "izquierda",
+        "texto"
+      ],
+      "normalized": [
+        "text-align-start",
+        "text",
+        "align",
+        "start",
+        "alinear",
+        "izquierda",
+        "texto",
+        "lineas",
+        "de",
+        "alineadas",
+        "a",
+        "la"
+      ]
+    },
+    {
+      "name": "timer",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Cronómetro",
+      "keywords": [
+        "cronómetro",
+        "tiempo"
+      ],
+      "normalized": [
+        "timer",
+        "cronometro",
+        "tiempo",
+        "data"
+      ]
+    },
+    {
+      "name": "trash",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Papelera con tapa",
+      "keywords": [
+        "papelera",
+        "eliminar",
+        "borrar"
+      ],
+      "normalized": [
+        "trash",
+        "papelera",
+        "eliminar",
+        "borrar",
+        "actions",
+        "con",
+        "tapa"
+      ]
+    },
+    {
+      "name": "trophy",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Copa de trofeo",
+      "keywords": [
+        "trofeo",
+        "ganador",
+        "premio"
+      ],
+      "normalized": [
+        "trophy",
+        "trofeo",
+        "ganador",
+        "premio",
+        "data",
+        "copa",
+        "de"
+      ]
+    },
+    {
+      "name": "truck",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Camión de reparto",
+      "keywords": [
+        "camión",
+        "reparto",
+        "entrega",
+        "envío"
+      ],
+      "normalized": [
+        "truck",
+        "camion",
+        "reparto",
+        "entrega",
+        "envio",
+        "data",
+        "de"
+      ]
+    },
+    {
+      "name": "typescript",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "description": "Logotipo cuadrado de TypeScript",
+      "keywords": [
+        "typescript",
+        "ts",
+        "código"
+      ],
+      "normalized": [
+        "typescript",
+        "ts",
+        "codigo",
+        "languages",
+        "logotipo",
+        "cuadrado",
+        "de"
+      ]
+    },
+    {
+      "name": "underline",
+      "aliases": [],
+      "categories": [
+        "text"
+      ],
+      "description": "Letra U subrayada",
+      "keywords": [
+        "subrayado",
+        "formato",
+        "texto"
+      ],
+      "normalized": [
+        "underline",
+        "subrayado",
+        "formato",
+        "texto",
+        "text",
+        "letra",
+        "u",
+        "subrayada"
+      ]
+    },
+    {
+      "name": "undo-2",
+      "aliases": [],
+      "categories": [
+        "arrows"
+      ],
+      "description": "Flecha curva de deshacer",
+      "keywords": [
+        "deshacer",
+        "flecha",
+        "atrás"
+      ],
+      "normalized": [
+        "undo-2",
+        "undo",
+        "2",
+        "deshacer",
+        "flecha",
+        "atras",
+        "arrows",
+        "curva",
+        "de"
+      ]
+    },
+    {
+      "name": "unlink",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Eslabón de cadena roto",
+      "keywords": [
+        "desvincular",
+        "roto",
+        "desconectar"
+      ],
+      "normalized": [
+        "unlink",
+        "desvincular",
+        "roto",
+        "desconectar",
+        "actions",
+        "eslabon",
+        "de",
+        "cadena"
+      ]
+    },
+    {
+      "name": "unlock",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Candado con arco abierto",
+      "keywords": [
+        "desbloquear",
+        "abierto"
+      ],
+      "normalized": [
+        "unlock",
+        "desbloquear",
+        "abierto",
+        "actions",
+        "candado",
+        "con",
+        "arco"
+      ]
+    },
+    {
+      "name": "up-arrow",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Flecha hacia arriba",
+      "keywords": [
+        "flecha",
+        "arriba"
+      ],
+      "normalized": [
+        "up-arrow",
+        "up",
+        "arrow",
+        "flecha",
+        "arriba",
+        "navigation",
+        "hacia"
+      ]
+    },
+    {
+      "name": "up-left-arrow",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Flecha hacia arriba a la izquierda",
+      "keywords": [
+        "flecha",
+        "arriba",
+        "izquierda"
+      ],
+      "normalized": [
+        "up-left-arrow",
+        "up",
+        "left",
+        "arrow",
+        "flecha",
+        "arriba",
+        "izquierda",
+        "navigation",
+        "hacia",
+        "a",
+        "la"
+      ]
+    },
+    {
+      "name": "up-right-arrow",
+      "aliases": [],
+      "categories": [
+        "navigation"
+      ],
+      "description": "Flecha hacia arriba a la derecha",
+      "keywords": [
+        "flecha",
+        "arriba",
+        "derecha"
+      ],
+      "normalized": [
+        "up-right-arrow",
+        "up",
+        "right",
+        "arrow",
+        "flecha",
+        "arriba",
+        "derecha",
+        "navigation",
+        "hacia",
+        "a",
+        "la"
+      ]
+    },
+    {
+      "name": "upload",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Flecha subiendo desde la bandeja",
+      "keywords": [
+        "subir",
+        "enviar"
+      ],
+      "normalized": [
+        "upload",
+        "subir",
+        "enviar",
+        "actions",
+        "flecha",
+        "subiendo",
+        "desde",
+        "la",
+        "bandeja"
+      ]
+    },
+    {
+      "name": "user-add",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Persona con signo de suma",
+      "keywords": [
+        "usuario",
+        "agregar",
+        "nuevo",
+        "invitar"
+      ],
+      "normalized": [
+        "user-add",
+        "user",
+        "add",
+        "usuario",
+        "agregar",
+        "nuevo",
+        "invitar",
+        "people",
+        "persona",
+        "con",
+        "signo",
+        "de",
+        "suma"
+      ]
+    },
+    {
+      "name": "user-check",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Persona con marca de verificación",
+      "keywords": [
+        "usuario",
+        "verificado"
+      ],
+      "normalized": [
+        "user-check",
+        "user",
+        "check",
+        "usuario",
+        "verificado",
+        "people",
+        "persona",
+        "con",
+        "marca",
+        "de",
+        "verificacion"
+      ]
+    },
+    {
+      "name": "user-circle",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Persona en círculo",
+      "keywords": [
+        "usuario",
+        "avatar",
+        "perfil",
+        "círculo"
+      ],
+      "normalized": [
+        "user-circle",
+        "user",
+        "circle",
+        "usuario",
+        "avatar",
+        "perfil",
+        "circulo",
+        "people",
+        "persona",
+        "en"
+      ]
+    },
+    {
+      "name": "user-delete",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Persona con marca de X",
+      "keywords": [
+        "usuario",
+        "eliminar",
+        "quitar"
+      ],
+      "normalized": [
+        "user-delete",
+        "user",
+        "delete",
+        "usuario",
+        "eliminar",
+        "quitar",
+        "people",
+        "persona",
+        "con",
+        "marca",
+        "de",
+        "x"
+      ]
+    },
+    {
+      "name": "user-edit",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Persona con lápiz",
+      "keywords": [
+        "usuario",
+        "editar",
+        "lápiz"
+      ],
+      "normalized": [
+        "user-edit",
+        "user",
+        "edit",
+        "usuario",
+        "editar",
+        "lapiz",
+        "people",
+        "persona",
+        "con"
+      ]
+    },
+    {
+      "name": "user-file",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Documento con persona",
+      "keywords": [
+        "usuario",
+        "perfil",
+        "archivo",
+        "currículum"
+      ],
+      "normalized": [
+        "user-file",
+        "user",
+        "file",
+        "usuario",
+        "perfil",
+        "archivo",
+        "curriculum",
+        "people",
+        "documento",
+        "con",
+        "persona"
+      ]
+    },
+    {
+      "name": "user-gear",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Persona con engranaje de ajustes",
+      "keywords": [
+        "usuario",
+        "ajustes",
+        "configuración",
+        "engranaje"
+      ],
+      "normalized": [
+        "user-gear",
+        "user",
+        "gear",
+        "usuario",
+        "ajustes",
+        "configuracion",
+        "engranaje",
+        "people",
+        "persona",
+        "con",
+        "de"
+      ]
+    },
+    {
+      "name": "user-group",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Grupo de personas",
+      "keywords": [
+        "equipo",
+        "grupo",
+        "personas"
+      ],
+      "normalized": [
+        "user-group",
+        "user",
+        "group",
+        "equipo",
+        "grupo",
+        "personas",
+        "people",
+        "de"
+      ]
+    },
+    {
+      "name": "user-remove",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Persona con barra de menos",
+      "keywords": [
+        "usuario",
+        "quitar",
+        "eliminar"
+      ],
+      "normalized": [
+        "user-remove",
+        "user",
+        "remove",
+        "usuario",
+        "quitar",
+        "eliminar",
+        "people",
+        "persona",
+        "con",
+        "barra",
+        "de",
+        "menos"
+      ]
+    },
+    {
+      "name": "user-square",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Persona en cuadrado redondeado",
+      "keywords": [
+        "usuario",
+        "avatar",
+        "perfil"
+      ],
+      "normalized": [
+        "user-square",
+        "user",
+        "square",
+        "usuario",
+        "avatar",
+        "perfil",
+        "people",
+        "persona",
+        "en",
+        "cuadrado",
+        "redondeado"
+      ]
+    },
+    {
+      "name": "user-star",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Persona con estrella",
+      "keywords": [
+        "usuario",
+        "estrella",
+        "favorito"
+      ],
+      "normalized": [
+        "user-star",
+        "user",
+        "star",
+        "usuario",
+        "estrella",
+        "favorito",
+        "people",
+        "persona",
+        "con"
+      ]
+    },
+    {
+      "name": "user",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Busto de persona",
+      "keywords": [
+        "usuario",
+        "persona",
+        "perfil"
+      ],
+      "normalized": [
+        "user",
+        "usuario",
+        "persona",
+        "perfil",
+        "people",
+        "busto",
+        "de"
+      ]
+    },
+    {
+      "name": "users",
+      "aliases": [],
+      "categories": [
+        "people"
+      ],
+      "description": "Bustos de dos personas",
+      "keywords": [
+        "usuarios",
+        "personas",
+        "equipo"
+      ],
+      "normalized": [
+        "users",
+        "usuarios",
+        "personas",
+        "equipo",
+        "people",
+        "bustos",
+        "de",
+        "dos"
+      ]
+    },
+    {
+      "name": "video",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "description": "Cámara de video",
+      "keywords": [
+        "video",
+        "cámara",
+        "grabar"
+      ],
+      "normalized": [
+        "video",
+        "camara",
+        "grabar",
+        "media",
+        "de"
+      ]
+    },
+    {
+      "name": "wallet",
+      "aliases": [],
+      "categories": [
+        "data"
+      ],
+      "description": "Billetera de cuero con broche",
+      "keywords": [
+        "billetera",
+        "dinero",
+        "pago"
+      ],
+      "normalized": [
+        "wallet",
+        "billetera",
+        "dinero",
+        "pago",
+        "data",
+        "de",
+        "cuero",
+        "con",
+        "broche"
+      ]
+    },
+    {
+      "name": "warning",
+      "aliases": [],
+      "categories": [
+        "status"
+      ],
+      "description": "Triángulo de advertencia con exclamación",
+      "keywords": [
+        "advertencia",
+        "alerta",
+        "aviso"
+      ],
+      "normalized": [
+        "warning",
+        "advertencia",
+        "alerta",
+        "aviso",
+        "status",
+        "triangulo",
+        "de",
+        "con",
+        "exclamacion"
+      ]
+    },
+    {
+      "name": "wrench",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Llave inglesa ajustable",
+      "keywords": [
+        "llave-inglesa",
+        "herramienta",
+        "ajuste"
+      ],
+      "normalized": [
+        "wrench",
+        "llave-inglesa",
+        "llave",
+        "inglesa",
+        "herramienta",
+        "ajuste",
+        "actions",
+        "ajustable"
+      ]
+    },
+    {
+      "name": "x",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Marca de X",
+      "keywords": [
+        "cerrar",
+        "x",
+        "cancelar"
+      ],
+      "normalized": [
+        "x",
+        "cerrar",
+        "cancelar",
+        "actions",
+        "marca",
+        "de"
+      ]
+    }
+  ]
+}
