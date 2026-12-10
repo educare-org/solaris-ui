@@ -10,11 +10,12 @@
     "pt-BR": ["pasta", "diretório", "arquivos"],
     "es-419": ["carpeta", "directorio", "archivos"]
   },
-  "provenance": "unknown",
+  "provenance": "Solaris Design Lab iconography pilot",
   "legacy": {
     "class": "fillable",
     "viewBox": "0 0 24 24",
-    "availableVariants": ["outline"],
+    "availableVariants": ["outline", "solid", "duotone"],
     "keywords": ["pasta", "directory"]
-  }
+  },
+  "artworkNotes": "Pilot preserved (outline/solid/duotone); secondary: Folder body. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed."
 }

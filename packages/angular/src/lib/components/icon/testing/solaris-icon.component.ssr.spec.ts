@@ -25,6 +25,8 @@ import {
     <solaris-icon name="check" variant="solid" />
     <solaris-icon name="bookmark" variant="duotone" />
     <solaris-icon name="check" variant="duotone" />
+    <solaris-icon name="heart" variant="duotone" />
+    <solaris-icon name="settings" variant="duotone" />
     <solaris-icon name="google" />
     <solaris-icon name="info" [decorative]="false" ariaLabel="Information" />
     <solaris-icon name="check" [absoluteStrokeWidth]="true" />
@@ -78,7 +80,7 @@ describe('SolarisIconComponent SSR (Domino, no innerHTML)', () => {
   it('should render the knockout mask fallback for stroke-only solid icons', async () => {
     const html = await renderIcons();
     expect(html).toContain('<mask');
-    expect(html).toContain('mask="url(#solaris-check-3-mask)"');
+    expect(html).toContain('mask="url(#solaris-check-1-75-mask)"');
   });
 
   it('should render duotone layers on the server', async () => {
@@ -86,6 +88,12 @@ describe('SolarisIconComponent SSR (Domino, no innerHTML)', () => {
     expect(html).toContain('data-variant="duotone"');
     expect(html).toContain('opacity="0.25"');
     expect(html).toContain('opacity="0.2"');
+  });
+
+  it('should carry root paint for dedicated duotone art on the server', async () => {
+    const html = await renderIcons();
+    expect(html).toContain('fill-opacity="0.2"');
+    expect(html).toContain('stroke="currentColor"');
   });
 
   it('should render brand fills and semantic labels on the server', async () => {

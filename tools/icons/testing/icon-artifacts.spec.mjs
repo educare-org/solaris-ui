@@ -66,9 +66,24 @@ describe('independent artifacts', () => {
         files.get('packages/icons/src/generated/solaris-icons.compiled.json')
       ),
     );
-    expect(compiled.icons).toHaveLength(226);
-    expect(stats.dedicatedArtworks).toBe(589);
+    expect(compiled.icons).toHaveLength(227);
+    expect(stats.dedicatedArtworks).toBe(582);
     let dedicated = 0;
+    const authoredDuotone = new Set([
+      'calendar',
+      'download',
+      'file-text',
+      'folder',
+      'heart',
+      'home',
+      'lock',
+      'notification',
+      'search',
+      'security',
+      'settings',
+      'trash',
+      'user',
+    ]);
     for (const icon of compiled.icons) {
       expect(icon.availability.outline).toBe('dedicated');
       for (const variant of ['solid', 'duotone']) {
@@ -76,14 +91,20 @@ describe('independent artifacts', () => {
           icon.availability[variant],
         );
       }
-      for (const artwork of Object.values(icon.artworks)) {
+      for (const [variant, artwork] of Object.entries(icon.artworks)) {
         dedicated += 1;
-        expect(/** @type {any} */ (artwork).semanticsProvenance).toBe(
-          'legacy-unconfirmed',
-        );
+        if (variant === 'duotone' && authoredDuotone.has(icon.name)) {
+          expect(/** @type {any} */ (artwork).semanticsProvenance).toBe(
+            'authored',
+          );
+        } else {
+          expect(/** @type {any} */ (artwork).semanticsProvenance).toBe(
+            'legacy-unconfirmed',
+          );
+        }
       }
     }
-    expect(dedicated).toBe(589);
+    expect(dedicated).toBe(582);
     const byName = new Map(
       compiled.icons.map(/** @param {any} icon */ (icon) => [icon.name, icon]),
     );
@@ -112,7 +133,7 @@ describe('independent artifacts', () => {
         files.get('packages/icons/src/generated/solaris-icons.variants.json')
       ),
     );
-    expect(variants.icons).toHaveLength(226);
+    expect(variants.icons).toHaveLength(227);
     const byName = new Map(
       variants.icons.map(/** @param {any} icon */ (icon) => [icon.name, icon]),
     );
@@ -137,7 +158,7 @@ describe('independent artifacts', () => {
         files.get('packages/icons/src/generated/solaris-icons.metadata.json')
       ),
     );
-    expect(metadata.icons).toHaveLength(226);
+    expect(metadata.icons).toHaveLength(227);
     for (const icon of metadata.icons) {
       for (const locale of ['en-US', 'pt-BR', 'es-419']) {
         expect(typeof icon.description[locale]).toBe('string');
@@ -168,7 +189,7 @@ describe('independent artifacts', () => {
         ),
       );
       expect(search.locale).toBe(locale);
-      expect(search.icons).toHaveLength(226);
+      expect(search.icons).toHaveLength(227);
       for (const entry of search.icons) {
         expect(typeof entry.description).toBe('string');
         expect(Array.isArray(entry.keywords)).toBe(true);
@@ -207,8 +228,8 @@ describe('independent artifacts', () => {
         files.get('packages/icons/src/generated/solaris-icons.manifest.json')
       ),
     );
-    expect(manifest.concepts).toBe(226);
-    expect(manifest.dedicatedArtworks).toBe(589);
+    expect(manifest.concepts).toBe(227);
+    expect(manifest.dedicatedArtworks).toBe(582);
     expect(manifest.syntheticSolid).toBe(2);
     expect(manifest.syntheticDuotone).toBe(1);
     expect(manifest.files).toHaveLength(6);

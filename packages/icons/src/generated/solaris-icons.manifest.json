@@ -1,40 +1,40 @@
 {
   "version": 1,
   "generator": "tools/icons/build-icons.mjs",
-  "concepts": 226,
-  "dedicatedArtworks": 589,
+  "concepts": 227,
+  "dedicatedArtworks": 582,
   "syntheticSolid": 2,
   "syntheticDuotone": 1,
   "files": [
     {
       "path": "packages/icons/src/generated/solaris-icons.compiled.json",
-      "sha256": "9536134e1c5f3ddc4fe8e567fd8036a5d679da7ef970dc9b0f90162a4e4dc9fe",
-      "bytes": 837143
+      "sha256": "801cbe3fad1625dc0c2beada2ea25b0967e86a08633fb0d9c1ea9c92102a0a12",
+      "bytes": 823880
     },
     {
       "path": "packages/icons/src/generated/solaris-icons.metadata.json",
-      "sha256": "dff4f00632eeb7be21b02f8cb80e8235c87889e9d1726ca38862ce6a0aeb7809",
-      "bytes": 186643
+      "sha256": "1c4a9607501f2b628282bd7e00a641fc81d598ccf7493900a4069fd6e272b62c",
+      "bytes": 192157
     },
     {
       "path": "packages/icons/src/generated/solaris-icons.search.en-US.json",
-      "sha256": "159598c6ebbbb2c8d8254e9e781d65f5fb601769b428761072ac8e6f21836f4b",
-      "bytes": 90232
+      "sha256": "2974d5f0e21a2af828ba7f52e56afd0d1b9312f69e2bf298aa1abe526dbe6c1e",
+      "bytes": 90697
     },
     {
       "path": "packages/icons/src/generated/solaris-icons.search.es-419.json",
-      "sha256": "21eae1f6da49856754078fd6e991f0d9e36d8c8b4711a63e9355c7cab817c66d",
-      "bytes": 96579
+      "sha256": "399a37ee1f6ce8a22c11f8c8dcb6103836863dcbeab3691c2c91736c26cd4de8",
+      "bytes": 97084
     },
     {
       "path": "packages/icons/src/generated/solaris-icons.search.pt-BR.json",
-      "sha256": "2978363947de45b11f370025a0b559bc72c5bcab9a4b94c42aa35d7dc2ff554a",
-      "bytes": 97391
+      "sha256": "2dc1cc731c152741433af40e8c9f7ba8bd2b6d7fe65beb9a93d8dca2ad8496c5",
+      "bytes": 97867
     },
     {
       "path": "packages/icons/src/generated/solaris-icons.variants.json",
-      "sha256": "8176eb9f1f41b84b132777a5798ab981cab73efc1fa16630b605541bfdca43e9",
-      "bytes": 56242
+      "sha256": "947650f1e3b11d334be45e1266f45256706581a4462268bcf1c51277d444f599",
+      "bytes": 56287
     }
   ]
 }

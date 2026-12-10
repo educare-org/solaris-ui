@@ -10,11 +10,12 @@
     "pt-BR": ["casa", "início", "inicio"],
     "es-419": ["casa", "inicio"]
   },
-  "provenance": "unknown",
+  "provenance": "Solaris Design Lab iconography pilot",
   "legacy": {
     "class": "stroke-only",
     "viewBox": "0 0 24 24",
-    "availableVariants": ["outline"],
+    "availableVariants": ["outline", "solid", "duotone"],
     "keywords": ["house", "inicio", "casa"]
-  }
+  },
+  "artworkNotes": "Pilot redesigned (outline/solid/duotone); secondary: House body; open voided doorway approved (evenodd). See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed."
 }

@@ -1944,6 +1944,33 @@
       ]
     },
     {
+      "name": "heart",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Corazón simétrico con parte superior suave",
+      "keywords": [
+        "corazón",
+        "gustar",
+        "amor",
+        "favorito"
+      ],
+      "normalized": [
+        "heart",
+        "corazon",
+        "gustar",
+        "amor",
+        "favorito",
+        "actions",
+        "simetrico",
+        "con",
+        "parte",
+        "superior",
+        "suave"
+      ]
+    },
+    {
       "name": "home",
       "aliases": [],
       "categories": [

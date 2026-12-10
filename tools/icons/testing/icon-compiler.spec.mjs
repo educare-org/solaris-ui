@@ -77,7 +77,7 @@ function walkNodes(nodes, visit) {
 describe('icon compiler', () => {
   it('compiles the full collection with one artwork per shipped file', () => {
     const { concepts, stats } = compileCollection(COLLECTION_DIR);
-    expect(concepts).toHaveLength(226);
+    expect(concepts).toHaveLength(227);
     expect(concepts.map((concept) => concept.name)).toEqual(
       [...concepts.map((concept) => concept.name)].sort((a, b) =>
         `${a}.svg` < `${b}.svg` ? -1 : 1,
@@ -93,9 +93,9 @@ describe('icon compiler', () => {
               .filter((file) => file.endsWith('.svg'))
           : [],
       );
-    expect(stats.concepts).toBe(226);
+    expect(stats.concepts).toBe(227);
     expect(stats.dedicatedArtworks).toBe(shippedFiles.length);
-    expect(stats.dedicatedArtworks).toBe(589);
+    expect(stats.dedicatedArtworks).toBe(582);
   });
 
   it('derives dedicated and synthetic availability without inventing art', () => {
@@ -171,18 +171,43 @@ describe('icon compiler', () => {
   it('preserves geometry, hierarchy, and paint order exactly', () => {
     const concept = compileConcept('search', readMetadata('search'), {
       outline: readSource('search', 'outline.svg'),
-      solid: readSource('search', 'solid.svg'),
       duotone: readSource('search', 'duotone.svg'),
     });
     expect(concept.artworks['outline']?.nodes).toEqual([
       {
         tag: 'circle',
-        attrs: { cx: 11, cy: 11, r: 8 },
+        attrs: { cx: 10.75, cy: 10.75, r: 6.5 },
         children: [],
       },
       {
-        tag: 'line',
-        attrs: { x1: 21, y1: 21, x2: 16.65, y2: 16.65 },
+        tag: 'path',
+        attrs: { d: 'M15.9 15.9 20.5 20.5', strokeWidth: 2.25 },
+        children: [],
+      },
+    ]);
+    expect(concept.artworks['solid']).toBeUndefined();
+    expect(concept.artworks['duotone']?.nodes).toEqual([
+      {
+        tag: 'circle',
+        attrs: {
+          cx: 10.75,
+          cy: 10.75,
+          r: 6.5,
+          fill: 'currentColor',
+          fillOpacity: '0.2',
+          stroke: 'none',
+        },
+        children: [],
+        semantics: { role: 'secondary', treatment: 'fill' },
+      },
+      {
+        tag: 'circle',
+        attrs: { cx: 10.75, cy: 10.75, r: 6.5 },
+        children: [],
+      },
+      {
+        tag: 'path',
+        attrs: { d: 'M15.9 15.9 20.5 20.5', strokeWidth: 2.25 },
         children: [],
       },
     ]);
@@ -205,19 +230,24 @@ describe('icon compiler', () => {
   it('keeps per-variant root attributes independent', () => {
     const download = compileConcept('download', readMetadata('download'), {
       outline: readSource('download', 'outline.svg'),
-      solid: readSource('download', 'solid.svg'),
       duotone: readSource('download', 'duotone.svg'),
     });
     expect(download.artworks['outline']?.viewBox).toBe('0 0 24 24');
     expect(download.artworks['outline']?.rootPresentation).toEqual({
       fill: 'none',
       stroke: 'currentColor',
-      strokeWidth: 2,
+      strokeWidth: 1.75,
       strokeLinecap: 'round',
       strokeLinejoin: 'round',
     });
-    expect(download.artworks['duotone']?.rootPresentation).toEqual({});
-    expect(download.artworks['solid']?.rootPresentation).toEqual({});
+    expect(download.artworks['duotone']?.rootPresentation).toEqual({
+      fill: 'none',
+      stroke: 'currentColor',
+      strokeWidth: 1.75,
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+    });
+    expect(download.artworks['solid']).toBeUndefined();
 
     const google = compileConcept('google', readMetadata('google'), {
       outline: readSource('google', 'outline.svg'),
@@ -229,24 +259,42 @@ describe('icon compiler', () => {
   it('keeps numeric geometry as numbers and presentation as authored', () => {
     const concept = compileConcept('search', readMetadata('search'), {
       outline: readSource('search', 'outline.svg'),
-      solid: readSource('search', 'solid.svg'),
       duotone: readSource('search', 'duotone.svg'),
     });
     const circle = concept.artworks['outline']?.nodes[0];
     expect(typeof circle?.attrs['cx']).toBe('number');
     const duotoneSecondary = concept.artworks['duotone']?.nodes[0];
-    expect(typeof duotoneSecondary?.attrs['opacity']).toBe('string');
-    const handle = concept.artworks['solid']?.nodes[2];
-    expect(handle?.attrs['strokeWidth']).toBe(2.5);
+    expect(typeof duotoneSecondary?.attrs['fillOpacity']).toBe('string');
+    const handle = concept.artworks['outline']?.nodes[1];
+    expect(handle?.attrs['strokeWidth']).toBe(2.25);
   });
 
   it('leaves legacy geometry without invented secondary semantics', () => {
+    const authoredDuotone = new Set([
+      'calendar',
+      'download',
+      'file-text',
+      'folder',
+      'heart',
+      'home',
+      'lock',
+      'notification',
+      'search',
+      'security',
+      'settings',
+      'trash',
+      'user',
+    ]);
     const { concepts } = compileCollection(COLLECTION_DIR);
     for (const concept of concepts) {
-      for (const artwork of Object.values(concept.artworks)) {
+      for (const [variant, artwork] of Object.entries(concept.artworks)) {
         if (!artwork) continue;
+        const authored =
+          variant === 'duotone' && authoredDuotone.has(concept.name);
         walkNodes([...artwork.nodes], (node) => {
-          expect(node.semantics).toBeUndefined();
+          if (!authored) {
+            expect(node.semantics).toBeUndefined();
+          }
           for (const key of Object.keys(artwork.rootPresentation)) {
             expect(key.startsWith('data-')).toBe(false);
           }
@@ -260,8 +308,11 @@ describe('icon compiler', () => {
     const search = concepts.find((concept) => concept.name === 'search');
     const secondary = search?.artworks['duotone']?.nodes[0];
     expect(secondary?.attrs['fill']).toBe('currentColor');
-    expect(secondary?.attrs['opacity']).toBe('0.2');
-    expect(secondary?.semantics).toBeUndefined();
+    expect(secondary?.attrs['fillOpacity']).toBe('0.2');
+    expect(secondary?.semantics).toEqual({
+      role: 'secondary',
+      treatment: 'fill',
+    });
   });
 
   it('represents explicit authored layers without leaking authoring attributes', () => {
@@ -404,12 +455,12 @@ describe('icon compiler', () => {
       ),
     ).toThrow(/viewBox mismatch/);
 
-    const solid = readSource('search', 'solid.svg').replace(
+    const solid = readSource('home', 'solid.svg').replace(
       'viewBox="0 0 24 24"',
       'viewBox="0 0 32 32"',
     );
-    const concept = compileConcept('search', readMetadata('search'), {
-      outline: readSource('search', 'outline.svg'),
+    const concept = compileConcept('home', readMetadata('home'), {
+      outline: readSource('home', 'outline.svg'),
       solid,
     });
     expect(concept.artworks['solid']?.viewBox).toBe('0 0 32 32');
@@ -458,14 +509,14 @@ describe('icon compiler', () => {
       readMetadata('search'),
       {
         outline: readSource('search', 'outline.svg'),
-        solid: readSource('search', 'solid.svg'),
+        duotone: readSource('search', 'duotone.svg'),
       },
       { pool },
     );
     const leaf = first.artworks['outline']?.nodes[0];
     const releaf = pool.intern({
       tag: 'circle',
-      attrs: { cx: 11, cy: 11, r: 8 },
+      attrs: { cx: 10.75, cy: 10.75, r: 6.5 },
       children: [],
     });
     expect(releaf).toBe(leaf);
@@ -473,7 +524,7 @@ describe('icon compiler', () => {
 
     const distinct = pool.intern({
       tag: 'circle',
-      attrs: { cx: 11, cy: 11, r: 8 },
+      attrs: { cx: 10.75, cy: 10.75, r: 6.5 },
       children: [],
       semantics: { role: 'secondary', treatment: 'fill' },
     });
@@ -481,7 +532,7 @@ describe('icon compiler', () => {
 
     const fresh = compileConcept('search', readMetadata('search'), {
       outline: readSource('search', 'outline.svg'),
-      solid: readSource('search', 'solid.svg'),
+      duotone: readSource('search', 'duotone.svg'),
     });
     expect(first).toEqual(fresh);
     expect(Object.isFrozen(first)).toBe(true);

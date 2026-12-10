@@ -1,0 +1,21 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Symmetric heart with soft top notch",
+    "pt-BR": "Coração simétrico com topo suave",
+    "es-419": "Corazón simétrico con parte superior suave"
+  },
+  "keywords": {
+    "en-US": ["heart", "like", "love", "favorite"],
+    "pt-BR": ["coração", "curtir", "amor", "favorito"],
+    "es-419": ["corazón", "gustar", "amor", "favorito"]
+  },
+  "provenance": "Solaris Design Lab iconography pilot",
+  "artworkNotes": "Pilot new (outline/solid/duotone); secondary: Heart mass. Lobes are mirrored arcs meeting in a cusp. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655.",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline", "solid", "duotone"],
+    "keywords": ["heart"]
+  }
+}

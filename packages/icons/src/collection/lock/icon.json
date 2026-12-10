@@ -10,11 +10,12 @@
     "pt-BR": ["cadeado", "bloqueado", "trancado"],
     "es-419": ["candado", "bloqueado", "cerrado"]
   },
-  "provenance": "unknown",
+  "provenance": "Solaris Design Lab iconography pilot",
   "legacy": {
     "class": "stroke-only",
     "viewBox": "0 0 24 24",
-    "availableVariants": ["outline"],
+    "availableVariants": ["outline", "solid", "duotone"],
     "keywords": ["locked", "cadeado", "bloqueado"]
-  }
+  },
+  "artworkNotes": "Pilot preserved (outline/solid/duotone); secondary: Lock body mass. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed."
 }

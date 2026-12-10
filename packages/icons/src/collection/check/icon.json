@@ -10,11 +10,12 @@
     "pt-BR": ["confirmar", "ok", "verificação"],
     "es-419": ["confirmar", "verificación", "listo"]
   },
-  "provenance": "unknown",
+  "provenance": "Solaris Design Lab iconography pilot",
   "legacy": {
     "class": "stroke-only",
     "viewBox": "0 0 24 24",
     "availableVariants": ["outline"],
     "keywords": ["done", "tick", "ok", "confirmar"]
-  }
+  },
+  "artworkNotes": "Pilot preserved (outline). See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed."
 }

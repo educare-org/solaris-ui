@@ -10,11 +10,12 @@
     "pt-BR": ["calendário", "calendario", "data", "agenda"],
     "es-419": ["calendario", "fecha", "agenda"]
   },
-  "provenance": "unknown",
+  "provenance": "Solaris Design Lab iconography pilot",
   "legacy": {
     "class": "stroke-only",
     "viewBox": "0 0 24 24",
-    "availableVariants": ["outline"],
+    "availableVariants": ["outline", "solid", "duotone"],
     "keywords": ["date", "calendario", "data"]
-  }
+  },
+  "artworkNotes": "Pilot preserved (outline/solid/duotone); secondary: Body panel. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed."
 }

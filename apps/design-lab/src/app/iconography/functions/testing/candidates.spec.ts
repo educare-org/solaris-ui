@@ -103,9 +103,9 @@ describe('icon candidate pilot scope', () => {
     expect(settings?.notes.concept.toLowerCase()).toContain('slider');
   });
 
-  it('presents heart as a new concept without a current counterpart', () => {
+  it('presents heart as a new concept incorporated into the registry', () => {
     expect(SOLARIS_BUILT_IN_ICONS.some((icon) => icon.name === 'heart')).toBe(
-      false,
+      true,
     );
   });
 });
@@ -264,7 +264,7 @@ describe('candidate file validation', () => {
   it('reports the production fallback honestly for check solid', () => {
     expect('check' in SOLARIS_SOLID_SVG).toBe(false);
     expect('check' in SOLARIS_DUOTONE_SVG).toBe(false);
-    expect('plus' in SOLARIS_SOLID_SVG).toBe(true);
+    expect('plus' in SOLARIS_SOLID_SVG).toBe(false);
   });
 
   it('rejects a wrong viewBox', () => {

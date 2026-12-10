@@ -24,9 +24,10 @@ Distinguish this standard from adjacent documents:
 - `docs/architecture/target-architecture.md` states the approved target
   direction (registry, Icon Studio, skills). It does not authorize
   implementation.
-- The Design Lab pilot assets under
-  `apps/design-lab/public/icon-candidates/` are the canonical visual
-  references. They are not the permanent authoring location; see
+- The Design Lab pilot snapshot under
+  `apps/design-lab/public/icon-candidates/` (historical reference, see its
+  `README.md`). The permanent authoring location is
+  `packages/icons/src/collection/`; see
   [Canonical assets and infrastructure](#canonical-assets-and-infrastructure).
 
 Unless stated otherwise, every rule below applies to authored artwork, not to
@@ -159,7 +160,7 @@ and 48px.
   optical reason documented in the artwork notes.
 
 The canonical compensation reference is
-[search outline](../../apps/design-lab/public/icon-candidates/search/outline.svg):
+[search outline](../../packages/icons/src/collection/search/outline.svg):
 
 - Ring reference weight: 1.75.
 - Handle weight: reinforced to approximately 2.25, as approved in the pilot
@@ -344,26 +345,26 @@ Infrastructure & DX and is not established here.
 
 ### 6.1 Pilot classification
 
-| Concept      | Treatment  | Variants                | Canonical location              |
-| ------------ | ---------- | ----------------------- | ------------------------------- |
-| settings     | preserved  | outline, solid, duotone | `icon-candidates/settings/`     |
-| folder       | preserved  | outline, solid, duotone | `icon-candidates/folder/`       |
-| calendar     | preserved  | outline, solid, duotone | `icon-candidates/calendar/`     |
-| security     | preserved  | outline, solid, duotone | `icon-candidates/security/`     |
-| lock         | preserved  | outline, solid, duotone | `icon-candidates/lock/`         |
-| download     | preserved  | outline, duotone        | `icon-candidates/download/`     |
-| plus         | preserved  | outline                 | `icon-candidates/plus/`         |
-| check        | preserved  | outline                 | `icon-candidates/check/`        |
-| x            | preserved  | outline                 | `icon-candidates/x/`            |
-| chevron-down | preserved  | outline                 | `icon-candidates/chevron-down/` |
-| right-arrow  | preserved  | outline                 | `icon-candidates/right-arrow/`  |
-| trash        | preserved  | outline, solid, duotone | `icon-candidates/trash/`        |
-| file-text    | preserved  | outline, solid, duotone | `icon-candidates/file-text/`    |
-| search       | refined    | outline, duotone        | `icon-candidates/search/`       |
-| notification | refined    | outline, solid, duotone | `icon-candidates/notification/` |
-| home         | redesigned | outline, solid, duotone | `icon-candidates/home/`         |
-| user         | redesigned | outline, solid, duotone | `icon-candidates/user/`         |
-| heart        | new        | outline, solid, duotone | `icon-candidates/heart/`        |
+| Concept      | Treatment  | Variants                | Canonical location                            |
+| ------------ | ---------- | ----------------------- | --------------------------------------------- |
+| settings     | preserved  | outline, solid, duotone | `packages/icons/src/collection/settings/`     |
+| folder       | preserved  | outline, solid, duotone | `packages/icons/src/collection/folder/`       |
+| calendar     | preserved  | outline, solid, duotone | `packages/icons/src/collection/calendar/`     |
+| security     | preserved  | outline, solid, duotone | `packages/icons/src/collection/security/`     |
+| lock         | preserved  | outline, solid, duotone | `packages/icons/src/collection/lock/`         |
+| download     | preserved  | outline, duotone        | `packages/icons/src/collection/download/`     |
+| plus         | preserved  | outline                 | `packages/icons/src/collection/plus/`         |
+| check        | preserved  | outline                 | `packages/icons/src/collection/check/`        |
+| x            | preserved  | outline                 | `packages/icons/src/collection/x/`            |
+| chevron-down | preserved  | outline                 | `packages/icons/src/collection/chevron-down/` |
+| right-arrow  | preserved  | outline                 | `packages/icons/src/collection/right-arrow/`  |
+| trash        | preserved  | outline, solid, duotone | `packages/icons/src/collection/trash/`        |
+| file-text    | preserved  | outline, solid, duotone | `packages/icons/src/collection/file-text/`    |
+| search       | refined    | outline, duotone        | `packages/icons/src/collection/search/`       |
+| notification | refined    | outline, solid, duotone | `packages/icons/src/collection/notification/` |
+| home         | redesigned | outline, solid, duotone | `packages/icons/src/collection/home/`         |
+| user         | redesigned | outline, solid, duotone | `packages/icons/src/collection/user/`         |
+| heart        | new        | outline, solid, duotone | `packages/icons/src/collection/heart/`        |
 
 Each concept directory holds its approved SVGs plus an adjacent `icon.json`
 with the concept description, secondary-layer meaning, artwork notes,
@@ -407,12 +408,15 @@ not redraw the examples.
 
 ### Canonical assets and infrastructure
 
-The canonical assets currently depend on the Design Lab application
-(`apps/design-lab/public/icon-candidates/`). They must not depend on it
-permanently: relocating the canonical artwork and its adjacent metadata to
-the definitive icon infrastructure without altering a single drawing byte is
-a recorded migration requirement. This migration is not executed by this
-task.
+Canonical artistic authority lives in `packages/icons/src/collection/` (one
+directory per concept). The C.2 integration relocated the 42 approved pilot
+drawings there, preserving geometry, paint order, colors, opacities, and
+optical compensations; the only delta is `data-layer` / `data-treatment`
+markup on the 13 approved Duotone secondaries (Fill or Dim), which is
+semantic, not geometric. The pilot directory
+(`apps/design-lab/public/icon-candidates/`) is retained as a read-only
+historical snapshot (see its `README.md`) and must not become a second
+editable source.
 
 ## 7. SVG integrity and security
 
@@ -636,8 +640,10 @@ so contributions do not over-plan deliveries:
 - Accessibility: `docs/standards/accessibility-standard.md`.
 - Operating model and skills: `docs/engineering/operating-model.md`.
 - Security baseline: `docs/engineering/security-baseline.md`.
-- Canonical pilot assets: `apps/design-lab/public/icon-candidates/`
-  (18 concepts, 42 SVGs, adjacent `icon.json` metadata).
+- Canonical artwork: `packages/icons/src/collection/`
+  (227 concepts; historical pilot snapshot in
+  `apps/design-lab/public/icon-candidates/` — 18 concepts, 42 SVGs, adjacent
+  `icon.json` metadata, see its `README.md`).
 - Experimental evaluation mechanisms:
   `apps/design-lab/src/app/iconography/` (candidate parsing, file
   validation, study views, optical preferences).

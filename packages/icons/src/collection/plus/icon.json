@@ -10,11 +10,12 @@
     "pt-BR": ["adicionar", "mais", "novo", "soma"],
     "es-419": ["agregar", "más", "nuevo", "suma"]
   },
-  "provenance": "unknown",
+  "provenance": "Solaris Design Lab iconography pilot",
   "legacy": {
     "class": "stroke-only",
     "viewBox": "0 0 24 24",
     "availableVariants": ["outline"],
     "keywords": ["add", "adicionar", "mais"]
-  }
+  },
+  "artworkNotes": "Pilot preserved (outline). See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed."
 }

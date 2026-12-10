@@ -1972,6 +1972,32 @@
       ]
     },
     {
+      "name": "heart",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Coração simétrico com topo suave",
+      "keywords": [
+        "coração",
+        "curtir",
+        "amor",
+        "favorito"
+      ],
+      "normalized": [
+        "heart",
+        "coracao",
+        "curtir",
+        "amor",
+        "favorito",
+        "actions",
+        "simetrico",
+        "com",
+        "topo",
+        "suave"
+      ]
+    },
+    {
       "name": "home",
       "aliases": [],
       "categories": [

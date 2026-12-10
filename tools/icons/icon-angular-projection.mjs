@@ -8,6 +8,22 @@ import { nameTokens } from './icon-source.mjs';
 
 const CONTAINER_TAGS = new Set(['g', 'mask']);
 
+const AUTHORING_ATTR_RE = /\sdata-(layer|treatment)="[^"]*"/g;
+
+/**
+ * Removes authoring-only layer semantics from projected legacy markup.
+ * `data-layer`/`data-treatment` are consumed by the compiler into the
+ * independent model (`semanticsProvenance: authored`) and must not leak
+ * into the legacy Angular projection. Geometry, paint, order, and every
+ * other attribute pass through byte-identically.
+ *
+ * @param {string} inner
+ * @returns {string}
+ */
+export function stripAuthoringAttributes(inner) {
+  return inner.replace(AUTHORING_ATTR_RE, '');
+}
+
 /**
  * Extracts the trimmed inner markup of a validated SVG source without
  * re-validating it. The compiler has already parsed and validated the
@@ -165,9 +181,11 @@ export function synthesizeDuotoneInner(outlineInner, rootPresentation) {
 /**
  * Projects compiled concepts to the four legacy-compatible Angular
  * artifacts. Dedicated variant markup is the verified source inner
- * markup, reused byte-identically; the three synthetic geometries
- * (bookmark solid, bookmark duotone, contrast solid) come from the shared
- * synthesis above and are never authored as SVGs.
+ * markup, reused byte-identically except for authoring-only `data-layer` /
+ * `data-treatment` attributes, which are stripped here and preserved in the
+ * canonical SVGs and the independent compiled model; the three synthetic
+ * geometries (bookmark solid, bookmark duotone, contrast solid) come from
+ * the shared synthesis above and are never authored as SVGs.
  *
  * @param {readonly IconConcept[]} concepts
  * @param {Record<string, { outline: string, solid?: string, duotone?: string }>} sources
@@ -198,17 +216,15 @@ export function projectAngularArtifacts(concepts, sources) {
     }
 
     if (source.solid !== undefined) {
-      solids[concept.name] = extractInner(
-        source.solid,
-        `${concept.name}/solid.svg`,
+      solids[concept.name] = stripAuthoringAttributes(
+        extractInner(source.solid, `${concept.name}/solid.svg`),
       );
     } else if (concept.metadata.legacy.class === 'fillable') {
       solids[concept.name] = synthesizeSolidInner(outlineInner);
     }
     if (source.duotone !== undefined) {
-      duotones[concept.name] = extractInner(
-        source.duotone,
-        `${concept.name}/duotone.svg`,
+      duotones[concept.name] = stripAuthoringAttributes(
+        extractInner(source.duotone, `${concept.name}/duotone.svg`),
       );
     } else if (concept.metadata.legacy.class === 'fillable') {
       const presentation = /** @type {Record<string, string | number>} */ (

@@ -1889,6 +1889,32 @@
       ]
     },
     {
+      "name": "heart",
+      "aliases": [],
+      "categories": [
+        "actions"
+      ],
+      "description": "Symmetric heart with soft top notch",
+      "keywords": [
+        "heart",
+        "like",
+        "love",
+        "favorite"
+      ],
+      "normalized": [
+        "heart",
+        "like",
+        "love",
+        "favorite",
+        "actions",
+        "symmetric",
+        "with",
+        "soft",
+        "top",
+        "notch"
+      ]
+    },
+    {
       "name": "home",
       "aliases": [],
       "categories": [

@@ -805,12 +805,15 @@
           "agenda"
         ]
       },
-      "provenance": "unknown",
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot preserved (outline/solid/duotone); secondary: Body panel. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
       "legacy": {
         "class": "stroke-only",
         "viewBox": "0 0 24 24",
         "availableVariants": [
-          "outline"
+          "outline",
+          "solid",
+          "duotone"
         ],
         "keywords": [
           "date",
@@ -1245,7 +1248,8 @@
           "listo"
         ]
       },
-      "provenance": "unknown",
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot preserved (outline). See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
       "legacy": {
         "class": "stroke-only",
         "viewBox": "0 0 24 24",
@@ -1331,7 +1335,8 @@
           "abajo"
         ]
       },
-      "provenance": "unknown",
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot preserved (outline). See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
       "legacy": {
         "class": "stroke-only",
         "viewBox": "0 0 24 24",
@@ -2409,12 +2414,14 @@
           "flecha"
         ]
       },
-      "provenance": "unknown",
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot preserved (outline/duotone); secondary: Tray stroke. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
       "legacy": {
         "class": "stroke-only",
         "viewBox": "0 0 24 24",
         "availableVariants": [
-          "outline"
+          "outline",
+          "duotone"
         ],
         "keywords": [
           "baixar"
@@ -2771,12 +2778,15 @@
           "archivo"
         ]
       },
-      "provenance": "unknown",
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot preserved (outline/solid/duotone); secondary: Paper mass. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
       "legacy": {
         "class": "stroke-only",
         "viewBox": "0 0 24 24",
         "availableVariants": [
-          "outline"
+          "outline",
+          "solid",
+          "duotone"
         ],
         "keywords": [
           "document",
@@ -2924,12 +2934,15 @@
           "archivos"
         ]
       },
-      "provenance": "unknown",
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot preserved (outline/solid/duotone); secondary: Folder body. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
       "legacy": {
         "class": "fillable",
         "viewBox": "0 0 24 24",
         "availableVariants": [
-          "outline"
+          "outline",
+          "solid",
+          "duotone"
         ],
         "keywords": [
           "pasta",
@@ -3423,6 +3436,51 @@
       }
     },
     {
+      "name": "heart",
+      "categories": [
+        "actions"
+      ],
+      "description": {
+        "en-US": "Symmetric heart with soft top notch",
+        "pt-BR": "Coração simétrico com topo suave",
+        "es-419": "Corazón simétrico con parte superior suave"
+      },
+      "keywords": {
+        "en-US": [
+          "heart",
+          "like",
+          "love",
+          "favorite"
+        ],
+        "pt-BR": [
+          "coração",
+          "curtir",
+          "amor",
+          "favorito"
+        ],
+        "es-419": [
+          "corazón",
+          "gustar",
+          "amor",
+          "favorito"
+        ]
+      },
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot new (outline/solid/duotone); secondary: Heart mass. Lobes are mirrored arcs meeting in a cusp. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655.",
+      "legacy": {
+        "class": "stroke-only",
+        "viewBox": "0 0 24 24",
+        "availableVariants": [
+          "outline",
+          "solid",
+          "duotone"
+        ],
+        "keywords": [
+          "heart"
+        ]
+      }
+    },
+    {
       "name": "home",
       "categories": [
         "navigation"
@@ -3448,12 +3506,15 @@
           "inicio"
         ]
       },
-      "provenance": "unknown",
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot redesigned (outline/solid/duotone); secondary: House body; open voided doorway approved (evenodd). See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
       "legacy": {
         "class": "stroke-only",
         "viewBox": "0 0 24 24",
         "availableVariants": [
-          "outline"
+          "outline",
+          "solid",
+          "duotone"
         ],
         "keywords": [
           "house",
@@ -4346,12 +4407,15 @@
           "cerrado"
         ]
       },
-      "provenance": "unknown",
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot preserved (outline/solid/duotone); secondary: Lock body mass. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
       "legacy": {
         "class": "stroke-only",
         "viewBox": "0 0 24 24",
         "availableVariants": [
-          "outline"
+          "outline",
+          "solid",
+          "duotone"
         ],
         "keywords": [
           "locked",
@@ -5436,12 +5500,15 @@
           "alerta"
         ]
       },
-      "provenance": "unknown",
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot refined (outline/solid/duotone); secondary: Bell body mass; enlarged presence, clapper stays filled dot. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
       "legacy": {
         "class": "stroke-only",
         "viewBox": "0 0 24 24",
         "availableVariants": [
-          "outline"
+          "outline",
+          "solid",
+          "duotone"
         ],
         "keywords": [
           "bell",
@@ -5682,7 +5749,8 @@
           "suma"
         ]
       },
-      "provenance": "unknown",
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot preserved (outline). See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
       "legacy": {
         "class": "stroke-only",
         "viewBox": "0 0 24 24",
@@ -6150,7 +6218,8 @@
           "derecha"
         ]
       },
-      "provenance": "unknown",
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot preserved (outline). See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
       "legacy": {
         "class": "stroke-only",
         "viewBox": "0 0 24 24",
@@ -6476,12 +6545,14 @@
           "lupa"
         ]
       },
-      "provenance": "unknown",
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot refined (outline/duotone); secondary: Lens interior disc; handle 2.25 optical compensation against 1.75 ring. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
       "legacy": {
         "class": "stroke-only",
         "viewBox": "0 0 24 24",
         "availableVariants": [
-          "outline"
+          "outline",
+          "duotone"
         ],
         "keywords": [
           "find",
@@ -6517,12 +6588,15 @@
           "protección"
         ]
       },
-      "provenance": "unknown",
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot preserved (outline/solid/duotone); secondary: Shield body. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
       "legacy": {
         "class": "fillable",
         "viewBox": "0 0 24 24",
         "availableVariants": [
-          "outline"
+          "outline",
+          "solid",
+          "duotone"
         ],
         "keywords": [
           "shield",
@@ -6638,13 +6712,15 @@
           "deslizadores"
         ]
       },
-      "provenance": "unknown",
-      "artworkNotes": "Sliders control, distinct from the gear icon.",
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot preserved (outline/solid/duotone); secondary: Slider tracks. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
       "legacy": {
         "class": "stroke-only",
         "viewBox": "0 0 24 24",
         "availableVariants": [
-          "outline"
+          "outline",
+          "solid",
+          "duotone"
         ],
         "keywords": [
           "cog",
@@ -7934,12 +8010,15 @@
           "borrar"
         ]
       },
-      "provenance": "unknown",
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot preserved (outline/solid/duotone); secondary: Slat strokes. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
       "legacy": {
         "class": "stroke-only",
         "viewBox": "0 0 24 24",
         "availableVariants": [
-          "outline"
+          "outline",
+          "solid",
+          "duotone"
         ],
         "keywords": [
           "delete",
@@ -8873,12 +8952,15 @@
           "perfil"
         ]
       },
-      "provenance": "unknown",
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot redesigned (outline/solid/duotone); secondary: Head and body mass; Solid head raised for breathing room. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
       "legacy": {
         "class": "stroke-only",
         "viewBox": "0 0 24 24",
         "availableVariants": [
-          "outline"
+          "outline",
+          "solid",
+          "duotone"
         ],
         "keywords": [
           "person",
@@ -9122,7 +9204,8 @@
           "cancelar"
         ]
       },
-      "provenance": "unknown",
+      "provenance": "Solaris Design Lab iconography pilot",
+      "artworkNotes": "Pilot preserved (outline). See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
       "legacy": {
         "class": "stroke-only",
         "viewBox": "0 0 24 24",

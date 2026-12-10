@@ -55,7 +55,6 @@ describe('solaris-icons-generated', () => {
       'user',
       'server',
       'success',
-      'search',
     ]) {
       expect(SOLARIS_ICONS_METADATA[name].availableVariants, name).toEqual([
         'outline',
@@ -63,6 +62,10 @@ describe('solaris-icons-generated', () => {
         'duotone',
       ]);
     }
+    expect(SOLARIS_ICONS_METADATA['search'].availableVariants).toEqual([
+      'outline',
+      'duotone',
+    ]);
   });
 
   it('should provide dedicated interior art without background squares', () => {
@@ -101,7 +104,6 @@ describe('solaris-icons-generated', () => {
       'trash',
       'home',
       'save',
-      'download',
       'upload',
       'share-2',
       'unlock',
@@ -165,18 +167,19 @@ describe('solaris-icons-generated', () => {
       'solid',
       'duotone',
     ]);
+    expect(SOLARIS_ICONS_METADATA['download'].availableVariants).toEqual([
+      'outline',
+      'duotone',
+    ]);
   });
 
   it('should keep open-stroke icons without background squares', () => {
     for (const name of [
-      'plus',
       'minus',
-      'x',
       'caret-down',
       'caret-left',
       'caret-right',
       'caret-up',
-      'chevron-down',
       'chevron-left',
       'chevron-right',
       'chevron-up',
@@ -192,7 +195,6 @@ describe('solaris-icons-generated', () => {
       'up-left-arrow',
       'up-right-arrow',
       'left-arrow',
-      'right-arrow',
       'sort',
       'sort-asc',
       'sort-desc',
@@ -221,6 +223,11 @@ describe('solaris-icons-generated', () => {
         'duotone',
       ]);
     }
+    for (const name of ['plus', 'x', 'chevron-down', 'right-arrow']) {
+      expect(SOLARIS_ICONS_METADATA[name].availableVariants, name).toEqual([
+        'outline',
+      ]);
+    }
   });
 
   it('should keep loader, dot, slash and ellipsis outline-only', () => {
@@ -236,6 +243,21 @@ describe('solaris-icons-generated', () => {
     ]) {
       expect(SOLARIS_ICONS_METADATA[name].availableVariants).toEqual([
         'outline',
+      ]);
+    }
+  });
+
+  it('should reflect the pilot-approved variant availability', () => {
+    expect(SOLARIS_ICONS_METADATA['heart'].availableVariants).toEqual([
+      'outline',
+      'solid',
+      'duotone',
+    ]);
+    for (const name of ['calendar', 'file-text', 'folder', 'home', 'lock']) {
+      expect(SOLARIS_ICONS_METADATA[name].availableVariants, name).toEqual([
+        'outline',
+        'solid',
+        'duotone',
       ]);
     }
   });

@@ -100,10 +100,10 @@ describe('IconographyStudy', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('marks heart as a new concept without current art', () => {
+  it('marks heart as an incorporated new concept with current art', () => {
     const heart = cardFor('heart');
     expect(heart.textContent).toContain('New concept');
-    expect(heart.textContent).toContain('No current icon');
+    expect(heart.textContent).not.toContain('No current icon');
   });
 
   it('keeps line icons outline-only without faked variants', () => {

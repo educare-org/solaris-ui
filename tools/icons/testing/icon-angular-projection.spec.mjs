@@ -7,6 +7,7 @@ import {
   flattenToElements,
   projectAngularArtifacts,
   projectDefinition,
+  stripAuthoringAttributes,
   synthesizeDuotoneInner,
   synthesizeSolidInner,
 } from '../icon-angular-projection.mjs';
@@ -44,11 +45,11 @@ describe('angular projection parity', () => {
   it('preserves the full legacy inventory', () => {
     const { result, sources } = compileCollectionWithSources(COLLECTION_DIR);
     const projected = projectAngularArtifacts(result.concepts, sources);
-    expect(result.concepts).toHaveLength(226);
-    expect(projected.definitions).toHaveLength(226);
-    expect(Object.keys(projected.metadata)).toHaveLength(226);
-    expect(Object.keys(projected.solids)).toHaveLength(183);
-    expect(Object.keys(projected.duotones)).toHaveLength(183);
+    expect(result.concepts).toHaveLength(227);
+    expect(projected.definitions).toHaveLength(227);
+    expect(Object.keys(projected.metadata)).toHaveLength(227);
+    expect(Object.keys(projected.solids)).toHaveLength(178);
+    expect(Object.keys(projected.duotones)).toHaveLength(180);
     for (const concept of result.concepts) {
       expect(projected.metadata[concept.name]).toBeDefined();
       expect(
@@ -82,17 +83,34 @@ describe('angular projection parity', () => {
       if (!source) continue;
       if (source.solid !== undefined) {
         expect(projected.solids[concept.name]).toBe(
-          extractInner(source.solid, `${concept.name}/solid.svg`),
+          stripAuthoringAttributes(
+            extractInner(source.solid, `${concept.name}/solid.svg`),
+          ),
         );
       }
       if (source.duotone !== undefined) {
         expect(projected.duotones[concept.name]).toBe(
-          extractInner(source.duotone, `${concept.name}/duotone.svg`),
+          stripAuthoringAttributes(
+            extractInner(source.duotone, `${concept.name}/duotone.svg`),
+          ),
         );
       }
     }
     const search = result.concepts.find((item) => item.name === 'search');
     expect(search).toBeDefined();
+  });
+
+  it('strips authoring-only layer semantics from the legacy projection', () => {
+    const { result, sources } = compileCollectionWithSources(COLLECTION_DIR);
+    const projected = projectAngularArtifacts(result.concepts, sources);
+    const home = projected.duotones['home'];
+    expect(home).toBeDefined();
+    expect(home).not.toContain('data-layer');
+    expect(home).not.toContain('data-treatment');
+    expect(home).toContain('fill-opacity="0.2"');
+    const raw = extractInner(sources['home'].duotone, 'home/duotone.svg');
+    expect(raw).toContain('data-layer="secondary"');
+    expect(stripAuthoringAttributes(raw)).toBe(home);
   });
 
   it('derives the three synthetic geometries from shared logic only', () => {

@@ -569,9 +569,7 @@ export const SOLARIS_ICONS_METADATA: Record<string, SolarisIconMetadata> = {
     "aliases": [],
     "class": "stroke-only",
     "availableVariants": [
-      "outline",
-      "solid",
-      "duotone"
+      "outline"
     ]
   },
   "chevron-first": {
@@ -1037,7 +1035,6 @@ export const SOLARIS_ICONS_METADATA: Record<string, SolarisIconMetadata> = {
     "class": "stroke-only",
     "availableVariants": [
       "outline",
-      "solid",
       "duotone"
     ]
   },
@@ -1453,6 +1450,21 @@ export const SOLARIS_ICONS_METADATA: Record<string, SolarisIconMetadata> = {
       "fone",
       "audio",
       "headphones"
+    ],
+    "aliases": [],
+    "class": "stroke-only",
+    "availableVariants": [
+      "outline",
+      "solid",
+      "duotone"
+    ]
+  },
+  "heart": {
+    "categories": [
+      "actions"
+    ],
+    "keywords": [
+      "heart"
     ],
     "aliases": [],
     "class": "stroke-only",
@@ -2416,9 +2428,7 @@ export const SOLARIS_ICONS_METADATA: Record<string, SolarisIconMetadata> = {
     "aliases": [],
     "class": "stroke-only",
     "availableVariants": [
-      "outline",
-      "solid",
-      "duotone"
+      "outline"
     ]
   },
   "podium": {
@@ -2615,9 +2625,7 @@ export const SOLARIS_ICONS_METADATA: Record<string, SolarisIconMetadata> = {
     "aliases": [],
     "class": "stroke-only",
     "availableVariants": [
-      "outline",
-      "solid",
-      "duotone"
+      "outline"
     ]
   },
   "rocket": {
@@ -2751,7 +2759,6 @@ export const SOLARIS_ICONS_METADATA: Record<string, SolarisIconMetadata> = {
     "class": "stroke-only",
     "availableVariants": [
       "outline",
-      "solid",
       "duotone"
     ]
   },
@@ -3874,9 +3881,7 @@ export const SOLARIS_ICONS_METADATA: Record<string, SolarisIconMetadata> = {
     "aliases": [],
     "class": "stroke-only",
     "availableVariants": [
-      "outline",
-      "solid",
-      "duotone"
+      "outline"
     ]
   }
 };

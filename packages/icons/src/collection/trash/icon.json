@@ -10,11 +10,12 @@
     "pt-BR": ["lixeira", "excluir", "apagar"],
     "es-419": ["papelera", "eliminar", "borrar"]
   },
-  "provenance": "unknown",
+  "provenance": "Solaris Design Lab iconography pilot",
   "legacy": {
     "class": "stroke-only",
     "viewBox": "0 0 24 24",
-    "availableVariants": ["outline"],
+    "availableVariants": ["outline", "solid", "duotone"],
     "keywords": ["delete", "remove", "excluir", "lixeira"]
-  }
+  },
+  "artworkNotes": "Pilot preserved (outline/solid/duotone); secondary: Slat strokes. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed."
 }

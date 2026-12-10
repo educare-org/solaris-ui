@@ -406,13 +406,11 @@
       "name": "chevron-down",
       "availability": {
         "outline": "dedicated",
-        "solid": "dedicated",
-        "duotone": "dedicated"
+        "solid": "absent",
+        "duotone": "absent"
       },
       "effectiveVariants": [
-        "outline",
-        "solid",
-        "duotone"
+        "outline"
       ]
     },
     {
@@ -751,12 +749,11 @@
       "name": "download",
       "availability": {
         "outline": "dedicated",
-        "solid": "dedicated",
+        "solid": "absent",
         "duotone": "dedicated"
       },
       "effectiveVariants": [
         "outline",
-        "solid",
         "duotone"
       ]
     },
@@ -1064,6 +1061,19 @@
     },
     {
       "name": "headphones",
+      "availability": {
+        "outline": "dedicated",
+        "solid": "dedicated",
+        "duotone": "dedicated"
+      },
+      "effectiveVariants": [
+        "outline",
+        "solid",
+        "duotone"
+      ]
+    },
+    {
+      "name": "heart",
       "availability": {
         "outline": "dedicated",
         "solid": "dedicated",
@@ -1770,13 +1780,11 @@
       "name": "plus",
       "availability": {
         "outline": "dedicated",
-        "solid": "dedicated",
-        "duotone": "dedicated"
+        "solid": "absent",
+        "duotone": "absent"
       },
       "effectiveVariants": [
-        "outline",
-        "solid",
-        "duotone"
+        "outline"
       ]
     },
     {
@@ -1922,13 +1930,11 @@
       "name": "right-arrow",
       "availability": {
         "outline": "dedicated",
-        "solid": "dedicated",
-        "duotone": "dedicated"
+        "solid": "absent",
+        "duotone": "absent"
       },
       "effectiveVariants": [
-        "outline",
-        "solid",
-        "duotone"
+        "outline"
       ]
     },
     {
@@ -2022,12 +2028,11 @@
       "name": "search",
       "availability": {
         "outline": "dedicated",
-        "solid": "dedicated",
+        "solid": "absent",
         "duotone": "dedicated"
       },
       "effectiveVariants": [
         "outline",
-        "solid",
         "duotone"
       ]
     },
@@ -2845,13 +2850,11 @@
       "name": "x",
       "availability": {
         "outline": "dedicated",
-        "solid": "dedicated",
-        "duotone": "dedicated"
+        "solid": "absent",
+        "duotone": "absent"
       },
       "effectiveVariants": [
-        "outline",
-        "solid",
-        "duotone"
+        "outline"
       ]
     }
   ]

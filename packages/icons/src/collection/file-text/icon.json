@@ -10,11 +10,12 @@
     "pt-BR": ["documento", "texto", "arquivo"],
     "es-419": ["documento", "texto", "archivo"]
   },
-  "provenance": "unknown",
+  "provenance": "Solaris Design Lab iconography pilot",
   "legacy": {
     "class": "stroke-only",
     "viewBox": "0 0 24 24",
-    "availableVariants": ["outline"],
+    "availableVariants": ["outline", "solid", "duotone"],
     "keywords": ["document", "documento"]
-  }
+  },
+  "artworkNotes": "Pilot preserved (outline/solid/duotone); secondary: Paper mass. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed."
 }

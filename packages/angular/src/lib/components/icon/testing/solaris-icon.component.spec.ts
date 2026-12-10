@@ -100,7 +100,7 @@ describe('SolarisIconComponent', () => {
     const svg = fixture.nativeElement.querySelector('svg');
     expect(svg.getAttribute('fill')).toBe('none');
     expect(svg.getAttribute('stroke')).toBe('currentColor');
-    expect(svg.getAttribute('stroke-width')).toBe('3');
+    expect(svg.getAttribute('stroke-width')).toBe('1.75');
     expect(svg.getAttribute('stroke-linecap')).toBe('round');
     expect(svg.getAttribute('stroke-linejoin')).toBe('round');
   });
@@ -221,6 +221,43 @@ describe('SolarisIconComponent', () => {
     const layer = fixture.nativeElement.querySelector('g[opacity="0.25"]');
     expect(layer).toBeTruthy();
     expect(fixture.componentInstance.isFallback()).toBe(false);
+  });
+
+  it('should carry root paint for bare Duotone primary repaints', () => {
+    configureTesting();
+    fixture.componentRef.setInput('name', 'heart');
+    fixture.componentRef.setInput('variant', 'duotone');
+    fixture.detectChanges();
+
+    const svg = fixture.nativeElement.querySelector('svg');
+    expect(svg.getAttribute('fill')).toBe('none');
+    expect(svg.getAttribute('stroke')).toBe('currentColor');
+    expect(svg.getAttribute('stroke-width')).toBe('1.75');
+    expect(fixture.componentInstance.isFallback()).toBe(false);
+
+    const paths = fixture.nativeElement.querySelectorAll('svg path');
+    expect(paths.length).toBe(2);
+    expect(paths[0].getAttribute('fill')).toBe('currentColor');
+    expect(paths[1].getAttribute('fill')).toBeFalsy();
+    expect(paths[1].getAttribute('stroke')).toBeFalsy();
+  });
+
+  it('should render Duotone dim tracks through inherited stroke', () => {
+    configureTesting();
+    fixture.componentRef.setInput('name', 'settings');
+    fixture.componentRef.setInput('variant', 'duotone');
+    fixture.detectChanges();
+
+    const svg = fixture.nativeElement.querySelector('svg');
+    expect(svg.getAttribute('stroke')).toBe('currentColor');
+    expect(fixture.componentInstance.isFallback()).toBe(false);
+
+    const track = fixture.nativeElement.querySelector(
+      'svg path[opacity="0.2"]',
+    );
+    expect(track).toBeTruthy();
+    expect(track.getAttribute('fill')).toBe('none');
+    expect(track.getAttribute('stroke')).toBeFalsy();
   });
 
   it('should render key outline with stroke despite filled dot', () => {

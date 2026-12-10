@@ -10,11 +10,12 @@
     "pt-BR": ["buscar", "procurar", "lupa"],
     "es-419": ["buscar", "lupa"]
   },
-  "provenance": "unknown",
+  "provenance": "Solaris Design Lab iconography pilot",
   "legacy": {
     "class": "stroke-only",
     "viewBox": "0 0 24 24",
-    "availableVariants": ["outline"],
+    "availableVariants": ["outline", "duotone"],
     "keywords": ["find", "buscar", "procurar"]
-  }
+  },
+  "artworkNotes": "Pilot refined (outline/duotone); secondary: Lens interior disc; handle 2.25 optical compensation against 1.75 ring. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed."
 }

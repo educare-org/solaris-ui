@@ -10,11 +10,12 @@
     "pt-BR": ["usuário", "usuario", "pessoa", "perfil"],
     "es-419": ["usuario", "persona", "perfil"]
   },
-  "provenance": "unknown",
+  "provenance": "Solaris Design Lab iconography pilot",
   "legacy": {
     "class": "stroke-only",
     "viewBox": "0 0 24 24",
-    "availableVariants": ["outline"],
+    "availableVariants": ["outline", "solid", "duotone"],
     "keywords": ["person", "usuario", "pessoa"]
-  }
+  },
+  "artworkNotes": "Pilot redesigned (outline/solid/duotone); secondary: Head and body mass; Solid head raised for breathing room. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed."
 }

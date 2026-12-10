@@ -302,10 +302,29 @@ describe('icon conformance', () => {
   });
 
   it('marks legacy collection artwork as legacy-unconfirmed and authored work as authored', () => {
+    const authoredDuotone = new Set([
+      'calendar',
+      'download',
+      'file-text',
+      'folder',
+      'heart',
+      'home',
+      'lock',
+      'notification',
+      'search',
+      'security',
+      'settings',
+      'trash',
+      'user',
+    ]);
     const { concepts } = compileCollection(COLLECTION_DIR);
     for (const concept of concepts) {
-      for (const artwork of Object.values(concept.artworks)) {
-        expect(artwork?.semanticsProvenance).toBe('legacy-unconfirmed');
+      for (const [variant, artwork] of Object.entries(concept.artworks)) {
+        if (variant === 'duotone' && authoredDuotone.has(concept.name)) {
+          expect(artwork?.semanticsProvenance).toBe('authored');
+        } else {
+          expect(artwork?.semanticsProvenance).toBe('legacy-unconfirmed');
+        }
       }
     }
     const authored = buildConcept('candidate', testMetadata(), {

@@ -58,17 +58,19 @@ const searchConcept: SolarisIconConcept = {
       'pt-BR': ['buscar', 'procurar', 'lupa'],
       'es-419': ['buscar', 'lupa'],
     },
-    provenance: 'unknown',
+    provenance: 'Solaris Design Lab iconography pilot',
+    artworkNotes:
+      'Pilot refined (outline/duotone); secondary: Lens interior disc; handle 2.25 optical compensation against 1.75 ring. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.',
     legacy: {
       class: 'stroke-only',
       viewBox: '0 0 24 24',
-      availableVariants: ['outline'],
+      availableVariants: ['outline', 'duotone'],
       keywords: ['find', 'buscar', 'procurar'],
     },
   },
   availability: {
     outline: 'dedicated',
-    solid: 'dedicated',
+    solid: 'absent',
     duotone: 'dedicated',
   },
   artworks: {
@@ -76,68 +78,22 @@ const searchConcept: SolarisIconConcept = {
       variant: 'outline',
       viewBox: '0 0 24 24',
       semanticsProvenance: 'legacy-unconfirmed',
-      rootPresentation: {},
+      rootPresentation: {
+        fill: 'none',
+        stroke: 'currentColor',
+        strokeWidth: 1.75,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round',
+      },
       nodes: [
-        { tag: 'circle', attrs: { cx: 11, cy: 11, r: 8 }, children: [] },
-        {
-          tag: 'line',
-          attrs: { x1: 21, y1: 21, x2: 16.65, y2: 16.65 },
-          children: [],
-        },
-      ],
-    },
-    solid: {
-      variant: 'solid',
-      viewBox: '0 0 24 24',
-      semanticsProvenance: 'legacy-unconfirmed',
-      rootPresentation: {},
-      nodes: [
-        {
-          tag: 'mask',
-          attrs: { id: 'search-solid-mask' },
-          children: [
-            {
-              tag: 'circle',
-              attrs: { cx: 11, cy: 11, r: 8, fill: '#fff' },
-              children: [],
-            },
-            {
-              tag: 'line',
-              attrs: {
-                x1: 21,
-                y1: 21,
-                x2: 16.65,
-                y2: 16.65,
-                stroke: '#000',
-                strokeWidth: 3,
-                strokeLinecap: 'round',
-              },
-              children: [],
-            },
-          ],
-        },
         {
           tag: 'circle',
-          attrs: {
-            cx: 11,
-            cy: 11,
-            r: 8,
-            fill: 'currentColor',
-            mask: 'url(#search-solid-mask)',
-          },
+          attrs: { cx: 10.75, cy: 10.75, r: 6.5 },
           children: [],
         },
         {
-          tag: 'line',
-          attrs: {
-            x1: 21,
-            y1: 21,
-            x2: 16.65,
-            y2: 16.65,
-            stroke: 'currentColor',
-            strokeWidth: 2.5,
-            strokeLinecap: 'round',
-          },
+          tag: 'path',
+          attrs: { d: 'M15.9 15.9 20.5 20.5', strokeWidth: 2.25 },
           children: [],
         },
       ],
@@ -145,44 +101,36 @@ const searchConcept: SolarisIconConcept = {
     duotone: {
       variant: 'duotone',
       viewBox: '0 0 24 24',
-      semanticsProvenance: 'legacy-unconfirmed',
-      rootPresentation: {},
+      semanticsProvenance: 'authored',
+      rootPresentation: {
+        fill: 'none',
+        stroke: 'currentColor',
+        strokeWidth: 1.75,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round',
+      },
       nodes: [
         {
           tag: 'circle',
           attrs: {
-            cx: 11,
-            cy: 11,
-            r: 8,
+            cx: 10.75,
+            cy: 10.75,
+            r: 6.5,
             fill: 'currentColor',
-            opacity: 0.2,
+            fillOpacity: '0.2',
+            stroke: 'none',
           },
           semantics: { role: 'secondary', treatment: 'fill' },
           children: [],
         },
         {
           tag: 'circle',
-          attrs: {
-            cx: 11,
-            cy: 11,
-            r: 8,
-            fill: 'none',
-            stroke: 'currentColor',
-            strokeWidth: 2,
-          },
+          attrs: { cx: 10.75, cy: 10.75, r: 6.5 },
           children: [],
         },
         {
-          tag: 'line',
-          attrs: {
-            x1: 21,
-            y1: 21,
-            x2: 16.65,
-            y2: 16.65,
-            stroke: 'currentColor',
-            strokeWidth: 2,
-            strokeLinecap: 'round',
-          },
+          tag: 'path',
+          attrs: { d: 'M15.9 15.9 20.5 20.5', strokeWidth: 2.25 },
           children: [],
         },
       ],
@@ -204,17 +152,19 @@ const downloadConcept: SolarisIconConcept = {
       'pt-BR': ['baixar', 'download', 'seta'],
       'es-419': ['descargar', 'flecha'],
     },
-    provenance: 'unknown',
+    provenance: 'Solaris Design Lab iconography pilot',
+    artworkNotes:
+      'Pilot preserved (outline/duotone); secondary: Tray stroke. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.',
     legacy: {
       class: 'stroke-only',
       viewBox: '0 0 24 24',
-      availableVariants: ['outline'],
+      availableVariants: ['outline', 'duotone'],
       keywords: ['baixar'],
     },
   },
   availability: {
     outline: 'dedicated',
-    solid: 'dedicated',
+    solid: 'absent',
     duotone: 'dedicated',
   },
   artworks: {
@@ -225,7 +175,7 @@ const downloadConcept: SolarisIconConcept = {
       rootPresentation: {
         fill: 'none',
         stroke: 'currentColor',
-        strokeWidth: 2,
+        strokeWidth: 1.75,
         strokeLinecap: 'round',
         strokeLinejoin: 'round',
       },
@@ -247,98 +197,36 @@ const downloadConcept: SolarisIconConcept = {
         },
       ],
     },
-    solid: {
-      variant: 'solid',
-      viewBox: '0 0 24 24',
-      semanticsProvenance: 'legacy-unconfirmed',
-      rootPresentation: {},
-      nodes: [
-        {
-          tag: 'path',
-          attrs: {
-            d: 'M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4',
-            fill: 'none',
-            stroke: 'currentColor',
-            strokeWidth: 2,
-            strokeLinecap: 'round',
-            strokeLinejoin: 'round',
-          },
-          children: [],
-        },
-        {
-          tag: 'polyline',
-          attrs: {
-            points: '7 10 12 15 17 10',
-            fill: 'none',
-            stroke: 'currentColor',
-            strokeWidth: 2,
-            strokeLinecap: 'round',
-            strokeLinejoin: 'round',
-          },
-          children: [],
-        },
-        {
-          tag: 'line',
-          attrs: {
-            x1: 12,
-            y1: 15,
-            x2: 12,
-            y2: 3,
-            fill: 'none',
-            stroke: 'currentColor',
-            strokeWidth: 2,
-            strokeLinecap: 'round',
-            strokeLinejoin: 'round',
-          },
-          children: [],
-        },
-      ],
-    },
     duotone: {
       variant: 'duotone',
       viewBox: '0 0 24 24',
-      semanticsProvenance: 'legacy-unconfirmed',
-      rootPresentation: {},
+      semanticsProvenance: 'authored',
+      rootPresentation: {
+        fill: 'none',
+        stroke: 'currentColor',
+        strokeWidth: 1.75,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round',
+      },
       nodes: [
         {
           tag: 'path',
           attrs: {
             d: 'M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4',
             fill: 'none',
-            stroke: 'currentColor',
-            strokeWidth: 2,
-            strokeLinecap: 'round',
-            strokeLinejoin: 'round',
-            opacity: 0.25,
+            opacity: '0.2',
           },
           semantics: { role: 'secondary', treatment: 'dim' },
           children: [],
         },
         {
           tag: 'polyline',
-          attrs: {
-            points: '7 10 12 15 17 10',
-            fill: 'none',
-            stroke: 'currentColor',
-            strokeWidth: 2,
-            strokeLinecap: 'round',
-            strokeLinejoin: 'round',
-          },
+          attrs: { points: '7 10 12 15 17 10' },
           children: [],
         },
         {
           tag: 'line',
-          attrs: {
-            x1: 12,
-            y1: 15,
-            x2: 12,
-            y2: 3,
-            fill: 'none',
-            stroke: 'currentColor',
-            strokeWidth: 2,
-            strokeLinecap: 'round',
-            strokeLinejoin: 'round',
-          },
+          attrs: { x1: 12, y1: 15, x2: 12, y2: 3 },
           children: [],
         },
       ],
@@ -360,11 +248,13 @@ const homeConcept: SolarisIconConcept = {
       'pt-BR': ['casa', 'início', 'inicio'],
       'es-419': ['casa', 'inicio'],
     },
-    provenance: 'unknown',
+    provenance: 'Solaris Design Lab iconography pilot',
+    artworkNotes:
+      'Pilot redesigned (outline/solid/duotone); secondary: House body; open voided doorway approved (evenodd). See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.',
     legacy: {
       class: 'stroke-only',
       viewBox: '0 0 24 24',
-      availableVariants: ['outline'],
+      availableVariants: ['outline', 'solid', 'duotone'],
       keywords: ['house', 'inicio', 'casa'],
     },
   },
@@ -381,7 +271,7 @@ const homeConcept: SolarisIconConcept = {
       rootPresentation: {
         fill: 'none',
         stroke: 'currentColor',
-        strokeWidth: 2,
+        strokeWidth: 1.75,
         strokeLinecap: 'round',
         strokeLinejoin: 'round',
       },
@@ -404,46 +294,28 @@ const homeConcept: SolarisIconConcept = {
       variant: 'solid',
       viewBox: '0 0 24 24',
       semanticsProvenance: 'legacy-unconfirmed',
-      rootPresentation: {},
+      rootPresentation: {
+        fill: 'currentColor',
+        stroke: 'none',
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round',
+      },
       nodes: [
         {
-          tag: 'mask',
-          attrs: { id: 'home-solid-mask' },
-          children: [
-            {
-              tag: 'path',
-              attrs: {
-                d: 'M3 10a2 2 0 01.709-1.528l7-6a2 2 0 012.582 0l7 6A2 2 0 0121 10v9a2 2 0 01-2 2H5a2 2 0 01-2-2z',
-                fill: '#fff',
-                stroke: '#fff',
-                strokeWidth: 2,
-                strokeLinejoin: 'round',
-              },
-              children: [],
-            },
-            {
-              tag: 'path',
-              attrs: {
-                d: 'M14.5 21v-8a1 1 0 00-1-1h-3a1 1 0 00-1 1v8',
-                fill: 'none',
-                stroke: '#000',
-                strokeWidth: 2.5,
-                strokeLinecap: 'round',
-                strokeLinejoin: 'round',
-              },
-              children: [],
-            },
-          ],
+          tag: 'path',
+          attrs: {
+            d: 'M3 10a2 2 0 01.709-1.528l7-6a2 2 0 012.582 0l7 6A2 2 0 0121 10v9a2 2 0 01-2 2H5a2 2 0 01-2-2z M14.5 21v-8a1 1 0 00-1-1h-3a1 1 0 00-1 1v8Z',
+            fillRule: 'evenodd',
+          },
+          children: [],
         },
         {
           tag: 'path',
           attrs: {
             d: 'M3 10a2 2 0 01.709-1.528l7-6a2 2 0 012.582 0l7 6A2 2 0 0121 10v9a2 2 0 01-2 2H5a2 2 0 01-2-2z',
-            fill: 'currentColor',
+            fill: 'none',
             stroke: 'currentColor',
-            strokeWidth: 2,
-            strokeLinejoin: 'round',
-            mask: 'url(#home-solid-mask)',
+            strokeWidth: 1.75,
           },
           children: [],
         },
@@ -452,18 +324,22 @@ const homeConcept: SolarisIconConcept = {
     duotone: {
       variant: 'duotone',
       viewBox: '0 0 24 24',
-      semanticsProvenance: 'legacy-unconfirmed',
-      rootPresentation: {},
+      semanticsProvenance: 'authored',
+      rootPresentation: {
+        fill: 'none',
+        stroke: 'currentColor',
+        strokeWidth: 1.75,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round',
+      },
       nodes: [
         {
           tag: 'path',
           attrs: {
             d: 'M3 10a2 2 0 01.709-1.528l7-6a2 2 0 012.582 0l7 6A2 2 0 0121 10v9a2 2 0 01-2 2H5a2 2 0 01-2-2z',
             fill: 'currentColor',
-            opacity: 0.25,
-            stroke: 'currentColor',
-            strokeWidth: 2,
-            strokeLinejoin: 'round',
+            fillOpacity: '0.2',
+            stroke: 'none',
           },
           semantics: { role: 'secondary', treatment: 'fill' },
           children: [],
@@ -472,23 +348,12 @@ const homeConcept: SolarisIconConcept = {
           tag: 'path',
           attrs: {
             d: 'M3 10a2 2 0 01.709-1.528l7-6a2 2 0 012.582 0l7 6A2 2 0 0121 10v9a2 2 0 01-2 2H5a2 2 0 01-2-2z',
-            fill: 'none',
-            stroke: 'currentColor',
-            strokeWidth: 2,
-            strokeLinejoin: 'round',
           },
           children: [],
         },
         {
           tag: 'path',
-          attrs: {
-            d: 'M14.5 21v-8a1 1 0 00-1-1h-3a1 1 0 00-1 1v8',
-            fill: 'none',
-            stroke: 'currentColor',
-            strokeWidth: 2,
-            strokeLinecap: 'round',
-            strokeLinejoin: 'round',
-          },
+          attrs: { d: 'M14.5 21v-8a1 1 0 00-1-1h-3a1 1 0 00-1 1v8' },
           children: [],
         },
       ],
@@ -700,10 +565,142 @@ const contrastConcept: SolarisIconConcept = {
   },
 };
 
+// Grounded in the shipped cancel artwork: the only dedicated Solid in the
+// pilot-adjacent fixtures that still carries a mask-based knockout. It
+// exercises masks and internal references as model data.
+const cancelConcept: SolarisIconConcept = {
+  name: 'cancel',
+  metadata: {
+    categories: ['status'],
+    description: {
+      'en-US': 'Circle with diagonal slash',
+      'pt-BR': 'Círculo com barra diagonal',
+      'es-419': 'Círculo con barra diagonal',
+    },
+    keywords: {
+      'en-US': ['cancel', 'close', 'block'],
+      'pt-BR': ['cancelar', 'fechar', 'bloquear'],
+      'es-419': ['cancelar', 'cerrar', 'bloquear'],
+    },
+    provenance: 'unknown',
+    legacy: {
+      class: 'stroke-only',
+      viewBox: '0 0 24 24',
+      availableVariants: ['outline'],
+      keywords: ['close', 'cancelar'],
+    },
+  },
+  availability: {
+    outline: 'dedicated',
+    solid: 'dedicated',
+    duotone: 'dedicated',
+  },
+  artworks: {
+    outline: {
+      variant: 'outline',
+      viewBox: '0 0 24 24',
+      semanticsProvenance: 'legacy-unconfirmed',
+      rootPresentation: {
+        fill: 'none',
+        stroke: 'currentColor',
+        strokeWidth: 2,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round',
+      },
+      nodes: [
+        { tag: 'circle', attrs: { cx: 12, cy: 12, r: 10 }, children: [] },
+        {
+          tag: 'path',
+          attrs: { d: 'M4.929 4.929 19.07 19.071' },
+          children: [],
+        },
+      ],
+    },
+    solid: {
+      variant: 'solid',
+      viewBox: '0 0 24 24',
+      semanticsProvenance: 'legacy-unconfirmed',
+      rootPresentation: {},
+      nodes: [
+        {
+          tag: 'mask',
+          attrs: { id: 'cancel-solid-mask' },
+          children: [
+            {
+              tag: 'circle',
+              attrs: { cx: 12, cy: 12, r: 10, fill: '#fff' },
+              children: [],
+            },
+            {
+              tag: 'path',
+              attrs: {
+                d: 'M4.929 4.929 19.07 19.071',
+                stroke: '#000',
+                strokeWidth: 3,
+                strokeLinecap: 'round',
+                fill: 'none',
+              },
+              children: [],
+            },
+          ],
+        },
+        {
+          tag: 'circle',
+          attrs: {
+            cx: 12,
+            cy: 12,
+            r: 10,
+            fill: 'currentColor',
+            mask: 'url(#cancel-solid-mask)',
+          },
+          children: [],
+        },
+      ],
+    },
+    duotone: {
+      variant: 'duotone',
+      viewBox: '0 0 24 24',
+      semanticsProvenance: 'legacy-unconfirmed',
+      rootPresentation: {},
+      nodes: [
+        {
+          tag: 'circle',
+          attrs: { cx: 12, cy: 12, r: 10, fill: 'currentColor', opacity: 0.2 },
+          children: [],
+        },
+        {
+          tag: 'circle',
+          attrs: {
+            cx: 12,
+            cy: 12,
+            r: 10,
+            fill: 'none',
+            stroke: 'currentColor',
+            strokeWidth: 2,
+          },
+          children: [],
+        },
+        {
+          tag: 'path',
+          attrs: {
+            d: 'M4.929 4.929 19.07 19.071',
+            fill: 'none',
+            stroke: 'currentColor',
+            strokeWidth: 2,
+            strokeLinecap: 'round',
+          },
+          children: [],
+        },
+      ],
+    },
+  },
+};
+
 const concepts = [
   searchConcept,
   downloadConcept,
   homeConcept,
+  cancelConcept,
   googleConcept,
   bookmarkConcept,
   contrastConcept,
@@ -803,8 +800,8 @@ describe('icon domain model', () => {
       treatment: 'fill',
     });
     expect(secondary?.attrs['fill']).toBe('currentColor');
-    expect(secondary?.attrs['opacity']).toBe(0.2);
-    expect(secondary?.attrs['stroke']).toBeUndefined();
+    expect(secondary?.attrs['fillOpacity']).toBe('0.2');
+    expect(secondary?.attrs['stroke']).toBe('none');
 
     const primary = duotone?.nodes[1];
     expect(primary?.semantics).toBeUndefined();
@@ -821,7 +818,7 @@ describe('icon domain model', () => {
       treatment: 'dim',
     });
     expect(secondary?.attrs['fill']).toBe('none');
-    expect(secondary?.attrs['opacity']).toBe(0.25);
+    expect(secondary?.attrs['opacity']).toBe('0.2');
 
     const primaries = (duotone?.nodes ?? []).slice(1);
     expect(primaries.length).toBeGreaterThan(0);
@@ -833,23 +830,23 @@ describe('icon domain model', () => {
   });
 
   it('represents masks and internal references as data without authorizing rendering', () => {
-    const solid = searchConcept.artworks['solid'];
+    const solid = cancelConcept.artworks['solid'];
     const mask = solid?.nodes[0];
     expect(mask?.tag).toBe('mask');
-    expect(mask?.attrs['id']).toBe('search-solid-mask');
+    expect(mask?.attrs['id']).toBe('cancel-solid-mask');
     expect(mask?.children).toHaveLength(2);
 
     const painted = solid?.nodes[1];
-    expect(painted?.attrs['mask']).toBe('url(#search-solid-mask)');
+    expect(painted?.attrs['mask']).toBe('url(#cancel-solid-mask)');
     expect(mask?.children[0]?.attrs['fill']).toBe('#fff');
     expect(mask?.children[1]?.attrs['stroke']).toBe('#000');
   });
 
   it('keeps per-element optical compensation separate from root presentation', () => {
-    const solid = searchConcept.artworks['solid'];
-    expect(solid?.rootPresentation['strokeWidth']).toBeUndefined();
-    expect(solid?.nodes[2]?.attrs['strokeWidth']).toBe(2.5);
-    expect(solid?.nodes[0]?.children[1]?.attrs['strokeWidth']).toBe(3);
+    const outline = searchConcept.artworks['outline'];
+    expect(outline?.rootPresentation['strokeWidth']).toBe(1.75);
+    expect(outline?.nodes[1]?.attrs['strokeWidth']).toBe(2.25);
+    expect(outline?.nodes[0]?.attrs['strokeWidth']).toBeUndefined();
   });
 
   it('carries viewBox and root presentation on each variant artwork', () => {
@@ -865,11 +862,17 @@ describe('icon domain model', () => {
     expect(downloadConcept.artworks['outline']?.rootPresentation).toEqual({
       fill: 'none',
       stroke: 'currentColor',
-      strokeWidth: 2,
+      strokeWidth: 1.75,
       strokeLinecap: 'round',
       strokeLinejoin: 'round',
     });
-    expect(downloadConcept.artworks['duotone']?.rootPresentation).toEqual({});
+    expect(downloadConcept.artworks['duotone']?.rootPresentation).toEqual({
+      fill: 'none',
+      stroke: 'currentColor',
+      strokeWidth: 1.75,
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+    });
     expect(googleConcept.artworks['outline']?.rootPresentation).toEqual({
       fill: 'none',
     });

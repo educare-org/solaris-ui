@@ -10,12 +10,12 @@
     "pt-BR": ["configurações", "configuracoes", "config", "ajustes"],
     "es-419": ["ajustes", "configuración", "deslizadores"]
   },
-  "provenance": "unknown",
-  "artworkNotes": "Sliders control, distinct from the gear icon.",
+  "provenance": "Solaris Design Lab iconography pilot",
+  "artworkNotes": "Pilot preserved (outline/solid/duotone); secondary: Slider tracks. See Icon Design Standard 6.1; canonical SVGs from Design Lab pilot 9935c655. Pre-pilot geometry origin unconfirmed.",
   "legacy": {
     "class": "stroke-only",
     "viewBox": "0 0 24 24",
-    "availableVariants": ["outline"],
+    "availableVariants": ["outline", "solid", "duotone"],
     "keywords": ["cog", "config", "configuracoes"]
   }
 }
