@@ -1,0 +1,20 @@
+{
+  "categories": ["status"],
+  "description": {
+    "en-US": "Shield with check mark",
+    "pt-BR": "Escudo com marca de verificação",
+    "es-419": "Escudo con marca de verificación"
+  },
+  "keywords": {
+    "en-US": ["shield", "check", "secure", "verified"],
+    "pt-BR": ["escudo", "seguro", "verificado"],
+    "es-419": ["escudo", "seguro", "verificado"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["secure", "seguro"]
+  }
+}

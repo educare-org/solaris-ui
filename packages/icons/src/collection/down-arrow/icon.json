@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Arrow pointing down",
+    "pt-BR": "Seta para baixo",
+    "es-419": "Flecha hacia abajo"
+  },
+  "keywords": {
+    "en-US": ["arrow", "arrow-down", "down"],
+    "pt-BR": ["seta", "baixo"],
+    "es-419": ["flecha", "abajo"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["seta", "arrow-down"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Cookie with a bite",
+    "pt-BR": "Cookie mordido",
+    "es-419": "Galleta mordida"
+  },
+  "keywords": {
+    "en-US": ["cookie", "privacy", "consent"],
+    "pt-BR": ["cookie", "privacidade", "consentimento", "lgpd"],
+    "es-419": ["cookie", "galleta", "privacidad", "consentimiento"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["lgpd", "privacy", "privacidade"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Filter funnel",
+    "pt-BR": "Funil de filtro",
+    "es-419": "Embudo de filtro"
+  },
+  "keywords": {
+    "en-US": ["filter", "funnel", "refine"],
+    "pt-BR": ["filtro", "funil", "refinar"],
+    "es-419": ["filtro", "embudo"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["filtro"]
+  }
+}

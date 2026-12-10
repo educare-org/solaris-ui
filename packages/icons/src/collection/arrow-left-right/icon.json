@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Two-way horizontal arrow",
+    "pt-BR": "Seta horizontal de duas direções",
+    "es-419": "Flecha horizontal de dos direcciones"
+  },
+  "keywords": {
+    "en-US": ["swap", "arrow", "exchange"],
+    "pt-BR": ["trocar", "seta", "inverter"],
+    "es-419": ["intercambiar", "flecha"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["swap", "trocar"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["documents"],
+  "description": {
+    "en-US": "Receipt with zigzag edge",
+    "pt-BR": "Recibo com borda em zigue-zague",
+    "es-419": "Recibo con borde en zigzag"
+  },
+  "keywords": {
+    "en-US": ["receipt", "bill", "invoice"],
+    "pt-BR": ["recibo", "nota", "fiscal"],
+    "es-419": ["recibo", "factura", "nota"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["recibo", "nota"]
+  }
+}

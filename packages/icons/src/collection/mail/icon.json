@@ -1,0 +1,20 @@
+{
+  "categories": ["communication"],
+  "description": {
+    "en-US": "Closed envelope",
+    "pt-BR": "Envelope fechado",
+    "es-419": "Sobre cerrado"
+  },
+  "keywords": {
+    "en-US": ["mail", "email", "envelope", "letter"],
+    "pt-BR": ["email", "envelope", "correio"],
+    "es-419": ["correo", "sobre", "carta"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["email", "envelope"]
+  }
+}

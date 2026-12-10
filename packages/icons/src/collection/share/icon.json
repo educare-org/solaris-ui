@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Connected share nodes",
+    "pt-BR": "Nós de compartilhamento conectados",
+    "es-419": "Nodos de compartir conectados"
+  },
+  "keywords": {
+    "en-US": ["share", "nodes", "social"],
+    "pt-BR": ["compartilhar", "social"],
+    "es-419": ["compartir", "social"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["compartilhar"]
+  }
+}

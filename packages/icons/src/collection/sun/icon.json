@@ -1,0 +1,20 @@
+{
+  "categories": ["theme"],
+  "description": {
+    "en-US": "Sun with rays",
+    "pt-BR": "Sol com raios",
+    "es-419": "Sol con rayos"
+  },
+  "keywords": {
+    "en-US": ["sun", "light", "day"],
+    "pt-BR": ["sol", "claro", "dia"],
+    "es-419": ["sol", "claro", "día"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["light", "day", "claro", "dia"]
+  }
+}

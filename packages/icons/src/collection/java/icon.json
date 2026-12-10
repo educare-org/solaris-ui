@@ -1,0 +1,21 @@
+{
+  "categories": ["languages"],
+  "description": {
+    "en-US": "Java coffee-cup logo",
+    "pt-BR": "Logotipo xícara de café do Java",
+    "es-419": "Logotipo de taza de café de Java"
+  },
+  "keywords": {
+    "en-US": ["java", "code", "coffee", "programming"],
+    "pt-BR": ["java", "código", "programação"],
+    "es-419": ["java", "código", "programación"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Brand artwork; non-24 viewBox (485).",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 485 485",
+    "availableVariants": ["outline"],
+    "keywords": ["code"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["media"],
+  "description": {
+    "en-US": "Photo camera",
+    "pt-BR": "Câmera fotográfica",
+    "es-419": "Cámara fotográfica"
+  },
+  "keywords": {
+    "en-US": ["camera", "photo"],
+    "pt-BR": ["câmera", "camera", "foto"],
+    "es-419": ["cámara", "foto"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["photo", "foto"]
+  }
+}

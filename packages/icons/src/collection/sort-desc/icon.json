@@ -1,0 +1,20 @@
+{
+  "categories": ["table"],
+  "description": {
+    "en-US": "Descending sort arrow",
+    "pt-BR": "Seta de ordenação decrescente",
+    "es-419": "Flecha de ordenación descendente"
+  },
+  "keywords": {
+    "en-US": ["sort", "descending", "down"],
+    "pt-BR": ["ordenar", "decrescente", "ordem"],
+    "es-419": ["ordenar", "descendente"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["descending", "decrescente"]
+  }
+}

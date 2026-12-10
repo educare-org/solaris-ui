@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Calendar with day grid",
+    "pt-BR": "Calendário com grade de dias",
+    "es-419": "Calendario con cuadrícula de días"
+  },
+  "keywords": {
+    "en-US": ["calendar", "date", "schedule"],
+    "pt-BR": ["calendário", "calendario", "data", "agenda"],
+    "es-419": ["calendario", "fecha", "agenda"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["date", "calendario", "data"]
+  }
+}

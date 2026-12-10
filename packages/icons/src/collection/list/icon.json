@@ -1,0 +1,20 @@
+{
+  "categories": ["layout"],
+  "description": {
+    "en-US": "Bulleted task list",
+    "pt-BR": "Lista de tarefas com marcadores",
+    "es-419": "Lista de tareas con viñetas"
+  },
+  "keywords": {
+    "en-US": ["list", "bullets", "tasks"],
+    "pt-BR": ["lista", "marcadores", "tarefas"],
+    "es-419": ["lista", "viñetas", "tareas"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["lista"]
+  }
+}

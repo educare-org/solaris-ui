@@ -1,0 +1,20 @@
+{
+  "categories": ["status"],
+  "description": {
+    "en-US": "Octagon caution sign",
+    "pt-BR": "Sinal de atenção em octógono",
+    "es-419": "Señal de atención en octágono"
+  },
+  "keywords": {
+    "en-US": ["caution", "alert", "octagon"],
+    "pt-BR": ["atenção", "atencao", "cuidado"],
+    "es-419": ["atención", "precaución", "cuidado"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["alert", "atencao"]
+  }
+}

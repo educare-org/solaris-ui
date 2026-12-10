@@ -1,0 +1,21 @@
+{
+  "categories": ["languages"],
+  "description": {
+    "en-US": "Bash terminal window",
+    "pt-BR": "Janela de terminal Bash",
+    "es-419": "Ventana de terminal Bash"
+  },
+  "keywords": {
+    "en-US": ["bash", "terminal", "cli", "shell"],
+    "pt-BR": ["bash", "terminal"],
+    "es-419": ["bash", "terminal"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Terminal artwork shared with cli and shell; non-24 viewBox (36).",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 36 36",
+    "availableVariants": ["outline"],
+    "keywords": ["terminal", "cli"]
+  }
+}

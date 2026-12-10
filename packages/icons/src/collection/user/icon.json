@@ -1,0 +1,20 @@
+{
+  "categories": ["people"],
+  "description": {
+    "en-US": "Single person bust",
+    "pt-BR": "Busto de pessoa",
+    "es-419": "Busto de persona"
+  },
+  "keywords": {
+    "en-US": ["user", "person", "profile", "account"],
+    "pt-BR": ["usuário", "usuario", "pessoa", "perfil"],
+    "es-419": ["usuario", "persona", "perfil"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["person", "usuario", "pessoa"]
+  }
+}

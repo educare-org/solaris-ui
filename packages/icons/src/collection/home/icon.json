@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "House with doorway",
+    "pt-BR": "Casa com porta de entrada",
+    "es-419": "Casa con puerta de entrada"
+  },
+  "keywords": {
+    "en-US": ["home", "house", "start"],
+    "pt-BR": ["casa", "início", "inicio"],
+    "es-419": ["casa", "inicio"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["house", "inicio", "casa"]
+  }
+}

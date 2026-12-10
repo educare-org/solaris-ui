@@ -1,0 +1,21 @@
+{
+  "categories": ["languages"],
+  "description": {
+    "en-US": "System shell terminal window",
+    "pt-BR": "Janela de terminal do shell do sistema",
+    "es-419": "Ventana de terminal del shell del sistema"
+  },
+  "keywords": {
+    "en-US": ["shell", "terminal", "cli"],
+    "pt-BR": ["shell", "terminal"],
+    "es-419": ["shell", "terminal"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Terminal artwork shared with bash and cli; non-24 viewBox (36).",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 36 36",
+    "availableVariants": ["outline"],
+    "keywords": ["terminal", "cli"]
+  }
+}

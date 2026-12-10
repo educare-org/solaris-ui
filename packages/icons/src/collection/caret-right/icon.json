@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Right-pointing triangle",
+    "pt-BR": "Triângulo para a direita",
+    "es-419": "Triángulo hacia la derecha"
+  },
+  "keywords": {
+    "en-US": ["triangle", "caret", "right"],
+    "pt-BR": ["triângulo", "triangulo", "direita"],
+    "es-419": ["triángulo", "derecha"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "fillable",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["triangle", "triangulo"]
+  }
+}

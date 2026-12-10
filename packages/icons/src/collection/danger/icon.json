@@ -1,0 +1,20 @@
+{
+  "categories": ["status"],
+  "description": {
+    "en-US": "Error circle with exclamation",
+    "pt-BR": "Círculo de erro com exclamação",
+    "es-419": "Círculo de error con exclamación"
+  },
+  "keywords": {
+    "en-US": ["danger", "error", "stop"],
+    "pt-BR": ["erro", "perigo"],
+    "es-419": ["error", "peligro"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["error", "erro"]
+  }
+}

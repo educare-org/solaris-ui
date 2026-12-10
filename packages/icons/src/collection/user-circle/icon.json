@@ -1,0 +1,20 @@
+{
+  "categories": ["people"],
+  "description": {
+    "en-US": "Person in a circle",
+    "pt-BR": "Pessoa em círculo",
+    "es-419": "Persona en círculo"
+  },
+  "keywords": {
+    "en-US": ["user", "avatar", "circle", "profile"],
+    "pt-BR": ["usuário", "avatar", "perfil", "círculo"],
+    "es-419": ["usuario", "avatar", "perfil", "círculo"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["avatar", "perfil"]
+  }
+}

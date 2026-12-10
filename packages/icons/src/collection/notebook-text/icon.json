@@ -1,0 +1,20 @@
+{
+  "categories": ["documents"],
+  "description": {
+    "en-US": "Spiral notebook with text lines",
+    "pt-BR": "Caderno espiral com linhas de texto",
+    "es-419": "Cuaderno de espiral con líneas de texto"
+  },
+  "keywords": {
+    "en-US": ["notebook", "notes", "text"],
+    "pt-BR": ["caderno", "notas", "texto"],
+    "es-419": ["cuaderno", "notas", "texto"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["caderno"]
+  }
+}

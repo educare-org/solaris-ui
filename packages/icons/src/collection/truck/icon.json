@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Delivery truck",
+    "pt-BR": "Caminhão de entrega",
+    "es-419": "Camión de reparto"
+  },
+  "keywords": {
+    "en-US": ["truck", "delivery", "shipping"],
+    "pt-BR": ["caminhão", "caminhao", "entrega", "frete"],
+    "es-419": ["camión", "reparto", "entrega", "envío"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["delivery", "caminhao", "entrega"]
+  }
+}

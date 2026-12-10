@@ -1,0 +1,20 @@
+{
+  "categories": ["text"],
+  "description": {
+    "en-US": "Subscript baseline shift",
+    "pt-BR": "Deslocamento de linha de base inferior",
+    "es-419": "Desplazamiento de línea base inferior"
+  },
+  "keywords": {
+    "en-US": ["subscript", "sub", "formatting"],
+    "pt-BR": ["subscrito", "formatação"],
+    "es-419": ["subíndice", "formato"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["subscript", "sub", "subscrito", "formatting"]
+  }
+}

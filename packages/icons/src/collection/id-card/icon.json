@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "ID card with photo and lines",
+    "pt-BR": "Carteira de identidade com foto e linhas",
+    "es-419": "Tarjeta de identidad con foto y líneas"
+  },
+  "keywords": {
+    "en-US": ["id", "card", "identity", "badge"],
+    "pt-BR": ["identidade", "carteira", "cartão"],
+    "es-419": ["identidad", "tarjeta"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["identity", "identidade"]
+  }
+}

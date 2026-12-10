@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Graduation mortarboard",
+    "pt-BR": "Capelo de formatura",
+    "es-419": "Birrete de graduación"
+  },
+  "keywords": {
+    "en-US": ["graduation", "education", "cap", "degree"],
+    "pt-BR": ["formatura", "educacao", "educação", "capelo"],
+    "es-419": ["graduación", "educación", "birrete"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["education", "educacao"]
+  }
+}

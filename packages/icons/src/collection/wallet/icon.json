@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Leather wallet with clasp",
+    "pt-BR": "Carteira de couro com fecho",
+    "es-419": "Billetera de cuero con broche"
+  },
+  "keywords": {
+    "en-US": ["wallet", "money", "payment"],
+    "pt-BR": ["carteira", "dinheiro", "pagamento"],
+    "es-419": ["billetera", "dinero", "pago"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["carteira", "money"]
+  }
+}

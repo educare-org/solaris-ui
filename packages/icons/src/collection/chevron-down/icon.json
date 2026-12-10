@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Chevron pointing down",
+    "pt-BR": "Chevron para baixo",
+    "es-419": "Chevrón hacia abajo"
+  },
+  "keywords": {
+    "en-US": ["chevron", "arrow", "down"],
+    "pt-BR": ["chevron", "seta", "baixo"],
+    "es-419": ["chevrón", "flecha", "abajo"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["arrow", "seta"]
+  }
+}

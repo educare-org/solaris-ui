@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Calendar with sync arrows",
+    "pt-BR": "Calendário com setas de sincronização",
+    "es-419": "Calendario con flechas de sincronización"
+  },
+  "keywords": {
+    "en-US": ["calendar", "sync", "schedule"],
+    "pt-BR": ["calendário", "sincronizar", "agenda"],
+    "es-419": ["calendario", "sincronizar", "agenda"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["schedule", "agenda"]
+  }
+}

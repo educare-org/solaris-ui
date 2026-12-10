@@ -1,0 +1,20 @@
+{
+  "categories": ["text"],
+  "description": {
+    "en-US": "Justified text lines",
+    "pt-BR": "Linhas de texto justificadas",
+    "es-419": "Líneas de texto justificadas"
+  },
+  "keywords": {
+    "en-US": ["align", "justify", "text"],
+    "pt-BR": ["justificar", "texto", "alinhar"],
+    "es-419": ["justificar", "texto", "alinear"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["align", "justify", "justificar", "texto"]
+  }
+}

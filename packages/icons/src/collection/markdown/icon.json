@@ -1,0 +1,21 @@
+{
+  "categories": ["languages"],
+  "description": {
+    "en-US": "Markdown M logo",
+    "pt-BR": "Logotipo M do Markdown",
+    "es-419": "Logotipo M de Markdown"
+  },
+  "keywords": {
+    "en-US": ["markdown", "md", "docs"],
+    "pt-BR": ["markdown", "md", "documentação"],
+    "es-419": ["markdown", "md", "documentación"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Brand artwork; non-24 viewBox (-10 -5 1034 1034).",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "-10 -5 1034 1034",
+    "availableVariants": ["outline"],
+    "keywords": ["md", "docs"]
+  }
+}

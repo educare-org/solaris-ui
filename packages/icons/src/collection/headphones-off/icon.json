@@ -1,0 +1,20 @@
+{
+  "categories": ["media"],
+  "description": {
+    "en-US": "Muted headphones with slash",
+    "pt-BR": "Fones de ouvido silenciados",
+    "es-419": "Audífonos silenciados"
+  },
+  "keywords": {
+    "en-US": ["mute", "headphones-off", "silent"],
+    "pt-BR": ["mudo", "silenciado", "sem-áudio"],
+    "es-419": ["silenciado", "sin-audio"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["mute", "mudo"]
+  }
+}

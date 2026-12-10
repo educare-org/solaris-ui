@@ -1,0 +1,20 @@
+{
+  "categories": ["communication"],
+  "description": {
+    "en-US": "Inbox tray with flap",
+    "pt-BR": "Bandeja de entrada com aba",
+    "es-419": "Bandeja de entrada con solapa"
+  },
+  "keywords": {
+    "en-US": ["inbox", "email", "tray"],
+    "pt-BR": ["caixa-de-entrada", "email", "bandeja"],
+    "es-419": ["bandeja-de-entrada", "correo", "bandeja"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["email", "caixa-de-entrada"]
+  }
+}

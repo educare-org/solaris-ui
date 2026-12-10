@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Repeat-once arrow",
+    "pt-BR": "Seta de repetir uma vez",
+    "es-419": "Flecha de repetir una vez"
+  },
+  "keywords": {
+    "en-US": ["repeat", "replay-once", "once"],
+    "pt-BR": ["repetir", "uma-vez"],
+    "es-419": ["repetir", "una-vez"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["replay-once"]
+  }
+}

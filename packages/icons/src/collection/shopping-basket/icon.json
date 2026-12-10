@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Shopping basket",
+    "pt-BR": "Cesta de compras",
+    "es-419": "Cesta de compras"
+  },
+  "keywords": {
+    "en-US": ["shopping", "basket", "store"],
+    "pt-BR": ["compras", "cesta", "loja"],
+    "es-419": ["compras", "cesta", "tienda"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["cesta", "loja"]
+  }
+}

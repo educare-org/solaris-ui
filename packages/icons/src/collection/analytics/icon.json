@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Bar and line chart",
+    "pt-BR": "Gráfico de barras e linhas",
+    "es-419": "Gráfico de barras y líneas"
+  },
+  "keywords": {
+    "en-US": ["chart", "graph", "analytics", "statistics"],
+    "pt-BR": ["gráfico", "grafico", "estatísticas"],
+    "es-419": ["gráfico", "estadísticas", "analítica"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "fillable",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["chart", "graph", "grafico"]
+  }
+}

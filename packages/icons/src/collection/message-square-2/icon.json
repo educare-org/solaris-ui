@@ -1,0 +1,20 @@
+{
+  "categories": ["communication"],
+  "description": {
+    "en-US": "Square bubble with typing dots",
+    "pt-BR": "Balão quadrado com pontos de digitação",
+    "es-419": "Globo cuadrado con puntos de escritura"
+  },
+  "keywords": {
+    "en-US": ["message", "chat", "typing"],
+    "pt-BR": ["mensagem", "conversa", "chat"],
+    "es-419": ["mensaje", "conversación", "chat"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["chat"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["people"],
+  "description": {
+    "en-US": "Person with a plus sign",
+    "pt-BR": "Pessoa com sinal de adição",
+    "es-419": "Persona con signo de suma"
+  },
+  "keywords": {
+    "en-US": ["user", "add", "new", "invite"],
+    "pt-BR": ["usuário", "adicionar", "novo", "convidar"],
+    "es-419": ["usuario", "agregar", "nuevo", "invitar"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["add", "novo", "adicionar"]
+  }
+}

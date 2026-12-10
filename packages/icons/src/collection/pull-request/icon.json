@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Pull-request merge branches",
+    "pt-BR": "Ramificações de pull request para mesclar",
+    "es-419": "Ramas de pull request para fusionar"
+  },
+  "keywords": {
+    "en-US": ["pull-request", "pr", "merge"],
+    "pt-BR": ["pull-request", "pr", "mesclar"],
+    "es-419": ["pull-request", "pr", "fusionar"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["pr", "merge"]
+  }
+}

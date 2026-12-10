@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Adjustable wrench tool",
+    "pt-BR": "Chave inglesa ajustável",
+    "es-419": "Llave inglesa ajustable"
+  },
+  "keywords": {
+    "en-US": ["wrench", "tool", "settings"],
+    "pt-BR": ["chave-inglesa", "ferramenta", "ajuste"],
+    "es-419": ["llave-inglesa", "herramienta", "ajuste"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "fillable",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["tool", "ferramenta"]
+  }
+}

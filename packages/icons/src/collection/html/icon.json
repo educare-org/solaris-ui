@@ -1,0 +1,21 @@
+{
+  "categories": ["languages"],
+  "description": {
+    "en-US": "HTML5 shield logo",
+    "pt-BR": "Logotipo escudo do HTML5",
+    "es-419": "Logotipo de escudo de HTML5"
+  },
+  "keywords": {
+    "en-US": ["html", "markup", "code", "web"],
+    "pt-BR": ["html", "marcação", "código", "web"],
+    "es-419": ["html", "marcado", "código", "web"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Brand artwork; non-24 viewBox (299.215).",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 299.215 299.215",
+    "availableVariants": ["outline"],
+    "keywords": ["markup", "code"]
+  }
+}

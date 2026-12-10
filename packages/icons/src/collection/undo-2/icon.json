@@ -1,0 +1,20 @@
+{
+  "categories": ["arrows"],
+  "description": {
+    "en-US": "Curved undo arrow",
+    "pt-BR": "Seta curva de desfazer",
+    "es-419": "Flecha curva de deshacer"
+  },
+  "keywords": {
+    "en-US": ["undo", "back", "arrow"],
+    "pt-BR": ["desfazer", "seta", "voltar"],
+    "es-419": ["deshacer", "flecha", "atrás"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["undo", "back", "arrow", "desfazer"]
+  }
+}

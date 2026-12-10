@@ -1,0 +1,20 @@
+{
+  "categories": ["communication"],
+  "description": {
+    "en-US": "Muted speech bubble with slash",
+    "pt-BR": "Balão de fala silenciado",
+    "es-419": "Globo de diálogo silenciado"
+  },
+  "keywords": {
+    "en-US": ["mute", "message", "silent"],
+    "pt-BR": ["silenciado", "mudo", "mensagem"],
+    "es-419": ["silenciado", "mensaje"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["mute"]
+  }
+}

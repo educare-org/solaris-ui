@@ -1,0 +1,20 @@
+{
+  "categories": ["arrows"],
+  "description": {
+    "en-US": "Curved redo arrow",
+    "pt-BR": "Seta curva de refazer",
+    "es-419": "Flecha curva de rehacer"
+  },
+  "keywords": {
+    "en-US": ["redo", "forward", "arrow"],
+    "pt-BR": ["refazer", "seta", "avançar"],
+    "es-419": ["rehacer", "flecha", "avanzar"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["redo", "forward", "arrow", "refazer"]
+  }
+}

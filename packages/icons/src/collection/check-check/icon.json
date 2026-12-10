@@ -1,0 +1,20 @@
+{
+  "categories": ["status"],
+  "description": {
+    "en-US": "Double check mark",
+    "pt-BR": "Marca de verificação dupla",
+    "es-419": "Doble marca de verificación"
+  },
+  "keywords": {
+    "en-US": ["check", "done-all", "double-check", "read"],
+    "pt-BR": ["lido", "verificação-dupla"],
+    "es-419": ["leído", "doble-verificación"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["done-all", "read", "lido"]
+  }
+}

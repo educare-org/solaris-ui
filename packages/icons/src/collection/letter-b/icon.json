@@ -1,0 +1,20 @@
+{
+  "categories": ["text"],
+  "description": {
+    "en-US": "Bold letter B",
+    "pt-BR": "Letra B em negrito",
+    "es-419": "Letra B en negrita"
+  },
+  "keywords": {
+    "en-US": ["bold", "letter-b", "formatting", "text"],
+    "pt-BR": ["negrito", "formatação"],
+    "es-419": ["negrita", "formato"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["bold", "negrito", "formatting"]
+  }
+}

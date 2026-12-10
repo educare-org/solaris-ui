@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Six-dot drag handle",
+    "pt-BR": "Alça de arraste com seis pontos",
+    "es-419": "Asa de arrastre con seis puntos"
+  },
+  "keywords": {
+    "en-US": ["grip", "drag", "handle", "dots"],
+    "pt-BR": ["arrastar", "alça", "pontos"],
+    "es-419": ["arrastrar", "asa", "puntos"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": []
+  }
+}

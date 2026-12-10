@@ -1,0 +1,20 @@
+{
+  "categories": ["text"],
+  "description": {
+    "en-US": "Italic letter I",
+    "pt-BR": "Letra I em itálico",
+    "es-419": "Letra I en cursiva"
+  },
+  "keywords": {
+    "en-US": ["italic", "formatting", "text", "slant"],
+    "pt-BR": ["itálico", "italico", "formatação"],
+    "es-419": ["cursiva", "formato"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["italic", "italico", "formatting"]
+  }
+}

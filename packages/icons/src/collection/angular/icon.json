@@ -1,0 +1,21 @@
+{
+  "categories": ["languages"],
+  "description": {
+    "en-US": "Angular shield logo",
+    "pt-BR": "Logotipo escudo do Angular",
+    "es-419": "Logotipo de escudo de Angular"
+  },
+  "keywords": {
+    "en-US": ["angular", "framework", "logo"],
+    "pt-BR": ["angular", "framework", "logotipo"],
+    "es-419": ["angular", "framework", "logotipo"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Brand artwork; non-24 viewBox (15).",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 15 15",
+    "availableVariants": ["outline"],
+    "keywords": ["framework"]
+  }
+}

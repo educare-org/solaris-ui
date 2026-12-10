@@ -1,0 +1,20 @@
+{
+  "categories": ["people"],
+  "description": {
+    "en-US": "Document with a person",
+    "pt-BR": "Documento com pessoa",
+    "es-419": "Documento con persona"
+  },
+  "keywords": {
+    "en-US": ["user", "file", "profile", "resume"],
+    "pt-BR": ["usuário", "perfil", "arquivo", "currículo"],
+    "es-419": ["usuario", "perfil", "archivo", "currículum"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["profile", "perfil"]
+  }
+}

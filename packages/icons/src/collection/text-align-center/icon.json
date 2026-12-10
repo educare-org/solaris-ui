@@ -1,0 +1,20 @@
+{
+  "categories": ["text"],
+  "description": {
+    "en-US": "Centered text lines",
+    "pt-BR": "Linhas de texto centralizadas",
+    "es-419": "Líneas de texto centradas"
+  },
+  "keywords": {
+    "en-US": ["align", "center", "text"],
+    "pt-BR": ["alinhar", "centralizar", "texto"],
+    "es-419": ["alinear", "centrar", "texto"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["align", "center", "centralizar", "texto"]
+  }
+}

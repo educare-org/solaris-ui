@@ -1,0 +1,21 @@
+{
+  "categories": ["theme"],
+  "description": {
+    "en-US": "Half-filled contrast circle",
+    "pt-BR": "Círculo de contraste meio preenchido",
+    "es-419": "Círculo de contraste medio lleno"
+  },
+  "keywords": {
+    "en-US": ["contrast", "accessibility", "theme"],
+    "pt-BR": ["contraste", "acessibilidade"],
+    "es-419": ["contraste", "accesibilidad"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Accessibility artwork; non-24 viewBox (122.88).",
+  "legacy": {
+    "class": "fillable",
+    "viewBox": "0 0 122.88 122.88",
+    "availableVariants": ["outline"],
+    "keywords": ["acessibilidade", "accessibility"]
+  }
+}

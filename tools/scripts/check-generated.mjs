@@ -6,8 +6,7 @@ const errors = [];
 const warnings = [];
 
 const INPUT_DIRS = [
-  path.join(workspaceRoot, 'tools', 'icons', 'src'),
-  path.join(workspaceRoot, 'tools', 'icons', 'meta'),
+  path.join(workspaceRoot, 'packages', 'icons', 'src', 'collection'),
 ];
 const INPUT_FILES = [
   path.join(workspaceRoot, 'tools', 'icons', 'build-icons.mjs'),
@@ -82,9 +81,7 @@ if (status === null) {
     .map((row) => row.slice(3).trim().replaceAll('"', ''))
     .filter(
       (f) =>
-        f.startsWith('tools/icons/src/') ||
-        f.startsWith('tools/icons/meta/') ||
-        f === 'tools/icons/build-icons.mjs',
+        f.startsWith('packages/icons/') || f === 'tools/icons/build-icons.mjs',
     );
   if (dirtyInputs.length > 0) {
     errors.push(
@@ -94,8 +91,7 @@ if (status === null) {
     const inLog = runGit(
       'git log -1 --format=%ct -- ' +
         quotePaths([
-          'tools/icons/src',
-          'tools/icons/meta',
+          'packages/icons/src/collection',
           'tools/icons/build-icons.mjs',
         ]),
     );

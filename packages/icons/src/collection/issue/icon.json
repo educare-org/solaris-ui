@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Ticket stub with notch",
+    "pt-BR": "Tíquete com recorte",
+    "es-419": "Boleto con recorte"
+  },
+  "keywords": {
+    "en-US": ["issue", "ticket", "task"],
+    "pt-BR": ["tarefa", "chamado", "tíquete"],
+    "es-419": ["tarea", "boleto", "incidencia"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["ticket", "task"]
+  }
+}

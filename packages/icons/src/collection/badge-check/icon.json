@@ -1,0 +1,20 @@
+{
+  "categories": ["status"],
+  "description": {
+    "en-US": "Badge with check mark",
+    "pt-BR": "Emblema com marca de verificação",
+    "es-419": "Emblema con marca de verificación"
+  },
+  "keywords": {
+    "en-US": ["verified", "badge", "check"],
+    "pt-BR": ["verificado", "emblema"],
+    "es-419": ["verificado", "emblema"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["verified", "verificado"]
+  }
+}

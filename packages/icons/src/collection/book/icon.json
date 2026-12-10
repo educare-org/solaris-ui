@@ -1,0 +1,20 @@
+{
+  "categories": ["documents"],
+  "description": {
+    "en-US": "Closed book",
+    "pt-BR": "Livro fechado",
+    "es-419": "Libro cerrado"
+  },
+  "keywords": {
+    "en-US": ["book", "read", "library"],
+    "pt-BR": ["livro", "leitura", "ler"],
+    "es-419": ["libro", "lectura", "leer"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["livro", "read"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["people"],
+  "description": {
+    "en-US": "Person with a pencil",
+    "pt-BR": "Pessoa com lápis",
+    "es-419": "Persona con lápiz"
+  },
+  "keywords": {
+    "en-US": ["user", "edit", "pencil"],
+    "pt-BR": ["usuário", "editar", "lápis"],
+    "es-419": ["usuario", "editar", "lápiz"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["editar"]
+  }
+}

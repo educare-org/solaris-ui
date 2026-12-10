@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Star with a plus sign",
+    "pt-BR": "Estrela com sinal de adição",
+    "es-419": "Estrella con signo de suma"
+  },
+  "keywords": {
+    "en-US": ["star", "favorite", "favorite-add", "add", "new"],
+    "pt-BR": ["estrela", "favorito", "favoritar", "adicionar"],
+    "es-419": ["estrella", "favorito", "agregar"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["favorite-add", "favoritar"]
+  }
+}

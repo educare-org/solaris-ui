@@ -1,0 +1,20 @@
+{
+  "categories": ["communication"],
+  "description": {
+    "en-US": "Speech bubble with typing dots",
+    "pt-BR": "Balão de fala com pontos de digitação",
+    "es-419": "Globo de diálogo con puntos de escritura"
+  },
+  "keywords": {
+    "en-US": ["message", "chat", "typing"],
+    "pt-BR": ["mensagem", "conversa", "chat", "digitando"],
+    "es-419": ["mensaje", "conversación", "chat", "escribiendo"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["chat"]
+  }
+}

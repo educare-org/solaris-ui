@@ -1,0 +1,20 @@
+{
+  "categories": ["documents"],
+  "description": {
+    "en-US": "Sticky note with folded corner",
+    "pt-BR": "Nota adesiva com canto dobrado",
+    "es-419": "Nota adhesiva con esquina doblada"
+  },
+  "keywords": {
+    "en-US": ["note", "sticky", "reminder", "post-it"],
+    "pt-BR": ["nota", "lembrete", "adesiva"],
+    "es-419": ["nota", "recordatorio", "adhesiva"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["post-it", "lembrete"]
+  }
+}

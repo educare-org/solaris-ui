@@ -1,0 +1,20 @@
+{
+  "categories": ["text"],
+  "description": {
+    "en-US": "Right-aligned text lines",
+    "pt-BR": "Linhas de texto alinhadas à direita",
+    "es-419": "Líneas de texto alineadas a la derecha"
+  },
+  "keywords": {
+    "en-US": ["align", "right", "end", "text"],
+    "pt-BR": ["alinhar", "direita", "texto"],
+    "es-419": ["alinear", "derecha", "texto"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["align", "right", "end", "alinhar", "texto"]
+  }
+}

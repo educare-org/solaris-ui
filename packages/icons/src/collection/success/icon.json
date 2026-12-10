@@ -1,0 +1,20 @@
+{
+  "categories": ["status"],
+  "description": {
+    "en-US": "Success circle with check",
+    "pt-BR": "Círculo de sucesso com verificação",
+    "es-419": "Círculo de éxito con verificación"
+  },
+  "keywords": {
+    "en-US": ["success", "check", "ok"],
+    "pt-BR": ["sucesso", "ok", "êxito"],
+    "es-419": ["éxito", "ok"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["check", "sucesso"]
+  }
+}

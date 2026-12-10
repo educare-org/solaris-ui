@@ -1,0 +1,21 @@
+{
+  "categories": ["languages"],
+  "description": {
+    "en-US": "TypeScript square logo",
+    "pt-BR": "Logotipo quadrado do TypeScript",
+    "es-419": "Logotipo cuadrado de TypeScript"
+  },
+  "keywords": {
+    "en-US": ["typescript", "ts", "code"],
+    "pt-BR": ["typescript", "ts", "código"],
+    "es-419": ["typescript", "ts", "código"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Brand artwork; non-24 viewBox (15).",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 15 15",
+    "availableVariants": ["outline"],
+    "keywords": ["ts", "code"]
+  }
+}

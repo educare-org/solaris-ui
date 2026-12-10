@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Backpack with pockets",
+    "pt-BR": "Mochila com bolsos",
+    "es-419": "Mochila con bolsillos"
+  },
+  "keywords": {
+    "en-US": ["backpack", "bag", "school"],
+    "pt-BR": ["mochila", "bolsa", "escola"],
+    "es-419": ["mochila", "bolsa", "escuela"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["mochila"]
+  }
+}

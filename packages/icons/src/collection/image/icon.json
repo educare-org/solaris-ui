@@ -1,0 +1,20 @@
+{
+  "categories": ["media"],
+  "description": {
+    "en-US": "Picture with sun and mountains",
+    "pt-BR": "Imagem com sol e montanhas",
+    "es-419": "Imagen con sol y montañas"
+  },
+  "keywords": {
+    "en-US": ["image", "photo", "picture"],
+    "pt-BR": ["imagem", "foto", "camera"],
+    "es-419": ["imagen", "foto"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["photo", "picture", "foto", "imagem"]
+  }
+}

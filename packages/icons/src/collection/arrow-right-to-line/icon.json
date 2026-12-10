@@ -1,0 +1,20 @@
+{
+  "categories": ["text"],
+  "description": {
+    "en-US": "Arrow to the right edge line",
+    "pt-BR": "Seta para a linha da borda direita",
+    "es-419": "Flecha hacia la línea del borde derecho"
+  },
+  "keywords": {
+    "en-US": ["align", "right", "end", "arrow"],
+    "pt-BR": ["alinhar", "direita", "fim", "seta"],
+    "es-419": ["alinear", "derecha", "fin", "flecha"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["align", "right", "end", "alinhar"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Mechanical cogwheel",
+    "pt-BR": "Engrenagem mecânica",
+    "es-419": "Engranaje mecánico"
+  },
+  "keywords": {
+    "en-US": ["gear", "cog", "settings", "mechanical"],
+    "pt-BR": ["engrenagem", "config", "configurações"],
+    "es-419": ["engranaje", "configuración", "ajustes"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["cog", "config"]
+  }
+}

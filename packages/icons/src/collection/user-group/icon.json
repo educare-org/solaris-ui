@@ -1,0 +1,20 @@
+{
+  "categories": ["people"],
+  "description": {
+    "en-US": "Group of people",
+    "pt-BR": "Grupo de pessoas",
+    "es-419": "Grupo de personas"
+  },
+  "keywords": {
+    "en-US": ["users", "group", "team"],
+    "pt-BR": ["equipe", "grupo", "pessoas"],
+    "es-419": ["equipo", "grupo", "personas"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["team", "equipe"]
+  }
+}

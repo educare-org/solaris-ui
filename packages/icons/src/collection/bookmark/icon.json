@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Bookmark ribbon",
+    "pt-BR": "Fita de favorito",
+    "es-419": "Cinta de marcador"
+  },
+  "keywords": {
+    "en-US": ["bookmark", "save", "favorite"],
+    "pt-BR": ["favorito", "salvar", "marcador"],
+    "es-419": ["marcador", "guardar", "favorito"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "fillable",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["save", "favorite", "salvar", "favorito"]
+  }
+}

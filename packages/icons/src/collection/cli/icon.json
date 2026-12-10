@@ -1,0 +1,21 @@
+{
+  "categories": ["languages"],
+  "description": {
+    "en-US": "Command-line terminal window",
+    "pt-BR": "Janela de terminal de linha de comando",
+    "es-419": "Ventana de terminal de línea de comandos"
+  },
+  "keywords": {
+    "en-US": ["cli", "terminal", "command", "shell"],
+    "pt-BR": ["terminal", "comando"],
+    "es-419": ["terminal", "comando"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Terminal artwork shared with bash and shell; non-24 viewBox (36).",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 36 36",
+    "availableVariants": ["outline"],
+    "keywords": ["terminal", "command"]
+  }
+}

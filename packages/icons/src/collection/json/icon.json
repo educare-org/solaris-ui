@@ -1,0 +1,21 @@
+{
+  "categories": ["languages"],
+  "description": {
+    "en-US": "JSON curly braces",
+    "pt-BR": "Chaves do JSON",
+    "es-419": "Llaves de JSON"
+  },
+  "keywords": {
+    "en-US": ["json", "data", "braces"],
+    "pt-BR": ["json", "dados", "chaves"],
+    "es-419": ["json", "datos", "llaves"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Brand artwork; non-24 viewBox (16).",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 16 16",
+    "availableVariants": ["outline"],
+    "keywords": ["data"]
+  }
+}

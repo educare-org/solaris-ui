@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Round bow key",
+    "pt-BR": "Chave de arco redondo",
+    "es-419": "Llave de arco redondo"
+  },
+  "keywords": {
+    "en-US": ["key", "password", "lock", "access"],
+    "pt-BR": ["chave", "senha", "acesso"],
+    "es-419": ["llave", "contraseña", "acceso"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["chave", "password"]
+  }
+}

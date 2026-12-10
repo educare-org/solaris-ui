@@ -1,0 +1,20 @@
+{
+  "categories": ["layout"],
+  "description": {
+    "en-US": "Three stacked layers",
+    "pt-BR": "Três camadas empilhadas",
+    "es-419": "Tres capas apiladas"
+  },
+  "keywords": {
+    "en-US": ["layers", "stack", "levels"],
+    "pt-BR": ["camadas", "pilha", "níveis"],
+    "es-419": ["capas", "pila", "niveles"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["camadas"]
+  }
+}

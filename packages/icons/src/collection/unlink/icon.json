@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Broken chain link",
+    "pt-BR": "Elo de corrente rompido",
+    "es-419": "Eslabón de cadena roto"
+  },
+  "keywords": {
+    "en-US": ["unlink", "broken-link", "disconnect"],
+    "pt-BR": ["desvincular", "rompido", "desconectar"],
+    "es-419": ["desvincular", "roto", "desconectar"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["broken-link"]
+  }
+}

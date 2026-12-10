@@ -4,10 +4,13 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const workspaceRoot = path.resolve(__dirname, '..', '..');
-const outlineDir = path.join(__dirname, 'src', 'outline');
-const solidDir = path.join(__dirname, 'src', 'solid');
-const duotoneDir = path.join(__dirname, 'src', 'duotone');
-const metaDir = path.join(__dirname, 'meta');
+const collectionDir = path.join(
+  workspaceRoot,
+  'packages',
+  'icons',
+  'src',
+  'collection',
+);
 const outDir = path.join(
   workspaceRoot,
   'packages',
@@ -71,6 +74,134 @@ const errors = [];
 
 function fail(msg) {
   errors.push(msg);
+}
+
+const LOCALES = ['en-US', 'pt-BR', 'es-419'];
+const TOP_LEVEL_KEYS = new Set([
+  'categories',
+  'description',
+  'keywords',
+  'provenance',
+  'aliases',
+  'artworkNotes',
+  'deprecated',
+  'replacement',
+  'legacy',
+]);
+const LEGACY_KEYS = new Set([
+  'class',
+  'viewBox',
+  'availableVariants',
+  'keywords',
+]);
+const VARIANT_VALUES = new Set(['outline', 'solid', 'duotone']);
+const aliasOwners = new Map();
+
+function isNonEmptyString(value) {
+  return typeof value === 'string' && value.length > 0;
+}
+
+function validateIconJson(name, icon, conceptNames) {
+  let valid = true;
+  const invalid = (msg) => {
+    fail(`${name}: ${msg}`);
+    valid = false;
+  };
+  if (!icon || typeof icon !== 'object' || Array.isArray(icon)) {
+    invalid('icon.json must be an object');
+    return false;
+  }
+  for (const key of Object.keys(icon)) {
+    if (!TOP_LEVEL_KEYS.has(key)) invalid(`unexpected field ${key}`);
+  }
+  if (
+    !Array.isArray(icon.categories) ||
+    icon.categories.length === 0 ||
+    icon.categories.some((c) => !isNonEmptyString(c))
+  ) {
+    invalid('categories must be a non-empty string array');
+  }
+  for (const locale of LOCALES) {
+    if (!isNonEmptyString(icon.description?.[locale])) {
+      invalid(`description.${locale} must be a non-empty string`);
+    }
+  }
+  for (const locale of LOCALES) {
+    const list = icon.keywords?.[locale];
+    if (
+      !Array.isArray(list) ||
+      list.length === 0 ||
+      list.some((k) => !isNonEmptyString(k)) ||
+      new Set(list).size !== list.length
+    ) {
+      invalid(`keywords.${locale} must be a non-empty unique string array`);
+    }
+  }
+  if (!isNonEmptyString(icon.provenance)) {
+    invalid('provenance must be a non-empty string');
+  }
+  if (icon.aliases !== undefined) {
+    if (
+      !Array.isArray(icon.aliases) ||
+      icon.aliases.some((a) => !isNonEmptyString(a))
+    ) {
+      invalid('aliases must be a string array');
+    } else {
+      for (const alias of icon.aliases) {
+        if (conceptNames.has(alias)) {
+          invalid(`alias collides with concept name: ${alias}`);
+        } else if (aliasOwners.has(alias)) {
+          invalid(`alias collides with ${aliasOwners.get(alias)}: ${alias}`);
+        } else {
+          aliasOwners.set(alias, name);
+        }
+      }
+    }
+  }
+  if (icon.artworkNotes !== undefined && !isNonEmptyString(icon.artworkNotes)) {
+    invalid('artworkNotes must be a non-empty string');
+  }
+  if (icon.deprecated !== undefined && typeof icon.deprecated !== 'boolean') {
+    invalid('deprecated must be a boolean');
+  }
+  if (icon.replacement !== undefined) {
+    if (!isNonEmptyString(icon.replacement)) {
+      invalid('replacement must be a non-empty string');
+    } else if (icon.replacement === name) {
+      invalid('replacement must not reference the concept itself');
+    } else if (!conceptNames.has(icon.replacement)) {
+      invalid(`replacement references unknown concept: ${icon.replacement}`);
+    }
+  }
+  const legacy = icon.legacy;
+  if (!legacy || typeof legacy !== 'object' || Array.isArray(legacy)) {
+    invalid('legacy must be an object');
+    return false;
+  }
+  for (const key of Object.keys(legacy)) {
+    if (!LEGACY_KEYS.has(key)) invalid(`unexpected legacy field ${key}`);
+  }
+  if (!CLASSES.has(legacy.class)) {
+    invalid('legacy.class must be fillable|redrawable|stroke-only');
+  }
+  if (!isNonEmptyString(legacy.viewBox)) {
+    invalid('legacy.viewBox must be a non-empty string');
+  }
+  if (
+    !Array.isArray(legacy.availableVariants) ||
+    legacy.availableVariants.some((v) => !VARIANT_VALUES.has(v))
+  ) {
+    invalid(
+      'legacy.availableVariants must be an array of outline|solid|duotone',
+    );
+  }
+  if (
+    !Array.isArray(legacy.keywords) ||
+    legacy.keywords.some((k) => typeof k !== 'string')
+  ) {
+    invalid('legacy.keywords must be a string array');
+  }
+  return valid;
 }
 
 function readInner(label, filePath) {
@@ -173,53 +304,70 @@ function rootAttr(raw, name) {
   return m ? m[1] : undefined;
 }
 
-const svgFiles = fs
-  .readdirSync(outlineDir)
-  .filter((f) => f.endsWith('.svg'))
-  .sort();
+// Legacy filename ordering ('<name>.svg') preserved so generated output order is unchanged.
+const conceptNames = fs
+  .readdirSync(collectionDir)
+  .filter((entry) => fs.statSync(path.join(collectionDir, entry)).isDirectory())
+  .sort((a, b) =>
+    `${a}.svg` < `${b}.svg` ? -1 : `${a}.svg` > `${b}.svg` ? 1 : 0,
+  );
 const metadata = {};
 const solids = {};
 const duotones = {};
 const definitions = [];
+const conceptNameSet = new Set(conceptNames);
 
-for (const file of svgFiles) {
-  const name = path.basename(file, '.svg');
+for (const name of conceptNames) {
+  const conceptDir = path.join(collectionDir, name);
+  if (!fs.statSync(conceptDir).isDirectory()) {
+    fail(
+      `${name}: expected a concept directory in packages/icons/src/collection`,
+    );
+    continue;
+  }
   if (!NAME_RE.test(name)) {
-    fail(`${file}: invalid icon name (must match ^[a-z0-9-]+$)`);
+    fail(`${name}: invalid icon name (must match ^[a-z0-9-]+$)`);
     continue;
   }
-  const metaPath = path.join(metaDir, `${name}.json`);
+  const metaPath = path.join(conceptDir, 'icon.json');
   if (!fs.existsSync(metaPath)) {
-    fail(`${file}: missing meta/${name}.json`);
+    fail(`${name}: missing icon.json`);
     continue;
   }
-  let meta;
+  let icon;
   try {
-    meta = JSON.parse(fs.readFileSync(metaPath, 'utf-8'));
+    icon = JSON.parse(fs.readFileSync(metaPath, 'utf-8'));
   } catch {
-    fail(`${file}: meta JSON is invalid`);
+    fail(`${name}: meta JSON is invalid`);
     continue;
   }
-  if (!Array.isArray(meta.categories) || meta.categories.length === 0) {
-    fail(`${file}: meta.categories must be a non-empty array`);
+  if (!validateIconJson(name, icon, conceptNameSet)) continue;
+  // Legacy compatibility projection: the current pipeline and public
+  // contracts consume the pre-A.3 metadata shape.
+  const meta = {
+    categories: icon.categories,
+    keywords: icon.legacy.keywords,
+    aliases: icon.aliases ?? [],
+    class: icon.legacy.class,
+    viewBox: icon.legacy.viewBox,
+  };
+  const outlinePath = path.join(conceptDir, 'outline.svg');
+  if (!fs.existsSync(outlinePath)) {
+    fail(`${name}: missing outline.svg`);
     continue;
   }
-  if (!CLASSES.has(meta.class)) {
-    fail(`${file}: meta.class must be fillable|redrawable|stroke-only`);
-    continue;
-  }
-  const inner = readInner(`outline/${file}`, path.join(outlineDir, file));
+  const inner = readInner(`${name}/outline.svg`, outlinePath);
   if (inner === null) continue;
   if (meta.viewBox) {
-    const raw = fs.readFileSync(path.join(outlineDir, file), 'utf-8');
+    const raw = fs.readFileSync(outlinePath, 'utf-8');
     const vb = raw.match(/viewBox="([^"]+)"/);
     if (vb && vb[1] !== meta.viewBox) {
-      fail(`${file}: viewBox mismatch (svg=${vb[1]} meta=${meta.viewBox})`);
+      fail(`${name}: viewBox mismatch (svg=${vb[1]} meta=${meta.viewBox})`);
       continue;
     }
   }
 
-  const outlineRaw = fs.readFileSync(path.join(outlineDir, file), 'utf-8');
+  const outlineRaw = fs.readFileSync(outlinePath, 'utf-8');
   const layerStrokeWidth =
     (outlineRaw.match(/stroke-width="([^"]+)"/) || [])[1] ?? '2';
   const layerLinecap =
@@ -228,10 +376,10 @@ for (const file of svgFiles) {
     (outlineRaw.match(/stroke-linejoin="([^"]+)"/) || [])[1] ?? 'round';
 
   const availableVariants = ['outline'];
-  const solidPath = path.join(solidDir, `${name}.svg`);
-  const duotonePath = path.join(duotoneDir, `${name}.svg`);
+  const solidPath = path.join(conceptDir, 'solid.svg');
+  const duotonePath = path.join(conceptDir, 'duotone.svg');
   if (fs.existsSync(solidPath)) {
-    const solidInner = readInner(`solid/${name}.svg`, solidPath);
+    const solidInner = readInner(`${name}/solid.svg`, solidPath);
     if (solidInner === null) continue;
     solids[name] = solidInner;
     availableVariants.push('solid');
@@ -240,7 +388,7 @@ for (const file of svgFiles) {
     availableVariants.push('solid');
   }
   if (fs.existsSync(duotonePath)) {
-    const duotoneInner = readInner(`duotone/${name}.svg`, duotonePath);
+    const duotoneInner = readInner(`${name}/duotone.svg`, duotonePath);
     if (duotoneInner === null) continue;
     duotones[name] = duotoneInner;
     availableVariants.push('duotone');

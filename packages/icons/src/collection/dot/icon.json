@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Small filled dot",
+    "pt-BR": "Ponto pequeno preenchido",
+    "es-419": "Punto pequeño relleno"
+  },
+  "keywords": {
+    "en-US": ["dot", "point", "bullet"],
+    "pt-BR": ["ponto"],
+    "es-419": ["punto"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["point", "ponto"]
+  }
+}

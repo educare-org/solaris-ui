@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Globe crossed by a slash",
+    "pt-BR": "Globo cortado por barra",
+    "es-419": "Globo cortado por barra"
+  },
+  "keywords": {
+    "en-US": ["offline", "globe-off", "disconnected"],
+    "pt-BR": ["offline", "desconectado", "sem-conexão"],
+    "es-419": ["sin-conexión", "desconectado"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["offline"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Magnetic compass",
+    "pt-BR": "Bússola magnética",
+    "es-419": "Brújula magnética"
+  },
+  "keywords": {
+    "en-US": ["compass", "explore", "navigate", "direction"],
+    "pt-BR": ["bússola", "bussola", "explorar"],
+    "es-419": ["brújula", "explorar"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["bussola", "explore"]
+  }
+}

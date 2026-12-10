@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Stopwatch timer",
+    "pt-BR": "Cronômetro",
+    "es-419": "Cronómetro"
+  },
+  "keywords": {
+    "en-US": ["timer", "time", "stopwatch"],
+    "pt-BR": ["cronômetro", "cronometro", "tempo", "time"],
+    "es-419": ["cronómetro", "tiempo"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["time", "cronometro"]
+  }
+}

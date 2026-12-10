@@ -1,0 +1,20 @@
+{
+  "categories": ["documents"],
+  "description": {
+    "en-US": "Address book with contact",
+    "pt-BR": "Agenda com contato",
+    "es-419": "Agenda con contacto"
+  },
+  "keywords": {
+    "en-US": ["contacts", "address-book", "user"],
+    "pt-BR": ["contatos", "agenda", "usuário"],
+    "es-419": ["contactos", "agenda", "usuario"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["contacts", "contatos"]
+  }
+}

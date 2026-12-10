@@ -1,0 +1,20 @@
+{
+  "categories": ["text"],
+  "description": {
+    "en-US": "Case-sensitivity option glyph",
+    "pt-BR": "Opção de diferenciar maiúsculas e minúsculas",
+    "es-419": "Opción de distinguir mayúsculas y minúsculas"
+  },
+  "keywords": {
+    "en-US": ["case", "sensitive", "case-sensitive", "plain", "formatting"],
+    "pt-BR": ["maiúsculas", "minúsculas", "formatação"],
+    "es-419": ["mayúsculas", "minúsculas", "formato"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["case", "sensitive", "plain", "formatting"]
+  }
+}

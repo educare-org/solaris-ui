@@ -1,0 +1,20 @@
+{
+  "categories": ["layout"],
+  "description": {
+    "en-US": "Corners expanding to fullscreen",
+    "pt-BR": "Cantos expandindo para tela cheia",
+    "es-419": "Esquinas expandiéndose a pantalla completa"
+  },
+  "keywords": {
+    "en-US": ["maximize", "fullscreen", "expand"],
+    "pt-BR": ["maximizar", "tela-cheia"],
+    "es-419": ["maximizar", "pantalla-completa"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["fullscreen"]
+  }
+}

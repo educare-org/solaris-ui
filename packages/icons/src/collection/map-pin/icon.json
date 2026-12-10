@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Map location pin",
+    "pt-BR": "Marcador de localização no mapa",
+    "es-419": "Marcador de ubicación en el mapa"
+  },
+  "keywords": {
+    "en-US": ["map", "pin", "location"],
+    "pt-BR": ["mapa", "local", "localização"],
+    "es-419": ["mapa", "ubicación"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["location", "pin", "local"]
+  }
+}

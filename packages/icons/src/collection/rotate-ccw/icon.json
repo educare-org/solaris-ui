@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Counterclockwise rotation arrow",
+    "pt-BR": "Seta de rotação anti-horária",
+    "es-419": "Flecha de rotación antihoraria"
+  },
+  "keywords": {
+    "en-US": ["rotate", "undo", "reload", "counterclockwise"],
+    "pt-BR": ["girar", "desfazer", "recarregar", "anti-horário"],
+    "es-419": ["girar", "deshacer", "antihorario"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["reload", "recarregar", "undo"]
+  }
+}

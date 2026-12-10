@@ -1,0 +1,20 @@
+{
+  "categories": ["people"],
+  "description": {
+    "en-US": "Two people busts",
+    "pt-BR": "Bustos de duas pessoas",
+    "es-419": "Bustos de dos personas"
+  },
+  "keywords": {
+    "en-US": ["users", "people", "group", "team"],
+    "pt-BR": ["usuários", "usuarios", "pessoas", "equipe"],
+    "es-419": ["usuarios", "personas", "equipo"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["people", "usuarios", "pessoas"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Magnifying glass",
+    "pt-BR": "Lupa de pesquisa",
+    "es-419": "Lupa de búsqueda"
+  },
+  "keywords": {
+    "en-US": ["search", "find", "magnifier"],
+    "pt-BR": ["buscar", "procurar", "lupa"],
+    "es-419": ["buscar", "lupa"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["find", "buscar", "procurar"]
+  }
+}

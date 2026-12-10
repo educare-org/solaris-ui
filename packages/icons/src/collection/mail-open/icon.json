@@ -1,0 +1,20 @@
+{
+  "categories": ["communication"],
+  "description": {
+    "en-US": "Open envelope",
+    "pt-BR": "Envelope aberto",
+    "es-419": "Sobre abierto"
+  },
+  "keywords": {
+    "en-US": ["mail", "email", "email-read", "open"],
+    "pt-BR": ["email", "lido", "aberto"],
+    "es-419": ["correo", "leído", "abierto"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["email-read", "lido"]
+  }
+}

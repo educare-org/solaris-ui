@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Double chevron pointing left",
+    "pt-BR": "Chevron duplo para a esquerda",
+    "es-419": "Chevrón doble hacia la izquierda"
+  },
+  "keywords": {
+    "en-US": ["chevron", "arrow", "double", "left", "previous"],
+    "pt-BR": ["chevron", "seta", "esquerda", "anterior"],
+    "es-419": ["chevrón", "flecha", "izquierda", "anterior"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["arrow", "double"]
+  }
+}

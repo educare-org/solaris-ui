@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Shopping cart",
+    "pt-BR": "Carrinho de compras",
+    "es-419": "Carrito de compras"
+  },
+  "keywords": {
+    "en-US": ["shopping", "cart", "store"],
+    "pt-BR": ["compras", "carrinho", "loja"],
+    "es-419": ["compras", "carrito", "tienda"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["cart", "carrinho", "loja"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["text"],
+  "description": {
+    "en-US": "Checklist with checkbox",
+    "pt-BR": "Lista de tarefas com caixa de seleção",
+    "es-419": "Lista de tareas con casilla"
+  },
+  "keywords": {
+    "en-US": ["todo", "list", "check", "task", "checklist"],
+    "pt-BR": ["tarefa", "lista", "afazeres"],
+    "es-419": ["tarea", "lista", "pendientes"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["list", "todo", "task", "check", "tarefa"]
+  }
+}

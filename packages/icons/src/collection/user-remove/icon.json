@@ -1,0 +1,20 @@
+{
+  "categories": ["people"],
+  "description": {
+    "en-US": "Person with a minus bar",
+    "pt-BR": "Pessoa com barra de menos",
+    "es-419": "Persona con barra de menos"
+  },
+  "keywords": {
+    "en-US": ["user", "remove", "delete"],
+    "pt-BR": ["usuário", "remover", "excluir"],
+    "es-419": ["usuario", "quitar", "eliminar"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["remove", "remover"]
+  }
+}

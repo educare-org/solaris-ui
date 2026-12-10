@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Command loop symbol",
+    "pt-BR": "Símbolo de comando em laço",
+    "es-419": "Símbolo de comando en bucle"
+  },
+  "keywords": {
+    "en-US": ["command", "cmd", "shortcut"],
+    "pt-BR": ["comando", "atalho", "cmd"],
+    "es-419": ["comando", "atajo"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["cmd", "comando"]
+  }
+}

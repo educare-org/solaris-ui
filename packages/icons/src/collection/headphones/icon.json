@@ -1,0 +1,20 @@
+{
+  "categories": ["media"],
+  "description": {
+    "en-US": "Over-ear headphones",
+    "pt-BR": "Fones de ouvido",
+    "es-419": "Audífonos de diadema"
+  },
+  "keywords": {
+    "en-US": ["headphones", "audio", "music"],
+    "pt-BR": ["fone", "fones", "áudio", "música"],
+    "es-419": ["audífonos", "audio", "música"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["fone", "audio"]
+  }
+}

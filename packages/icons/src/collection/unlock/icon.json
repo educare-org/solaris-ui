@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Open-shackle padlock",
+    "pt-BR": "Cadeado com arco aberto",
+    "es-419": "Candado con arco abierto"
+  },
+  "keywords": {
+    "en-US": ["unlock", "unlocked", "open"],
+    "pt-BR": ["desbloquear", "cadeado-aberto", "aberto"],
+    "es-419": ["desbloquear", "abierto"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["unlocked", "cadeado-aberto"]
+  }
+}

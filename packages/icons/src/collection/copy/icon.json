@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Overlapping copy rectangles",
+    "pt-BR": "Retângulos de cópia sobrepostos",
+    "es-419": "Rectángulos de copia superpuestos"
+  },
+  "keywords": {
+    "en-US": ["copy", "duplicate", "clone"],
+    "pt-BR": ["copiar", "duplicar"],
+    "es-419": ["copiar", "duplicar"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["duplicate", "copiar", "duplicar"]
+  }
+}

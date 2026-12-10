@@ -1,0 +1,20 @@
+{
+  "categories": ["theme"],
+  "description": {
+    "en-US": "Crescent moon",
+    "pt-BR": "Lua crescente",
+    "es-419": "Luna creciente"
+  },
+  "keywords": {
+    "en-US": ["moon", "dark", "night"],
+    "pt-BR": ["lua", "escuro", "noite"],
+    "es-419": ["luna", "oscuro", "noche"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "fillable",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["dark", "night", "escuro", "noite"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Arrow pointing up",
+    "pt-BR": "Seta para cima",
+    "es-419": "Flecha hacia arriba"
+  },
+  "keywords": {
+    "en-US": ["arrow", "arrow-up", "up"],
+    "pt-BR": ["seta", "cima"],
+    "es-419": ["flecha", "arriba"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["seta", "arrow-up"]
+  }
+}

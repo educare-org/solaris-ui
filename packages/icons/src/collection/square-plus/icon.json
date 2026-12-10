@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Plus sign in a square",
+    "pt-BR": "Sinal de adição em quadrado",
+    "es-419": "Signo de suma en cuadrado"
+  },
+  "keywords": {
+    "en-US": ["add", "plus", "square", "new"],
+    "pt-BR": ["adicionar", "quadrado", "novo"],
+    "es-419": ["agregar", "cuadrado", "nuevo"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["add", "adicionar"]
+  }
+}

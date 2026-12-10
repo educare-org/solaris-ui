@@ -1,0 +1,21 @@
+{
+  "categories": ["languages"],
+  "description": {
+    "en-US": "PowerShell terminal window",
+    "pt-BR": "Janela de terminal PowerShell",
+    "es-419": "Ventana de terminal PowerShell"
+  },
+  "keywords": {
+    "en-US": ["powershell", "terminal", "shell"],
+    "pt-BR": ["powershell", "terminal"],
+    "es-419": ["powershell", "terminal"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Brand artwork; non-24 viewBox (32).",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 32 32",
+    "availableVariants": ["outline"],
+    "keywords": ["terminal"]
+  }
+}

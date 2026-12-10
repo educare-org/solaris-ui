@@ -1,0 +1,21 @@
+{
+  "categories": ["languages"],
+  "description": {
+    "en-US": "Sass stylesheet logo",
+    "pt-BR": "Logotipo de folha de estilo Sass",
+    "es-419": "Logotipo de hoja de estilo Sass"
+  },
+  "keywords": {
+    "en-US": ["scss", "sass", "css", "style"],
+    "pt-BR": ["scss", "sass", "css", "estilo"],
+    "es-419": ["scss", "sass", "css", "estilo"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Brand artwork; non-24 viewBox (32).",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 32 32",
+    "availableVariants": ["outline"],
+    "keywords": ["css", "style"]
+  }
+}

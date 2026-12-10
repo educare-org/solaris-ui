@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Shopping bag with handles",
+    "pt-BR": "Sacola de compras com alças",
+    "es-419": "Bolsa de compras con asas"
+  },
+  "keywords": {
+    "en-US": ["shopping", "bag", "store"],
+    "pt-BR": ["compras", "sacola", "loja"],
+    "es-419": ["compras", "bolsa", "tienda"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["sacola", "loja"]
+  }
+}

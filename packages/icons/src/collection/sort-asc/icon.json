@@ -1,0 +1,20 @@
+{
+  "categories": ["table"],
+  "description": {
+    "en-US": "Ascending sort arrow",
+    "pt-BR": "Seta de ordenação crescente",
+    "es-419": "Flecha de ordenación ascendente"
+  },
+  "keywords": {
+    "en-US": ["sort", "ascending", "up"],
+    "pt-BR": ["ordenar", "crescente", "ordem"],
+    "es-419": ["ordenar", "ascendente"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["ascending", "crescente"]
+  }
+}

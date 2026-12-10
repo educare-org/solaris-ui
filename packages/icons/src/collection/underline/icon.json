@@ -1,0 +1,20 @@
+{
+  "categories": ["text"],
+  "description": {
+    "en-US": "Letter U with underline",
+    "pt-BR": "Letra U sublinhada",
+    "es-419": "Letra U subrayada"
+  },
+  "keywords": {
+    "en-US": ["underline", "formatting", "text"],
+    "pt-BR": ["sublinhado", "formatação", "texto"],
+    "es-419": ["subrayado", "formato", "texto"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["underline", "sublinhado", "formatting"]
+  }
+}

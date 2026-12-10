@@ -1,0 +1,20 @@
+{
+  "categories": ["documents"],
+  "description": {
+    "en-US": "Clipboard with clip",
+    "pt-BR": "Prancheta com prendedor",
+    "es-419": "Portapapeles con sujetador"
+  },
+  "keywords": {
+    "en-US": ["clipboard", "paste", "board"],
+    "pt-BR": ["prancheta", "área-de-transferência"],
+    "es-419": ["portapapeles"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["prancheta"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["text"],
+  "description": {
+    "en-US": "Letter S with strikethrough",
+    "pt-BR": "Letra S tachada",
+    "es-419": "Letra S tachada"
+  },
+  "keywords": {
+    "en-US": ["strikethrough", "formatting", "text", "strike"],
+    "pt-BR": ["tachado", "formatação", "texto"],
+    "es-419": ["tachado", "formato", "texto"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["strikethrough", "tachado", "formatting"]
+  }
+}

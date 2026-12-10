@@ -1,0 +1,20 @@
+{
+  "categories": ["people"],
+  "description": {
+    "en-US": "Person in a rounded square",
+    "pt-BR": "Pessoa em quadrado arredondado",
+    "es-419": "Persona en cuadrado redondeado"
+  },
+  "keywords": {
+    "en-US": ["user", "avatar", "square", "profile"],
+    "pt-BR": ["usuário", "avatar", "perfil"],
+    "es-419": ["usuario", "avatar", "perfil"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["avatar"]
+  }
+}

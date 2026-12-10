@@ -1,0 +1,20 @@
+{
+  "categories": ["communication"],
+  "description": {
+    "en-US": "Square speech bubble",
+    "pt-BR": "Balão de fala quadrado",
+    "es-419": "Globo de diálogo cuadrado"
+  },
+  "keywords": {
+    "en-US": ["message", "chat", "bubble"],
+    "pt-BR": ["mensagem", "conversa", "chat"],
+    "es-419": ["mensaje", "conversación", "chat"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "fillable",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["chat", "conversa"]
+  }
+}

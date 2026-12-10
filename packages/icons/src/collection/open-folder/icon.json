@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Open file folder",
+    "pt-BR": "Pasta de arquivos aberta",
+    "es-419": "Carpeta de archivos abierta"
+  },
+  "keywords": {
+    "en-US": ["folder", "open", "files"],
+    "pt-BR": ["pasta", "pasta-aberta", "aberta"],
+    "es-419": ["carpeta", "abierta"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["pasta-aberta"]
+  }
+}

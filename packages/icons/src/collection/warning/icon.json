@@ -1,0 +1,20 @@
+{
+  "categories": ["status"],
+  "description": {
+    "en-US": "Warning triangle with exclamation",
+    "pt-BR": "Triângulo de aviso com exclamação",
+    "es-419": "Triángulo de advertencia con exclamación"
+  },
+  "keywords": {
+    "en-US": ["warning", "alert", "caution"],
+    "pt-BR": ["aviso", "alerta", "atenção"],
+    "es-419": ["advertencia", "alerta", "aviso"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["alert", "aviso", "alerta"]
+  }
+}

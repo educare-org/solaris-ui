@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Stacked server rack",
+    "pt-BR": "Rack de servidores empilhados",
+    "es-419": "Rack de servidores apilados"
+  },
+  "keywords": {
+    "en-US": ["server", "host", "rack"],
+    "pt-BR": ["servidor", "hospedagem"],
+    "es-419": ["servidor", "alojamiento"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["servidor", "host"]
+  }
+}

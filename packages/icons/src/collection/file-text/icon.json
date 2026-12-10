@@ -1,0 +1,20 @@
+{
+  "categories": ["documents"],
+  "description": {
+    "en-US": "Document with text lines",
+    "pt-BR": "Documento com linhas de texto",
+    "es-419": "Documento con líneas de texto"
+  },
+  "keywords": {
+    "en-US": ["file", "document", "text"],
+    "pt-BR": ["documento", "texto", "arquivo"],
+    "es-419": ["documento", "texto", "archivo"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["document", "documento"]
+  }
+}

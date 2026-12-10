@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Globe with meridians",
+    "pt-BR": "Globo com meridianos",
+    "es-419": "Globo con meridianos"
+  },
+  "keywords": {
+    "en-US": ["globe", "world", "earth", "global"],
+    "pt-BR": ["globo", "mundo", "terra"],
+    "es-419": ["globo", "mundo", "tierra"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["world", "mundo"]
+  }
+}

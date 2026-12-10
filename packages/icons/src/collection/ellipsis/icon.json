@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Three horizontal dots",
+    "pt-BR": "Três pontos horizontais",
+    "es-419": "Tres puntos horizontales"
+  },
+  "keywords": {
+    "en-US": ["more", "menu", "ellipsis", "dots"],
+    "pt-BR": ["mais", "menu", "reticências", "reticencias"],
+    "es-419": ["más", "menú", "puntos"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["more", "menu", "mais", "reticencias"]
+  }
+}

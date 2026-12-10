@@ -1,0 +1,20 @@
+{
+  "categories": ["status"],
+  "description": {
+    "en-US": "Royal crown",
+    "pt-BR": "Coroa real",
+    "es-419": "Corona real"
+  },
+  "keywords": {
+    "en-US": ["crown", "premium", "vip"],
+    "pt-BR": ["coroa", "premium"],
+    "es-419": ["corona", "premium"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["premium", "coroa"]
+  }
+}

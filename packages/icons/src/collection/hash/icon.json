@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Hash crosshatch symbol",
+    "pt-BR": "Símbolo de hashtag",
+    "es-419": "Símbolo de hashtag"
+  },
+  "keywords": {
+    "en-US": ["hash", "hashtag", "tag", "number"],
+    "pt-BR": ["hashtag", "tag", "jogo-da-velha"],
+    "es-419": ["hashtag", "etiqueta", "numeral"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["hashtag", "tag"]
+  }
+}

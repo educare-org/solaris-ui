@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Trash can with lid",
+    "pt-BR": "Lixeira com tampa",
+    "es-419": "Papelera con tapa"
+  },
+  "keywords": {
+    "en-US": ["trash", "delete", "remove"],
+    "pt-BR": ["lixeira", "excluir", "apagar"],
+    "es-419": ["papelera", "eliminar", "borrar"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["delete", "remove", "excluir", "lixeira"]
+  }
+}

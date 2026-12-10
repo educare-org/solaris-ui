@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "City buildings skyline",
+    "pt-BR": "Prédios da cidade",
+    "es-419": "Edificios de la ciudad"
+  },
+  "keywords": {
+    "en-US": ["city", "urban", "buildings"],
+    "pt-BR": ["cidade", "urbano", "prédios"],
+    "es-419": ["ciudad", "urbano", "edificios"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["cidade", "urban"]
+  }
+}

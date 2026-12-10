@@ -1,0 +1,20 @@
+{
+  "categories": ["status"],
+  "description": {
+    "en-US": "Question mark in a circle",
+    "pt-BR": "Ponto de interrogação em círculo",
+    "es-419": "Signo de interrogación en círculo"
+  },
+  "keywords": {
+    "en-US": ["help", "question", "support", "tooltip"],
+    "pt-BR": ["ajuda", "pergunta", "dúvida"],
+    "es-419": ["ayuda", "pregunta", "duda"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["help", "ajuda", "question", "pergunta", "tooltip"]
+  }
+}

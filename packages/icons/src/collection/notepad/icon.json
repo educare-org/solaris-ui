@@ -1,0 +1,20 @@
+{
+  "categories": ["documents"],
+  "description": {
+    "en-US": "Top-bound notepad",
+    "pt-BR": "Bloco de notas com espiral superior",
+    "es-419": "Bloc de notas con espiral superior"
+  },
+  "keywords": {
+    "en-US": ["notepad", "notes", "pad"],
+    "pt-BR": ["bloco", "notas"],
+    "es-419": ["bloc", "notas"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["notes", "notas"]
+  }
+}

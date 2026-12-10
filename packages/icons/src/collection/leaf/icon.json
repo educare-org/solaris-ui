@@ -1,0 +1,20 @@
+{
+  "categories": ["media"],
+  "description": {
+    "en-US": "Leaf with vein",
+    "pt-BR": "Folha com nervura",
+    "es-419": "Hoja con nervadura"
+  },
+  "keywords": {
+    "en-US": ["leaf", "eco", "nature"],
+    "pt-BR": ["folha", "eco", "natureza", "sustentável", "sustentavel"],
+    "es-419": ["hoja", "eco", "naturaleza"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["eco", "nature", "sustentavel"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["people"],
+  "description": {
+    "en-US": "Person with a check mark",
+    "pt-BR": "Pessoa com marca de verificação",
+    "es-419": "Persona con marca de verificación"
+  },
+  "keywords": {
+    "en-US": ["user", "verified", "check"],
+    "pt-BR": ["usuário", "verificado"],
+    "es-419": ["usuario", "verificado"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["verified", "verificado"]
+  }
+}

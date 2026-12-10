@@ -1,0 +1,20 @@
+{
+  "categories": ["status"],
+  "description": {
+    "en-US": "Check mark",
+    "pt-BR": "Marca de verificação",
+    "es-419": "Marca de verificación"
+  },
+  "keywords": {
+    "en-US": ["check", "done", "tick", "ok"],
+    "pt-BR": ["confirmar", "ok", "verificação"],
+    "es-419": ["confirmar", "verificación", "listo"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["done", "tick", "ok", "confirmar"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["people"],
+  "description": {
+    "en-US": "Person with a star",
+    "pt-BR": "Pessoa com estrela",
+    "es-419": "Persona con estrella"
+  },
+  "keywords": {
+    "en-US": ["user", "star", "favorite", "vip"],
+    "pt-BR": ["usuário", "estrela", "favorito"],
+    "es-419": ["usuario", "estrella", "favorito"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["favorite", "favorito"]
+  }
+}

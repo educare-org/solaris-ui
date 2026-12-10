@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Up-pointing triangle",
+    "pt-BR": "Triângulo para cima",
+    "es-419": "Triángulo hacia arriba"
+  },
+  "keywords": {
+    "en-US": ["triangle", "caret", "up"],
+    "pt-BR": ["triângulo", "triangulo", "cima"],
+    "es-419": ["triángulo", "arriba"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "fillable",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["triangle", "triangulo"]
+  }
+}

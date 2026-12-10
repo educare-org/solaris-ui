@@ -1,0 +1,21 @@
+{
+  "categories": ["brands"],
+  "description": {
+    "en-US": "Google G logo",
+    "pt-BR": "Logotipo G do Google",
+    "es-419": "Logotipo G de Google"
+  },
+  "keywords": {
+    "en-US": ["google", "logo", "brand"],
+    "pt-BR": ["google", "logotipo", "marca"],
+    "es-419": ["google", "logotipo", "marca"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Brand artwork with own colors.",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 16 16",
+    "availableVariants": ["outline"],
+    "keywords": ["logo", "brand", "marca"]
+  }
+}

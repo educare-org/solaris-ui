@@ -1,0 +1,20 @@
+{
+  "categories": ["status"],
+  "description": {
+    "en-US": "Circle with diagonal slash",
+    "pt-BR": "Círculo com barra diagonal",
+    "es-419": "Círculo con barra diagonal"
+  },
+  "keywords": {
+    "en-US": ["cancel", "close", "block"],
+    "pt-BR": ["cancelar", "fechar", "bloquear"],
+    "es-419": ["cancelar", "cerrar", "bloquear"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["close", "cancelar"]
+  }
+}

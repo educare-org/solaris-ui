@@ -1,0 +1,21 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Sliders adjustment control",
+    "pt-BR": "Controle de ajuste deslizante",
+    "es-419": "Control de ajuste deslizante"
+  },
+  "keywords": {
+    "en-US": ["settings", "sliders", "adjust", "cog", "config"],
+    "pt-BR": ["configurações", "configuracoes", "config", "ajustes"],
+    "es-419": ["ajustes", "configuración", "deslizadores"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Sliders control, distinct from the gear icon.",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["cog", "config", "configuracoes"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Cardboard delivery box",
+    "pt-BR": "Caixa de papelão para entrega",
+    "es-419": "Caja de cartón para entrega"
+  },
+  "keywords": {
+    "en-US": ["package", "box", "delivery"],
+    "pt-BR": ["pacote", "caixa", "entrega"],
+    "es-419": ["paquete", "caja", "entrega"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["box", "caixa"]
+  }
+}

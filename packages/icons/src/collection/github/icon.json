@@ -1,0 +1,21 @@
+{
+  "categories": ["brands"],
+  "description": {
+    "en-US": "GitHub octocat mark",
+    "pt-BR": "Marca octocat do GitHub",
+    "es-419": "Marca octocat de GitHub"
+  },
+  "keywords": {
+    "en-US": ["github", "logo", "brand", "code"],
+    "pt-BR": ["github", "logotipo", "marca", "código"],
+    "es-419": ["github", "logotipo", "marca", "código"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Brand artwork.",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["logo", "brand", "code"]
+  }
+}

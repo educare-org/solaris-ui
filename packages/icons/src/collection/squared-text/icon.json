@@ -1,0 +1,20 @@
+{
+  "categories": ["documents"],
+  "description": {
+    "en-US": "Text lines in a square",
+    "pt-BR": "Linhas de texto em quadrado",
+    "es-419": "Líneas de texto en cuadrado"
+  },
+  "keywords": {
+    "en-US": ["text", "square", "paragraph"],
+    "pt-BR": ["texto", "quadrado"],
+    "es-419": ["texto", "cuadrado"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["text", "texto"]
+  }
+}

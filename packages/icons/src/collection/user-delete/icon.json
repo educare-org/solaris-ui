@@ -1,0 +1,20 @@
+{
+  "categories": ["people"],
+  "description": {
+    "en-US": "Person with a cross mark",
+    "pt-BR": "Pessoa com marca de X",
+    "es-419": "Persona con marca de X"
+  },
+  "keywords": {
+    "en-US": ["user", "delete", "remove", "ban"],
+    "pt-BR": ["usuário", "excluir", "remover", "banir"],
+    "es-419": ["usuario", "eliminar", "quitar"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["delete", "remover"]
+  }
+}

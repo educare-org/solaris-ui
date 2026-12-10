@@ -1,0 +1,21 @@
+{
+  "categories": ["languages"],
+  "description": {
+    "en-US": "JavaScript square logo",
+    "pt-BR": "Logotipo quadrado do JavaScript",
+    "es-419": "Logotipo cuadrado de JavaScript"
+  },
+  "keywords": {
+    "en-US": ["javascript", "js", "code"],
+    "pt-BR": ["javascript", "js", "código"],
+    "es-419": ["javascript", "js", "código"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Brand artwork; non-24 viewBox (-10 -5 1034 1034).",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "-10 -5 1034 1034",
+    "availableVariants": ["outline"],
+    "keywords": ["js", "code"]
+  }
+}

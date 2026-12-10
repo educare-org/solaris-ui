@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Arrow entering a doorway",
+    "pt-BR": "Seta entrando pela porta",
+    "es-419": "Flecha entrando por la puerta"
+  },
+  "keywords": {
+    "en-US": ["login", "signin", "enter", "log-in"],
+    "pt-BR": ["entrar", "login"],
+    "es-419": ["iniciar-sesión", "entrar"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["login", "signin", "entrar"]
+  }
+}

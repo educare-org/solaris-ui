@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Winner podium steps",
+    "pt-BR": "Pódio de vencedores",
+    "es-419": "Podio de ganadores"
+  },
+  "keywords": {
+    "en-US": ["podium", "ranking", "winner"],
+    "pt-BR": ["pódio", "ranking", "vencedor"],
+    "es-419": ["podio", "clasificación", "ganador"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["ranking"]
+  }
+}

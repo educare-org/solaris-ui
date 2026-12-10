@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Down-pointing triangle",
+    "pt-BR": "Triângulo para baixo",
+    "es-419": "Triángulo hacia abajo"
+  },
+  "keywords": {
+    "en-US": ["triangle", "caret", "down", "dropdown"],
+    "pt-BR": ["triângulo", "triangulo", "baixo"],
+    "es-419": ["triángulo", "abajo"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "fillable",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["triangle", "triangulo"]
+  }
+}

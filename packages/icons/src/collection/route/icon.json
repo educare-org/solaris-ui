@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Route between two points",
+    "pt-BR": "Rota entre dois pontos",
+    "es-419": "Ruta entre dos puntos"
+  },
+  "keywords": {
+    "en-US": ["route", "path", "journey"],
+    "pt-BR": ["rota", "caminho", "trajeto"],
+    "es-419": ["ruta", "camino", "trayecto"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["rota", "path"]
+  }
+}

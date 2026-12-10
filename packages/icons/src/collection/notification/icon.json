@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Notification bell",
+    "pt-BR": "Sino de notificação",
+    "es-419": "Campana de notificación"
+  },
+  "keywords": {
+    "en-US": ["notification", "bell", "alert"],
+    "pt-BR": ["notificação", "notificacao", "sino", "alerta"],
+    "es-419": ["notificación", "campana", "alerta"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["bell", "sino", "notificacao"]
+  }
+}

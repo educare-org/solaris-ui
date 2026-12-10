@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Clock with history arrow",
+    "pt-BR": "Relógio com seta de histórico",
+    "es-419": "Reloj con flecha de historial"
+  },
+  "keywords": {
+    "en-US": ["history", "clock", "time"],
+    "pt-BR": ["histórico", "historico", "relógio"],
+    "es-419": ["historial", "reloj"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["history", "historico"]
+  }
+}

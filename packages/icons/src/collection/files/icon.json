@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Stacked document sheets",
+    "pt-BR": "Folhas de documento empilhadas",
+    "es-419": "Hojas de documento apiladas"
+  },
+  "keywords": {
+    "en-US": ["files", "documents", "stack"],
+    "pt-BR": ["arquivos", "documentos"],
+    "es-419": ["archivos", "documentos"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["arquivos"]
+  }
+}

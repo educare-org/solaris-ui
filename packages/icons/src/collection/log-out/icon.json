@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Arrow leaving a doorway",
+    "pt-BR": "Seta saindo pela porta",
+    "es-419": "Flecha saliendo por la puerta"
+  },
+  "keywords": {
+    "en-US": ["logout", "signout", "exit", "log-out"],
+    "pt-BR": ["sair", "logout"],
+    "es-419": ["cerrar-sesión", "salir"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["logout", "signout", "sair"]
+  }
+}

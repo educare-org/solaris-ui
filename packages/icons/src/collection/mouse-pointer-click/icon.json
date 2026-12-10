@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Cursor arrow with click burst",
+    "pt-BR": "Seta de cursor com estouro de clique",
+    "es-419": "Flecha de cursor con estallido de clic"
+  },
+  "keywords": {
+    "en-US": ["cursor", "click", "pointer", "mouse"],
+    "pt-BR": ["cursor", "clique", "mouse"],
+    "es-419": ["cursor", "clic", "ratón"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["cursor", "click", "clique"]
+  }
+}

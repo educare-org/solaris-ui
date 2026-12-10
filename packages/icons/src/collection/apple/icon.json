@@ -1,0 +1,21 @@
+{
+  "categories": ["brands"],
+  "description": {
+    "en-US": "Apple logo",
+    "pt-BR": "Logotipo da Apple",
+    "es-419": "Logotipo de Apple"
+  },
+  "keywords": {
+    "en-US": ["apple", "logo", "brand"],
+    "pt-BR": ["apple", "logotipo", "marca"],
+    "es-419": ["apple", "logotipo", "marca"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Brand artwork.",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["logo", "brand"]
+  }
+}

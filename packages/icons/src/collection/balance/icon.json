@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Justice balance scale",
+    "pt-BR": "Balança da justiça",
+    "es-419": "Balanza de la justicia"
+  },
+  "keywords": {
+    "en-US": ["balance", "scale", "justice", "law"],
+    "pt-BR": ["balança", "justiça", "justica", "direito"],
+    "es-419": ["balanza", "justicia", "derecho"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["scale", "justica"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Cross mark",
+    "pt-BR": "Marca de X",
+    "es-419": "Marca de X"
+  },
+  "keywords": {
+    "en-US": ["close", "x", "cross", "cancel"],
+    "pt-BR": ["fechar", "x", "cancelar"],
+    "es-419": ["cerrar", "x", "cancelar"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["close", "fechar"]
+  }
+}

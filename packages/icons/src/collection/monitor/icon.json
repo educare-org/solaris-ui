@@ -1,0 +1,20 @@
+{
+  "categories": ["theme"],
+  "description": {
+    "en-US": "Desktop monitor screen",
+    "pt-BR": "Tela de monitor de mesa",
+    "es-419": "Pantalla de monitor de escritorio"
+  },
+  "keywords": {
+    "en-US": ["monitor", "screen", "desktop", "display"],
+    "pt-BR": ["monitor", "tela", "computador"],
+    "es-419": ["monitor", "pantalla", "computadora"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["screen", "desktop", "tela"]
+  }
+}

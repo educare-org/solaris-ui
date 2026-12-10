@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Circular repeat arrows",
+    "pt-BR": "Setas circulares de repetição",
+    "es-419": "Flechas circulares de repetición"
+  },
+  "keywords": {
+    "en-US": ["repeat", "replay", "loop"],
+    "pt-BR": ["repetir", "replay", "repetição"],
+    "es-419": ["repetir", "bucle"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["replay", "repetir"]
+  }
+}

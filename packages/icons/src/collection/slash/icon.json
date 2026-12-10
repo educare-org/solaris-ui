@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Diagonal slash line",
+    "pt-BR": "Linha diagonal simples",
+    "es-419": "Línea diagonal simple"
+  },
+  "keywords": {
+    "en-US": ["slash", "ban", "diagonal"],
+    "pt-BR": ["barra", "proibido"],
+    "es-419": ["barra", "prohibido"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["ban", "proibido"]
+  }
+}

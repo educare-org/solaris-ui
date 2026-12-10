@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Airplane in flight",
+    "pt-BR": "Avião em voo",
+    "es-419": "Avión en vuelo"
+  },
+  "keywords": {
+    "en-US": ["plane", "send", "travel", "flight"],
+    "pt-BR": ["avião", "enviar", "viagem"],
+    "es-419": ["avión", "enviar", "viaje"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "fillable",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["send", "travel", "viagem"]
+  }
+}

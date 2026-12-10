@@ -1,0 +1,20 @@
+{
+  "categories": ["communication"],
+  "description": {
+    "en-US": "RSS feed waves with dot",
+    "pt-BR": "Ondas de feed RSS com ponto",
+    "es-419": "Ondas de feed RSS con punto"
+  },
+  "keywords": {
+    "en-US": ["rss", "feed", "news", "blog"],
+    "pt-BR": ["rss", "feed", "notícias", "blog"],
+    "es-419": ["rss", "feed", "noticias", "blog"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "redrawable",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["feed", "news", "blog"]
+  }
+}

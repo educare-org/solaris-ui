@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Protective shield",
+    "pt-BR": "Escudo de proteção",
+    "es-419": "Escudo de protección"
+  },
+  "keywords": {
+    "en-US": ["security", "shield", "protect"],
+    "pt-BR": ["segurança", "escudo", "proteção"],
+    "es-419": ["seguridad", "escudo", "protección"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "fillable",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["shield", "escudo"]
+  }
+}

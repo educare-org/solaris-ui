@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Angle-bracket code symbol",
+    "pt-BR": "Símbolo de código com colchetes angulares",
+    "es-419": "Símbolo de código con corchetes angulares"
+  },
+  "keywords": {
+    "en-US": ["code", "brackets", "dev"],
+    "pt-BR": ["código", "codigo", "desenvolvimento"],
+    "es-419": ["código", "desarrollo"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["codigo", "dev"]
+  }
+}

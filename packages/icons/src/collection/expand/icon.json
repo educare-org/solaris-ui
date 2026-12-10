@@ -1,0 +1,20 @@
+{
+  "categories": ["layout"],
+  "description": {
+    "en-US": "Arrows expanding outward",
+    "pt-BR": "Setas expandindo para fora",
+    "es-419": "Flechas expandiéndose hacia afuera"
+  },
+  "keywords": {
+    "en-US": ["expand", "fullscreen", "arrows"],
+    "pt-BR": ["expandir", "tela-cheia"],
+    "es-419": ["expandir", "pantalla-completa"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["fullscreen", "tela-cheia"]
+  }
+}

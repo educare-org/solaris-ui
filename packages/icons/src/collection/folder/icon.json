@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "File folder",
+    "pt-BR": "Pasta de arquivos",
+    "es-419": "Carpeta de archivos"
+  },
+  "keywords": {
+    "en-US": ["folder", "directory", "files"],
+    "pt-BR": ["pasta", "diretório", "arquivos"],
+    "es-419": ["carpeta", "directorio", "archivos"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "fillable",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["pasta", "directory"]
+  }
+}

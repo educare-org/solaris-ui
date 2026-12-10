@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Single chain link",
+    "pt-BR": "Elo de corrente avulso",
+    "es-419": "Eslabón de cadena individual"
+  },
+  "keywords": {
+    "en-US": ["link", "url", "hyperlink", "chain"],
+    "pt-BR": ["link", "url", "hiperlink"],
+    "es-419": ["enlace", "url", "hipervínculo"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["url", "hyperlink"]
+  }
+}

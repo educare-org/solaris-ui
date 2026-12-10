@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Plus sign",
+    "pt-BR": "Sinal de adição",
+    "es-419": "Signo de suma"
+  },
+  "keywords": {
+    "en-US": ["plus", "add", "more", "new"],
+    "pt-BR": ["adicionar", "mais", "novo", "soma"],
+    "es-419": ["agregar", "más", "nuevo", "suma"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["add", "adicionar", "mais"]
+  }
+}

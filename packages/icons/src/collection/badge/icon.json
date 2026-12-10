@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "ID badge emblem",
+    "pt-BR": "Emblema de identificação",
+    "es-419": "Emblema de identificación"
+  },
+  "keywords": {
+    "en-US": ["badge", "emblem", "id"],
+    "pt-BR": ["emblema", "identificação", "crachá"],
+    "es-419": ["emblema", "identificación"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["emblema"]
+  }
+}

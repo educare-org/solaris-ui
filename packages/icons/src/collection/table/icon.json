@@ -1,0 +1,20 @@
+{
+  "categories": ["layout"],
+  "description": {
+    "en-US": "Grid table with rows",
+    "pt-BR": "Tabela de grade com linhas",
+    "es-419": "Tabla de cuadrícula con filas"
+  },
+  "keywords": {
+    "en-US": ["table", "grid", "rows", "data"],
+    "pt-BR": ["tabela", "grade", "dados"],
+    "es-419": ["tabla", "cuadrícula", "datos"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["tabela", "data"]
+  }
+}

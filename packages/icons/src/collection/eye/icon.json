@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Open eye with pupil",
+    "pt-BR": "Olho aberto com pupila",
+    "es-419": "Ojo abierto con pupila"
+  },
+  "keywords": {
+    "en-US": ["eye", "view", "watch"],
+    "pt-BR": ["olho", "ver"],
+    "es-419": ["ojo", "ver"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["view", "ver", "olho"]
+  }
+}

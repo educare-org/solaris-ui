@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Arrow uploading from a tray",
+    "pt-BR": "Seta enviando da bandeja",
+    "es-419": "Flecha subiendo desde la bandeja"
+  },
+  "keywords": {
+    "en-US": ["upload", "arrow", "tray"],
+    "pt-BR": ["enviar", "subir", "upload"],
+    "es-419": ["subir", "enviar"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["enviar", "subir"]
+  }
+}

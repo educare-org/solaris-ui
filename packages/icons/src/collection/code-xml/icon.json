@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "XML code tag",
+    "pt-BR": "Tag de código XML",
+    "es-419": "Etiqueta de código XML"
+  },
+  "keywords": {
+    "en-US": ["code", "xml", "markup", "tag"],
+    "pt-BR": ["código", "codigo", "xml", "marcação"],
+    "es-419": ["código", "xml", "etiqueta"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["codigo", "markup"]
+  }
+}

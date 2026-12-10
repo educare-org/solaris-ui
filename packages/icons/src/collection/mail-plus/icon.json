@@ -1,0 +1,20 @@
+{
+  "categories": ["communication"],
+  "description": {
+    "en-US": "Envelope with a plus sign",
+    "pt-BR": "Envelope com sinal de adição",
+    "es-419": "Sobre con signo de suma"
+  },
+  "keywords": {
+    "en-US": ["mail", "email", "email-new", "compose"],
+    "pt-BR": ["email", "novo", "escrever"],
+    "es-419": ["correo", "nuevo", "redactar"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["email-new", "novo"]
+  }
+}

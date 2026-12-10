@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Three vertical dots",
+    "pt-BR": "Três pontos verticais",
+    "es-419": "Tres puntos verticales"
+  },
+  "keywords": {
+    "en-US": ["more", "menu", "ellipsis", "dots", "vertical"],
+    "pt-BR": ["mais", "menu", "vertical"],
+    "es-419": ["más", "menú", "vertical"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["more", "menu"]
+  }
+}

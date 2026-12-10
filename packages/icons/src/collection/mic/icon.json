@@ -1,0 +1,20 @@
+{
+  "categories": ["media"],
+  "description": {
+    "en-US": "Studio microphone",
+    "pt-BR": "Microfone de estúdio",
+    "es-419": "Micrófono de estudio"
+  },
+  "keywords": {
+    "en-US": ["mic", "microphone", "audio", "record"],
+    "pt-BR": ["microfone", "áudio", "gravar"],
+    "es-419": ["micrófono", "audio", "grabar"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["microphone", "microfone", "audio"]
+  }
+}

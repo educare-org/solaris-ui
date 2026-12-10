@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Five-pointed star",
+    "pt-BR": "Estrela de cinco pontas",
+    "es-419": "Estrella de cinco puntas"
+  },
+  "keywords": {
+    "en-US": ["star", "favorite", "rating"],
+    "pt-BR": ["estrela", "favorito", "avaliação"],
+    "es-419": ["estrella", "favorito", "valoración"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "fillable",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["favorite", "favorito", "rating"]
+  }
+}

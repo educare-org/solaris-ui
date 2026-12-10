@@ -1,0 +1,21 @@
+{
+  "categories": ["brands"],
+  "description": {
+    "en-US": "Android robot logo",
+    "pt-BR": "Logotipo do robô Android",
+    "es-419": "Logotipo del robot Android"
+  },
+  "keywords": {
+    "en-US": ["android", "logo", "brand", "robot"],
+    "pt-BR": ["android", "logotipo", "marca", "robô"],
+    "es-419": ["android", "logotipo", "marca", "robot"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Brand artwork with own colors; non-24 viewBox (413.137).",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 413.137 413.137",
+    "availableVariants": ["outline"],
+    "keywords": ["logo", "brand"]
+  }
+}

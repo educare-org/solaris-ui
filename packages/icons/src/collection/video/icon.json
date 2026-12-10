@@ -1,0 +1,20 @@
+{
+  "categories": ["media"],
+  "description": {
+    "en-US": "Video camera",
+    "pt-BR": "Câmera de vídeo",
+    "es-419": "Cámara de video"
+  },
+  "keywords": {
+    "en-US": ["video", "camera", "record", "film"],
+    "pt-BR": ["vídeo", "video", "câmera", "camera", "filme"],
+    "es-419": ["video", "cámara", "grabar"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["film", "camera"]
+  }
+}

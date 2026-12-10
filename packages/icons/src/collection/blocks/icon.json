@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Stacked building blocks",
+    "pt-BR": "Blocos de construção empilhados",
+    "es-419": "Bloques de construcción apilados"
+  },
+  "keywords": {
+    "en-US": ["blocks", "components", "squares"],
+    "pt-BR": ["blocos", "componentes"],
+    "es-419": ["bloques", "componentes"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["components", "blocos"]
+  }
+}

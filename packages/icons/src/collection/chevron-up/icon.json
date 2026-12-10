@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Chevron pointing up",
+    "pt-BR": "Chevron para cima",
+    "es-419": "Chevrón hacia arriba"
+  },
+  "keywords": {
+    "en-US": ["chevron", "arrow", "up"],
+    "pt-BR": ["chevron", "seta", "cima"],
+    "es-419": ["chevrón", "flecha", "arriba"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["arrow", "seta"]
+  }
+}

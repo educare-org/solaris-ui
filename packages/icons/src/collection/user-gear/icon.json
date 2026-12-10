@@ -1,0 +1,20 @@
+{
+  "categories": ["people"],
+  "description": {
+    "en-US": "Person with a settings cog",
+    "pt-BR": "Pessoa com engrenagem de configuração",
+    "es-419": "Persona con engranaje de ajustes"
+  },
+  "keywords": {
+    "en-US": ["user", "settings", "config", "gear"],
+    "pt-BR": ["usuário", "config", "configurações", "engrenagem"],
+    "es-419": ["usuario", "ajustes", "configuración", "engranaje"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["settings", "config"]
+  }
+}

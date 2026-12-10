@@ -1,0 +1,20 @@
+{
+  "categories": ["status"],
+  "description": {
+    "en-US": "Information circle with i",
+    "pt-BR": "Círculo de informação com i",
+    "es-419": "Círculo de información con i"
+  },
+  "keywords": {
+    "en-US": ["info", "information", "help"],
+    "pt-BR": ["informação", "informacao", "ajuda"],
+    "es-419": ["información", "ayuda"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["information", "informacao"]
+  }
+}

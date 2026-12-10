@@ -1,0 +1,20 @@
+{
+  "categories": ["text"],
+  "description": {
+    "en-US": "Superscript baseline shift",
+    "pt-BR": "Deslocamento de linha de base superior",
+    "es-419": "Desplazamiento de línea base superior"
+  },
+  "keywords": {
+    "en-US": ["superscript", "super", "formatting"],
+    "pt-BR": ["sobrescrito", "formatação"],
+    "es-419": ["superíndice", "formato"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["superscript", "super", "sobrescrito", "formatting"]
+  }
+}

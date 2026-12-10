@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Single document sheet",
+    "pt-BR": "Folha de documento avulsa",
+    "es-419": "Hoja de documento individual"
+  },
+  "keywords": {
+    "en-US": ["file", "document", "page"],
+    "pt-BR": ["arquivo", "documento"],
+    "es-419": ["archivo", "documento"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["arquivo", "document"]
+  }
+}

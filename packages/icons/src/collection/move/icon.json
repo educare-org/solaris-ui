@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Four-direction move arrows",
+    "pt-BR": "Setas de mover em quatro direções",
+    "es-419": "Flechas de mover en cuatro direcciones"
+  },
+  "keywords": {
+    "en-US": ["move", "drag", "arrows"],
+    "pt-BR": ["mover", "arrastar", "setas"],
+    "es-419": ["mover", "arrastrar", "flechas"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["mover", "drag"]
+  }
+}

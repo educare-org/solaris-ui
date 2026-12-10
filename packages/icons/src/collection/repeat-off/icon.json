@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Repeat disabled with slash",
+    "pt-BR": "Repetição desativada com barra",
+    "es-419": "Repetición desactivada con barra"
+  },
+  "keywords": {
+    "en-US": ["repeat", "no-repeat", "off"],
+    "pt-BR": ["repetir", "desativado"],
+    "es-419": ["repetir", "desactivado"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["no-repeat"]
+  }
+}

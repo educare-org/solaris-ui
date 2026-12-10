@@ -1,0 +1,21 @@
+{
+  "categories": ["brands"],
+  "description": {
+    "en-US": "Claude Code starburst logo",
+    "pt-BR": "Logotipo estrela do Claude Code",
+    "es-419": "Logotipo de estrella de Claude Code"
+  },
+  "keywords": {
+    "en-US": ["claude", "logo", "ai", "assistant"],
+    "pt-BR": ["claude", "logotipo", "ia"],
+    "es-419": ["claude", "logotipo", "ia"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Brand artwork.",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["logo", "ai"]
+  }
+}

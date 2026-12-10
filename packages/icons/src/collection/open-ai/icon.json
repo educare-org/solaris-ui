@@ -1,0 +1,21 @@
+{
+  "categories": ["brands"],
+  "description": {
+    "en-US": "OpenAI knot logo",
+    "pt-BR": "Logotipo nó da OpenAI",
+    "es-419": "Logotipo de nudo de OpenAI"
+  },
+  "keywords": {
+    "en-US": ["openai", "logo", "ai"],
+    "pt-BR": ["openai", "logotipo", "ia"],
+    "es-419": ["openai", "logotipo", "ia"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Brand artwork.",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["logo", "ai"]
+  }
+}

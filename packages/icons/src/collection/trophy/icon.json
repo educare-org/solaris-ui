@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Winner trophy cup",
+    "pt-BR": "Taça de troféu",
+    "es-419": "Copa de trofeo"
+  },
+  "keywords": {
+    "en-US": ["trophy", "winner", "award"],
+    "pt-BR": ["troféu", "trofeu", "vencedor"],
+    "es-419": ["trofeo", "ganador", "premio"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["trofeu", "winner"]
+  }
+}

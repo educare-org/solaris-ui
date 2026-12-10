@@ -1,0 +1,20 @@
+{
+  "categories": ["text"],
+  "description": {
+    "en-US": "Arrow to the left edge line",
+    "pt-BR": "Seta para a linha da borda esquerda",
+    "es-419": "Flecha hacia la línea del borde izquierdo"
+  },
+  "keywords": {
+    "en-US": ["align", "left", "start", "arrow"],
+    "pt-BR": ["alinhar", "esquerda", "início", "seta"],
+    "es-419": ["alinear", "izquierda", "inicio", "flecha"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["align", "left", "start", "alinhar"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Houses with a plus sign",
+    "pt-BR": "Casas com sinal de adição",
+    "es-419": "Casas con signo de suma"
+  },
+  "keywords": {
+    "en-US": ["neighborhood", "houses", "community"],
+    "pt-BR": ["bairro", "casas", "vizinhança"],
+    "es-419": ["barrio", "vecindario", "casas"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["bairro"]
+  }
+}

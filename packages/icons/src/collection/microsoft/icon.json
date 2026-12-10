@@ -1,0 +1,21 @@
+{
+  "categories": ["brands"],
+  "description": {
+    "en-US": "Microsoft four-square logo",
+    "pt-BR": "Logotipo de quatro quadrados da Microsoft",
+    "es-419": "Logotipo de cuatro cuadrados de Microsoft"
+  },
+  "keywords": {
+    "en-US": ["microsoft", "logo", "brand", "windows"],
+    "pt-BR": ["microsoft", "logotipo", "marca"],
+    "es-419": ["microsoft", "logotipo", "marca"]
+  },
+  "provenance": "unknown",
+  "artworkNotes": "Brand artwork with own colors; non-24 viewBox (16).",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 16 16",
+    "availableVariants": ["outline"],
+    "keywords": ["logo", "brand"]
+  }
+}

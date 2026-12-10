@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Two interlocked chain links",
+    "pt-BR": "Dois elos de corrente entrelaçados",
+    "es-419": "Dos eslabones de cadena entrelazados"
+  },
+  "keywords": {
+    "en-US": ["link", "url", "hyperlink", "chain"],
+    "pt-BR": ["link", "url", "hiperlink", "corrente"],
+    "es-419": ["enlace", "url", "hipervínculo", "cadena"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["url", "hyperlink"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Chevron with bar to the end",
+    "pt-BR": "Chevron com barra para o fim",
+    "es-419": "Chevrón con barra hacia el final"
+  },
+  "keywords": {
+    "en-US": ["chevron", "arrow", "last", "end"],
+    "pt-BR": ["chevron", "seta", "último", "fim"],
+    "es-419": ["chevrón", "flecha", "último", "fin"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["arrow", "last"]
+  }
+}

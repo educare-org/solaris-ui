@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Arrow downloading into a tray",
+    "pt-BR": "Seta baixando para a bandeja",
+    "es-419": "Flecha descargando en la bandeja"
+  },
+  "keywords": {
+    "en-US": ["download", "arrow", "tray"],
+    "pt-BR": ["baixar", "download", "seta"],
+    "es-419": ["descargar", "flecha"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["baixar"]
+  }
+}

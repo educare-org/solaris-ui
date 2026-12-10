@@ -1,0 +1,20 @@
+{
+  "categories": ["documents"],
+  "description": {
+    "en-US": "Spiral notebook with pen",
+    "pt-BR": "Caderno espiral com caneta",
+    "es-419": "Cuaderno de espiral con bolígrafo"
+  },
+  "keywords": {
+    "en-US": ["notebook", "pen", "notes", "write"],
+    "pt-BR": ["caderno", "caneta", "notas"],
+    "es-419": ["cuaderno", "bolígrafo", "notas"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["caderno", "notes"]
+  }
+}

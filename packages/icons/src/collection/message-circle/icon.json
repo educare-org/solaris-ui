@@ -1,0 +1,20 @@
+{
+  "categories": ["communication"],
+  "description": {
+    "en-US": "Round speech bubble",
+    "pt-BR": "Balão de fala redondo",
+    "es-419": "Globo de diálogo redondo"
+  },
+  "keywords": {
+    "en-US": ["message", "chat", "bubble"],
+    "pt-BR": ["mensagem", "conversa", "chat", "balão"],
+    "es-419": ["mensaje", "conversación", "chat", "globo"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["chat", "conversa"]
+  }
+}

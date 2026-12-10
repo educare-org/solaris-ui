@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Database cylinder",
+    "pt-BR": "Cilindro de banco de dados",
+    "es-419": "Cilindro de base de datos"
+  },
+  "keywords": {
+    "en-US": ["storage", "database", "data"],
+    "pt-BR": ["armazenamento", "banco-de-dados", "dados"],
+    "es-419": ["almacenamiento", "base-de-datos", "datos"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["database", "banco-de-dados"]
+  }
+}

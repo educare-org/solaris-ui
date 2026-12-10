@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Handshake deal",
+    "pt-BR": "Aperto de mãos em acordo",
+    "es-419": "Apretón de manos en acuerdo"
+  },
+  "keywords": {
+    "en-US": ["handshake", "deal", "agreement"],
+    "pt-BR": ["acordo", "aperto-de-mãos", "negócio"],
+    "es-419": ["acuerdo", "apretón-de-manos", "trato"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["deal", "acordo"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["actions"],
+  "description": {
+    "en-US": "Launching rocket",
+    "pt-BR": "Foguete decolando",
+    "es-419": "Cohete despegando"
+  },
+  "keywords": {
+    "en-US": ["rocket", "launch", "startup"],
+    "pt-BR": ["foguete", "lançar", "startup"],
+    "es-419": ["cohete", "lanzar", "startup"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["launch", "startup"]
+  }
+}

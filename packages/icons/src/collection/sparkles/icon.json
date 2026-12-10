@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Magic sparkle stars",
+    "pt-BR": "Estrelas de brilho mágico",
+    "es-419": "Estrellas de brillo mágico"
+  },
+  "keywords": {
+    "en-US": ["sparkles", "ai", "magic", "new"],
+    "pt-BR": ["brilho", "magia", "ia", "novo"],
+    "es-419": ["brillo", "magia", "ia", "nuevo"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["ai", "magia", "new"]
+  }
+}

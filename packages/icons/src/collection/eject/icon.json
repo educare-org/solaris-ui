@@ -1,0 +1,20 @@
+{
+  "categories": ["media"],
+  "description": {
+    "en-US": "Eject triangle over a bar",
+    "pt-BR": "Triângulo de ejetar sobre barra",
+    "es-419": "Triángulo de expulsar sobre barra"
+  },
+  "keywords": {
+    "en-US": ["eject", "remove", "media"],
+    "pt-BR": ["ejetar", "remover", "mídia"],
+    "es-419": ["expulsar", "quitar", "medios"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["remove"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Chevron with bar to the start",
+    "pt-BR": "Chevron com barra para o início",
+    "es-419": "Chevrón con barra hacia el inicio"
+  },
+  "keywords": {
+    "en-US": ["chevron", "arrow", "first", "start"],
+    "pt-BR": ["chevron", "seta", "primeiro", "início"],
+    "es-419": ["chevrón", "flecha", "primero", "inicio"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["arrow", "first"]
+  }
+}

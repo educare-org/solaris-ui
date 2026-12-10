@@ -1,0 +1,20 @@
+{
+  "categories": ["communication"],
+  "description": {
+    "en-US": "Paper plane in flight",
+    "pt-BR": "Avião de papel em voo",
+    "es-419": "Avión de papel en vuelo"
+  },
+  "keywords": {
+    "en-US": ["send", "paper-plane", "message"],
+    "pt-BR": ["enviar", "avião-de-papel", "mensagem"],
+    "es-419": ["enviar", "avión-de-papel", "mensaje"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["paper-plane", "enviar"]
+  }
+}

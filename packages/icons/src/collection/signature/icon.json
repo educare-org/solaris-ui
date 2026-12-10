@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Handwritten signature stroke",
+    "pt-BR": "Traço de assinatura manuscrita",
+    "es-419": "Trazo de firma manuscrita"
+  },
+  "keywords": {
+    "en-US": ["signature", "sign", "handwriting"],
+    "pt-BR": ["assinatura", "manuscrita"],
+    "es-419": ["firma", "manuscrita"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["assinatura"]
+  }
+}

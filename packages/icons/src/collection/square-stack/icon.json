@@ -1,0 +1,20 @@
+{
+  "categories": ["layout"],
+  "description": {
+    "en-US": "Overlapping rounded squares",
+    "pt-BR": "Quadrados arredondados sobrepostos",
+    "es-419": "Cuadrados redondeados superpuestos"
+  },
+  "keywords": {
+    "en-US": ["stack", "squares", "layers"],
+    "pt-BR": ["pilha", "quadrados", "camadas"],
+    "es-419": ["pila", "cuadrados", "capas"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["layers", "camadas"]
+  }
+}

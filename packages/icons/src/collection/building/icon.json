@@ -1,0 +1,20 @@
+{
+  "categories": ["data"],
+  "description": {
+    "en-US": "Office building",
+    "pt-BR": "Prédio de escritórios",
+    "es-419": "Edificio de oficinas"
+  },
+  "keywords": {
+    "en-US": ["building", "office", "company"],
+    "pt-BR": ["prédio", "predio", "empresa", "escritório"],
+    "es-419": ["edificio", "empresa", "oficina"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["predio", "empresa", "office"]
+  }
+}

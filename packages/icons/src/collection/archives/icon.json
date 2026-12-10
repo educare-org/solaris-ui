@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Archive storage box",
+    "pt-BR": "Caixa de arquivo",
+    "es-419": "Caja de archivo"
+  },
+  "keywords": {
+    "en-US": ["archive", "box", "storage"],
+    "pt-BR": ["arquivo", "caixa", "arquivar"],
+    "es-419": ["archivo", "caja"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "fillable",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["box", "caixa", "arquivo"]
+  }
+}

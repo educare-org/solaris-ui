@@ -1,0 +1,20 @@
+{
+  "categories": ["communication"],
+  "description": {
+    "en-US": "Speech bubble with question mark",
+    "pt-BR": "Balão de fala com interrogação",
+    "es-419": "Globo de diálogo con interrogación"
+  },
+  "keywords": {
+    "en-US": ["message", "help", "question", "support"],
+    "pt-BR": ["mensagem", "ajuda", "pergunta"],
+    "es-419": ["mensaje", "ayuda", "pregunta"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["help", "ajuda"]
+  }
+}

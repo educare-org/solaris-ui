@@ -1,0 +1,20 @@
+{
+  "categories": ["navigation"],
+  "description": {
+    "en-US": "Chevron pointing right",
+    "pt-BR": "Chevron para a direita",
+    "es-419": "Chevrón hacia la derecha"
+  },
+  "keywords": {
+    "en-US": ["chevron", "arrow", "right"],
+    "pt-BR": ["chevron", "seta", "direita"],
+    "es-419": ["chevrón", "flecha", "derecha"]
+  },
+  "provenance": "unknown",
+  "legacy": {
+    "class": "stroke-only",
+    "viewBox": "0 0 24 24",
+    "availableVariants": ["outline"],
+    "keywords": ["arrow", "seta"]
+  }
+}
