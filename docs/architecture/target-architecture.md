@@ -219,6 +219,8 @@ Target rules:
 - Initial registry is static, versioned, and automatically generated.
 - Registry content may include components, primitives, icons, motion,
   presets, charts, blocks, templates, and examples.
+- Icon registration is complete and selective, with intentional variant
+  availability per `docs/standards/icon-design-standard.md`.
 - Resource metadata should cover identification, versions, dependencies,
   files, compatibility, tokens, examples, licensing, integrity, and
   migration where applicable.
@@ -255,7 +257,9 @@ Target: three independent Angular applications within the same Nx monorepo.
 
 Potential specialized tools include Component Studio, Icon Studio, Motion
 Studio, Chart Studio, and Block Studio. Do not commit every tool to the
-initial release.
+initial release. Icon Studio covers Explore, Customize, and Create as
+approved direction; a future `solaris-iconography` skill references the
+Icon Design Standard instead of duplicating it.
 
 Target rules:
 

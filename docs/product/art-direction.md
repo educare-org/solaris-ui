@@ -30,8 +30,9 @@ copying their visual identities.
 - Flat and outlined surfaces as predominant approaches.
 - Adaptive geometry and restrained rounding.
 - Compact desktop density.
-- Approximately 28px default desktop control height as a prototype target,
-  subject to accessibility and touch requirements.
+- Approximately 28px default desktop control height as an experimental
+  reference, subject to per-component validation and accessibility and
+  touch requirements.
 - Contextual gradients and transparency.
 - Instrument Sans for interface typography.
 - IBM Plex Mono for technical content.
@@ -76,13 +77,17 @@ Approved direction:
 - Consistent rendering capabilities for Solaris and external icons.
 - Optional generic and semantic animations integrated with Motion.
 
-Current implementation: 209 built-in outline icons with generated Solid/Duotone
+Current implementation: built-in outline icons with generated Solid/Duotone
 overrides and rounded-square fallback for missing art; see
 `docs/guides/icons.md`. Artificial fallback variants must not be claimed as
 complete parity in the target system.
 
-Unresolved, requiring pilot validation: stroke widths, grid refinements, and
-the extent of icon redesign.
+Pilot validation concluded: the Iconography Pilot approved 18 concepts
+(42 SVGs) with a 1.75 standard weight, predominantly round endings and
+joins, selective variant availability, and real negative spaces. Normative
+construction criteria live in `docs/standards/icon-design-standard.md`;
+that standard is the authority for artistic decisions and iconographic
+criteria.
 
 ## Motion
 
