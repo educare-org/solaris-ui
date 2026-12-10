@@ -550,10 +550,15 @@ Strategic decisions already approved for the definitive workflow:
 - Human and AI contributors follow the same process.
 - Mandatory human approval before integration.
 
-Distinguish the current contribution flow (production pipeline under
-`tools/icons/`, generated registry, guide-based usage) from the intended
-flow above. Document no fictitious commands as available tooling, and
-implement no toolkit in this standard.
+Distinguish the current contribution flow (collection in
+`packages/icons/src/collection/`, compiler and projection in
+`tools/icons/` with `pnpm icons:build`, independent artifacts in
+`packages/icons/src/generated/`, Angular registry in
+`packages/angular/src/lib/services/icon/icons/generated/`, guide-based
+usage) from the intended flow above. Document no fictitious commands as
+available tooling, and implement no toolkit in this standard. The
+pipeline reference is infrastructure location only; artistic authority
+stays in this document.
 
 ## 10. Acceptance criteria
 
