@@ -13,11 +13,7 @@ const SVG_WRAPPER_RE = /<svg\b([^>]*)>([\s\S]*?)<\/svg\s*>/i;
 const ROOT_ATTR_RE = /([a-zA-Z-]+)\s*=\s*"([^"]*)"/g;
 const CANDIDATE_VIEWBOX = '0 0 24 24';
 const CONTAINER_TAGS: ReadonlySet<string> = new Set(['g', 'mask']);
-// Experimental secondary convention (explicit, sanitizer-safe):
-// a secondary shape carries fill="currentColor" with a fill-opacity marker
-// and stroke="none". A container may carry an opacity/fill-opacity marker
-// only when every descendant follows the leaf convention. Opacity alone on
-// an unfilled stroke never marks a secondary layer.
+// Exception: secondary convention — fill="currentColor" with opacity marker and stroke="none"; opacity alone on unfilled strokes never marks secondary.
 const SECONDARY_MARKERS: ReadonlySet<string> = new Set([
   'opacity',
   'fill-opacity',
@@ -165,9 +161,7 @@ function splitNode(node: SolarisIconSvgNode): {
       else fillSeen = true;
     }
   }
-  // Mixed containers are rejected by validation; the merged fallback below
-  // only serves direct parse calls with invalid art and keeps one wrapper
-  // per paint group. Flavor mixing inside it is not representable.
+  // Exception: mixed containers are rejected by validation; the merged fallback below serves only direct parse calls.
   return {
     primary:
       primaryChildren.length > 0
@@ -193,8 +187,7 @@ export function parseCandidateArtwork(raw: string): CandidateArtwork | null {
     const split = splitNode(node);
     if (split.primary) {
       primary.push(split.primary);
-      // Homogeneous top-level nodes keep file order; mixed containers are
-      // rejected by validation so flattening never hides paint order here.
+      // Exception: flattening preserves paint order because mixed containers are rejected by validation.
       ordered.push({ node: split.primary, secondary: false, dim: false });
     }
     if (split.secondary) {
