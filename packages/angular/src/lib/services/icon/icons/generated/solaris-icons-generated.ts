@@ -563,9 +563,6 @@ export const SOLARIS_GENERATED_ICONS: SolarisIconDefinition[] = [
     "name": "caret-down",
     "viewBox": "0 0 24 24",
     "fill": "currentColor",
-    "stroke": "currentColor",
-    "strokeWidth": 1.5,
-    "strokeLinejoin": "round",
     "elements": [
       {
         "type": "path",
@@ -580,9 +577,6 @@ export const SOLARIS_GENERATED_ICONS: SolarisIconDefinition[] = [
     "name": "caret-left",
     "viewBox": "0 0 24 24",
     "fill": "currentColor",
-    "stroke": "currentColor",
-    "strokeWidth": 1.5,
-    "strokeLinejoin": "round",
     "elements": [
       {
         "type": "path",
@@ -597,9 +591,6 @@ export const SOLARIS_GENERATED_ICONS: SolarisIconDefinition[] = [
     "name": "caret-right",
     "viewBox": "0 0 24 24",
     "fill": "currentColor",
-    "stroke": "currentColor",
-    "strokeWidth": 1.5,
-    "strokeLinejoin": "round",
     "elements": [
       {
         "type": "path",
@@ -614,9 +605,6 @@ export const SOLARIS_GENERATED_ICONS: SolarisIconDefinition[] = [
     "name": "caret-up",
     "viewBox": "0 0 24 24",
     "fill": "currentColor",
-    "stroke": "currentColor",
-    "strokeWidth": 1.5,
-    "strokeLinejoin": "round",
     "elements": [
       {
         "type": "path",
