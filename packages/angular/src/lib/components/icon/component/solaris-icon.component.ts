@@ -192,11 +192,15 @@ export class SolarisIconComponent {
     if (variant === 'duotone') {
       const duotoneInner = SOLARIS_DUOTONE_SVG[icon.name];
       if (duotoneInner !== undefined) {
+        // Exception: explanatory-comments - dedicated Duotone inners rely on inherited root paint for bare primary repaints; without it they fall back to SVG black fill.
+        const stroke = this.inheritColor()
+          ? (icon.stroke ?? 'currentColor')
+          : 'none';
         return {
           viewBox: icon.viewBox,
-          fill: null,
-          stroke: null,
-          strokeWidth: null,
+          fill: icon.fill ?? 'none',
+          stroke,
+          strokeWidth: stroke === 'none' ? 0 : strokeWidth,
           linecap,
           linejoin,
           variant,
