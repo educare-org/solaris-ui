@@ -55,51 +55,131 @@ export const EXPERIMENTAL_PRIMITIVES = {
   },
   'cobalt-light': {
     $type: 'color',
-    $value: { colorSpace: 'srgb', components: [0.13, 0.29, 0.8], alpha: 1 },
+    $value: {
+      colorSpace: 'srgb',
+      components: [0.1608, 0.3373, 0.8706],
+      alpha: 1,
+    },
   },
   'cobalt-dark': {
     $type: 'color',
-    $value: { colorSpace: 'srgb', components: [0.55, 0.69, 1], alpha: 1 },
+    $value: { colorSpace: 'srgb', components: [0.4471, 0.6078, 1], alpha: 1 },
   },
   'iris-light': {
     $type: 'color',
-    $value: { colorSpace: 'srgb', components: [0.4, 0.23, 0.76], alpha: 1 },
+    $value: {
+      colorSpace: 'srgb',
+      components: [0.4706, 0.2824, 0.8392],
+      alpha: 1,
+    },
   },
   'iris-dark': {
     $type: 'color',
-    $value: { colorSpace: 'srgb', components: [0.75, 0.64, 1], alpha: 1 },
+    $value: { colorSpace: 'srgb', components: [0.698, 0.5412, 1], alpha: 1 },
   },
   'vermilion-light': {
     $type: 'color',
-    $value: { colorSpace: 'srgb', components: [0.6, 0.17, 0.08], alpha: 1 },
+    $value: {
+      colorSpace: 'srgb',
+      components: [0.7098, 0.2275, 0.1255],
+      alpha: 1,
+    },
   },
   'vermilion-dark': {
     $type: 'color',
-    $value: { colorSpace: 'srgb', components: [1, 0.64, 0.48], alpha: 1 },
+    $value: { colorSpace: 'srgb', components: [1, 0.5725, 0.3608], alpha: 1 },
   },
   'success-light': {
     $type: 'color',
-    $value: { colorSpace: 'srgb', components: [0.08, 0.37, 0.23], alpha: 1 },
+    $value: {
+      colorSpace: 'srgb',
+      components: [0.098, 0.451, 0.2902],
+      alpha: 1,
+    },
   },
   'success-dark': {
     $type: 'color',
-    $value: { colorSpace: 'srgb', components: [0.44, 0.83, 0.62], alpha: 1 },
+    $value: {
+      colorSpace: 'srgb',
+      components: [0.302, 0.851, 0.5647],
+      alpha: 1,
+    },
   },
   'warning-light': {
     $type: 'color',
-    $value: { colorSpace: 'srgb', components: [0.48, 0.3, 0.04], alpha: 1 },
+    $value: { colorSpace: 'srgb', components: [0.9804, 0.8, 0.0824], alpha: 1 },
   },
   'warning-dark': {
     $type: 'color',
-    $value: { colorSpace: 'srgb', components: [0.95, 0.75, 0.33], alpha: 1 },
+    $value: {
+      colorSpace: 'srgb',
+      components: [0.9608, 0.7373, 0.2392],
+      alpha: 1,
+    },
   },
   'danger-light': {
     $type: 'color',
-    $value: { colorSpace: 'srgb', components: [0.61, 0.13, 0.17], alpha: 1 },
+    $value: {
+      colorSpace: 'srgb',
+      components: [0.7255, 0.1686, 0.2157],
+      alpha: 1,
+    },
   },
   'danger-dark': {
     $type: 'color',
+    $value: { colorSpace: 'srgb', components: [1, 0.4706, 0.5216], alpha: 1 },
+  },
+  'success-ink-light': {
+    $type: 'color',
+    $value: { colorSpace: 'srgb', components: [0.08, 0.37, 0.23], alpha: 1 },
+  },
+  'warning-ink-light': {
+    $type: 'color',
+    $value: {
+      colorSpace: 'srgb',
+      components: [0.4196, 0.3059, 0],
+      alpha: 1,
+    },
+  },
+  'danger-ink-light': {
+    $type: 'color',
+    $value: { colorSpace: 'srgb', components: [0.61, 0.13, 0.17], alpha: 1 },
+  },
+  'danger-ink-dark': {
+    $type: 'color',
     $value: { colorSpace: 'srgb', components: [1, 0.59, 0.62], alpha: 1 },
+  },
+  'cobalt-hc-light': {
+    $type: 'color',
+    $value: {
+      colorSpace: 'srgb',
+      components: [0.1176, 0.251, 0.7216],
+      alpha: 1,
+    },
+  },
+  'cobalt-hc-dark': {
+    $type: 'color',
+    $value: { colorSpace: 'srgb', components: [0.5608, 0.6902, 1], alpha: 1 },
+  },
+  'iris-hc-light': {
+    $type: 'color',
+    $value: {
+      colorSpace: 'srgb',
+      components: [0.3725, 0.2118, 0.7059],
+      alpha: 1,
+    },
+  },
+  'iris-hc-dark': {
+    $type: 'color',
+    $value: { colorSpace: 'srgb', components: [0.7608, 0.651, 1], alpha: 1 },
+  },
+  'vermilion-hc-light': {
+    $type: 'color',
+    $value: {
+      colorSpace: 'srgb',
+      components: [0.5765, 0.1882, 0.1098],
+      alpha: 1,
+    },
   },
   'space-1': { $type: 'dimension', $value: { value: 4, unit: 'px' } },
   'space-2': { $type: 'dimension', $value: { value: 8, unit: 'px' } },
@@ -107,7 +187,7 @@ export const EXPERIMENTAL_PRIMITIVES = {
   'space-4': { $type: 'dimension', $value: { value: 16, unit: 'px' } },
   'space-6': { $type: 'dimension', $value: { value: 24, unit: 'px' } },
   'space-8': { $type: 'dimension', $value: { value: 32, unit: 'px' } },
-  'size-13': { $type: 'dimension', $value: { value: 13, unit: 'px' } },
+  'leading-20': { $type: 'dimension', $value: { value: 20, unit: 'px' } },
   'size-14': { $type: 'dimension', $value: { value: 14, unit: 'px' } },
   'size-16': { $type: 'dimension', $value: { value: 16, unit: 'px' } },
   'size-28': { $type: 'dimension', $value: { value: 28, unit: 'px' } },

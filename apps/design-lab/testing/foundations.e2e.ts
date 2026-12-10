@@ -185,7 +185,7 @@ test('persists the complete experiment and independent lab preferences through r
 }) => {
   await page.goto('/');
   await selectOption(page, 'lab-appearance', text('en-US', 'option.dark'));
-  await setCheckbox(page.locator('header').getByRole('checkbox'), true);
+  await setCheckbox(page.locator('.lab__header').getByRole('checkbox'), true);
   await changeLocale(page, 'pt-BR');
   await openControls(page, 'pt-BR');
   for (const [id, option] of [
@@ -470,7 +470,7 @@ test('keeps desktop scroll regions independent and navigates sections without tr
     const initialInspector = await page
       .locator('.inspector')
       .evaluate((element) => element.scrollTop);
-    const header = await page.locator('header').boundingBox();
+    const header = await page.locator('.lab__header').boundingBox();
     await main.hover();
     await page.mouse.wheel(0, 700);
     await expect
@@ -479,7 +479,7 @@ test('keeps desktop scroll regions independent and navigates sections without tr
     expect(
       await page.locator('.inspector').evaluate((element) => element.scrollTop),
     ).toBe(initialInspector);
-    expect(await page.locator('header').boundingBox()).toEqual(header);
+    expect(await page.locator('.lab__header').boundingBox()).toEqual(header);
     expect(
       await page.evaluate(() => ({
         y: scrollY,
@@ -539,7 +539,7 @@ test('audits light, dark and high contrast with keyboard focus and touch-sized p
     );
     for (const highContrast of [false, true]) {
       await setCheckbox(
-        page.locator('header').getByRole('checkbox'),
+        page.locator('.lab__header').getByRole('checkbox'),
         highContrast,
       );
       await setCheckbox(

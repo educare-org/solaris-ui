@@ -3,10 +3,20 @@
   [attr.data-lab-appearance]="shellDark() ? 'dark' : 'light'"
   [attr.data-lab-contrast]="shellHighContrast() ? 'high' : 'standard'"
 >
-  <a class="skip-link" href="#overview">{{ t('skip') }}</a>
+  <a
+    class="skip-link"
+    href="#overview"
+    (click)="navigateToSection('overview', $event)"
+    >{{ t('skip') }}</a
+  >
   <header class="lab__header">
     <div class="lab__identity">
-      <a class="brand" href="#overview" [attr.aria-label]="t('brandLabel')">
+      <a
+        class="brand"
+        href="#overview"
+        [attr.aria-label]="t('brandLabel')"
+        (click)="navigateToSection('overview', $event)"
+      >
         <picture>
           <source
             media="(forced-colors: active) and (prefers-color-scheme: dark)"
@@ -96,6 +106,9 @@
         appearance="ghost"
         [density]="controlDensity()"
         [href]="'#' + item.id"
+        [attr.data-active]="isActiveSection(item.id) ? 'true' : null"
+        [attr.aria-current]="isActiveSection(item.id) ? 'location' : null"
+        (click)="navigateToSection(item.id, $event)"
         >{{ navigationLabel(item.id) }}</a
       >
       }
@@ -125,6 +138,9 @@
         size="sm"
         [density]="controlDensity()"
         [href]="'#' + item.id"
+        [attr.data-active]="isActiveSection(item.id) ? 'true' : null"
+        [attr.aria-current]="isActiveSection(item.id) ? 'location' : null"
+        (click)="navigateToSection(item.id, $event)"
         ><span class="nav-index">{{ item.index }}</span>{{
         navigationLabel(item.id) }}</a
       >
@@ -143,6 +159,7 @@
   }
 
   <main
+    #labMain
     class="lab__main"
     id="main"
     tabindex="0"
@@ -409,6 +426,15 @@
             ><span>{{ t('focusHelp') }}</span>
           </div>
         </div>
+      </section>
+
+      <section id="iconography" class="study" tabindex="-1">
+        <div class="study__heading">
+          <span class="study__index">06</span>
+          <h2>{{ t('iconographyTitle') }}</h2>
+        </div>
+        <p class="study__note">{{ t('iconographyNote') }}</p>
+        <app-iconography-study />
       </section>
     </div>
     <aside class="dtcg-note">

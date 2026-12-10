@@ -1,0 +1,8 @@
+{
+  "concept": "Document with a folded corner and three text lines",
+  "notes": "Original production geometry preserved, including fold and text lines. Solid knocks them out as real evenodd voids instead of masks. Secondary opacity follows the 20% pilot standard.",
+  "provenance": "Solaris Design Lab iconography pilot",
+  "secondary": "Paper mass",
+  "treatment": "preserved",
+  "variants": ["outline", "solid", "duotone"]
+}

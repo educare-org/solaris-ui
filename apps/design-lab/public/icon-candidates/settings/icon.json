@@ -1,0 +1,8 @@
+{
+  "concept": "Two horizontal sliders with staggered knobs",
+  "notes": "Original production geometry preserved. Secondary dims the tracks; knobs stay solid with primary rings. Secondary opacity follows the 20% pilot standard.",
+  "provenance": "Solaris Design Lab iconography pilot",
+  "secondary": "Slider tracks",
+  "treatment": "preserved",
+  "variants": ["outline", "solid", "duotone"]
+}

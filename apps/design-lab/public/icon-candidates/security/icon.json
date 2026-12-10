@@ -1,0 +1,8 @@
+{
+  "concept": "Plain shield without an inner check",
+  "notes": "Original production geometry preserved. Solid is a filled shield; duotone integrates the body fill under the primary contour. Secondary opacity follows the 20% pilot standard.",
+  "provenance": "Solaris Design Lab iconography pilot",
+  "secondary": "Shield body",
+  "treatment": "preserved",
+  "variants": ["outline", "solid", "duotone"]
+}

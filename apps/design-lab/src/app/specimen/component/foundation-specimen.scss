@@ -13,8 +13,8 @@
   border: var(--solaris-lab-border-width) solid var(--solaris-lab-line);
   border-radius: var(--solaris-lab-radius);
   box-shadow: var(--solaris-lab-shadow);
-  font: var(--solaris-lab-weight) var(--solaris-lab-font-size) / 1.5
-    var(--solaris-lab-font);
+  font: var(--solaris-lab-weight) var(--solaris-lab-font-size) /
+    var(--solaris-lab-line-height) var(--solaris-lab-font);
 }
 
 h3 {

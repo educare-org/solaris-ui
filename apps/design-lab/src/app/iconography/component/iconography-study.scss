@@ -1,0 +1,312 @@
+:host {
+  display: block;
+}
+
+.icon-study {
+  display: grid;
+  gap: var(--solaris-lab-gap);
+}
+
+.icon-study__meta {
+  margin: 0;
+  font-family: var(--solaris-lab-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--solaris-lab-muted);
+}
+
+.icon-study__state {
+  margin: 0;
+  padding: 12px;
+  font-size: var(--solaris-lab-font-size);
+  color: var(--solaris-lab-muted);
+}
+
+.icon-study__toolbar {
+  display: grid;
+  gap: var(--solaris-lab-gap);
+  padding: var(--solaris-lab-padding);
+  background: var(--solaris-lab-surface);
+  border: var(--solaris-lab-border-width) solid var(--solaris-lab-line);
+  border-radius: var(--solaris-lab-radius);
+}
+
+.icon-study__field {
+  display: grid;
+  gap: 4px;
+}
+
+.icon-study__label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--solaris-lab-text);
+}
+
+.icon-study__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.icon-study__options button {
+  min-height: 28px;
+  min-width: 44px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--solaris-lab-muted);
+  background: transparent;
+  border: 1px solid var(--solaris-lab-control-line);
+  border-radius: var(--solaris-lab-radius);
+  cursor: pointer;
+}
+
+.icon-study__options button[aria-pressed='true'] {
+  color: var(--solaris-lab-text);
+  border-color: var(--solaris-lab-text);
+}
+
+.icon-study__swatches {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-study__swatch {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--solaris-lab-control-line);
+  border-radius: var(--solaris-lab-radius);
+  cursor: pointer;
+}
+
+.icon-study__swatch[aria-pressed='true'] {
+  outline: 2px solid var(--solaris-lab-text);
+  outline-offset: 2px;
+}
+
+.icon-study__swatches input[type='color'] {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--solaris-lab-control-line);
+  border-radius: var(--solaris-lab-radius);
+}
+
+.icon-study__toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--solaris-lab-gap);
+}
+
+.icon-study__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  font-size: var(--solaris-lab-font-size);
+  cursor: pointer;
+}
+
+.icon-study__check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--solaris-lab-action);
+}
+
+.icon-study button:focus-visible,
+.icon-study input:focus-visible {
+  outline: var(--solaris-lab-focus-width) solid var(--solaris-lab-focus);
+  outline-offset: 2px;
+}
+
+@media (width <= 760px), (pointer: coarse) {
+  .icon-study__options button,
+  .icon-study__reset,
+  .icon-study__swatch,
+  .candidate-card__variant {
+    min-height: max(44px, var(--solaris-lab-control-height));
+  }
+
+  .icon-study__swatches input[type='color'] {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.icon-study__reset {
+  min-height: 28px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: var(--solaris-lab-font-size);
+  color: var(--solaris-lab-text);
+  background: transparent;
+  border: 1px solid var(--solaris-lab-control-line);
+  border-radius: var(--solaris-lab-radius);
+  cursor: pointer;
+}
+
+.icon-study__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--solaris-lab-gap);
+}
+
+.icon-study__context {
+  display: grid;
+  gap: var(--solaris-lab-gap);
+  padding: var(--solaris-lab-padding);
+  background: var(--solaris-lab-surface);
+  border: var(--solaris-lab-border-width) solid var(--solaris-lab-line);
+  border-radius: var(--solaris-lab-radius);
+}
+
+.icon-study__context h3 {
+  margin: 0;
+  font-size: var(--solaris-lab-heading-size);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.icon-study__context > p {
+  margin: 0;
+  color: var(--solaris-lab-muted);
+  font-size: var(--solaris-lab-font-size);
+}
+
+.icon-ctx {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--solaris-lab-gap);
+}
+
+.icon-ctx__demo {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 12px;
+  background: var(--solaris-lab-inset);
+  border-radius: var(--solaris-lab-radius);
+}
+
+.icon-ctx__demo--empty {
+  justify-items: start;
+  color: var(--solaris-lab-text);
+}
+
+.icon-ctx__demo--empty p {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  font-size: var(--solaris-lab-font-size);
+}
+
+.icon-ctx__demo--empty p span {
+  color: var(--solaris-lab-muted);
+}
+
+.icon-ctx__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-ctx__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--solaris-lab-control-height);
+  padding: 0 12px;
+  font: var(--solaris-lab-weight) var(--solaris-lab-font-size) /
+    var(--solaris-lab-line-height) var(--solaris-lab-font);
+  color: var(--solaris-lab-button-ink);
+  background: var(--solaris-lab-button-bg);
+  border: 1px solid transparent;
+  border-radius: var(--solaris-lab-radius);
+  cursor: pointer;
+}
+
+.icon-ctx__icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--solaris-lab-control-height);
+  height: var(--solaris-lab-control-height);
+  padding: 0;
+  color: var(--solaris-lab-text);
+  background: transparent;
+  border: 1px solid var(--solaris-lab-control-line);
+  border-radius: var(--solaris-lab-radius);
+  cursor: pointer;
+}
+
+.icon-ctx__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--solaris-lab-control-height);
+  padding: 0 8px;
+  color: var(--solaris-lab-muted);
+  background: var(--solaris-lab-field-bg);
+  border: var(--solaris-lab-border-width) solid var(--solaris-lab-control-line);
+  border-radius: var(--solaris-lab-radius);
+}
+
+.icon-ctx__field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: var(--solaris-lab-font-size);
+  color: var(--solaris-lab-text);
+  background: transparent;
+}
+
+.icon-ctx__field input:focus {
+  outline: none;
+}
+
+.icon-ctx__field:focus-within {
+  outline: 2px solid var(--solaris-lab-focus);
+  outline-offset: 2px;
+}
+
+.icon-ctx__nav {
+  display: flex;
+  gap: 4px;
+}
+
+.icon-ctx__nav-item {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--solaris-lab-muted);
+}
+
+.icon-ctx__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--solaris-lab-font-size);
+  color: var(--solaris-lab-text);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

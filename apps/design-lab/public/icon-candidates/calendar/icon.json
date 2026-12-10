@@ -1,0 +1,8 @@
+{
+  "concept": "Calendar with header rule, hanger tabs and day dots",
+  "notes": "Original production geometry preserved, including hangers, header rule and day dots. Solid knocks them out as real evenodd voids instead of masks. Secondary opacity follows the 20% pilot standard.",
+  "provenance": "Solaris Design Lab iconography pilot",
+  "secondary": "Body panel",
+  "treatment": "preserved",
+  "variants": ["outline", "solid", "duotone"]
+}

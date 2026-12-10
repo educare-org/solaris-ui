@@ -1,0 +1,8 @@
+{
+  "concept": "Bin with a lid bar, a handle tab and two slats",
+  "notes": "Original production geometry preserved. Solid knocks the slats out as real evenodd voids instead of masks; duotone dims the slat strokes. Secondary opacity follows the 20% pilot standard.",
+  "provenance": "Solaris Design Lab iconography pilot",
+  "secondary": "Slat strokes",
+  "treatment": "preserved",
+  "variants": ["outline", "solid", "duotone"]
+}

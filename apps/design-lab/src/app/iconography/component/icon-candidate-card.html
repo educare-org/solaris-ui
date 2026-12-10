@@ -1,0 +1,188 @@
+<article class="candidate-card" [attr.aria-labelledby]="headingId()">
+  <header class="candidate-card__header">
+    <div>
+      <h4 [id]="headingId()">{{ candidate().id }}</h4>
+      <p class="candidate-card__concept">
+        {{ t('iconographyConcept.' + candidate().id) }}
+      </p>
+      @if (candidate().treatment) {
+      <p class="candidate-card__treatment">
+        {{ t('iconographyTreatment.' + candidate().treatment) }}
+      </p>
+      }
+    </div>
+    <span class="candidate-card__status" [attr.data-status]="status()">
+      {{ status() === 'absent' ? t('iconographyNewConcept') : status() ===
+      'fallback' ? t('iconographyFallback') : t('iconographyDedicated') }}
+    </span>
+  </header>
+
+  <div
+    class="candidate-card__variants"
+    role="group"
+    [attr.aria-label]="candidate().id"
+  >
+    @for (option of variants(); track option) {
+    <button
+      type="button"
+      class="candidate-card__variant"
+      [attr.aria-pressed]="variant() === option"
+      (click)="selectVariant(option)"
+    >
+      {{ t(option === 'outline' ? 'iconographyOutline' : option === 'solid' ?
+      'iconographySolid' : 'iconographyDuotoneVariant') }}
+    </button>
+    }
+    <button
+      type="button"
+      class="candidate-card__variant"
+      [attr.aria-pressed]="amplified()"
+      (click)="toggleAmplified()"
+    >
+      {{ amplified() ? t('iconographyReduce') : t('iconographyAmplify') }}
+    </button>
+  </div>
+
+  <div class="candidate-card__panes">
+    <figure
+      class="candidate-card__pane"
+      [class.candidate-card__pane--grid]="gridVisible()"
+    >
+      <figcaption>{{ t('iconographyCurrent') }}</figcaption>
+      <span class="candidate-card__preview">
+        @if (status() === 'absent') {
+        <span class="candidate-card__missing"
+          >{{ t('iconographyAbsent') }}</span
+        >
+        } @else {
+        <solaris-icon
+          [name]="candidate().id"
+          [variant]="variant()"
+          [size]="previewSize()"
+          [strokeWidth]="strokeWidth()"
+          [decorative]="true"
+        />
+        }
+      </span>
+    </figure>
+    <figure
+      class="candidate-card__pane"
+      [class.candidate-card__pane--grid]="gridVisible()"
+    >
+      <figcaption>{{ t('iconographyCandidate') }}</figcaption>
+      <span class="candidate-card__preview">
+        @if (artwork(); as art) {
+        <span
+          class="candidate-card__art"
+          [style.width.px]="previewSize()"
+          [style.height.px]="previewSize()"
+        >
+          <app-icon-candidate-artwork
+            [artwork]="art"
+            [variant]="variant()"
+            [size]="previewSize()"
+            [strokeWidth]="strokeWidth()"
+            [duotoneMode]="duotoneMode()"
+            [secondaryColor]="secondaryColor()"
+            [secondaryOpacity]="secondaryOpacity()"
+          />
+          @if (gridVisible()) {
+          <svg
+            class="candidate-card__grid"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            @if (detailedGrid()) { @for (unit of gridUnits; track unit) {
+            <line
+              [attr.x1]="unit"
+              y1="0"
+              [attr.x2]="unit"
+              y2="24"
+              class="grid-minor"
+              vector-effect="non-scaling-stroke"
+            />
+            <line
+              x1="0"
+              [attr.y1]="unit"
+              x2="24"
+              [attr.y2]="unit"
+              class="grid-minor"
+              vector-effect="non-scaling-stroke"
+            />
+            } @for (major of gridMajors; track major) {
+            <line
+              [attr.x1]="major"
+              y1="0"
+              [attr.x2]="major"
+              y2="24"
+              class="grid-major"
+              vector-effect="non-scaling-stroke"
+            />
+            <line
+              x1="0"
+              [attr.y1]="major"
+              x2="24"
+              [attr.y2]="major"
+              class="grid-major"
+              vector-effect="non-scaling-stroke"
+            />
+            } }
+            <rect
+              [attr.x]="gridOpticalInset"
+              [attr.y]="gridOpticalInset"
+              [attr.width]="gridOpticalSize"
+              [attr.height]="gridOpticalSize"
+              class="grid-optical"
+              vector-effect="non-scaling-stroke"
+            />
+            <line
+              [attr.x1]="gridCenter"
+              y1="0"
+              [attr.x2]="gridCenter"
+              y2="24"
+              class="grid-center"
+              vector-effect="non-scaling-stroke"
+            />
+            <line
+              x1="0"
+              [attr.y1]="gridCenter"
+              x2="24"
+              [attr.y2]="gridCenter"
+              class="grid-center"
+              vector-effect="non-scaling-stroke"
+            />
+            <rect
+              x="0"
+              y="0"
+              width="24"
+              height="24"
+              class="grid-frame"
+              vector-effect="non-scaling-stroke"
+            />
+          </svg>
+          }
+        </span>
+        } @else {
+        <span class="candidate-card__missing"
+          >{{ t('iconographyUnavailable') }}</span
+        >
+        }
+      </span>
+    </figure>
+  </div>
+
+  <footer class="candidate-card__notes">
+    @if (candidate().secondary) {
+    <p>
+      <strong>{{ t('iconographySecondary') }}{{ ' ' }}</strong>
+      <span>{{ t('iconographySecondary.' + candidate().id) }}</span>
+    </p>
+    }
+    <p>
+      <strong>{{ t('iconographyFileStroke') }}{{ ' ' }}</strong>
+      <span>{{ fileStroke() }} · {{ strokeWidth() }}</span>
+    </p>
+    <p>{{ t('iconographyNotes.' + candidate().id) }}</p>
+  </footer>
+</article>

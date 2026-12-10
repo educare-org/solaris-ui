@@ -1,0 +1,292 @@
+<div class="icon-study">
+  <p class="icon-study__meta">{{ t('iconographyMeta') }}</p>
+
+  <div
+    class="icon-study__toolbar"
+    role="group"
+    [attr.aria-label]="t('iconographyTitle')"
+  >
+    <div class="icon-study__field">
+      <span class="icon-study__label" id="icon-size-label"
+        >{{ t('iconographySize') }}</span
+      >
+      <div
+        class="icon-study__options"
+        role="group"
+        aria-labelledby="icon-size-label"
+      >
+        @for (option of sizes; track option) {
+        <button
+          type="button"
+          [attr.aria-pressed]="size() === option"
+          (click)="chooseSize(option)"
+        >
+          {{ option }}
+        </button>
+        }
+      </div>
+    </div>
+
+    <div class="icon-study__field">
+      <span class="icon-study__label" id="icon-stroke-label"
+        >{{ t('iconographyStroke') }}</span
+      >
+      <div
+        class="icon-study__options"
+        role="group"
+        aria-labelledby="icon-stroke-label"
+      >
+        @for (option of strokes; track option) {
+        <button
+          type="button"
+          [attr.aria-pressed]="strokeWidth() === option"
+          (click)="chooseStroke(option)"
+        >
+          {{ formatStroke(option) }}
+        </button>
+        }
+      </div>
+    </div>
+
+    <div class="icon-study__field">
+      <span class="icon-study__label" id="icon-duotone-label"
+        >{{ t('iconographyDuotone') }}</span
+      >
+      <div
+        class="icon-study__options"
+        role="group"
+        aria-labelledby="icon-duotone-label"
+      >
+        <button
+          type="button"
+          [attr.aria-pressed]="duotoneMode() === 'mono'"
+          (click)="chooseDuotoneMode('mono')"
+        >
+          {{ t('iconographyMono') }}
+        </button>
+        <button
+          type="button"
+          [attr.aria-pressed]="duotoneMode() === 'bicolor'"
+          (click)="chooseDuotoneMode('bicolor')"
+        >
+          {{ t('iconographyBicolor') }}
+        </button>
+      </div>
+    </div>
+
+    <div class="icon-study__field">
+      <label class="icon-study__label" for="icon-secondary-color"
+        >{{ t('iconographySecondaryColor') }}</label
+      >
+      <div class="icon-study__swatches">
+        @for (swatch of secondarySwatches; track swatch) {
+        <button
+          type="button"
+          class="icon-study__swatch"
+          [style.background]="swatch"
+          [attr.aria-pressed]="secondaryColor() === swatch && duotoneMode() === 'bicolor'"
+          [attr.aria-label]="swatch"
+          [attr.title]="swatch"
+          (click)="chooseSecondaryColor(swatch)"
+        ></button>
+        }
+        <input
+          id="icon-secondary-color"
+          type="color"
+          [value]="secondaryColor()"
+          (input)="onSecondaryColorInput($event)"
+          [attr.aria-label]="t('iconographySecondaryColor')"
+        />
+      </div>
+    </div>
+
+    <div class="icon-study__field">
+      <span class="icon-study__label" id="icon-opacity-label"
+        >{{ t('iconographySecondaryOpacity') }}</span
+      >
+      <div
+        class="icon-study__options"
+        role="group"
+        aria-labelledby="icon-opacity-label"
+      >
+        @for (option of opacities; track option) {
+        <button
+          type="button"
+          [attr.aria-pressed]="secondaryOpacity() === option"
+          (click)="chooseOpacity(option)"
+        >
+          {{ formatPercent(option) }}
+        </button>
+        }
+      </div>
+    </div>
+
+    <div class="icon-study__toggles">
+      <label class="icon-study__check">
+        <input type="checkbox" [checked]="showGrid()" (change)="toggleGrid()" />
+        <span>{{ t('iconographyGrid') }}</span>
+      </label>
+      <button type="button" class="icon-study__reset" (click)="reset()">
+        {{ t('iconographyReset') }}
+      </button>
+    </div>
+  </div>
+
+  <div class="icon-study__grid">
+    @if (candidates().length === 0 && loadIssues().length === 0) {
+    <p class="icon-study__state" role="status">{{ t('iconographyLoading') }}</p>
+    } @for (candidate of candidates(); track candidate.id) {
+    <app-icon-candidate-card
+      [candidate]="candidate"
+      [size]="size()"
+      [strokeWidth]="strokeWidth()"
+      [duotoneMode]="duotoneMode()"
+      [secondaryColor]="secondaryColor()"
+      [secondaryOpacity]="secondaryOpacity()"
+      [showGrid]="showGrid()"
+    />
+    }
+  </div>
+  @if (loadIssues().length > 0) {
+  <p class="icon-study__state" role="alert">{{ t('iconographyLoadError') }}</p>
+  }
+
+  <div class="icon-study__context">
+    <h3>{{ t('iconographyContextTitle') }}</h3>
+    <p>{{ t('iconographyContextNote') }}</p>
+
+    <div class="icon-ctx">
+      <div class="icon-ctx__demo">
+        <span class="demo-caption">{{ t('iconographyContextActions') }}</span>
+        <div class="icon-ctx__row">
+          <button type="button" class="icon-ctx__button">
+            @if (searchCandidate(); as found) {
+            <app-icon-candidate-artwork
+              [artwork]="found.outline"
+              variant="outline"
+              [size]="16"
+              [strokeWidth]="strokeWidth()"
+            />
+            }
+            <span>{{ t('iconographyApply') }}</span>
+          </button>
+          <button
+            type="button"
+            class="icon-ctx__icon-button"
+            [attr.aria-label]="t('iconographyAdd')"
+          >
+            @if (plusCandidate(); as plus) {
+            <app-icon-candidate-artwork
+              [artwork]="plus.outline"
+              variant="outline"
+              [size]="16"
+              [strokeWidth]="strokeWidth()"
+            />
+            }
+          </button>
+          <button
+            type="button"
+            class="icon-ctx__icon-button"
+            [attr.aria-label]="t('iconographyRemove')"
+          >
+            @if (trashCandidate(); as trash) {
+            <app-icon-candidate-artwork
+              [artwork]="trash.outline"
+              variant="outline"
+              [size]="16"
+              [strokeWidth]="strokeWidth()"
+            />
+            }
+          </button>
+        </div>
+      </div>
+
+      <div class="icon-ctx__demo">
+        <span class="demo-caption">{{ t('iconographyContextSearch') }}</span>
+        <label class="icon-ctx__field">
+          <span class="visually-hidden"
+            >{{ t('iconographySearchPlaceholder') }}</span
+          >
+          @if (searchCandidate(); as found) {
+          <app-icon-candidate-artwork
+            [artwork]="found.outline"
+            variant="outline"
+            [size]="16"
+            [strokeWidth]="strokeWidth()"
+          />
+          }
+          <input
+            type="search"
+            [placeholder]="t('iconographySearchPlaceholder')"
+          />
+        </label>
+      </div>
+
+      <div class="icon-ctx__demo">
+        <span class="demo-caption">{{ t('iconographyContextNav') }}</span>
+        <nav
+          class="icon-ctx__nav"
+          [attr.aria-label]="t('iconographyContextNav')"
+        >
+          @for (item of navCandidates(); track item.id) {
+          <span class="icon-ctx__nav-item">
+            <app-icon-candidate-artwork
+              [artwork]="item.outline"
+              variant="outline"
+              [size]="16"
+              [strokeWidth]="strokeWidth()"
+            />
+            <span
+              >{{ item.id === 'home' ? t('iconographyHome') : item.id ===
+              'search' ? t('iconographySearchLabel') : item.id === 'settings' ?
+              t('iconographySettingsLabel') : t('iconographyProfile') }}</span
+            >
+          </span>
+          }
+        </nav>
+      </div>
+
+      <div class="icon-ctx__demo">
+        <span class="demo-caption">{{ t('iconographyContextStatus') }}</span>
+        <p class="icon-ctx__status">
+          @if (notificationCandidate(); as bell) {
+          <app-icon-candidate-artwork
+            [artwork]="bell.outline"
+            variant="outline"
+            [size]="16"
+            [strokeWidth]="strokeWidth()"
+          />
+          }
+          <span>{{ t('iconographyNotifications') }}</span>
+        </p>
+        <p class="icon-ctx__status">
+          @if (fileCandidate(); as file) {
+          <app-icon-candidate-artwork
+            [artwork]="file.outline"
+            variant="outline"
+            [size]="16"
+            [strokeWidth]="strokeWidth()"
+          />
+          }
+          <span>{{ t('iconographyProfile') }}</span>
+        </p>
+      </div>
+
+      <div class="icon-ctx__demo icon-ctx__demo--empty">
+        <span class="demo-caption">{{ t('iconographyContextEmpty') }}</span>
+        @if (heartCandidate(); as heart) {
+        <app-icon-candidate-artwork
+          [artwork]="heart.outline"
+          variant="outline"
+          [size]="32"
+          [strokeWidth]="strokeWidth()"
+        />
+        }
+        <p>
+          <strong>{{ t('iconographyEmptyTitle') }}</strong>
+          <span>{{ t('iconographyEmptyBody') }}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,152 @@
+<svg
+  [attr.width]="size()"
+  [attr.height]="size()"
+  [style.width]="sizeCss()"
+  [style.height]="sizeCss()"
+  viewBox="0 0 24 24"
+  [attr.fill]="isSolid() ? 'currentColor' : 'none'"
+  [attr.stroke]="isSolid() ? 'none' : 'currentColor'"
+  [attr.stroke-width]="isSolid() ? null : strokeWidth()"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role="img"
+  [attr.aria-label]="label()"
+  [attr.aria-hidden]="label() ? null : true"
+>
+  <ng-container
+    [ngTemplateOutlet]="renderLayers"
+    [ngTemplateOutletContext]="{ $implicit: artwork().ordered }"
+  />
+</svg>
+
+<ng-template #renderLayers let-layers>
+  @for (layer of layers; track layer) { @if (layer.secondary) { @if (layer.dim)
+  {
+  <svg:g
+    fill="none"
+    [attr.stroke]="secondaryFill()"
+    [attr.opacity]="secondaryOpacity()"
+  >
+    <ng-container
+      [ngTemplateOutlet]="renderNodes"
+      [ngTemplateOutletContext]="{ $implicit: [layer.node] }"
+    />
+  </svg:g>
+  } @else {
+  <svg:g
+    [attr.fill]="secondaryFill()"
+    [attr.fill-opacity]="secondaryOpacity()"
+    stroke="none"
+  >
+    <ng-container
+      [ngTemplateOutlet]="renderNodes"
+      [ngTemplateOutletContext]="{ $implicit: [layer.node] }"
+    />
+  </svg:g>
+  } } @else {
+  <ng-container
+    [ngTemplateOutlet]="renderNodes"
+    [ngTemplateOutletContext]="{ $implicit: [layer.node] }"
+  />
+  } }
+</ng-template>
+
+<ng-template #renderNodes let-list>
+  @for (node of list; track node) { @switch (node.tag) { @case ('path') {
+  <svg:path
+    [attr.d]="node.attrs['d'] ?? null"
+    [attr.fill]="node.attrs['fill'] ?? null"
+    [attr.stroke]="node.attrs['stroke'] ?? null"
+    [attr.stroke-width]="node.attrs['stroke-width'] ?? null"
+    [attr.fill-rule]="node.attrs['fill-rule'] ?? null"
+    [attr.clip-rule]="node.attrs['clip-rule'] ?? null"
+    [attr.stroke-linecap]="node.attrs['stroke-linecap'] ?? null"
+    [attr.stroke-linejoin]="node.attrs['stroke-linejoin'] ?? null"
+    [attr.opacity]="node.attrs['opacity'] ?? null"
+    [attr.transform]="node.attrs['transform'] ?? null"
+  />
+  } @case ('circle') {
+  <svg:circle
+    [attr.cx]="node.attrs['cx'] ?? null"
+    [attr.cy]="node.attrs['cy'] ?? null"
+    [attr.r]="node.attrs['r'] ?? null"
+    [attr.fill]="node.attrs['fill'] ?? null"
+    [attr.stroke]="node.attrs['stroke'] ?? null"
+    [attr.stroke-width]="node.attrs['stroke-width'] ?? null"
+    [attr.opacity]="node.attrs['opacity'] ?? null"
+    [attr.transform]="node.attrs['transform'] ?? null"
+  />
+  } @case ('rect') {
+  <svg:rect
+    [attr.x]="node.attrs['x'] ?? null"
+    [attr.y]="node.attrs['y'] ?? null"
+    [attr.width]="node.attrs['width'] ?? null"
+    [attr.height]="node.attrs['height'] ?? null"
+    [attr.rx]="node.attrs['rx'] ?? null"
+    [attr.ry]="node.attrs['ry'] ?? null"
+    [attr.fill]="node.attrs['fill'] ?? null"
+    [attr.stroke]="node.attrs['stroke'] ?? null"
+    [attr.stroke-width]="node.attrs['stroke-width'] ?? null"
+    [attr.opacity]="node.attrs['opacity'] ?? null"
+    [attr.transform]="node.attrs['transform'] ?? null"
+  />
+  } @case ('line') {
+  <svg:line
+    [attr.x1]="node.attrs['x1'] ?? null"
+    [attr.y1]="node.attrs['y1'] ?? null"
+    [attr.x2]="node.attrs['x2'] ?? null"
+    [attr.y2]="node.attrs['y2'] ?? null"
+    [attr.stroke]="node.attrs['stroke'] ?? null"
+    [attr.stroke-width]="node.attrs['stroke-width'] ?? null"
+    [attr.stroke-linecap]="node.attrs['stroke-linecap'] ?? null"
+    [attr.opacity]="node.attrs['opacity'] ?? null"
+    [attr.transform]="node.attrs['transform'] ?? null"
+  />
+  } @case ('polyline') {
+  <svg:polyline
+    [attr.points]="node.attrs['points'] ?? null"
+    [attr.fill]="node.attrs['fill'] ?? null"
+    [attr.stroke]="node.attrs['stroke'] ?? null"
+    [attr.stroke-width]="node.attrs['stroke-width'] ?? null"
+    [attr.stroke-linecap]="node.attrs['stroke-linecap'] ?? null"
+    [attr.stroke-linejoin]="node.attrs['stroke-linejoin'] ?? null"
+    [attr.opacity]="node.attrs['opacity'] ?? null"
+    [attr.transform]="node.attrs['transform'] ?? null"
+  />
+  } @case ('polygon') {
+  <svg:polygon
+    [attr.points]="node.attrs['points'] ?? null"
+    [attr.fill]="node.attrs['fill'] ?? null"
+    [attr.stroke]="node.attrs['stroke'] ?? null"
+    [attr.stroke-width]="node.attrs['stroke-width'] ?? null"
+    [attr.stroke-linejoin]="node.attrs['stroke-linejoin'] ?? null"
+    [attr.opacity]="node.attrs['opacity'] ?? null"
+    [attr.transform]="node.attrs['transform'] ?? null"
+  />
+  } @case ('ellipse') {
+  <svg:ellipse
+    [attr.cx]="node.attrs['cx'] ?? null"
+    [attr.cy]="node.attrs['cy'] ?? null"
+    [attr.rx]="node.attrs['rx'] ?? null"
+    [attr.ry]="node.attrs['ry'] ?? null"
+    [attr.fill]="node.attrs['fill'] ?? null"
+    [attr.stroke]="node.attrs['stroke'] ?? null"
+    [attr.stroke-width]="node.attrs['stroke-width'] ?? null"
+    [attr.opacity]="node.attrs['opacity'] ?? null"
+    [attr.transform]="node.attrs['transform'] ?? null"
+  />
+  } @case ('g') {
+  <svg:g
+    [attr.fill]="node.attrs['fill'] ?? null"
+    [attr.stroke]="node.attrs['stroke'] ?? null"
+    [attr.stroke-width]="node.attrs['stroke-width'] ?? null"
+    [attr.opacity]="node.attrs['opacity'] ?? null"
+    [attr.transform]="node.attrs['transform'] ?? null"
+  >
+    <ng-container
+      [ngTemplateOutlet]="renderNodes"
+      [ngTemplateOutletContext]="{ $implicit: node.children }"
+    />
+  </svg:g>
+  } } }
+</ng-template>

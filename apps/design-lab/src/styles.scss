@@ -152,6 +152,7 @@ html::-webkit-scrollbar-thumb:hover,
   --solaris-lab-button-radius: var(--solaris-radius-md);
   --solaris-lab-field-bg: var(--solaris-neutral-default);
   --solaris-lab-success: var(--solaris-success-foreground);
+  --solaris-lab-success-ink: var(--solaris-success-foreground);
   --solaris-lab-warning: var(--solaris-warning-foreground);
   --solaris-lab-danger: var(--solaris-danger-foreground);
   --solaris-lab-accent: var(--solaris-primary-solid);
@@ -160,6 +161,7 @@ html::-webkit-scrollbar-thumb:hover,
   --solaris-lab-mono: var(--solaris-font-family-mono);
   --solaris-lab-weight: var(--solaris-font-weight-regular);
   --solaris-lab-font-size: var(--solaris-font-size-xs);
+  --solaris-lab-line-height: 20px;
   --solaris-lab-heading-size: var(--solaris-font-size-xl);
   --solaris-lab-gap: var(--solaris-density-gap-sm);
   --solaris-lab-padding: var(--solaris-density-padding-xl);

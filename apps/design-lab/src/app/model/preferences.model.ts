@@ -61,6 +61,7 @@ export const NAVIGATION_TRANSLATIONS: Readonly<Record<string, string>> = {
   typography: 'navigationTypography',
   geometry: 'navigationGeometry',
   scope: 'navigationScope',
+  iconography: 'navigationIconography',
 };
 
 export const CONTRAST_TRANSLATIONS: Readonly<Record<string, string>> = {
