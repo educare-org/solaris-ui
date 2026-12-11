@@ -31,6 +31,14 @@ export type {
   SolarisIconDiagnosticSeverity,
 } from './icon-diagnostic.types';
 export type {
+  SolarisIconConceptApproval,
+  SolarisIconConceptReview,
+  SolarisIconReviewRegistry,
+  SolarisIconReviewState,
+  SolarisIconVariantApproval,
+  SolarisIconVariantReview,
+} from './icon-review.types';
+export type {
   SolarisIconArtworkAvailability,
   SolarisIconDuotoneTreatment,
   SolarisIconLayerRole,

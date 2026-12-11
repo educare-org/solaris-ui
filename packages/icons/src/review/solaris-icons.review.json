@@ -1,0 +1,437 @@
+{
+  "version": 1,
+  "algorithm": "solaris-art-identity/1",
+  "standard": "docs/standards/icon-design-standard.md",
+  "standardRevision": "7a4d8b02",
+  "baselineCheckpoint": "7a4d8b02",
+  "pilotCommit": "9935c655",
+  "baseline": [
+    "analytics",
+    "android",
+    "angular",
+    "apple",
+    "archives",
+    "arrow-left-right",
+    "arrow-left-to-line",
+    "arrow-right-to-line",
+    "backpack",
+    "badge",
+    "badge-check",
+    "balance",
+    "bash",
+    "blocks",
+    "book",
+    "book-user",
+    "bookmark",
+    "building",
+    "calendar-sync",
+    "camera",
+    "cancel",
+    "caret-down",
+    "caret-left",
+    "caret-right",
+    "caret-up",
+    "case-sensitive",
+    "caution",
+    "chart-spline",
+    "check-check",
+    "chevron-backward",
+    "chevron-first",
+    "chevron-forward",
+    "chevron-last",
+    "chevron-left",
+    "chevron-right",
+    "chevron-up",
+    "circle-question-mark",
+    "city",
+    "claude-code",
+    "cli",
+    "clipboard",
+    "clock-arrow-right",
+    "code",
+    "code-xml",
+    "columns",
+    "command",
+    "compass",
+    "contrast",
+    "cookie",
+    "copy",
+    "crown",
+    "danger",
+    "dot",
+    "down-arrow",
+    "down-left-arrow",
+    "down-right-arrow",
+    "edit",
+    "eject",
+    "ellipsis",
+    "ellipsis-vertical",
+    "expand",
+    "export",
+    "eye",
+    "eye-off",
+    "file",
+    "files",
+    "filter",
+    "gear",
+    "github",
+    "globe",
+    "globe-off",
+    "google",
+    "graduation-cap",
+    "grid",
+    "grip-vertical",
+    "handshake",
+    "hash",
+    "headphones",
+    "headphones-off",
+    "html",
+    "id-card",
+    "image",
+    "inbox",
+    "info",
+    "issue",
+    "italic",
+    "java",
+    "javascript",
+    "json",
+    "key",
+    "layers",
+    "leaf",
+    "left-arrow",
+    "letter-b",
+    "link",
+    "link-2",
+    "list",
+    "list-ordered",
+    "list-todo",
+    "loader",
+    "log-in",
+    "log-out",
+    "mail",
+    "mail-open",
+    "mail-plus",
+    "map-pin",
+    "markdown",
+    "maximize",
+    "message-circle",
+    "message-circle-2",
+    "message-circle-off",
+    "message-circle-question-mark",
+    "message-square",
+    "message-square-2",
+    "message-square-off",
+    "mic",
+    "microsoft",
+    "minus",
+    "monitor",
+    "moon",
+    "mouse-pointer-click",
+    "move",
+    "neighborhood",
+    "notebook-pen",
+    "notebook-text",
+    "notepad",
+    "open-ai",
+    "open-folder",
+    "package",
+    "panel-right",
+    "plane",
+    "podium",
+    "powershell",
+    "pull-request",
+    "receipt",
+    "redo-2",
+    "refresh",
+    "refresh-back",
+    "repeat",
+    "repeat-1",
+    "repeat-2",
+    "repeat-off",
+    "rocket",
+    "rotate-ccw",
+    "route",
+    "rss",
+    "save",
+    "school",
+    "scss",
+    "send",
+    "server",
+    "share",
+    "share-2",
+    "shell",
+    "shield-check",
+    "shopping-bag",
+    "shopping-basket",
+    "shopping-cart",
+    "signature",
+    "slash",
+    "sort",
+    "sort-asc",
+    "sort-desc",
+    "sparkles",
+    "square-plus",
+    "square-stack",
+    "squared-text",
+    "star",
+    "star-plus",
+    "sticky-note",
+    "storage",
+    "strikethrough",
+    "subscript",
+    "success",
+    "sun",
+    "superscript",
+    "table",
+    "text-align-center",
+    "text-align-end",
+    "text-align-justify",
+    "text-align-start",
+    "timer",
+    "trophy",
+    "truck",
+    "typescript",
+    "underline",
+    "undo-2",
+    "unlink",
+    "unlock",
+    "up-arrow",
+    "up-left-arrow",
+    "up-right-arrow",
+    "upload",
+    "user-add",
+    "user-check",
+    "user-circle",
+    "user-delete",
+    "user-edit",
+    "user-file",
+    "user-gear",
+    "user-group",
+    "user-remove",
+    "user-square",
+    "user-star",
+    "users",
+    "video",
+    "wallet",
+    "warning",
+    "wrench"
+  ],
+  "approvals": {
+    "calendar": {
+      "variants": {
+        "duotone": {
+          "identity": "f406d7efc040e58b723f09a67d631d68d43662833ceeb0c54dd7a4160fc9e88e"
+        },
+        "outline": {
+          "identity": "58b00088239335dece61924d5f3b70dafcf9dd35640deafde2fd8032293c1716"
+        },
+        "solid": {
+          "identity": "c66581c39b730ac9c4f55ec43a1849f9f8285280886ddd05d64e2ab560623f69"
+        }
+      },
+      "approvedVariants": ["duotone", "outline", "solid"]
+    },
+    "check": {
+      "variants": {
+        "outline": {
+          "identity": "d33b9d52745e04c88c6deacdac8f2b6279b2b7b78c06cbbfd779b3ef13193868"
+        }
+      },
+      "approvedVariants": ["outline"]
+    },
+    "chevron-down": {
+      "variants": {
+        "outline": {
+          "identity": "6b80e3b3bc912df1d70789b3b43b9c86a7dec321e9694bc137dc3c1b797dc1a9"
+        }
+      },
+      "approvedVariants": ["outline"]
+    },
+    "download": {
+      "variants": {
+        "duotone": {
+          "identity": "7fb060325a90c9b5f92a8b5ab43cef2365c388968b0e93f479988a92ff1888ae"
+        },
+        "outline": {
+          "identity": "1923e43e8902198c2054ba088a78e90f40f545f920fddb506a9622675e904da0"
+        }
+      },
+      "approvedVariants": ["duotone", "outline"]
+    },
+    "file-text": {
+      "variants": {
+        "duotone": {
+          "identity": "4d6395f498ece46f0f6b1152f04b1176a3d64df7068b1e7bae1740a75ca2b906"
+        },
+        "outline": {
+          "identity": "434abedda9332d7b720ec106ba5c6b643d8d85cc566328f6d57fc255342b22bb"
+        },
+        "solid": {
+          "identity": "ab917896ef0316cfc692418fe36d08f85fc9a60ba9b10762bc187fd568a67247"
+        }
+      },
+      "approvedVariants": ["duotone", "outline", "solid"]
+    },
+    "folder": {
+      "variants": {
+        "duotone": {
+          "identity": "4427b454c97b953f17e88263a9fba10f62c279c70a48292c919fbd01f994cd01"
+        },
+        "outline": {
+          "identity": "85082d766bebfc0bee32df863723fd47740c3fdb936a48f21749f20f131650a6"
+        },
+        "solid": {
+          "identity": "abcfe99189a84200c90d657933e3619a5b6ba1056c02d9523a75eac07466a7c0"
+        }
+      },
+      "approvedVariants": ["duotone", "outline", "solid"]
+    },
+    "heart": {
+      "variants": {
+        "duotone": {
+          "identity": "3db933238d803a282a5891c7aa93627dfb3d42eeee9e61a86cef1e42dc8f5c1e"
+        },
+        "outline": {
+          "identity": "e0d38d28346992d46a47a66bdc1b5b78f5bf8590fe8395ec2c40e3279e84db78"
+        },
+        "solid": {
+          "identity": "c8ede4e90a1c719fe1f9c6d528ce13ed78399230557603f89ab0333f3be753d7"
+        }
+      },
+      "approvedVariants": ["duotone", "outline", "solid"]
+    },
+    "home": {
+      "variants": {
+        "duotone": {
+          "identity": "b20c1e356ae51d697a9f7f239676da7e87719dd5c7d4c97efecf5675e25ac33f"
+        },
+        "outline": {
+          "identity": "4708144e061d92e7420cadb2fb8dd5f440e566df0ddbbaf1295ebe04434c8862"
+        },
+        "solid": {
+          "identity": "ccbb19ee1358ec7d5bd036825ebb3020bf22cc39f5b2a1a3f83172e50b78fc4e"
+        }
+      },
+      "approvedVariants": ["duotone", "outline", "solid"]
+    },
+    "lock": {
+      "variants": {
+        "duotone": {
+          "identity": "4895cdb8f6dec5392fb2c4db0f184790aa29ab85e18c39697249789465d7e841"
+        },
+        "outline": {
+          "identity": "cdccf956bd880962e25cf11563d47f0600ca83b699d16f4308f2238f90199a80"
+        },
+        "solid": {
+          "identity": "81693ed9a5304167e4e4d7eeb6abfb66beb59abfa3d20506b61df5f4459a8a87"
+        }
+      },
+      "approvedVariants": ["duotone", "outline", "solid"]
+    },
+    "notification": {
+      "variants": {
+        "duotone": {
+          "identity": "5ea4056e2ad99cd9bee6945befaf0562faec50aff114a6ab36c92a485f0811b7"
+        },
+        "outline": {
+          "identity": "b19be700c362c16e352a0dda3d5ae0443bca7c8bf4505ee2fd3753e7bee79923"
+        },
+        "solid": {
+          "identity": "9db3b97c21f03cbbd37e4d0ebb2fcad1ba828331ff35fabc70a58a97a83b0940"
+        }
+      },
+      "approvedVariants": ["duotone", "outline", "solid"]
+    },
+    "plus": {
+      "variants": {
+        "outline": {
+          "identity": "9b2efb91b19625e1d964a0ef3b0f60c502e594aeda0accaf462439425690d582"
+        }
+      },
+      "approvedVariants": ["outline"]
+    },
+    "right-arrow": {
+      "variants": {
+        "outline": {
+          "identity": "7b40d288ff2618e3166d900187590bdd03da7a1a20d10afd4dbfd5bdb62c221e"
+        }
+      },
+      "approvedVariants": ["outline"]
+    },
+    "search": {
+      "variants": {
+        "duotone": {
+          "identity": "9b019e8b47fc6bcdf05a309868ac39e8e35e8b8d2e6caff4469176c6e0cbffd9"
+        },
+        "outline": {
+          "identity": "d280d8a0e7bd504fe9c7dcc38026b0f51b0192f75bd390567801db3cb17a98ef"
+        }
+      },
+      "approvedVariants": ["duotone", "outline"]
+    },
+    "security": {
+      "variants": {
+        "duotone": {
+          "identity": "c615c04757245023f39d9d95f1cb575a5886999a95770ae5486addaa9921d478"
+        },
+        "outline": {
+          "identity": "4550a3609039f91cdcc1edbfbc099ab3c5acf244a61d395c55f75ae1fd39b26b"
+        },
+        "solid": {
+          "identity": "dad155e836505b8602f44a0b97c4cb1f8527fa0cfedddfcd0ef77f249c98690a"
+        }
+      },
+      "approvedVariants": ["duotone", "outline", "solid"]
+    },
+    "settings": {
+      "variants": {
+        "duotone": {
+          "identity": "b578fa2d83a3ce264866ecb4cd6bea15f69a3e6be2273bb13284e48d19c7fa62"
+        },
+        "outline": {
+          "identity": "29a4116795b8ff72954a3ce0b0f5d4ee4cf09a52237e13e35d83e1f5c103a44b"
+        },
+        "solid": {
+          "identity": "4e6b4b54c08278f2a28c2ab2ac28434cd3cbc10fe9a63a7b2f716a95d30054a8"
+        }
+      },
+      "approvedVariants": ["duotone", "outline", "solid"]
+    },
+    "trash": {
+      "variants": {
+        "duotone": {
+          "identity": "e3077f0ed1ae8934c6c2ba8bb1e1f26bcf77fefb033ce64acdd9756beedf5e7f"
+        },
+        "outline": {
+          "identity": "b7807b212f84d43ce144937914973e1c4876af38ec7ca8ee5e95167174e71b7d"
+        },
+        "solid": {
+          "identity": "a51bde740c70a0fc304d104c7382a4a4ccd6b962be7eb81a87bbdb92aefec11d"
+        }
+      },
+      "approvedVariants": ["duotone", "outline", "solid"]
+    },
+    "user": {
+      "variants": {
+        "duotone": {
+          "identity": "1f2a29701df8c3214ba330c23590b644b32bc07bcb99eb60dfed84964fe679dc"
+        },
+        "outline": {
+          "identity": "668ae46f0df17e6308abd71097a2aa7c2b4f7e09e8e29c9f4dc7e1a8b1d0f8c5"
+        },
+        "solid": {
+          "identity": "2059bf91a70ab43a138ec4cd14090e1bdb27524d938353a544eafaf62d84e72a"
+        }
+      },
+      "approvedVariants": ["duotone", "outline", "solid"]
+    },
+    "x": {
+      "variants": {
+        "outline": {
+          "identity": "fc7078477fdb3f7145cfb413433acee669244154c9c1822b972bd2d5469de3ff"
+        }
+      },
+      "approvedVariants": ["outline"]
+    }
+  }
+}
