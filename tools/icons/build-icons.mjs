@@ -8,6 +8,12 @@ import {
   IconCompileError,
   compileCollectionWithSources,
 } from './icon-compiler.mjs';
+import {
+  buildReviewSnapshot,
+  loadReviewRegistry,
+  registryPathForCollection,
+} from './icon-review.mjs';
+import { IDENTITY_ALGORITHM } from './icon-identity.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const workspaceRoot = path.resolve(__dirname, '..', '..');
@@ -56,6 +62,11 @@ try {
   const { result, sources } = compileCollectionWithSources(collectionDir);
   const { concepts, stats } = result;
   const projected = projectAngularArtifacts(concepts, sources);
+  const registry = loadReviewRegistry(registryPathForCollection(collectionDir));
+  const review = {
+    algorithm: IDENTITY_ALGORITHM,
+    entries: buildReviewSnapshot(concepts, registry),
+  };
 
   fs.mkdirSync(angularOutDir, { recursive: true });
   const header =
@@ -83,7 +94,7 @@ try {
       `${JSON.stringify(projected.definitions, null, 2)};\n`,
   );
 
-  const independent = buildIndependentArtifacts(concepts, stats);
+  const independent = buildIndependentArtifacts(concepts, stats, review);
   fs.mkdirSync(independentOutDir, { recursive: true });
   for (const [relativePath, content] of independent) {
     fs.writeFileSync(path.join(workspaceRoot, relativePath), content);

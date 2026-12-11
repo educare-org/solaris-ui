@@ -249,15 +249,53 @@ export function digestContent(content) {
 }
 
 /**
+ * Derived review-state artifact for future consumers: one entry per
+ * compiled concept with its review state, approved variants, and
+ * per-variant artwork availability, art identity, and approval flag.
+ * Synthetic and absent variants carry no identity and are never approved.
+ * Review data never enters the Angular bundle.
+ *
+ * @param {Array<{ name: string, state: string, approvedVariants: readonly string[], variants: Record<string, { artwork: 'dedicated' | 'synthetic' | 'absent', identity?: string, approved: boolean }> }>} entries
+ * @param {string} algorithm
+ * @returns {string}
+ */
+export function buildReviewArtifact(entries, algorithm) {
+  return serializeArtifact({
+    version: INDEPENDENT_ARTIFACT_VERSION,
+    generator: INDEPENDENT_GENERATOR,
+    algorithm,
+    icons: entries.map((entry) => ({
+      name: entry.name,
+      state: entry.state,
+      approvedVariants: [...entry.approvedVariants],
+      variants: Object.fromEntries(
+        Object.entries(entry.variants).map(([variant, info]) => [
+          variant,
+          info.identity === undefined
+            ? { artwork: info.artwork, approved: info.approved }
+            : {
+                artwork: info.artwork,
+                identity: info.identity,
+                approved: info.approved,
+              },
+        ]),
+      ),
+    })),
+  });
+}
+
+/**
  * Builds every independent artifact content addressed by repository-relative
  * output path. Callers hash the serialized contents into the manifest, so
- * the manifest is built last and covers the other six files.
+ * the manifest is built last and covers every other file. The review
+ * artifact is included only when a review snapshot is provided.
  *
  * @param {readonly IconConcept[]} concepts
  * @param {{ concepts: number, dedicatedArtworks: number, syntheticSolid: number, syntheticDuotone: number, internEntries: number, internHits: number }} stats
+ * @param {{ algorithm: string, entries: Array<{ name: string, state: string, approvedVariants: readonly string[], variants: Record<string, { artwork: 'dedicated' | 'synthetic' | 'absent', identity?: string, approved: boolean }> }> }} [review]
  * @returns {Map<string, string>}
  */
-export function buildIndependentArtifacts(concepts, stats) {
+export function buildIndependentArtifacts(concepts, stats, review) {
   /** @type {Map<string, string>} */
   const files = new Map();
   const base = 'packages/icons/src/generated';
@@ -279,6 +317,12 @@ export function buildIndependentArtifacts(concepts, stats) {
       serializeArtifact(
         buildSearchArtifact(concepts, /** @type {IconLocale} */ (locale)),
       ),
+    );
+  }
+  if (review !== undefined) {
+    files.set(
+      `${base}/solaris-icons.review.json`,
+      buildReviewArtifact(review.entries, review.algorithm),
     );
   }
   /** @type {Array<{ path: string, sha256: string, bytes: number }>} */

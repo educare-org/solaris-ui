@@ -9,6 +9,12 @@ import {
   normalizeToken,
 } from '../icon-artifacts.mjs';
 import { compileCollection } from '../icon-compiler.mjs';
+import { IDENTITY_ALGORITHM } from '../icon-identity.mjs';
+import {
+  buildReviewSnapshot,
+  loadReviewRegistry,
+  registryPathForCollection,
+} from '../icon-review.mjs';
 
 const COLLECTION_DIR = path.join(
   process.cwd(),
@@ -32,19 +38,38 @@ const EXPECTED_FILES = [
   'solaris-icons.search.en-US.json',
   'solaris-icons.search.pt-BR.json',
   'solaris-icons.search.es-419.json',
+  'solaris-icons.review.json',
   'solaris-icons.manifest.json',
 ];
 
+/**
+ * The review snapshot is build input like the compiled concepts: the
+ * registry is versioned source, and the review artifact derives from it.
+ *
+ * @param {readonly import('../../../packages/icons/src/model/index.js').SolarisIconConcept[]} concepts
+ * @returns {{ algorithm: string, entries: import('../icon-review.mjs').ConceptSnapshot[] }}
+ */
+function reviewSnapshotFor(concepts) {
+  return {
+    algorithm: IDENTITY_ALGORITHM,
+    entries: buildReviewSnapshot(
+      concepts,
+      loadReviewRegistry(registryPathForCollection(COLLECTION_DIR)),
+    ),
+  };
+}
+
 describe('independent artifacts', () => {
-  it('emits the seven versioned files with deterministic content', () => {
+  it('emits the versioned files with deterministic content', () => {
     const { concepts, stats } = compileCollection(COLLECTION_DIR);
-    const files = buildIndependentArtifacts(concepts, stats);
+    const review = reviewSnapshotFor(concepts);
+    const files = buildIndependentArtifacts(concepts, stats, review);
     expect([...files.keys()].sort()).toEqual(
       EXPECTED_FILES.map(
         (file) => `packages/icons/src/generated/${file}`,
       ).sort(),
     );
-    const second = buildIndependentArtifacts(concepts, stats);
+    const second = buildIndependentArtifacts(concepts, stats, review);
     expect([...second.values()]).toEqual([...files.values()]);
     for (const [relativePath, content] of files) {
       expect(content.endsWith('\n')).toBe(true);

@@ -108,7 +108,13 @@ describe('angular projection parity', () => {
     expect(home).not.toContain('data-layer');
     expect(home).not.toContain('data-treatment');
     expect(home).toContain('fill-opacity="0.2"');
-    const raw = extractInner(sources['home'].duotone, 'home/duotone.svg');
+    const homeSources = sources['home'];
+    const homeDuotone = homeSources?.duotone;
+    expect(homeDuotone).toBeDefined();
+    if (homeDuotone === undefined) {
+      throw new Error('missing fixture source: home/duotone.svg');
+    }
+    const raw = extractInner(homeDuotone, 'home/duotone.svg');
     expect(raw).toContain('data-layer="secondary"');
     expect(stripAuthoringAttributes(raw)).toBe(home);
   });

@@ -78,6 +78,13 @@ if (!skip.has('check-changeset')) {
   runNode('check-changeset', changesetArgs);
 }
 
+if (skip.has('check-icons-gate') && process.env['GITHUB_ACTIONS'] === 'true') {
+  console.log('\n▶ check-icons-gate (mandatory in CI — ignoring --skip)');
+}
+if (!skip.has('check-icons-gate') || process.env['GITHUB_ACTIONS'] === 'true') {
+  runNode('check-icons-gate', changesetArgs);
+}
+
 if (!skip.has('check-vulnerabilities')) {
   runNode('check-vulnerabilities');
 }

@@ -177,10 +177,11 @@ independent, so sharing never merges presentation, grouping, or reference
 contexts.
 
 Processing limits (build-time hygiene, not artistic policy): SVG and
-metadata sources are capped at 64 KiB, nesting at 32 levels, concept
-directories hold only `icon.json` plus `outline`/`solid`/`duotone.svg`, and
-the collection root holds only concept directories. Anything else fails
-closed with the offending concept, variant, and file identified.
+metadata sources are capped at 64 KiB, the versioned review registry at
+1 MiB, nesting at 32 levels, concept directories hold only `icon.json`
+plus `outline`/`solid`/`duotone.svg`, and the collection root holds only
+concept directories. Anything else fails closed with the offending
+concept, variant, and file identified.
 
 Internal references are validated as source integrity: ids are unique per
 artwork, every local `url(#...)` resolves (mask references resolve to a
@@ -217,7 +218,7 @@ stays `legacy-unconfirmed` and never authorizes unproven customization.
 
 ## Generated artifacts
 
-`pnpm icons:build` writes seven versioned independent artifacts to
+`pnpm icons:build` writes eight versioned independent artifacts to
 `src/generated/` (deterministic 2-space JSON plus trailing newline,
 concepts in filename order, no timestamps):
 
@@ -234,8 +235,13 @@ concepts in filename order, no timestamps):
   `solaris-icons.search.es-419.json`: per-locale search data (verbatim
   display texts plus `normalized` tokens).
 - `solaris-icons.manifest.json`: `version`, concept and artwork counts,
-  and per-file `sha256`/`bytes` integrity entries covering the other six
-  files.
+  and per-file `sha256`/`bytes` integrity entries covering every other
+  independent file.
+- `solaris-icons.review.json`: derived review state per concept (`legacy |
+unreviewed | reviewed | review-required`), approved variants, and
+  per-variant artwork availability, art identity, and approval flag.
+  Synthetic and absent variants carry no identity and are never approved.
+  Review data never enters the Angular bundle.
 
 Serialization keeps shared subtrees expanded: interning
 (`internEntries`, `internHits`) stays a memory optimization, while the
@@ -262,7 +268,181 @@ sources and artifacts are synchronized. Two consecutive builds with
 unchanged inputs produce no differences.
 
 Manifest responsibility: `solaris-icons.manifest.json` records integrity
-references (`sha256`/`bytes`) for the other six independent files only;
-it never self-hashes. Consumers use it as a versioned integrity
-reference, while `check-generated.mjs` remains the single synchronization
-gate by comparing all eleven outputs byte-for-byte.
+references (`sha256`/`bytes`) for every other independent file; it never
+self-hashes. Consumers use it as a versioned integrity reference, while
+`check-generated.mjs` remains the single synchronization gate by comparing
+all twelve outputs byte-for-byte.
+
+## Contribution toolkit
+
+Three read-mostly authoring commands under `tools/icons/`, sharing the
+compiler, metadata validation, conformance diagnostics, and availability
+derivation. No second parser, compiler, or validator exists.
+
+```sh
+pnpm icons:new rocket
+pnpm icons:new rocket --from ./rocket.svg
+pnpm icons:new rocket --variant solid
+pnpm icons:new rocket --variant solid --from ./rocket-solid.svg
+pnpm icons:new rocket --variant duotone --from ./rocket-duotone.svg
+pnpm icons:check rocket --strict
+pnpm icons:check rocket --strict --json
+pnpm icons:inspect rocket
+pnpm icons:inspect rocket --json
+pnpm icons:review home
+pnpm icons:review home --approve --identity <fingerprint>
+pnpm icons:preview heart
+pnpm icons:preview search --output <path>
+pnpm icons:gate
+pnpm icons:gate --base origin/develop --json
+```
+
+- `icons:new` creates concepts in `packages/icons/src/collection/`.
+  Outline is the default initial variant. Empty scaffolds use the
+  per-variant canonical root: Outline and Duotone start from the primary
+  contour convention (`0 0 24 24`, `fill="none"`, `stroke="currentColor"`,
+  `stroke-width="1.75"`, round caps/joins); Solid starts from a
+  `currentColor` fill mass. Duotone Fill/Dim layers must still be authored
+  explicitly (`data-layer`/`data-treatment`): no geometry, layers, or
+  approval are invented. New concepts ship an incomplete `icon.json`
+  scaffold (empty categories, descriptions, keywords, provenance) that
+  intentionally fails validation: scaffolds cannot be integrated. Empty
+  scaffolds stay recognizable as incomplete: `icons:check` reports
+  artwork without geometry as a blocking scaffold finding even when
+  metadata is valid. Adding a variant preserves metadata and existing
+  files. Imported SVGs are validated with the shared compiler and written
+  byte-identically (never normalized silently). Overwrites, invalid names,
+  escapes from the collection directory, and disallowed structures are
+  rejected; failures leave no partial concept behind. Synthetic variants
+  are never generated. Authoring never regenerates artifacts.
+- `icons:check` validates one concept in two modes. Integrity mode
+  (default) compiles the concept (structure, allow-list, metadata,
+  references) and rejects empty artwork scaffolds; conformance findings
+  never appear here, so legacy diagnostics cannot be confused with
+  integrity failures. Strict mode (`--strict`) adds the fixed
+  new-contribution conformance checks and the Icon Design Standard §10.2
+  human-review checklist. New contributions must clear every
+  error-severity strict finding before integration, and every finding
+  still requires a human decision: technical validation never means
+  artistic approval. Shipped legacy artwork is grandfathered by compiler
+  fidelity plus pipeline-output agreement; conformance findings on legacy
+  concepts are informational. Exit `0` means no error-severity findings
+  in the active mode; exit `1` means blocking errors; exit `2` means
+  usage errors. The command modifies no files and regenerates no
+  artifacts.
+- `icons:inspect` prints a read-only summary (identifier, aliases,
+  categories, per-locale metadata, dedicated/synthetic/absent
+  availability, per-variant viewBox and root presentation, duotone
+  semantics provenance, artwork provenance, derived review state with
+  per-variant approval flags). Availability never lists runtime fallbacks
+  as art. Exit `0` means the concept compiled; `1` means it exists but is
+  invalid; `2` means usage errors.
+
+Every command supports `--help` and documents its exit codes. `check`
+(strict or not) and `inspect` support `--json` for AI agents, emitting
+`concept`, `mode` (`"integrity"` | `"strict"`), `ok`, `exitCode`,
+`requiresHumanDecision`, `counts`, and `findings` (integrity mode only
+emits `compile` and `scaffold-empty-artwork` findings).
+`--collection <dir>` is an advanced testing override (defaults to the
+canonical collection). Flags that do not apply to a command
+(`--from`/`--variant` outside `new`, `--json` in `new`, `--strict`
+outside `check`) are rejected with exit `2`.
+
+## Versioned artwork review
+
+Artistic approval is recorded per dedicated variant in the versioned
+registry `src/review/solaris-icons.review.json`, separate from authoring
+metadata. The registry header pins the identity algorithm
+(`solaris-art-identity/1`, see `tools/icons/icon-identity.mjs`), the
+art standard and its reviewed revision, the baseline checkpoint, the
+pilot evidence commit, and the 209-concept legacy baseline. Approval pins
+the SHA-256 identity of the compiled variant art: viewBox, root
+presentation, geometry, attributes, hierarchy, paint order, and layer
+semantics. Descriptive metadata and formatting-only source differences
+never affect identities. Unknown registry versions or algorithms are
+rejected without migration. Registry reads are capped at 1 MiB;
+oversized registries fail closed before parsing.
+
+```sh
+pnpm icons:review home
+pnpm icons:review home --approve --identity <fingerprint>
+pnpm icons:review home --approve --variant duotone --identity <fingerprint>
+```
+
+- The query is immutable and shows the derived state per concept
+  (`legacy | unreviewed | reviewed | review-required`), approved
+  variants, per-variant art identities with approval flags, and the
+  fingerprint identifying the reviewed version.
+- Approval records one concept (or one variant with `--variant`) after
+  strict conformance without errors, the inspected fingerprint via
+  `--identity`, and `--accept-warnings` when strict warnings exist.
+  A fingerprint mismatch refuses: art changed after inspection cannot be
+  approved by mistake. Synthetic variants are never approved. The CLI
+  records a decision; it never authenticates the approver, and no batch
+  approval is offered.
+- States derive from identities, never from metadata: `reviewed`
+  requires every dedicated variant to match its approval; additions,
+  removals, and modifications yield `review-required` while untouched
+  variants keep their approvals. Baseline concepts without approval are
+  `legacy`; newer concepts without approval are `unreviewed`. Exit `0`
+  is never human approval.
+- `icons:check` and `icons:inspect` display the derived state (and
+  approval flags) without changing their exit codes. The initial
+  registry records the 18 Iconography Pilot concepts (42 approved SVGs,
+  pilot `9935c655`, integrated by Checkpoint C `7a4d8b02`) as reviewed
+  against a 209-concept legacy baseline.
+
+## Interactive preview
+
+`icons:preview` renders a self-contained offline page for one concept
+from validated compiler output only: per-variant presentation, geometry,
+hierarchy, compensations, and paint order are preserved; dedicated,
+synthetic, and absent variants are labeled as such and fallbacks are
+never presented as art. No drawing is reconstructed by hand.
+
+```sh
+pnpm icons:preview heart
+pnpm icons:preview search --output <path>
+```
+
+The page compares all dedicated variants side by side at 12–64px (20px
+included, per the normative validation sizes), with
+light/dark/simulated-contrast themes, an optional optical grid (24-unit
+construction grid plus the 20-unit optical-area inset) over the real
+viewBox, primary color, secondary color and 0–100% opacity applied
+exclusively to authored secondary regions (Fill vs Dim preserved;
+legacy-unconfirmed artwork disables those controls), original
+presentation restore, trilingual metadata, strict technical diagnostics,
+and the derived review state with copyable `icons:review --approve`
+commands carrying the exact inspected fingerprints. Customizing beyond
+the original presentation is labeled experimental and never counts as
+approved art; repeated instances carry namespaced identifiers so shared
+references never cross between sizes. The page cannot approve, run
+commands, or modify files; it is source-art inspection, not a validation
+of the Angular component. To compare with a previous version, generate
+a preview with `--collection` pointed at a pristine checkout and open
+both pages side by side. No Git integration is built into this tool.
+
+## Contribution gate
+
+`pnpm icons:gate` compares compiled art identities and dedicated
+availability between the worktree and a base reference (explicit
+`--base <ref>` wins; otherwise the CI event base under `GITHUB_ACTIONS`
+— pull-request base SHA, push `before` SHA — then `origin/develop`, then
+`develop`; pass `--base <ref>` explicitly, as `check:push` does). New or
+artistically modified concepts — including modified legacy concepts —
+must clear strict conformance and hold a matching recorded approval;
+removals are reported as blocking findings for an explicit Product Owner
+decision and never pass silently. Descriptive-only and
+formatting-equivalent changes pass on integrity alone, and the 209
+unchanged legacy concepts stay grandfathered. The gate never modifies
+files, never approves, and fails closed on missing references,
+unreadable sources, or invalid registries. It runs in CI through
+`check-icons-gate` (`--skip check-icons-gate` opts out locally only and
+is ignored under `GITHUB_ACTIONS`; CI requires `fetch-depth: 0` so the
+event base stays available).
+
+Full flow: `icons:new` → `icons:check` (integrity, `--strict` for
+conformance) → `icons:inspect` → `icons:preview` → `icons:review
+--approve` → `icons:build` → `icons:gate`. Exit `0` anywhere is never
+human approval: every merge stays subject to human PR review.

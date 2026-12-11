@@ -17,6 +17,11 @@
       "bytes": 192157
     },
     {
+      "path": "packages/icons/src/generated/solaris-icons.review.json",
+      "sha256": "4c2033e4f6e1c71296fb2e31c5fac77b67ffc8ffed427fff8d0b7e6451ca5c69",
+      "bytes": 144227
+    },
+    {
       "path": "packages/icons/src/generated/solaris-icons.search.en-US.json",
       "sha256": "2974d5f0e21a2af828ba7f52e56afd0d1b9312f69e2bf298aa1abe526dbe6c1e",
       "bytes": 90697

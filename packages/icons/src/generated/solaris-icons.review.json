@@ -1,0 +1,4962 @@
+{
+  "version": 1,
+  "generator": "tools/icons/build-icons.mjs",
+  "algorithm": "solaris-art-identity/1",
+  "icons": [
+    {
+      "name": "analytics",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "93fe02e81f42870dca5791b53c17675465f4d2f61c159362399643a32b07224f",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "c425fcace61122fc63928c7c9db0c2f0ae9bcab4c8295c92f6e5dbf78c0c32ae",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "cc8ed1086d052406ff00ec32d663e27f2374b3cfe3386b7e11f5932d27c1625a",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "android",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "f46a5c474278d9befea615ffd409396cf916da57399dcfc729e2a5f002e18935",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "angular",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "7ed4c27fe5278741661f49969fbec0859a12fd09b2f0afb62689dd1af986b79e",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "apple",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "d91bc1d199f752a052a64de93bcf9ac9da9ff9b6fa6d8de84208b84c22ed7072",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "archives",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "e2737e688479f6eb8711363322a40735f36331bbbec2c22b891fc9821e2ca239",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "00a4721a31e429b10d854a604735b77b0f61b7f04aea5eaaa0a4d0813b376a6f",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "35d0069d1480c7004379ff925d4b6ccb28f0f7225d951d994b8d268969765aa5",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "arrow-left-right",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "950fb6a113f2b5444363e33add830237930a204f249c6f009fc3783a8efebdf5",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "93cdb097f7b330b68dc9146a1eeb251e7d4770b1e4f9e718493e620ebb64259d",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "8eeca2cd8b3358626f07afee039ff0d99f4c7fe0fbf30cf60659e86833a2f2c2",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "arrow-left-to-line",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "3c9d45616578a28be3cd5d9e420bbc00f9469b9acacc1beaa5126342728cc2fa",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "arrow-right-to-line",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "c3d809dc20c8518d9c25538b1584bb4cf55a0993a150d3367d6a40da0a063e81",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "backpack",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "d537c1a8417820196bffc902ce3d10c1062e362fc1627803befb15e7db5b7116",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "1df962774b520bfec2c1172e24661cd75887b01d38500e4b8e6270b93fe39f28",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "e9389e4bc0879f644b9aa10f8606edaf39efe86ba948dd9ecd72078a24ba0855",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "badge-check",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "f4cef90ec9393d6c6e04500b8c3ee484dcc2011184f6cf81220b2d9457a96f41",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "c4e08ff1bd52e4fcca337f6f433bf93d8005d9e36cec64fc3bb0c03c1db28d9d",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "fe94f80ba023613726cf8d88a6a3da743891745b8ffd65232ef9d9f77bae1150",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "badge",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "b4705720f0ef8946cc643a09899034639985a0f3edabd6d0c934b8dcb2c21808",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "b5c5f5db04e55d2c1cda35f273816935b0f6669da903320793d916dbe38c75e4",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "2a97511a059c6e08bad76cbc9c9875b9be9ad91440c7579688dedee2992dad06",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "balance",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "4f13722696dafa36b11ac0b1478e441690f1997e310d7f9cf2c791ea3537c65c",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "7e05f0d633551fcdf479905b6b564007de37aa37ea4bfe429a55c853e18b0c7f",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "7e05f0d633551fcdf479905b6b564007de37aa37ea4bfe429a55c853e18b0c7f",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "bash",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "78b5bac68a7f66d8260f56b625cbb9f509c75c1f44e43cb445f81e23ec2e265b",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "78b5bac68a7f66d8260f56b625cbb9f509c75c1f44e43cb445f81e23ec2e265b",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "3f96faf297a228765848cd3eaa1d010761332043905ab642ad345bc4b4452d59",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "blocks",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "e2e93dbfc599f34986a4552bd799cc1c3dd43330b7c21909d2759eab6794f913",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "edaf59535c06d5236d5e5454fda896f53c3af931f197e8991d4fd70b3d4a6278",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "cc33e03e5c3bff2cd451aa3348b6e8162d701012c25ff41a87b4bbadd41b37de",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "book-user",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "34cade4aeaf39132cc0db641469fb7acc05ec8a830774c592705e64aaf99559a",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "648d20fc232b238f53dec66bf29cc4f3ba0533a3e6af57064c6c9a0229980dd2",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "64a885b3f17ed4b88faaed5574d91fb7dc718e06b394f0187d58c4ebd9f6bea4",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "book",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "9ac3b15ed5f9f0a9eda8ac2a52aee77bb28252e33cceb27f5cab56317b13a7f8",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "ee18cd2e80e31709f7dccc788dafc7b0d89f06906fb0ab7bb10b6bb1fbbf6371",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "f4ee5aa2348f2b1e50dd0a632da6ee9fad9901870d018a8eeb1c6aba99146cd7",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "bookmark",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "ffde0a21f5e7778b24a77c520cd30430f2b705d5d7253d7bb9b71f79a900fbe0",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "synthetic",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "synthetic",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "building",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "812c360889149d63d3a6ab6d22589b7e203615c76154ae623951fa348fb4fee6",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "a2f98a9a1fb5f1b464247f231a588de48f9ec754d3e10015cbdf6e5e982c6bc2",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "dceeb5e8c6ab8cbc9c1f3164ba184ed44034388b7a7e1c173bc8d10f5548cc42",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "calendar-sync",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "b1690d3ad831aecf9b1a8b8b50dccfc3b0bc9080e88e3da0df8d66f4e2c804c7",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "e34ff42ca74063947a1228c635d50575ffe0f27358893a79347c76b6ccedce0e",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "e34ff42ca74063947a1228c635d50575ffe0f27358893a79347c76b6ccedce0e",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "calendar",
+      "state": "reviewed",
+      "approvedVariants": [
+        "duotone",
+        "outline",
+        "solid"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "58b00088239335dece61924d5f3b70dafcf9dd35640deafde2fd8032293c1716",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "c66581c39b730ac9c4f55ec43a1849f9f8285280886ddd05d64e2ab560623f69",
+          "approved": true
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "f406d7efc040e58b723f09a67d631d68d43662833ceeb0c54dd7a4160fc9e88e",
+          "approved": true
+        }
+      }
+    },
+    {
+      "name": "camera",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "a265fc70297db9813476d27ad748bf6cc4daad9cb131e03659f886feb6ce26d2",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "b6e4bfcc7f60c5834af212d8fdc43b041f280189c733e2b477d55e5fa7f6c162",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "ddf429ca010ee162ca7515cfeeccab4d4f84f206886320a25cfd53bea2b1e0cc",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "cancel",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "9b7bfbd01c0a143f953b58790442fb6069e50a9918336dda101ae2abb44cafd8",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "950dabca1de68b6af4da238976a73fe9cfa08330a3107ac5b782c3fa6e1d9e1b",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "7b1b8146c3dc0341e9ff3ad4483c2e12d5b686639819ac1b897810c9e6d0b097",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "caret-down",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "92c82c8f2013555d32fff0d890a248244b106d86b4f8f48f728477b769e661a8",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "9b81ba3ca09c473f90dc99937134bf1b70ddd57a56efc63fef1084019f09be43",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "67c3ed61a20629833d4bf09287f7e15b8acace7663f59bd1b437da2c836997e7",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "caret-left",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "f1e89bdf40bad8f5e9d3a0c6250c7e597d93b83c6a6f78cc50f7a30ce8ef29ea",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "3e88b574e65fed43583b9b7ee3bb7d517ff1a55caf310fd2ef04eccb14a2092e",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "f3807993065daec370558607e61e13b17a23e922c9e9a69cd2a7f8657e367daf",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "caret-right",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "19d30877afea875cf600af2e43a75dcbdcad0cc6c2a10201ac16de828130dba5",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "c0cd9e298b177cf6371fc0a44a00a17dfa30aa020ddbc828372baee2f3b6c0b3",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "e7427f0a08d6b5d819b94c4769c4ce98cc1377603c3c0a31baa0eb83b4e60db6",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "caret-up",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "0c782833f45d9c7561dd1b30adaa9663a8e89a4fc2b3efe1db334afda8c0fca3",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "c728b0e66ee1efdb1df03c490e33323e644462cbfa2490edbbe71a41875c6646",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "8bece5fa080dba37ecc7f4bcda9b66a39cf0d3db72000a66e307c47f5d3bb4ed",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "case-sensitive",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "80dbbd1249b8194ab759167a640c2c451e15ff0ce7926610d30720085e1c42c9",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "caution",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "06c799c48713e0b280bd38c2e5cf85f3e19637d3636fca1aca1370c7134a8657",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "2ffcf47d03630f661ddaf4d6d18e0f31bf418098c0469fc31e359f1c892eb5eb",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "635e794f05f02895baec36b209c917766cb74af9d7fbb189f58abd3e62d5f172",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "chart-spline",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "8ba0466484fb1c65fd097f9e0342b366ac1f08aeb89824f803759247c7e3ba2b",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "2acb582bd04cd72f05c4679f8cd9c31c4f6d6038a09ae77825f2a2910e7e4ffa",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "3f6858cb9d5146f9507c99b0a6402dd47bc683a3e59a29aa73e2f1bfc9049d6b",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "check-check",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "acad02d34da9ca7bdd1b51cc03aebb3d3cd8129033e6b7940d07d2d5a9662758",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "check",
+      "state": "reviewed",
+      "approvedVariants": [
+        "outline"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "d33b9d52745e04c88c6deacdac8f2b6279b2b7b78c06cbbfd779b3ef13193868",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "chevron-backward",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "e000cc56cb6dfa693c934020aec22497dc31bb677b1872c058420f8947f18cc8",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "21533d50484b348921520c84fca5f2d399a9b66b06419059530adc7d4c875743",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "3e61ddb7e154ed80aad5422e45cdb2ba494588ecdc0a41249f75661a2b21d2ae",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "chevron-down",
+      "state": "reviewed",
+      "approvedVariants": [
+        "outline"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "6b80e3b3bc912df1d70789b3b43b9c86a7dec321e9694bc137dc3c1b797dc1a9",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "chevron-first",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "ad54ddcca6117d78d85762fd6f388286913ab2a4f3e63da4b330c243fb1a4b1d",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "3de9c228f6d66650a167aba6ff02bdafa45ce0ee7a0f2520b8bcd55433ca0db0",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "b91b37bc54452896cf767d20e48343d4628d9ee022cb98563435f794d009ebab",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "chevron-forward",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "09b66da4af00e8a23d0d2f1128f6e769423d8106d042882b8def96402b9c2ee9",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "34ce53e41490f9f002d74af7a6350fd5b11c7149e09d7f917daf17c427c94735",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "c08fae8abbac91693b9f53362994d350ec594569b78d94b7f4fa0ade248282bf",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "chevron-last",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "95fba6d1cc60aaf07ce896ce32a0fdd81f21946287ea3ab6b678fc521610090b",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "cfd667728bc68093fe8a4593041b13003a544ef02f26ec098f3312d739d9546a",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "28f47b6bfec09440bc714ab3342381a0f78de3a0422197e56ba34701259d4ce3",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "chevron-left",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "39162ca9b3a0258649a187ef1ab60feb388ea02c6949ab3e9ca19f23e8eaf754",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "ad027b613b44e8309f06e587ab6e0db91933a06cabe914b665f5508effbb5e44",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "e870a5fe1d307bb4d672bd9d6609e955dabb30609b1a13722d00aa485d87b346",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "chevron-right",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "45ab4afb0e6acdd0897a6041f28fdbda01454badd5ef74b5bd920664331ed93a",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "57ee8cd815c2ecf5e51ed5cd50667d5b04192291ed4ed3b4f75a4547659b2720",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "d70f9705f11013954a6cff80f7f98d1261dce3a9269415c4e474de8147a88fd2",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "chevron-up",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "782485c1e8e607fe4968bcf9a73f7731ea9a229554fa307cdcedab2cce71d47d",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "77d8e07afbf862518b855d4e6553817ebd85d18080c7d1214179da579d673237",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "643ace49426acbeee1312a350b8bc7f3eebf9a05cf3b7eac639ba04848abacca",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "circle-question-mark",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "3a9490d52ca84b1c6e0387f4d853855fb2a72d7847a3df1d78baa0e5a029c624",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "city",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "1c9a25e19cc23fc23edd0c076b6fd0cb310ba12fba00ee606f3a293d6c2395c3",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "771b6350f27f172a4d120e3d9c07f828084e4c9bcb2055d319c2a4b3815ff6b4",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "efc0a4ac48d1111e31e7fd81b118f7b1d367fdbdc9bb1c93240a9dddbc23632f",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "claude-code",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "d5c410fe31dd7144d37bf2f699ba7089efa0652eb24bbe0981c1230304f2f8a6",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "cli",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "78b5bac68a7f66d8260f56b625cbb9f509c75c1f44e43cb445f81e23ec2e265b",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "78b5bac68a7f66d8260f56b625cbb9f509c75c1f44e43cb445f81e23ec2e265b",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "3f96faf297a228765848cd3eaa1d010761332043905ab642ad345bc4b4452d59",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "clipboard",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "a67c634c31b22162c939a5e5cce3b173219b52cc1de74996a333b3e1f62aabc2",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "f897494a3b453080bd6096279e2c1785a73bd6157fdc4669b5070d17fd6131e3",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "4a11ef6f65cfe4a5b17d125148d810aa75247a2e1068f87e65395f6e4d667160",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "clock-arrow-right",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "ec9f504935af0c18b62615cd0b73080b6a490f41e0f9a91cbdfae13c1ae9f04f",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "e56df52d090f9df2ef1ebb7c5bf883e687084e3162db2e71e2e7c33ba44a0c9a",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "ebf9d4dda31c03b592cd49e7e15f509d46d4b2fbb51f39885a9fe4cba3c51f03",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "code-xml",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "bf84a8e463635fcad7e683fa7340921a7163d7dca55c2d0fa6b14d1cf3c821b2",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "e58b2bf42155c78fa2aa33bf95b68682a1b4cfd63b93f22b3d64c55ae553a5e2",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "a4095fc0de13c874a6c260ee7a8036e3c282f1cb8088f25a628f6c077db7caaf",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "code",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "882d60276dfddf6f623f513cc5ab91ea12e7aa125c5538c6cee03c103d803c09",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "846d0d55bab5fc3bead00cf2015aff4209479a2d5ddc124dc4fce848967ce8ba",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "8292bb9d2fac641662d639b5ed34a820b0271307879a79daeb9f2128382c08de",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "columns",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "b877a7dc5337f9f8fb15023efc6132a4911c0de4fa103046ab7b9eb9a25b07f5",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "53d93a828d9d2194dc049c07c15192dc216b727be88852ba0b8525a8bcce1e8f",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "638776086476d9748ce5c07252be3532b18e631c330bf9668ec78572927f3e33",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "command",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "41752b39a76f01e94741f206ae119e83e2a4fdff9a9e932296c8b6b07f7da7e4",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "2c5503d9ff4ce4baed202e6f40102312437f5a967d1b562b0de52b2a43a27800",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "97198adaaeac7f4a14bb6c4c76828bc5d2c9d31a9989a891b1ff57b39a8b9dab",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "compass",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "26e06d59082d87e607ff63f071245361b103f919daa7b190fce8d9caed35dccc",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "df6fca6ff1c11599f5df6274f49f4b6666933465303e70d1192ece014a4c8015",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "b7c873a236ee0ae1af7b18dc86df0bc326d15bf8b645512d7ef165d72840f171",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "contrast",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "7ea7fd4752a4ef70ece6465a678b453728f92680e98c456590f41d6769906cfe",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "synthetic",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "80b040820f12f098838cd53391ee5ac26af70d2317229981695b94e23a8b0ae0",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "cookie",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "f39617879050ca3566af5f13c20fd8dff4e178237854d771b4138907a49adc4f",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "a8fd34d834d6786410a7d1e371451cc134e6c6b2128972fddfcb2ded15461e77",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "d810661c6fd9301cb18c39d009852a9368f36a99968525139dac7bbc6ce62334",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "copy",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "ad59dd2694095aba9042932e0de1ebc68d713d662e58c3326358206427efe5de",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "2c4b5f5c06df3fd17f6a24d487636b0fe46e5bfb7b6e16ae7ff68778ebc5f483",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "f77c6cff6f94a2b329758f75757846d0d7bba89edb3d7b757a1edb091c4f3add",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "crown",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "1b36c454f254ee79178fa96d94859eda70db4191bfa89c7695500841d8564ba0",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "8f82bf592cd6b5be3be0956b893e6bd4d827d817f50bb290a06727128b885a15",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "504dc52fdea266c3fe0684b7458c57aa18d46892911bc1d2c0732b791d6e8182",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "danger",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "df311f7b398326a1c993f4214b135a81f0dc49f774ec15345b6e2a49cdfd31e4",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "11104bd7de48a30247e1967470a3d245987f90725372487a49f5a522c4e61d02",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "b23701de279bec5968d90fe663d3c13da7a9fe3f961f1fc49b7e0836292bd84f",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "dot",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "ca0f5fae86c448e0c0e6e90e502c65cf081b5a8cf3d35cfc0f0a4cd093763756",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "down-arrow",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "4d22ea9c390aba91af64722b38b0723fbb7713a82654edc5e74f196f260e5db4",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "109b8a777a9a7c6eab7c0e8f9ab3223b67e686798e5643214c07b378b89418ee",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "0703805121aa604bc918e0850f404df7d73723c1eb50ff0585183b043da2c0d8",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "down-left-arrow",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "7c8d0cabc20909f6487f92d2caf759130782474436e1fa1b3805c4a91dea684c",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "90c4f93f27018aa22cb257b6f0541319d6304ecb4eefa96b6e88a2c6be364f37",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "bd16601327b204d65315cc372d8537a260f68c86fe4b753c2f5b45e657a2674b",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "down-right-arrow",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "f52cfec13ccc169ff61ef02a4e6e97a7bae134cf0a859763b92bf9b2df4a0054",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "9b32bd341ff6c310296bd9a33e35380a767e4a3438b2b027759d90bff60de3f3",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "956637059743f1bb01271569da04f50d26ecf7a4031a9d4af062d0b4c2a679c4",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "download",
+      "state": "reviewed",
+      "approvedVariants": [
+        "duotone",
+        "outline"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "1923e43e8902198c2054ba088a78e90f40f545f920fddb506a9622675e904da0",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "7fb060325a90c9b5f92a8b5ab43cef2365c388968b0e93f479988a92ff1888ae",
+          "approved": true
+        }
+      }
+    },
+    {
+      "name": "edit",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "caab8823e8ecb82a7b656d4b588774603afc4fed876da32454fbece91b4cecf4",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "15568e27fc9918c9f5d5dd71e740fe3ba553d12ff07e7e2067e6d2b2dd89c244",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "08d6662d96a81d8c764d91b916b22431ff51eaf3c1c1eededd849a2c1f106441",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "eject",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "62fe65ed4ab7632ca51e68161e330c5232de0feab8b6bfae3e5e9b5859f289c3",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "73bda7dc236f51d98606254d4757f6b02ce84997a2b85f663f7d4a6f3713884b",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "37e0c9c9176d16be6c7bafd325e36a1f1639f02f40f2db4400cd812f1d380c69",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "ellipsis-vertical",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "4787b54359510a27def38bb6fe80eb8458643fc8c2a58b0e92086de9fff3b929",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "ellipsis",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "2feb9edb912ddc601f3617a30769c9cc633d80f2b2b33dcce0390918b64be516",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "expand",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "bbb34174cd4a1270259be856ccd6c7d65fd12f520dfded1995c115ae3261c8cd",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "e3e37bb02f0814b8d15aa9cfc4f2bcaceb69c9664cf6979cf4ac697f25b1e3f4",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "0748f8ffd5b44494a6e261b71e7bd5e42ddfbe532eaae40c6911f9891b53ef4b",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "export",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "b70e78b4463b3b1bf2533618a75c0cdd039b080a6b25fc07aa7840991bca82c8",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "10c5c4a78af8229660900102485d53b05a1796dd5185fa3b78dea7894e087ef0",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "e278f691ab9ca20ee9f56c19d18a5e8d21af089c62d25091d2ba6e9e5d15bd2a",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "eye-off",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "a564eceea7967d21e1082aec2694b4488cd388126ad0cc56ae283ef140a91ef6",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "8b919bf73b3d017d88ea0517fc62756dd55bc4cfd1d83e1cc544b0c118ece94e",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "085a6b37ae6dc32a436c81ba3707c4108547840c4f6d2e8960204c1b4286ae8d",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "eye",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "bef77bf624c404e688d4a0b2126e9e394945f2d764f98ada1f171f2a656fdd17",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "b23a5dc992d8d3e439b18d5d47db0911a87c7e646b9fb4ae3e78eef6c7348731",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "daffa162b3271a996e7ce5245303cc51b8b96d3b5eb0b00a4a11f2785b1cd330",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "file-text",
+      "state": "reviewed",
+      "approvedVariants": [
+        "duotone",
+        "outline",
+        "solid"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "434abedda9332d7b720ec106ba5c6b643d8d85cc566328f6d57fc255342b22bb",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "ab917896ef0316cfc692418fe36d08f85fc9a60ba9b10762bc187fd568a67247",
+          "approved": true
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "4d6395f498ece46f0f6b1152f04b1176a3d64df7068b1e7bae1740a75ca2b906",
+          "approved": true
+        }
+      }
+    },
+    {
+      "name": "file",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "778926012af40fd1774103222b39f03e8fdb644a0a5832cda4af90eb6785ff79",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "2e326834c2f80ab491ef378e7286ff2453e71002b924161add3626a5ed3812e7",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "1843d9f745d8bba2f3ea271199dd4aeab2da3b186199903dfe65509a71b68687",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "files",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "a4bec5a0a066b0dda0d0f668c07503affc84f446f3c64a722ec72924942ea9e1",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "869957677aaeae095af5db842813feea4bb4994861a83fb52ee83a4781107d2e",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "e3b9e324bc643fed76d8e258af3aad4044ae8a4ed5401be87a896ef9b36b3a59",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "filter",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "dd17ecafb5e1efc63cfeadb533557fec6b15e1807960db6dc96bde270e07a53f",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "c4dae2b31ca375db3ac4db923e812985a6046a567a3eae92bcbeca1902916aaa",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "a0462b9f68f2f28758503d38fc03bfd350aa0c6ea77c40db14c1787b92153e50",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "folder",
+      "state": "reviewed",
+      "approvedVariants": [
+        "duotone",
+        "outline",
+        "solid"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "85082d766bebfc0bee32df863723fd47740c3fdb936a48f21749f20f131650a6",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "abcfe99189a84200c90d657933e3619a5b6ba1056c02d9523a75eac07466a7c0",
+          "approved": true
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "4427b454c97b953f17e88263a9fba10f62c279c70a48292c919fbd01f994cd01",
+          "approved": true
+        }
+      }
+    },
+    {
+      "name": "gear",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "d96680d501a5912001e11c48f41036ba3728e0a721b0ced73865d125cb451bd7",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "727a38b89ff04518b762bbf91beeeadb9c0bb90825d2b5cef724a657e0ce16aa",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "110c048c7a444cc126fe67d516ea638dc2e993be6020990c37e0c0b34f1b4e3c",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "github",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "95d6abc573c2ba1610263d85a123f8e350e5ae96719556b0debbc49d02d7b8ae",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "globe-off",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "9103d026bbfeb7187056a724b01e9c856ff739284648fe37c09d8af709acf849",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "490e5c3400893ae1ffe918a8435b48f6f6fa91f6c3f2b47d4a5e74e1b76947df",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "73aa36c37bf2a6c77ebcc99e5e385db0584192ae3500b419752e7337671283c2",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "globe",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "6c7d1ca23d473f760bb56f1db753a2926b830440684abb4d83ed78864d7907e6",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "0d1088799f93b4b30daeb91512e10a476779545ec906f40271c515fdea120d19",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "13427d4f570100341e57b30b4c1a488c306bb1be709337f4ab870f2ea7d593f9",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "google",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "c09503372edbe6b3ee3b10fff2198ea4e581be1f34e4f0355836c462e3abc359",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "graduation-cap",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "64a7ab0a41ca86246938bef7ee81da5e841ba59fd435dd79bd833bbf8f091f7d",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "bba338918742bca17cddcc04ce8a697022656c610d2d0be0567a6dd0e6eb8a81",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "4f3abf1f276e87204afe0bc5e6175b3f70038e09b3729a866a5305496f7986fe",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "grid",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "92e32caf67c1fb9117d2c58ada105e6bc83652a7ca498e5f1d0a1a8d76050fe2",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "1711f2853646a92ddabeecc9c3968b03b008c825de01ef674f95d1f7e0af421c",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "da6ca1c59469b9f0c98b8848345783b6581b3c7a8a3735ad894ba3a24741c831",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "grip-vertical",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "7b1755145a36caf313bef4c745e32de4bef0cd8b9ecdcf26cdbf9be3fa907b65",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "handshake",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "38f383874f3affe823b3ffbc3e1f0b16d6290db7ed71591a077687dc8d31c253",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "4f168013e8a9e3d63c2739623dc2b8faf67e9c80f3262a2224ee37defc39975c",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "4f168013e8a9e3d63c2739623dc2b8faf67e9c80f3262a2224ee37defc39975c",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "hash",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "2ad4a6b8068b9f7a3d7baeda8d7d8c56e26a1eb07925245c18adfbe194a1142a",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "5a08c09cafe0462b91b79f596af3362dcc239183a77eac46ab9293eea3fd62d1",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "148e9080894cb7a38a3267cfe87ac0a7d8cbc546e821b65f9b71ee2abddfa781",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "headphones-off",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "dcd761d9455a4246debe2b668fab783091d4680fdf99c268b88e01e1b5f4c8cb",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "00c1156f2e986fcb0b2416851f4c7848ff4bb33fa5ebd6794576869608ae6a80",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "a04dacc1a4e126d3c6d9b5f4c04dc3e43e8f45b6b1e55380cb895306bb17c688",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "headphones",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "880b855cae1ccb73b0415c62b7a5f245415d19d5f41213c272025dc2bea18491",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "118dd4b85ea1976314965d39fd292a096c1e9aa6152c52ca589f357145af41ac",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "ce62ec6f3da59299e25413018b7e0604932988cb2387fc072ebd391c36f592a2",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "heart",
+      "state": "reviewed",
+      "approvedVariants": [
+        "duotone",
+        "outline",
+        "solid"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "e0d38d28346992d46a47a66bdc1b5b78f5bf8590fe8395ec2c40e3279e84db78",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "c8ede4e90a1c719fe1f9c6d528ce13ed78399230557603f89ab0333f3be753d7",
+          "approved": true
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "3db933238d803a282a5891c7aa93627dfb3d42eeee9e61a86cef1e42dc8f5c1e",
+          "approved": true
+        }
+      }
+    },
+    {
+      "name": "home",
+      "state": "reviewed",
+      "approvedVariants": [
+        "duotone",
+        "outline",
+        "solid"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "4708144e061d92e7420cadb2fb8dd5f440e566df0ddbbaf1295ebe04434c8862",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "ccbb19ee1358ec7d5bd036825ebb3020bf22cc39f5b2a1a3f83172e50b78fc4e",
+          "approved": true
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "b20c1e356ae51d697a9f7f239676da7e87719dd5c7d4c97efecf5675e25ac33f",
+          "approved": true
+        }
+      }
+    },
+    {
+      "name": "html",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "7850496b15793e83338b91d46a7184e96757f71455e927fd2c74845f0c36ef95",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "id-card",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "663e02225b9dd7f7f4d5b8cc80313f3b1f3df314ef9acfb22e6cdbcd64a514f0",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "5b3da4e181c563782a452d45a74fe26bf244995ce66d14fb1088572c1a3de87f",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "d514b6d84d16a9bec38d9066e624065459e9966cb0633c14601faddc6ceec30c",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "image",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "f6c519545a4963f4767a95e10c421d753030d1aa67a5e67c8fac73b1e94b22cc",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "c0a01e34abbf76f342982ee4d91595987d5e1b57b0de84303ebfacb08e5ac333",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "7327f326931504ddb70a08769a5edbf5247d20dd71ea2506dd31a615fb599a12",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "inbox",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "3c668577b4318cc20e24053228fca0529790416be6eb426386548572f4145d56",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "e4a93e5a114103766c00472b6af444ee4696bb801cb8769db8761455a9395350",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "62fffac5e343378e85b9ea2a557ed6f3f13d2faf950c95b1bc1bf079889964d0",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "info",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "b5de21b658b58851f19bca661c9732f2d082d4c0735e943dae83c9740b298894",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "92a0bad62d2076e259d64bbe541a795aabf5e00376a73f5c9bd34dade4e12c8d",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "d88b7e6708dce2b2d69fdbf0cd7aa725eccc64f38e536b36c84196dc52957c29",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "issue",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "caab8823e8ecb82a7b656d4b588774603afc4fed876da32454fbece91b4cecf4",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "15568e27fc9918c9f5d5dd71e740fe3ba553d12ff07e7e2067e6d2b2dd89c244",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "08d6662d96a81d8c764d91b916b22431ff51eaf3c1c1eededd849a2c1f106441",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "italic",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "342ccab540fbcf0cd574029b015bd47dab9e8191aabcb980f12ed8ffee8fc042",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "java",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "f53426de2d0e94aad554c230900fde2ffaafbbdacaeac14c9eb453884b0a67d6",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "javascript",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "7f41ed2e98642632884dc86617b36316d76b1664058e1b97691898994c360153",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "json",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "4bb55228f15d2fecf58e2a8a3bb07037590c4bb38ccf101d1e366c8fb36efaf5",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "key",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "ca1d5507f56b6a216b7a47a0850491a1ff0ffe0641fc2b63d50fc98f8af73ec3",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "8b306f2012ff782c475e58db1efe71865f5bbf31d82c7c51ed3db13e59487e90",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "eafcf7a38766a028dbd4eac7581c9d1730b9902f9053d87402cd113b872572d7",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "layers",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "3653e20b650d37e3491b72791d6a5f5cd0b325fb17107d2a35b1cd0fb6df716a",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "3d099874d7588a3caae0fff4570c5b1f7ccc14a98e2b41ad4970a603aa896536",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "cf6f8cb6bc222755b41f579262156f729da04b756e8921bbb394bfb13ec38b3f",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "leaf",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "e5753390d11d9f378c79f3c4591897360ee44bf3450554d9cd910fb0d3a736dc",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "f54b154832b673a4dedb514aeb7d4b77e2719a2380da7375dcb2ac6b6ec93c98",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "035fc520766c77d6b244505589244e47ba8d8e9a61038cece8387d0d0f10e378",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "left-arrow",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "bd5d422b05e954641364f6ac5b7a84ab4833abb45bcae485011d2471aaf010b1",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "3d33b114087402d4911eb0d8e4e3a1896a263121614a105aa4a64909371442ac",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "0eee833a53515411d33540773d0e84daab92ec3a2f5d5e1a975fc8be83ec26f0",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "letter-b",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "c58eb037965e5186e513d159ff4d55e228fb03a94230ee27a550876af61477cf",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "link-2",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "112fb07f161bac4bd0fa45f408701f0539af4c4e9a85e9b3bdfbf38dd5013511",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "fe05c7e0499634b5fa4c6a6b9be2b3a1a0f72f6441ba326cec6f04988e3cb2fa",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "fc460f6af2958caff54ef70153f0acfccf21968a1d7149b8cfc4de9b5d2d7803",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "link",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "36ab52ac2f90963848861a756db487f2576fac1511fc182ad2fdb342916ddb24",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "1ccaf2a605aecb193421ab6389da18ec7753bd4f47ddbb7b9f3db85850da27c3",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "d50350599fb86ff64c0ef118f77980bb772a94474af7052ba245a37780ce676c",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "list-ordered",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "812a207b4d4a0f62c397c0180b93d89e6dee6c2e200c80b0fee0f5c4c1160f88",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "1039b4b9071e947cbe86f2aa9c781a26d62d6921323634fc585d6030a5366a5c",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "0421460cac4bee9bef690a725832059c0db99efa5dac291794ac37c4e2ff67d2",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "list-todo",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "cca8c9278343a9aa95e58ed197e04c3497fc18d1588565ba5386748489d2e3ee",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "list",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "ed3c8a09bc1c3c5d81bdc6b73eaad72f7edf862a1a6247a533353a59f5a625b9",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "5ff61644f4b1bd9cc1801cb727900e888600c7b08738e3513622340b655fd846",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "02761f33da179057e576e846fa05844751f6fb3ba2bd0601c2345a8f480403b0",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "loader",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "3a12f813db9bcbf2cca81809f56daec478ea3dfa25409747eb5a54e00e5621dd",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "lock",
+      "state": "reviewed",
+      "approvedVariants": [
+        "duotone",
+        "outline",
+        "solid"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "cdccf956bd880962e25cf11563d47f0600ca83b699d16f4308f2238f90199a80",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "81693ed9a5304167e4e4d7eeb6abfb66beb59abfa3d20506b61df5f4459a8a87",
+          "approved": true
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "4895cdb8f6dec5392fb2c4db0f184790aa29ab85e18c39697249789465d7e841",
+          "approved": true
+        }
+      }
+    },
+    {
+      "name": "log-in",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "ffe59626a5fdf42387e42c85c0aaba99571dde3384c914297d206cfe8977e581",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "36884d78d36eab461d9c0b3d13362c9f19845685cc99e91a4c3248c97a4606e3",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "53bf9313fcd44363b0bbfc5049552c2a97fc29df8eb39644bb2de256d584c867",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "log-out",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "230dda7c589d7f0b21d7a2cfd294bd8d31b4759483620f966e6eec24a89a2385",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "093646df3136e31d317067c796d157d1073a074d73433fc609fcb96cd45e419f",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "80a2da9794f6ab295318a36d71b006b053b937d23c2db8b3b24f970891a15f6d",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "mail-open",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "2371e25eb00ec1db9b478afe49bf496ccce4f821f2c58e9716df04ae3113e203",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "65af0fb7e22b7e7a6ef61a41106bb8afa2b98c923775f743db01f0d6c987b418",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "67859fe89949f25fbe14bd72d3ddc9154b2be29d3c913b571cd075ae8bad2893",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "mail-plus",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "21726c0f673c20502b1605545ec62ec0035b70892575eb4101fe49bd187cca31",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "8c1f73a1932afc068f7682f9cdfbad8e1aca1f2bac8d2d86f9e7fa3dca2975c7",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "e89e1910a1e024134687aac9e52b0197e6b317800362c45540e69894c95965ad",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "mail",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "e06ef38a43a28f8323464489e72328967da6865c489ea20820444e35f86b3661",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "b8304bb0aba5f68830104fff323c2d8fbd4592c48c476c616b0ffe7190f9eedf",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "01bd7300a99e3cfca38d6dd98039bacc072fcfbcbd0fd7ffceb73fb27ce888bc",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "map-pin",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "70434b3c4d10fb44474e63a907c9139497cde15dbbff0a99863a4b3015328ad3",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "3f50e0d44525b924a286263df8524559c453c99ba3f95c328d5bd4fbd60dd2fe",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "fb6a4a8e9dc4028679be8dc5a2519f93e724c4a47388b3ea905a0c4aabe1d007",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "markdown",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "59c08933815cc7363e772a489ac6ef68d7d231fb992f310040df22c596844485",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "maximize",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "c6d9bbeb3f0a1baf5162e5848a87096419ac9665d0c1c85934861093c40fc700",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "d4a2f47b575e416820c0864e97239334e2faa01fb9f951ac081d1fd8bf1313c4",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "f024a40aa358a0cd12d36a73be2b622196f0fc22f6dcaadda1c04ae3fa06c6ae",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "message-circle-2",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "d47dbe71e3b16d088b5a5eb076d20928fb362f2571f9ca9c033331a192118632",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "f268199ff93d35b128ae0c840be63092a1e78736e4f64b3d242f0089f915c9a2",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "0b4b53b2d959e31260106a5ca1fec69297d56137d6454b86dbb757bf8dade9d9",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "message-circle-off",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "14083a297601a20210aab91256dcc7e87d47e6cfbb9360cb9e04ea304d318471",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "397cd679e7a6305f6d49d82ef12403eb0023b8fb59a27fc75c78f8f3e740d498",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "5959cf59805e68ce424cc304251f1f0b2dca5b13f7763b5c5eb77a975a8173d1",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "message-circle-question-mark",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "8582aff492388fdf61b5ce0091bbdc925eaf4e6a703338d0c3717039b99fc07b",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "a9274e0ae867d32e2030b0d470f80a3df4af385c1f57f01f743e4790a7795a9a",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "3e90f46fde17e21305e075239cb42f81dae5b9f1fa6054313a34b41f816546d5",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "message-circle",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "5279c6d352cf18602a867c620476e8b75d3c977fa7c113a849a15e84d74ceb54",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "f883345671ec269e421e771c8187a92d482d7400eaecffafe75522283e84d1ee",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "8ab08d0827fb4e4bb20bf1ba2ae02bafbaee1145be36ac27dc75cbab6451dd47",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "message-square-2",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "5754dfc10ad98fedada0c23c45655f9f8a53271dfbc43771f2f7ef8ec8cd8824",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "6710407dfce09dcfddb3d9056be4c881b46cfada7669ab06a5b660417c03b6dc",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "cd8b9c83d227ad982231687831d160f8ce0a5d80ead6aa63bc0c1efaf9eff6a4",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "message-square-off",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "29384e3f552d4d8095bfa2e467cd5ef9cfc01dba5d83ba05e451a0b8432d3d04",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "38e6d3e609252c0c17ad3004143203099db7205a3facaf72e713fc08592dc4b1",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "2278bd7480e7058be8f49a2cf0d2ab388203cb231d2e1754eed3ded9e54b1b81",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "message-square",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "e764b9558020924544ad00e54976672c480caa23e880c489eaeefae2873b16b8",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "6463c042478d79e5e68ecebbb38a2f554722681153f1efd1a5a046fbe890bb55",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "eb14bcce376f61f65a7a3926ee9ace85735b05e0612f59e3b7759199113c24c2",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "mic",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "afe64770a3893f46905e9667945dddcea68141139389b824f988f51d23931330",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "1c74cedd6adfc349262578eca6aeb3bad823922e384d1067784f2f14334f94d8",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "57816c24be2b49ffb99f1616e4461d87a0a654da13509f02d6a712e69d797755",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "microsoft",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "bd33211392af167288a6cee40844c65b1a2614ebda710b926f85ad542ba92ca3",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "minus",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "315f06bed4c3d0f72e8163b584174449cea83c2d6ef82f76d39990baeba065b2",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "315f06bed4c3d0f72e8163b584174449cea83c2d6ef82f76d39990baeba065b2",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "0718f1a805c5d3c93fb405571bb541e2e09e5881d96058d1807b2ee79620dd0e",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "monitor",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "a37c81bf5d31c5a785e990817bb19e7d8eb91279b35f8cf3926ab1381dea5ebb",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "3806d1424ad0d473a20dd1ca2b5cb0d5a6a1721aa692d5630e1d8af30510d852",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "46cb7453ceca286cdad1be40baea264fe96a61eac1bf4372b146dd5b854969ea",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "moon",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "9d3d983432883c6d6ab3aa5ec1a9ad030d80c1923b882d34f2fc464c9ceafcb2",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "0958927aabd4a3fae4a114929ff0dd023f50d3d3328d32413afbc58ce7a702ee",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "f4c564b8977b070271861d620cdaf926ef21b5744e429a61c8b9a9970e1a18b2",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "mouse-pointer-click",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "c3036aa01596b0b9ee59dfd7ae1bb2d8712335c77d629aaece8e4a6cebc9010b",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "9e7dbb96d096a20397a3a9974df0e5750eaf446612d54f83d1db3641667ac636",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "a72323887747d5386b162de4d0f8688683eb62811850819304f15346e8ff5fff",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "move",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "b0e01769e018e4647cf8a70da6607bd731a05c682de9e1a208e281f177cb6f11",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "568eb4ed19a62c1bf5699ddc09cf7c2814550c723f019ff810a83734d48bc540",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "e31d503f5370439c7306130c785009903a84f13b3241425e9bf22a3f1cfaef88",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "neighborhood",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "0140b23bce113bd12a961faa38058a01a42c8fcf12061043f9aff0a385562a65",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "notebook-pen",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "de032fff6546cc7adfba258e2e6c718ab0fcdb49b02c32ee475f61362f1ffa27",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "aab96252fa3431cdd134fed6ad58a6027e77f42cd125f74798c01e71ba78a869",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "52ff48e571eaa84497a489b5bf8f03ca634c932268b9a50c2ae75dca0d4e8872",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "notebook-text",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "e7a314eb77cd719e4b4349f77b10dcfbbde9ba560462fa9bfcdeacb3868646ba",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "9774a6aa6dbad05a299ccfdcf7257cbe9b79b593dd0a65e40831cb0ff537a85d",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "b135591303dbeaa2910baddcc8c0b471feb8d8efe9ce9bc9a7c3b7fc7ad0988a",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "notepad",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "5b17809fc0e336c17afaf3f286cc19405713b5b7b85338fa84a92a43e969ae87",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "fd56aa49723df9e5cb38c8ba5f4a017c2c2b4320c31293bbc584c587e81b1845",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "44566a5fde335625fc6a98899d8f84f4f9d9bbeff9c4a1cd1779e4ad889fe03a",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "notification",
+      "state": "reviewed",
+      "approvedVariants": [
+        "duotone",
+        "outline",
+        "solid"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "b19be700c362c16e352a0dda3d5ae0443bca7c8bf4505ee2fd3753e7bee79923",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "9db3b97c21f03cbbd37e4d0ebb2fcad1ba828331ff35fabc70a58a97a83b0940",
+          "approved": true
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "5ea4056e2ad99cd9bee6945befaf0562faec50aff114a6ab36c92a485f0811b7",
+          "approved": true
+        }
+      }
+    },
+    {
+      "name": "open-ai",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "a4eeda36d7332a24e5328ff02d511a7670ae5e59359a6bb1fc828abfb73055d3",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "open-folder",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "ceb8a87252897b7260b41595acd1446b375e6067d8ade3f3c42a570535a29a5f",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "5ce9700af90580221d03b543735240bcc2cd110f2f79ed2f45f6501a85c99dde",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "c5089c770203b837054f9c526f55af6a549d833cd7cbe86bfa29ed333b5b6929",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "package",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "6b8037b286fe413c5f148cfc3fafca0b6ded0718961f4a93f0c34b042e75baaf",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "ae26cf2ea4488e1694a6c04204caa44746cc0f7b629ddd0e215be0d91478d106",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "ba21094df2abda9a616843260cf91c80d1b509a61f1a5cd8eafb49a60152eb86",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "panel-right",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "a57333828e83297e6a2410a71b52ac67529a7b70e89ffca7e4eeeed9d5ce0160",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "5af58274c9dd09fdd53c0c9736bd13bc932f4cdf3344dfc156212b422c3e529d",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "31a435d84210a52b57b406eef414c78c81f330db40162eebbf6868dd6a56c994",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "plane",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "8e5707bb53f334b1508594ddcd2bcd7f6ab36bb9875a4b092d73cccb9d64dd76",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "00d52c2efd940153ee7eeb5318cb6ea8318020fad0644bd144a74e36352eda66",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "58f1ec600dcc8f80d5a74e480b12c5f98b6e5c7a8433d43ffe38ec66c20fbb84",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "plus",
+      "state": "reviewed",
+      "approvedVariants": [
+        "outline"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "9b2efb91b19625e1d964a0ef3b0f60c502e594aeda0accaf462439425690d582",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "podium",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "7c85681152f1a902a25fd36a54ccec546b29253b676519948d6f7a710c57a188",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "0d77d932abca6d3de543015785d73143deeca1d45caea4f1e4966409aeb8b3b6",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "633bf48053d5e47baf0960efd909572887de490d04588737753218531297b123",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "powershell",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "3987c287f828d1c419aa34a0f49057ab8f834bd564921ab49c3fc76434e32e86",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "pull-request",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "5ab446af97343897a108b05090353e72ebf6058f2b34b37d0ef395b316bd9855",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "e4622d49da5e88803b37a4138d456b2c1e2de3a5a1dac39840e690afc7b37ab0",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "c6da3c8129666499e6a0ef5729373b500830619a5631438f4daeebee20ac59f4",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "receipt",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "90a1b82330fa37734ad0b8c6e14a641f2f657227533d8206cdccb2e4015f7602",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "cf68d663aa79f314d26a702051778ea2e004dbc70c03024bb30577b573c94c7c",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "f419c043ff077c3ba09eca3ab36c9b0ce6176bb94bb6a29973a0c99d8541d408",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "redo-2",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "1ece2c8266718b87b9d17b568935cd74469cb7bc11b13a4dedb3201513b58074",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "refresh-back",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "64a13250b7e0cfe3851a865f3d6c0c98fde0bc6062c2210128b53dc06e8691d9",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "a81d336275cdf80cdfd5d617e9b5985df47cf61ddc2d9725071982b101bfef19",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "5868ea6a927dcb2634ffbaf3702a1100d511ad40516f724022f0e4a6d18b19f7",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "refresh",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "8d8c720a812f374bb61c33d720f3fc24a08f5b531df6219f67935d7386f37220",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "ea03617b4d31057d4278f0b9257411f733bafccd8424ff2ba14b50170dcbbcba",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "7cd870043c513c39c670439e1d9cd8ac4368a5492738d9274b2ef34b58a84389",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "repeat-1",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "c26a61974bc3dadffe0743c9c4becab7731c44782eb02972c36646b2758a8251",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "4a43a04c53c4c8cbe13f5401eea69f3acd5d3d038c6681b53c738fd0ee0bca36",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "f1fe6a6ea6a6d727080ec958e6e4760cb57493e22d62378f09f39e85ab123606",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "repeat-2",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "6011a0d0b6c071ae570305b34011252677edb0fc00c957b7b76b5122402964a2",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "2a1b53cdcdfa7512de34a75b894a79575526f88db08f0ea21462053fea3dab78",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "ff86b37c71226ee2d14cc17a59dbcef966ad297c0d6983ec23e2899c071289dc",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "repeat-off",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "21efcf9597406501866dc4fe2a0d6d17dca0bab092eaeb985681917a2917f273",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "5372d9abf7bd5cd96c95f87f8a6c72cf6546fb646e911c043c472ae125d3a0b8",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "dcdcbaec5b234d039d224eda0e5ae44215f2fbebca7c3ed8c226bca7beb5a06c",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "repeat",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "bffdf842a26b5bafd9f7fb6d7a51b8776d6c60cac6d6fe5e3d8baa5726af683e",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "34f812c0a37036d1518d0ab82a0009cbb0cbf7f20f312dc002335e1b4b50a572",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "f12eedd798b2f16954cbc707278393f17988093ad1870ab3f09a429a11117ba3",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "right-arrow",
+      "state": "reviewed",
+      "approvedVariants": [
+        "outline"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "7b40d288ff2618e3166d900187590bdd03da7a1a20d10afd4dbfd5bdb62c221e",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "rocket",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "9b461717d5389271d0d3f0a5fe3bb90bf5a3521df2bc1644790536111b5beff0",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "026f2e60e052548b47a8ae483a60c1b4005b45593dfe353d098e4900860341b7",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "80feebeee723374d58c2f75e8ea5486e54b902a1097be07c4e89e3346a1fd2b2",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "rotate-ccw",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "db6ddd5522b1f485edf79ace6dcccd0769a0ab8d0f552b9a55dd5238fe21e789",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "7b2ba130293e0e4a1abc13174f8bfed76647612c230222c1e2cc1c6dd8f1fe87",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "dd4e31e1c45199752ae88a6f4a3d949d8360818224db330cc4fc610846c54c18",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "route",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "3bc9e122421c147ad505ad04832ca14229259b14781c7a68a579670b74bb4c41",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "1204f831c5375b5eeb8c97c900538e4e45bfe48c16a33aafa374f0064b5f2cec",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "d557dbc5249f0786b6a6bcdbf80304650c5220127819652b2ef5d66584756261",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "rss",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "3410d6908aa80fdd2cb2881871f288f540b6243b92238e8e530935d5d703b165",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "2557bdf07c00416ce4fdf793c1d6feaabc54b8c98443630cc812b98d2186215c",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "a6923790790ab4fd775747d9b735384c3e094a2e7a3148c45a95a06b4dda19ce",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "save",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "e4e7b661725399d6e7ca5a02d677bb09a1f9ea657c0f180d0d1414b8fa33e260",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "c58fa0042e3d5c8692f1cc73b1167bcf81e6f3fd1da83220f8a1483ecb6d39da",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "674d85cf0663fef794d5e0429bb4e2a2eec81cba1c0c3910225e40b08353a593",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "school",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "f04d0ff132fd64b0c15bc0dc2bf1b49c5105b91e9cf4c02b4535c3f9626baa73",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "scss",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "1149aebf0b0d2b48c6b3508641baf6cf091ee7741739d2c0a31fa73fdf310e3a",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "search",
+      "state": "reviewed",
+      "approvedVariants": [
+        "duotone",
+        "outline"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "d280d8a0e7bd504fe9c7dcc38026b0f51b0192f75bd390567801db3cb17a98ef",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "9b019e8b47fc6bcdf05a309868ac39e8e35e8b8d2e6caff4469176c6e0cbffd9",
+          "approved": true
+        }
+      }
+    },
+    {
+      "name": "security",
+      "state": "reviewed",
+      "approvedVariants": [
+        "duotone",
+        "outline",
+        "solid"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "4550a3609039f91cdcc1edbfbc099ab3c5acf244a61d395c55f75ae1fd39b26b",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "dad155e836505b8602f44a0b97c4cb1f8527fa0cfedddfcd0ef77f249c98690a",
+          "approved": true
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "c615c04757245023f39d9d95f1cb575a5886999a95770ae5486addaa9921d478",
+          "approved": true
+        }
+      }
+    },
+    {
+      "name": "send",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "b4e1049536bdb2924fc84641d313d41624cfc4355a9b13958521032a3f08adc0",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "320a86d00221e97bbca1cad1b22af55da415fdd4b20f03e07be0d8e992115c74",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "216b9e7ebf3c7ad6fbcd6f8791157a406689435be12fd7f54358cc190e996dc2",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "server",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "c774814cd1110963e44812c622b73b5598f8a9779da7dd147809272592a5854f",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "2d34edaee6d8889c828d64561ac54d9d9c62fe87c9a4cc341b810f19d876f2e5",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "d27afb0fe650bde8ea8747f0dce3b2dc6669c89c3aa37f8ec6fa0babb9e517c4",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "settings",
+      "state": "reviewed",
+      "approvedVariants": [
+        "duotone",
+        "outline",
+        "solid"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "29a4116795b8ff72954a3ce0b0f5d4ee4cf09a52237e13e35d83e1f5c103a44b",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "4e6b4b54c08278f2a28c2ab2ac28434cd3cbc10fe9a63a7b2f716a95d30054a8",
+          "approved": true
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "b578fa2d83a3ce264866ecb4cd6bea15f69a3e6be2273bb13284e48d19c7fa62",
+          "approved": true
+        }
+      }
+    },
+    {
+      "name": "share-2",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "1add08e5cec0a5e3c6ea415c84e0531e744c6518006df91e790e76fb3ed097bd",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "7378570c0b346ba935545b5a28fbd20a1416a258484bcbf2846c13e921849f17",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "e45aa4eede0632da3c771cb8663c8c2ccb4c3977aa12b8e0ef088af29c444e66",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "share",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "031c31237d82825944b0371023981513ccc9815cf537d0b71dea1423370bd951",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "e1e30d8ba24c28d3ee70e2426ab1ecc5eb453ce6166b42287d418d3039fdceee",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "f2e6ffd6c80c9811e5b96b4ed8e60880880d454127ce086313f2aa8fc3c769e3",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "shell",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "78b5bac68a7f66d8260f56b625cbb9f509c75c1f44e43cb445f81e23ec2e265b",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "78b5bac68a7f66d8260f56b625cbb9f509c75c1f44e43cb445f81e23ec2e265b",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "3f96faf297a228765848cd3eaa1d010761332043905ab642ad345bc4b4452d59",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "shield-check",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "c7afc8ba00ba8a081a49cd235966ac43ef2f1c9396f81edbb2bc043cf583dba6",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "53518c42706b863462b9590311509444ddabd8d6f134f2de7bf09006b1096874",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "c1a4ddd4ef5030bafc90b87456b78f3f5df0dc520e2d63991a853eef1ea2c99c",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "shopping-bag",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "1ca7f78feeb320eddc4a14f9da0b0c7e5ca1681a73a41610cbacc97426c90838",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "6ba0469d3eb9c3fae2edfe068cd8acfdc62aa37c8810805113d809425df425b2",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "0e1105659d73e6db2bd74201b4a2e5b9f8f16503fb9fd6337fbbac14f772936c",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "shopping-basket",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "7cb37e73588685285e739bb813a1cece14cef93062ae0522c69ed286d062dd16",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "52b34918705df079c6474c203b88a37c4df6a92acb43e5be2058355786fefa72",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "8b9903434f67997b03fbb297a4f16afbb8e38c02f49f8d1a6eef70b4e251874c",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "shopping-cart",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "966a7769a7aa36bd8372e322c1850644aa194e47cf6b96abdba9507abf0ada94",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "5c9bb5f6a6fafd306748f38c8e30a371a3bf27f634d9b06c08d440d1f3204f9f",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "7d2ebdb1b5ac902cea8d0f6587117d8b12d3fef67a05d1264cd658fccbde0913",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "signature",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "a456fa2c76afa1ed29c6bb0e65958aea4d8c55fdf3355fe4d4f54ed104814399",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "11d22f6dca4785d12ec35faf8e15743bb67b7b29a14cbdc0f43f43fcaf17a68f",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "c5cfde6de5cb38e080cd02a9ec4586382173c8a07fd1414f1fca6ac5171173fe",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "slash",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "a043f3a9e68e4dff58b4913a2612b13fef5e23c3d9a7218c5a6596bc4c886943",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "sort-asc",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "2f387a7e98f19e827234c12e31a6b470aa27d555afaa929c2be76a1702803d74",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "3a9bcba87ec7be4ab6260e74fdce153135cde5a88e49a15c6778c20b04fa9e94",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "b90dfd76e5ae923868f447a2dcd7a04cbd3e5b32e74099b20ad9cb8a1edec933",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "sort-desc",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "2622a6964204ad768bdf3e8b5d9d8ff50a2b735e86e48a2a927b73bedaf49090",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "7e8be456b97fd68535eda041da70bf5f3a9cbab7bb0c5896658b130fdc803a25",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "ad9d5184f8134dd960247106fd6ec1d5087dcb074fd993aa33b594352f97e37e",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "sort",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "317fe8501dc998e18d774a55b762ffa3e9930e908db754ad16c31ab2cee2424f",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "dffdb18c696c371de4be2ff0b39be0a9adb3a2261459721e9a8d1a48d76ad1eb",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "3d972f370468fa5db51f225b4681680302ff002f675ef86308358ba6fba59cd6",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "sparkles",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "8a12e8acc0c41e0cb07cb20b36b8af17e98b2b0bcacd6644bec9549f6070aedf",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "665088fcde0dcb83ecd744939a8cdda3cf890aab0b3b981efa4f93ed571232c1",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "288b8dd47ac690b7deef188e69ee054f9008f65a08c93bd1b9271741a8c298dd",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "square-plus",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "99fc4981bc965504d94ff009dfbaa807e797c2147205a9951b5f10ea11aa10ae",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "646645089c3f6f092e1214f55d6c6ec5ca5a0b456fc03df5f5b201c315cc63f6",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "2f9c80b102fa8064ebf46734ac26cf5fbd3550d96168f264899f9a093828411b",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "square-stack",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "3c9e2c646c9e02b9bf42a468a5f102aa15a69a531685ed0c5ac058ae805ae151",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "ad41560127b6beb1ca27c754680bf11b42ea9c88d490c7d95751a91ece59954d",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "7e8ab6a08a81a9f9b92be9334726071d077c0cce52c3c6f53bd62b012eb21f5f",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "squared-text",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "db566a3b0bf8aa2de9029997ab55cf1fe6f93bba3b4a12750119a2e8831ac168",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "74c141c67ef17e4a6125853d28bb524a643565edcaffde2b7656993c47d7a4d4",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "e0e9a6ac9f8ee066015548d750f7602e5e571f0be768a788bdbb56a8a4c2e520",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "star-plus",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "9d1fc326351aa1981dd9d56dbc4145566673adf8ebeca46371c34cc69890b172",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "ca489f62c6cc4c7b121ca15dd1c77ee15e647a670e41e6184e8b68bfbec207fa",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "71f19e9014c10c5647d7ff144cc905c6f39e616f69944dd873ab3925f26402f1",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "star",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "ea0a11a7cf4ccf3c87424f697439c06eb8b0cfa412c729a5e538778966aefc00",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "0d2c46ed1fe7109dba78657ec1cf478d88f632691772b1eb1c3ff18193929bb3",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "19bea2f32464d752d10a841c20ec5900a4c7746da58bbb0ae897797725260350",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "sticky-note",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "84badaa84d411a31ddaa9f26a414663c6624e91b69aad8bb955caea521dc727a",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "9bd1d63a0b825531c3ba55191999d0b607c3343e7529e29399887b8b995fecd7",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "24810b70efc69ca03a7ca843772205ed23926327f28ac43ff134ae3a293b575d",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "storage",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "51037d7a334a93fe0f74d7b14a6280510bd7cd0abc327a47cab178547ae26459",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "8853c503a34112e5a660cd9498e6185f13743b2cef03a09e0d5b85f675ca2bc4",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "623a1c33e48dd264d638fb3d1fd958e812a1a55980412c6ae98645ddf2e60873",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "strikethrough",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "51a93c6a05b47e62ba19f97da0ab2b6a70d0839ae781a8fc12291cd69b248524",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "subscript",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "9171655204faa27a3db3f89befeb8c3a35949a1f29791e44091369676571b7bf",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "success",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "84713c8fc5a8bf4de6abc4c4d554ac60781a5de2d4d942f86114afbca155814e",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "ebb63670515982e80f4980d9c96d0b3d0e11bd12a3c7ffecffe279c7713abb2c",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "cbc9865f7d0a0a367e24c87a16e0d1424a96ac17d4914101aed9884c24e26f75",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "sun",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "9e82c7ecfae0b810370e8c76d7edfc997644580f8e2876e6d9a3fcc902a8d955",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "dbc412b25bec62b0a3521e7a98b6d890fab4e14733a563820ad23d24891c40b7",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "bd1ff2e9977491a65e221a16c72ec63e08280610e228da842ac41b91d59bc62b",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "superscript",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "a26c4f9e544d3f64ff2dacd73dc9faeb5c20a3372c89c39ab759ea476b327f1f",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "table",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "4b4891fd75910470eade48e45c59768c947c3ee07e10cd40fc04d6391d5668fd",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "1aad06132e783a8c88d86619b05225621cac926cf7b1faa9a3378b1ecdbfb6e6",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "bb5737a4c8517380dba9ad41dda32420f588a1b52efb9b92c63ecfa6959dbd02",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "text-align-center",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "05cfc0017cde0ca300231bbc8dc5d06cc6131951277f978cbcd62f479b588ca3",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "text-align-end",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "49bbd0b66052c79ab86e71120bd7f9d8c7ef80308348296e995f2a8e1d15e978",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "text-align-justify",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "c883b62b23497ac57739ba09977772e77f4c4b4f962b48eda85d9687e4d25960",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "text-align-start",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "d2f43cb29c9e64925b73d93d150ed44cbbe86ae517e13c73ff30d7c43b4ccc1c",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "timer",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "78e33ce9e2dc6ac3799c16eb6dd624981cd36d500455873437f5213e0ed59a91",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "690ac8db4cbe2a66191eb55ef10af5064169e2e22f7a0865e5c8ecdeeea53073",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "de3e3f9f055403ab79880470b68772fcc57d4101e1515a57589585457ca55a49",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "trash",
+      "state": "reviewed",
+      "approvedVariants": [
+        "duotone",
+        "outline",
+        "solid"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "b7807b212f84d43ce144937914973e1c4876af38ec7ca8ee5e95167174e71b7d",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "a51bde740c70a0fc304d104c7382a4a4ccd6b962be7eb81a87bbdb92aefec11d",
+          "approved": true
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "e3077f0ed1ae8934c6c2ba8bb1e1f26bcf77fefb033ce64acdd9756beedf5e7f",
+          "approved": true
+        }
+      }
+    },
+    {
+      "name": "trophy",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "02d47ed2d1de9b375dcb147138f83b5b93ff77bc0f8c13f89744cad244b08941",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "29b06f8915ddc065b7de24709cfd57ccb78f0b0d83df81553efb4be12edb357d",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "8a2e80ac7d43d97bc425969a1adcc796d197baae5495c5aed239964d8a19f381",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "truck",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "6f12cfb691f1cb25cab70140415e14c6f46273c1df4b146223c60484d55ed66d",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "25a58daa4f3dbc0959899f8f5285a8c146d1f98680a310c7162cb688228d922b",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "137a5401bea462457cfe79c501f4a9d6e4d33a11771cd606e9b01b820ac5070a",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "typescript",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "99d74081a77f667a03b9d20f49d84472d4dd1e06604dba828940147748f9894c",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "underline",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "bffc6ecc828f69dab630929992dacbe0931b15762b09423fa077a4b70a59ab62",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "undo-2",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "d22d0a4b90b48ae724a8271a850fc0103cea88f0bf8dcb431944cd90189eaa8c",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "unlink",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "575398f00c2aa312b0b27317c9084502ebc31d6a89ba21b902464f4414ff45a7",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "39260d26c2cfa179da35392751059c16ddc6d203c65c051e736263791c6e6a4c",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "3dc753e61234676da85364f460a7ebc151b36beb3772eb2ad619ca7b41ac7ffb",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "unlock",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "d696b2b854a8df74507bcf90d560abd5fab3237ba4c6749e14cbd554974820fe",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "b9ef7e15e93385f044736dca41a7b3f738af56faf425ee7abc3fdbc0d59e02a5",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "e6a9dd4e61cbc803e7064f19699db4369bf216fee8059b613f7702e6023701e8",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "up-arrow",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "61ecb0f50295c0b47a95f2afccbf52efead23cde5bc340835ab5e7be583e93d4",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "66e084c3ba4da270cd3d742c2a15d9d42f99c4959104dfeb3309c0b19ff5336c",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "ba0f3180c3d2ee7a8486ef69a060bba312f3f4010b31eee6894f1fa269150bf8",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "up-left-arrow",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "52186ab02101ad4cde211603da14762e905efb0dd0857ea8405f9d384dcb5776",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "83c8d25de34f5166dca75e3b548e31322c249d66f4fbabcfd5208ac5bfca6c88",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "7bb2a72786335b1bdd6d86c31cfb13fe9b58a439dfa9bc0f17100e3b1bced6dd",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "up-right-arrow",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "f101e47e06f096153f15e6773f28fd348f75eb26a2e6f69e2f0102ad70a3aadb",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "97d80fac84fe5b58f6465f7b27ae6cb75c4ec0258708b5fe7b114b39f4433cad",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "c9e10fef1f824f5e585567ce30dce1e70f13a2a762bcbe710d16c7836de6befc",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "upload",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "b70e78b4463b3b1bf2533618a75c0cdd039b080a6b25fc07aa7840991bca82c8",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "b403b7c8b0d11c5c8cd45f2ecb94a48372515d5267afba96d3f96aa0cb542ff9",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "6d87644b39facdb942bf1ae9d5b1bd6c62c203e41a4c6d383c658bcccc432a00",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "user-add",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "716f5048a00d757a079add4330d63d2c001e3fc352948f514db605cd997bb5e0",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "880245a20ae3656b212de349a20eeecc7866367c4eb258a54657b5557feb7332",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "67194848c6b1fcde00bb1dea7ea396e257b08e82fb8c6cbd619ebb766ed7a8fc",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "user-check",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "5cc3da4380ffe48c6e04f089fb60497d83926e0973927418b445a217887a0643",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "a304f687325b91daf5f6733987718bef0e08dc9f4a7f8ca07e0804a7d6fbc1fd",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "7b3b170c4ba416d318f507f30ff6910ae001ab89ff2108fc6b390d47c9feab7a",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "user-circle",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "8f6fa898d7c594b3b01482de6132481240e66a975aeed6d8d51aae3e74ba97cd",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "6abfd467dab4fe42b0f119716d5d065585f2372217325c0305a85991257a8e80",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "51b0eb61b6689d7d250d6221f861992ee8c892927dfeabf62540ac5311ebcdf5",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "user-delete",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "fc6a7293697e60a60d894e0c8da38d3cf2a46d71b7ab5bed5c1cce0f2c8e8c41",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "b0af349f5c84b1f9c20ac60f30c3ea7ef03d7f5854cd756a1728b16bd8b1b7c6",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "0ede8a06ce120d7cf149e4d8e579742ca32251145ab593d51d351e5e782a3bbe",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "user-edit",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "73952f71aaa1df8ae57fe19faa9d6c406ac858734e207b1ae5148d8ea76a04c9",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "cc1fe3afc2c5ed47e40d9a79fd20cbaeb1292d01958a82035bc2a8a478a91421",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "09fd013afee54a247bbc6600c82be4bed0dcc2d846be2a4044dde82df7495c34",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "user-file",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "b4a7ca2cc69eb6bf2fb22a675b5a1195f8ea3453441df666273e46959c6aced6",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "9e5e67b4b811490f9f0b125394950beb325277c005803b9f57124ccd7dabeef3",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "799cfb2d3a5f9700889e54d19270cf6f2381c413eedb7e393999f3214b7c97b3",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "user-gear",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "f8f7d5dc89f2a221253e70292b085709a01ae330b2ca5533aa96ea48cfeda559",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "44b307e63668e67822c07e4f15f2fb75f8483e5b70121f77cf74927f3a493e63",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "1d84b31e952f5520b478421c72e7c56fb2e42966a0af55c5f8e4168294b4b1bc",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "user-group",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "d449421a7c07f56dcd81289dc19ccd2395f516ca3001e1341f1853e1053881ad",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "1a2f95314d4dbccadb82995a98478849d7af28b2ba1c2b8ba59e93ae294cc201",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "ca384b8553f08ff94b910fc8f0a1ce8dbfec15082e095d91f4d3003501d35d60",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "user-remove",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "e6b09837d4349f4c1fe67f3b728da3fe2c07141129038fc1fec87d425727bf77",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "005ab3d31da9ca2318661f86442aa16bb4a2429cf6d1750f69853fe041c1bde3",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "8956a4f7c2b7d4cb8d14762992794c8abb5d3037a95c85c5c258bcb4e9417d34",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "user-square",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "5f289fc60b87ebda676039b99a6ba3fc4541109549cfe48eea28e9240322ee88",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "9e6f220e74c1c8644d89b41d5019e03d51ee498d0886f89c473a7c9712c08428",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "9cb82db9968e0626085c3e24fab7c909f62072e16487a75259219b9d67d9c1cf",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "user-star",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "3e8805f19b8128964f41c2580c2dbecceada44c6d4d28aff04ce6eddc51af2c8",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "32af62fc9d5513c20743649c928d135efbf625cafec372da833c7c53be2a311b",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "79acd7b97175e1f31662e4be48ec2eafb666228c046f24c8fb9e6cb2519b3ced",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "user",
+      "state": "reviewed",
+      "approvedVariants": [
+        "duotone",
+        "outline",
+        "solid"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "668ae46f0df17e6308abd71097a2aa7c2b4f7e09e8e29c9f4dc7e1a8b1d0f8c5",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "2059bf91a70ab43a138ec4cd14090e1bdb27524d938353a544eafaf62d84e72a",
+          "approved": true
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "1f2a29701df8c3214ba330c23590b644b32bc07bcb99eb60dfed84964fe679dc",
+          "approved": true
+        }
+      }
+    },
+    {
+      "name": "users",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "42486492d3fc676535b8c7d30dfdb192b7d1b3afdea3089ac8cfe332f56d2492",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "95595744ce7a1a568e48516f01a8dcd4b9dc80f6d1e126e7dfbe123937f9249e",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "f24a48b39e46832327bc6e95e5345f70b80e88db6d176d3dd025868c645f51d5",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "video",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "6f8e49ede1b18c870f861a6a40c4b68755444d18eea031e4320bce46321cb150",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "cf90572c3d8541120d2118b76ca965c53dfeddfb9cebbd6be0f049bc0b29bdbc",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "b82053acb4a1f95944bff76f596571a3b034a7df05c0a1bbbf855848a3985146",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "wallet",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "6f2f963be87a297497d0ed5b576e10e8016ad2b1b88795f71eb1fb2c453f25a1",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "c7d8d21f3a8caba4895c961d28d338b7ae47d2de99b27fa1cea19769b82b8b7d",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "e027f8636f5ccb10917e50054bf4254d717085b32f44b5fed013a764ed313aa3",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "warning",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "38dd11f618accf13cc597f7d8ee5de7f0abc72530ee476ad8505de9c92279656",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "bb56f454a1f823bd971af051e87f66dc3b562ad09b6de1dd8555f680e667cd18",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "6d97882b84b8c3ced909f8f3f3cca0de09d9b89efa84422b2157d37730c96643",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "wrench",
+      "state": "legacy",
+      "approvedVariants": [],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "cfc803dbc93222980ed16c788c36f6d6d8f40954e0d8ff6c22dd3aeddefe67dc",
+          "approved": false
+        },
+        "solid": {
+          "artwork": "dedicated",
+          "identity": "2d9ee8aad9b5fe157dc688f2c6258b396d191ac5838483534d527d54139f591f",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "dedicated",
+          "identity": "7da2b2e1a22c0f4bc3c6e853917d71bf81ad823d0db9e123cfb7a712eb973840",
+          "approved": false
+        }
+      }
+    },
+    {
+      "name": "x",
+      "state": "reviewed",
+      "approvedVariants": [
+        "outline"
+      ],
+      "variants": {
+        "outline": {
+          "artwork": "dedicated",
+          "identity": "fc7078477fdb3f7145cfb413433acee669244154c9c1822b972bd2d5469de3ff",
+          "approved": true
+        },
+        "solid": {
+          "artwork": "absent",
+          "approved": false
+        },
+        "duotone": {
+          "artwork": "absent",
+          "approved": false
+        }
+      }
+    }
+  ]
+}
