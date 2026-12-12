@@ -34,7 +34,7 @@ import {
 import { SolarisButtonDirective } from '../../../../actions/button';
 import { SolarisIconComponent } from '../../../../icon';
 import { SolarisTranslateService } from '../../../../../services/translation';
-import { SOLARIS_BUILT_IN_ICONS } from '../../../../../services/icon';
+import { SOLARIS_ICON_CATALOG_DATA } from '@educarehq/solaris-ui/icons';
 
 import type {
   SolarisCollapsibleAddDialogData,
@@ -92,9 +92,9 @@ export class SolarisCollapsibleAddDialogComponent {
     if (provided.length > 0) {
       return provided;
     }
-    return SOLARIS_BUILT_IN_ICONS.map((icon) => ({
-      value: icon.name,
-      label: humanizeIconName(icon.name),
+    return SOLARIS_ICON_CATALOG_DATA.map((name) => ({
+      value: name,
+      label: humanizeIconName(name),
     })).sort((a, b) => a.label.localeCompare(b.label));
   });
 
