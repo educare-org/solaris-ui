@@ -1,6 +1,7 @@
 {
   "icons": {
     "absolute-stroke": "Grosor constante al escalar",
+    "absolute-stroke-note": "Mantiene el grosor pintado solo en Outline sin colores propios; en otro caso, los grosores de autor escalan.",
     "animated": {
       "menu-toggle": {
         "closed": "Menú cerrado",

@@ -111,8 +111,13 @@ export class IconUsageSheetComponent {
 
   protected readonly angularSnippet = computed(() => {
     const effective = this.effectiveVariant();
-    const attrs: string[] = [`name="${this.data.name}"`];
-    if (effective !== 'outline') attrs.push(`variant="${effective}"`);
+    const attrs: string[] = [
+      `name="${this.data.name}"`,
+      `variant="${effective}"`,
+    ];
+    const color = this.data.color();
+    if (color !== null && color !== undefined && !color.includes('"'))
+      attrs.push(`style="color: ${color}"`);
     if (this.data.width() !== 24) attrs.push(`[size]="${this.data.width()}"`);
     const stroke = this.data.strokeWidth();
     if (stroke !== undefined) attrs.push(`[strokeWidth]="${stroke}"`);

@@ -1,6 +1,7 @@
 {
   "icons": {
     "absolute-stroke": "Espessura constante ao escalar",
+    "absolute-stroke-note": "Mantém a espessura pintada apenas no Outline sem cores próprias; caso contrário, os pesos autorais escalam.",
     "animated": {
       "menu-toggle": {
         "closed": "Menu fechado",

@@ -1,6 +1,7 @@
 {
   "icons": {
     "absolute-stroke": "Constant stroke when scaling",
+    "absolute-stroke-note": "Keeps painted thickness only on Outline without own colors; otherwise the authored weights scale.",
     "animated": {
       "menu-toggle": {
         "closed": "Menu closed",
