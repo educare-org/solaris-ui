@@ -88,6 +88,76 @@ describe('canonical icon runtime', () => {
     expect(events).toEqual(['solaris.icon.variant-fallback']);
   });
 
+  it('emits strict-unavailable diagnostics for registered concepts', () => {
+    const events: string[] = [];
+    const resolution = resolveRegisteredIcon(
+      registeredInput({
+        requested: 'solid',
+        options: { strict: true },
+        onDiagnostic: (event) => {
+          events.push(event.code);
+        },
+      }),
+    );
+    expect(resolution.reason).toBe('strict-unavailable');
+    expect(events).toEqual(['solaris.icon.variant-unavailable']);
+  });
+
+  it('registers initial concepts through the constructor', () => {
+    const valid = {
+      name: 'check',
+      availability: {
+        outline: 'dedicated',
+        solid: 'absent',
+        duotone: 'absent',
+      } as const,
+      artworks: {
+        outline: {
+          viewBox: '0 0 24 24',
+          root: {},
+          semanticsProvenance: 'legacy-unconfirmed',
+          nodes: [],
+        },
+      },
+    };
+    const registry = new SolarisIconRenderRegistry<typeof valid>([
+      valid,
+      { ...valid, name: 'evil<script>' },
+    ]);
+    expect(registry.has('check')).toBe(true);
+    expect(registry.has('evil<script>')).toBe(false);
+    expect(registry.size).toBe(1);
+  });
+
+  it('rejects availability values outside dedicated or absent', () => {
+    const registry = new SolarisIconRenderRegistry<{
+      name: string;
+      availability: SolarisIconVariantAvailability;
+      artworks: { outline: object };
+    }>();
+    const solid = {
+      name: 'solid-weird',
+      availability: {
+        outline: 'dedicated',
+        solid: 'weird',
+        duotone: 'absent',
+      } as unknown as SolarisIconVariantAvailability,
+      artworks: { outline: {} },
+    };
+    const duotone = {
+      ...solid,
+      name: 'duotone-weird',
+      availability: {
+        outline: 'dedicated',
+        solid: 'absent',
+        duotone: 'weird',
+      } as unknown as SolarisIconVariantAvailability,
+    };
+    expect(registry.register(solid)).toBe(false);
+    expect(registry.register(duotone)).toBe(false);
+    expect(registry.size).toBe(0);
+  });
+
   it('resolves registered custom concepts outside the catalog', () => {
     const availabilityByName = new Map([
       [

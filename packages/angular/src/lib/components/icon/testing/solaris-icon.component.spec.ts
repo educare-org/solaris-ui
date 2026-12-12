@@ -479,6 +479,28 @@ describe('SolarisIconComponent', () => {
     expect(strictFixture.componentInstance.isFallback()).toBe(false);
   });
 
+  it('should report no own colors for unknown concepts in strict mode', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideSolaris(),
+        provideSolarisIconConsumption({ strict: true }),
+      ],
+    });
+    const strictFixture = TestBed.createComponent(SolarisIconComponent);
+    strictFixture.componentRef.setInput('name', 'not-a-real-icon');
+    strictFixture.componentRef.setInput('variant', 'solid');
+    strictFixture.detectChanges();
+
+    expect(strictFixture.nativeElement.querySelector('svg')).toBeNull();
+    expect(
+      (
+        strictFixture.componentInstance as unknown as {
+          hasOwnColors: () => boolean;
+        }
+      ).hasOwnColors(),
+    ).toBe(false);
+  });
+
   it('should emit fallback diagnostics to a custom handler', () => {
     const events: unknown[] = [];
     TestBed.configureTestingModule({

@@ -55,6 +55,16 @@ describe('SolarisIconInstanceIds', () => {
     );
   });
 
+  it('should fall back to the ng prefix without a configured APP_ID', () => {
+    TestBed.configureTestingModule({
+      providers: [{ provide: APP_ID, useValue: undefined }],
+    });
+
+    expect(TestBed.inject(SolarisIconInstanceIds).next()).toBe(
+      'solaris-icon-ng-1',
+    );
+  });
+
   it('should keep counters isolated per injector', () => {
     const first = Injector.create({
       providers: [

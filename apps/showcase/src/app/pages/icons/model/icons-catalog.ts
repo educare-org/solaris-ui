@@ -117,7 +117,7 @@ function buildCatalog(): readonly ShowcaseIconEntry[] {
     ...searchTokensByName.keys(),
   ]);
   const catalog: ShowcaseIconEntry[] = [];
-  for (const name of [...names].sort()) {
+  for (const name of [...names].sort((a, b) => a.localeCompare(b))) {
     const metadata = metadataByName.get(name);
     const availability = variantsByName.get(name);
     const review = reviewByName.get(name);

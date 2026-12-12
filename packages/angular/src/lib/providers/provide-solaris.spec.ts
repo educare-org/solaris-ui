@@ -1,5 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 
+import { SOLARIS_ICON_CHECK } from '@educarehq/solaris-ui/icons';
+
+import { SolarisIconRegistryService } from '../services/icon/service/solaris-icon-registry.service';
+
 import { SOLARIS_ACCESSIBILITY_CONFIG } from '../services/accessibility/token/solaris-accessibility.tokens';
 import type { SolarisAccessibilityConfig } from '../services/accessibility/model/solaris-accessibility-config.interface';
 import {
@@ -109,5 +113,16 @@ describe('provideSolaris', () => {
     expect(TestBed.inject(SOLARIS_ICONS_CONFIG)).toEqual({
       extraIcons: [],
     });
+  });
+
+  it('provisions explicit icons instead of the full collection', () => {
+    const providers = provideSolaris({
+      icons: { icons: [SOLARIS_ICON_CHECK] },
+    });
+    TestBed.configureTestingModule({ providers });
+
+    const registry = TestBed.inject(SolarisIconRegistryService);
+    expect(registry.hasIcon('check')).toBe(true);
+    expect(registry.hasIcon('x')).toBe(false);
   });
 });
