@@ -6,6 +6,7 @@ import type {
   SolarisIconRenderNode,
 } from '../model/solaris-icon-render.types';
 import {
+  applyAbsoluteStrokeWidth,
   applyDuotoneCustomization,
   applyStrokeScale,
   buildRenderView,
@@ -342,6 +343,17 @@ describe('solaris icon render pipeline', () => {
           ],
         },
         {
+          tag: 'g',
+          attrs: {},
+          children: [
+            {
+              tag: 'path',
+              attrs: { d: 'M9 9h1', stroke: 'currentColor' },
+              children: [],
+            },
+          ],
+        },
+        {
           tag: 'path',
           attrs: { d: 'M1 1h1', fill: 'currentColor' },
           semantics: { role: 'secondary', treatment: 'fill' },
@@ -361,8 +373,9 @@ describe('solaris icon render pipeline', () => {
       { color: '#ff0000', opacity: 0.5 },
     );
     expect(customized[0]?.children[0]?.attrs['stroke']).toBe('currentColor');
-    expect(customized[1]?.attrs['fill']).toBe('#ff0000');
-    expect(customized[1]?.children[0]?.attrs['fill']).toBe('currentColor');
+    expect(customized[1]?.children[0]?.attrs['stroke']).toBe('currentColor');
+    expect(customized[2]?.attrs['fill']).toBe('#ff0000');
+    expect(customized[2]?.children[0]?.attrs['fill']).toBe('currentColor');
   });
 
   it('keeps nodes with undeclared treatments verbatim', () => {
@@ -376,7 +389,13 @@ describe('solaris icon render pipeline', () => {
             role: 'secondary';
             treatment: 'fill';
           },
-          children: [],
+          children: [
+            {
+              tag: 'path',
+              attrs: { d: 'M1 1h1', fill: 'currentColor' },
+              children: [],
+            },
+          ],
         },
       ],
     });
@@ -386,6 +405,56 @@ describe('solaris icon render pipeline', () => {
       { color: '#ff0000', opacity: null },
     );
     expect(customized[0]?.attrs['fill']).toBe('currentColor');
+    expect(customized[0]?.children[0]?.attrs['fill']).toBe('currentColor');
+  });
+
+  it('prefers stroke-opacity over a generic opacity for dim layers', () => {
+    const dim = (attrs: Record<string, string | number>) =>
+      outlineArtwork({
+        semanticsProvenance: 'authored',
+        nodes: [
+          {
+            tag: 'path',
+            attrs,
+            semantics: { role: 'secondary', treatment: 'dim' },
+            children: [],
+          },
+        ],
+      });
+    const fromStrokeOpacity = applyDuotoneCustomization(
+      dim({ d: 'M0 0h1', stroke: 'currentColor', 'stroke-opacity': '0.8' })
+        .nodes,
+      'authored',
+      { color: null, opacity: 0.5 },
+    );
+    expect(fromStrokeOpacity[0]?.attrs['stroke-opacity']).toBe('0.5');
+    const fallbackOpacity = applyDuotoneCustomization(
+      dim({ d: 'M0 0h1', stroke: 'currentColor' }).nodes,
+      'authored',
+      { color: null, opacity: 0.5 },
+    );
+    expect(fallbackOpacity[0]?.attrs['opacity']).toBe('0.5');
+  });
+
+  it('preserves absolute-stroke subtrees without repainting containers', () => {
+    const nodes = applyAbsoluteStrokeWidth([
+      {
+        tag: 'g',
+        attrs: {},
+        children: [
+          {
+            tag: 'path',
+            attrs: { d: 'M0 0h1', 'vector-effect': 'non-scaling-stroke' },
+            children: [],
+          },
+        ],
+      },
+    ]);
+    expect(nodes[0]?.children[0]?.attrs['vector-effect']).toBe(
+      'non-scaling-stroke',
+    );
+    expect(nodes[0]?.tag).toBe('g');
+    expect(nodes[0]?.attrs['vector-effect']).toBeUndefined();
   });
 
   it('applies duotone customization only to authored secondary layers', () => {
