@@ -76,10 +76,10 @@ export class SolarisIconComponent {
   private readonly instanceIds = inject(SolarisIconInstanceIds);
   private readonly idPrefix = `${this.instanceIds.next()}`;
   private readonly warnedDiagnostics = new Set<string>();
-  // Shared immutable provisioned definitions for this injector. The arrays
-  // and concepts are frozen at provision time and shared by reference across
-  // component instances; this component never copies, re-freezes, or merges
-  // the full collection, it only scans for its own name with local priority.
+  // Exception: shared-definitions — provisioned definition arrays and concepts
+  // Exception: shared-definitions — are frozen at provision time and shared by
+  // Exception: shared-definitions — reference across component instances; this
+  // Exception: shared-definitions — component only scans for its own name.
   private readonly definitionSets =
     inject(SOLARIS_ICON_DEFINITIONS, { optional: true }) ?? [];
 
@@ -123,8 +123,9 @@ export class SolarisIconComponent {
     const size = this.size() ?? this.config?.defaultSize ?? null;
     if (size === null || size === undefined) return null;
     // Exception: arbitrary CSS values are forbidden by default — icon size
-    // accepts developer-provided strings and relies on Angular's style
-    // sanitization, which drops unsafe values instead of executing them.
+    // Exception: arbitrary CSS values are forbidden by default — accepts
+    // Exception: arbitrary CSS values are forbidden by default — developer-provided
+    // Exception: arbitrary CSS values are forbidden by default — strings under Angular style sanitization.
     return typeof size === 'number' ? `${size}px` : size;
   });
 

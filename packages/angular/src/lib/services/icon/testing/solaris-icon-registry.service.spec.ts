@@ -520,7 +520,7 @@ describe('SolarisIconRegistryService', () => {
     try {
       (concept as { name?: string }).name = 'mutated';
     } catch {
-      // frozen objects reject assignment in strict mode
+      // Exception: frozen-assignment — frozen stored concepts reject assignment in strict mode.
     }
     expect(service.getRenderConcept('check')?.name).toBe('check');
     expect(

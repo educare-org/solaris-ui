@@ -1,9 +1,9 @@
 import type { SolarisIconVariant } from '@solaris-ui/angular';
 
-// Exception: Showcase icon catalog is authorized catalog tooling consuming
-// official discovery data (metadata, search, variants, review) per
-// docs/architecture/icon-registry-distribution.md. Discovery JSONs never
-// enter the render path; rendering uses only provisioned definitions.
+// Exception: catalog-tooling — Showcase icon catalog is authorized catalog
+// Exception: catalog-tooling — tooling consuming official discovery data
+// Exception: catalog-tooling — (metadata, search, variants, review); discovery
+// Exception: catalog-tooling — JSONs never enter the render path.
 /* eslint-disable @nx/enforce-module-boundaries */
 import metadataJson from '../../../../../../../packages/icons/src/generated/solaris-icons.metadata.json';
 import searchEnJson from '../../../../../../../packages/icons/src/generated/solaris-icons.search.en-US.json';

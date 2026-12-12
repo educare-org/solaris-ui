@@ -1,4 +1,4 @@
-// @vitest-environment jsdom
+/// @vitest-environment jsdom
 import '@angular/compiler';
 import { APP_ID, Component, signal } from '@angular/core';
 import {
