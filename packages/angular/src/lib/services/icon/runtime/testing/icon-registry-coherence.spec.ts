@@ -145,7 +145,10 @@ describe('icon registry coherence (availability x artwork)', () => {
     const first = validConcept('check');
     expect(registry.register(first)).toBe(true);
     expect(registry.register(validConcept('check'))).toBe(false);
-    expect(registry.get('check')).toBe(first);
+    expect(registry.get('check')).toEqual(first);
+    expect(registry.get('check')).not.toBe(first);
+    expect(Object.isFrozen(first)).toBe(false);
+    expect(Object.isFrozen(registry.get('check'))).toBe(true);
     expect(registry.size).toBe(1);
   });
 

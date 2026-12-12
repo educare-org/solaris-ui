@@ -15,4 +15,8 @@ export {
 export type { SolarisRegisteredResolutionInput } from './icon-resolution';
 export { SolarisIconRenderRegistry } from './icon-registry';
 export type { SolarisIconRegistryConcept } from './icon-registry';
-export { deepFreezeRenderConcept } from './icon-registry';
+export {
+  deepFreezeRenderConcept,
+  isPreparedRenderConcept,
+  prepareRenderConcept,
+} from './icon-registry';

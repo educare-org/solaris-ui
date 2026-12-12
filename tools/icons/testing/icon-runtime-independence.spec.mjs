@@ -42,6 +42,8 @@ describe('canonical icon runtime boundary', () => {
       'isKnownConceptName',
       'SolarisIconRenderRegistry',
       'deepFreezeRenderConcept',
+      'isPreparedRenderConcept',
+      'prepareRenderConcept',
     ]) {
       expect(index, name).toContain(name);
     }

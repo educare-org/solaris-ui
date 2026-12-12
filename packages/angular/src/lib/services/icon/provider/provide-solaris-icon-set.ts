@@ -1,6 +1,6 @@
 import type { Provider } from '@angular/core';
 
-import { deepFreezeRenderConcept } from '../runtime/icon-registry';
+import { prepareRenderConcept } from '../runtime/icon-registry';
 
 import type { SolarisIconRenderConcept } from '../model/solaris-icon-render.types';
 import { SOLARIS_ICON_DEFINITIONS } from '../token/solaris-icon-definitions.tokens';
@@ -8,15 +8,13 @@ import { SOLARIS_ICON_DEFINITIONS } from '../token/solaris-icon-definitions.toke
 export function provideSolarisIconSet(
   icons: readonly SolarisIconRenderConcept[],
 ): Provider[] {
-  const frozen = Object.freeze(
-    [...icons].map((concept) =>
-      deepFreezeRenderConcept(structuredClone(concept)),
-    ),
+  const prepared = Object.freeze(
+    [...icons].map((concept) => prepareRenderConcept(concept)),
   );
   return [
     {
       provide: SOLARIS_ICON_DEFINITIONS,
-      useValue: frozen,
+      useValue: prepared,
       multi: true,
     },
   ];

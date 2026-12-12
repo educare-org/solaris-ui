@@ -6,7 +6,11 @@ import {
   resolveIconVariant,
   resolveRegisteredIcon,
 } from '../icon-resolution';
-import { SolarisIconRenderRegistry } from '../icon-registry';
+import {
+  isPreparedRenderConcept,
+  prepareRenderConcept,
+  SolarisIconRenderRegistry,
+} from '../icon-registry';
 
 const SEARCH_AVAILABILITY: SolarisIconVariantAvailability = {
   outline: 'dedicated',
@@ -144,7 +148,7 @@ describe('canonical icon runtime', () => {
     expect(registry.register(valid)).toBe(true);
     expect(registry.register(valid)).toBe(false);
     expect(registry.has('check')).toBe(true);
-    expect(registry.get('check')).toBe(valid);
+    expect(registry.get('check')).toEqual(valid);
     expect(registry.names()).toEqual(['check']);
     expect(registry.register({ ...valid, name: 'evil<script>' })).toBe(false);
     expect(
@@ -179,5 +183,200 @@ describe('canonical icon runtime', () => {
     const stored = registry.get('check');
     expect(Object.isFrozen(stored)).toBe(true);
     expect(Object.isFrozen(stored?.artworks['outline'])).toBe(true);
+  });
+
+  it('never freezes caller-owned objects passed to the registry', () => {
+    const registry = new SolarisIconRenderRegistry<{
+      name: string;
+      availability: SolarisIconVariantAvailability;
+      artworks: { outline: { nodes: object[] } };
+    }>();
+    const concept = {
+      name: 'check',
+      availability: {
+        outline: 'dedicated',
+        solid: 'absent',
+        duotone: 'absent',
+      } as const,
+      artworks: { outline: { nodes: [] as object[] } },
+    };
+    expect(registry.register(concept)).toBe(true);
+    expect(Object.isFrozen(concept)).toBe(false);
+    expect(Object.isFrozen(concept.artworks)).toBe(false);
+    expect(registry.get('check')).toEqual(concept);
+    expect(registry.get('check')).not.toBe(concept);
+  });
+
+  it('isolates stored definitions from later external mutation', () => {
+    const registry = new SolarisIconRenderRegistry<{
+      name: string;
+      availability: SolarisIconVariantAvailability;
+      artworks: { outline: { nodes: Array<{ tag: string }> } };
+    }>();
+    const concept = {
+      name: 'check',
+      availability: {
+        outline: 'dedicated',
+        solid: 'absent',
+        duotone: 'absent',
+      } as const,
+      artworks: { outline: { nodes: [{ tag: 'path' }] } },
+    };
+    expect(registry.register(concept)).toBe(true);
+    concept.artworks.outline.nodes.push({ tag: 'circle' });
+    concept.name = 'mutated';
+    expect(registry.get('check')?.artworks['outline']?.nodes).toEqual([
+      { tag: 'path' },
+    ]);
+    expect(registry.has('mutated')).toBe(false);
+  });
+
+  it('deeply freezes partially frozen inputs without touching the original', () => {
+    const registry = new SolarisIconRenderRegistry<{
+      name: string;
+      availability: SolarisIconVariantAvailability;
+      artworks: { outline: { nodes: object[] } };
+    }>();
+    const nodes: object[] = [];
+    const concept = Object.freeze({
+      name: 'check',
+      availability: Object.freeze({
+        outline: 'dedicated',
+        solid: 'absent',
+        duotone: 'absent',
+      }) as unknown as SolarisIconVariantAvailability,
+      artworks: { outline: { nodes } },
+    });
+    expect(registry.register(concept)).toBe(true);
+    const stored = registry.get('check');
+    expect(Object.isFrozen(stored)).toBe(true);
+    expect(Object.isFrozen(stored?.artworks)).toBe(true);
+    expect(Object.isFrozen(stored?.artworks['outline'])).toBe(true);
+    expect(Object.isFrozen(nodes)).toBe(false);
+  });
+
+  it('rejects availability and artwork mismatches across variants', () => {
+    const registry = new SolarisIconRenderRegistry<{
+      name: string;
+      availability: SolarisIconVariantAvailability;
+      artworks: { outline: object; solid?: object; duotone?: object };
+    }>();
+    const outline = { viewBox: '0 0 24 24', root: {}, nodes: [] };
+    const base = {
+      name: 'check',
+      availability: {
+        outline: 'dedicated',
+        solid: 'absent',
+        duotone: 'absent',
+      } as const,
+      artworks: { outline },
+    };
+    expect(
+      registry.register({
+        ...base,
+        availability: { ...base.availability, solid: 'dedicated' },
+      }),
+    ).toBe(false);
+    expect(
+      registry.register({
+        ...base,
+        name: 'extra-solid',
+        artworks: { outline, solid: outline },
+      }),
+    ).toBe(false);
+    expect(
+      registry.register({
+        ...base,
+        availability: { ...base.availability, duotone: 'dedicated' },
+      }),
+    ).toBe(false);
+    expect(
+      registry.register({
+        ...base,
+        name: 'extra-duotone',
+        artworks: { outline, duotone: outline },
+      }),
+    ).toBe(false);
+    expect(
+      registry.register({
+        ...base,
+        name: 'no-outline',
+        availability: {
+          outline: 'absent',
+          solid: 'absent',
+          duotone: 'absent',
+        } as unknown as SolarisIconVariantAvailability,
+      }),
+    ).toBe(false);
+    expect(registry.has('check')).toBe(false);
+  });
+
+  it('shares prepared definitions without defensive copies', () => {
+    const first = prepareRenderConcept({
+      name: 'check',
+      availability: {
+        outline: 'dedicated',
+        solid: 'absent',
+        duotone: 'absent',
+      } as const,
+      artworks: { outline: { nodes: [] as object[] } },
+    });
+    expect(isPreparedRenderConcept(first)).toBe(true);
+    expect(prepareRenderConcept(first)).toBe(first);
+    expect(isPreparedRenderConcept({})).toBe(false);
+
+    const registry = new SolarisIconRenderRegistry<typeof first>();
+    expect(registry.register(first)).toBe(true);
+    expect(registry.get('check')).toBe(first);
+  });
+
+  it('keeps first-wins across prepared and unprepared duplicates', () => {
+    const registry = new SolarisIconRenderRegistry<{
+      name: string;
+      availability: SolarisIconVariantAvailability;
+      artworks: { outline: { nodes: object[] } };
+    }>();
+    const first = prepareRenderConcept({
+      name: 'check',
+      availability: {
+        outline: 'dedicated',
+        solid: 'absent',
+        duotone: 'absent',
+      } as const,
+      artworks: { outline: { nodes: [{ tag: 'path' }] } },
+    });
+    expect(registry.register(first)).toBe(true);
+    expect(
+      registry.register({
+        name: 'check',
+        availability: {
+          outline: 'dedicated',
+          solid: 'absent',
+          duotone: 'absent',
+        } as const,
+        artworks: { outline: { nodes: [] as object[] } },
+      }),
+    ).toBe(false);
+    expect(registry.get('check')).toBe(first);
+  });
+
+  it('rejects uncloneable definitions without throwing', () => {
+    const registry = new SolarisIconRenderRegistry<{
+      name: string;
+      availability: SolarisIconVariantAvailability;
+      artworks: { outline: { nodes: unknown[] } };
+    }>();
+    expect(
+      registry.register({
+        name: 'hostile',
+        availability: {
+          outline: 'dedicated',
+          solid: 'absent',
+          duotone: 'absent',
+        } as const,
+        artworks: { outline: { nodes: [() => undefined] } },
+      }),
+    ).toBe(false);
+    expect(registry.has('hostile')).toBe(false);
   });
 });

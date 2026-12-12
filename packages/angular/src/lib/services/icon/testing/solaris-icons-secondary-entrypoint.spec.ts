@@ -51,6 +51,12 @@ describe('secondary icon entrypoint surface', () => {
     expect('SOLARIS_FULL_ICON_SET' in SecondaryEntryPoint).toBe(true);
   });
 
+  it('should keep the resolution catalog aligned with the full collection', () => {
+    expect(new Set(SOLARIS_ICON_CATALOG_DATA)).toEqual(
+      new Set(SOLARIS_FULL_ICON_SET.map((concept) => concept.name)),
+    );
+  });
+
   it('should expose the catalog data', () => {
     expect(Array.isArray(SOLARIS_ICON_CATALOG_DATA)).toBe(true);
     expect(SOLARIS_ICON_CATALOG_DATA.length).toBeGreaterThan(200);

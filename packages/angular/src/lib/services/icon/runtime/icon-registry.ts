@@ -14,21 +14,51 @@ function isFreezable(value: unknown): value is Record<string, unknown> {
   );
 }
 
+function deepFreezeValue(value: unknown, seen: Set<object>): void {
+  if (!isFreezable(value) || seen.has(value)) return;
+  seen.add(value);
+  for (const child of Object.values(value)) deepFreezeValue(child, seen);
+  Object.freeze(value);
+}
+
+/**
+ * Deeply freezes a caller-owned concept in place. Prefer
+ * {@link prepareRenderConcept} for externally supplied concepts: it shares
+ * already-prepared definitions and defensively copies the rest, so the
+ * caller's objects are never frozen.
+ */
 export function deepFreezeRenderConcept<T>(concept: T): T {
-  const seen = new Set<object>();
-  const freeze = (value: unknown): void => {
-    if (!isFreezable(value) || seen.has(value)) return;
-    // Exception: shared frozen concepts are reused across injectors and
-    // component instances; skipping their traversal avoids re-walking the
-    // full collection for every icon instance. A frozen parent implies
-    // frozen children because this helper always freezes bottom-up.
-    if (Object.isFrozen(value)) return;
-    seen.add(value);
-    for (const child of Object.values(value)) freeze(child);
-    Object.freeze(value);
-  };
-  freeze(concept);
+  deepFreezeValue(concept, new Set());
   return concept;
+}
+
+const preparedConcepts = new WeakSet<object>();
+
+/**
+ * Reports whether a concept was prepared by {@link prepareRenderConcept} and
+ * is therefore safe to share by reference without further copying.
+ */
+export function isPreparedRenderConcept(concept: unknown): boolean {
+  return (
+    typeof concept === 'object' &&
+    concept !== null &&
+    preparedConcepts.has(concept)
+  );
+}
+
+/**
+ * Returns a deeply frozen concept that the registry and providers may store
+ * and share by reference. Already-prepared concepts are returned as-is
+ * (no defensive copy); anything else is cloned with `structuredClone` and
+ * then frozen, leaving the caller's object untouched. Only plain,
+ * structured-cloneable data is supported.
+ */
+export function prepareRenderConcept<T>(concept: T): T {
+  if (isPreparedRenderConcept(concept)) return concept;
+  const copy = structuredClone(concept);
+  deepFreezeValue(copy, new Set());
+  if (typeof copy === 'object' && copy !== null) preparedConcepts.add(copy);
+  return copy;
 }
 
 export class SolarisIconRenderRegistry<
@@ -89,7 +119,14 @@ export class SolarisIconRenderRegistry<
       (artworks['duotone'] !== undefined)
     )
       return false;
-    this.concepts.set(concept.name, deepFreezeRenderConcept(concept));
+    let prepared: TConcept;
+    try {
+      prepared = prepareRenderConcept(concept);
+    } catch {
+      // Exception: fail-closed-registry — uncloneable input is rejected like any other invalid definition.
+      return false;
+    }
+    this.concepts.set(concept.name, prepared);
     return true;
   }
 }
