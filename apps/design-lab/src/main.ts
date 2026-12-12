@@ -8,7 +8,26 @@ import {
   type SolarisThemeConfig,
   type SolarisTranslateConfig,
 } from '@solaris-ui/angular';
-import { SOLARIS_FULL_ICON_SET } from '@educarehq/solaris-ui/icons';
+import {
+  SOLARIS_ICON_CALENDAR,
+  SOLARIS_ICON_CHECK,
+  SOLARIS_ICON_CHEVRON_DOWN,
+  SOLARIS_ICON_DOWNLOAD,
+  SOLARIS_ICON_FILE_TEXT,
+  SOLARIS_ICON_FOLDER,
+  SOLARIS_ICON_HEART,
+  SOLARIS_ICON_HOME,
+  SOLARIS_ICON_LOCK,
+  SOLARIS_ICON_NOTIFICATION,
+  SOLARIS_ICON_PLUS,
+  SOLARIS_ICON_RIGHT_ARROW,
+  SOLARIS_ICON_SEARCH,
+  SOLARIS_ICON_SECURITY,
+  SOLARIS_ICON_SETTINGS,
+  SOLARIS_ICON_TRASH,
+  SOLARIS_ICON_USER,
+  SOLARIS_ICON_X,
+} from '@educarehq/solaris-ui/icons';
 import { DesignLab } from './app/component/design-lab';
 import { LAB_TRANSLATIONS } from './app/translation';
 import { LabBrowserService } from './app/service/lab-browser.service';
@@ -39,6 +58,27 @@ bootstrapApplication(DesignLab, {
         browser.initialPreferences.locale,
       );
     }),
-    provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET }),
+    provideSolarisIcons({
+      icons: [
+        SOLARIS_ICON_CALENDAR,
+        SOLARIS_ICON_CHECK,
+        SOLARIS_ICON_CHEVRON_DOWN,
+        SOLARIS_ICON_DOWNLOAD,
+        SOLARIS_ICON_FILE_TEXT,
+        SOLARIS_ICON_FOLDER,
+        SOLARIS_ICON_HEART,
+        SOLARIS_ICON_HOME,
+        SOLARIS_ICON_LOCK,
+        SOLARIS_ICON_NOTIFICATION,
+        SOLARIS_ICON_PLUS,
+        SOLARIS_ICON_RIGHT_ARROW,
+        SOLARIS_ICON_SEARCH,
+        SOLARIS_ICON_SECURITY,
+        SOLARIS_ICON_SETTINGS,
+        SOLARIS_ICON_TRASH,
+        SOLARIS_ICON_USER,
+        SOLARIS_ICON_X,
+      ],
+    }),
   ],
 }).catch((error: unknown) => console.error(error));

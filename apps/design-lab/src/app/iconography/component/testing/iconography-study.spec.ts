@@ -4,7 +4,47 @@ import {
   provideSolarisTesting,
   SolarisTranslateService,
 } from '@solaris-ui/angular';
-import { SOLARIS_FULL_ICON_SET } from '@educarehq/solaris-ui/icons';
+import {
+  SOLARIS_ICON_CALENDAR,
+  SOLARIS_ICON_CHECK,
+  SOLARIS_ICON_CHEVRON_DOWN,
+  SOLARIS_ICON_DOWNLOAD,
+  SOLARIS_ICON_FILE_TEXT,
+  SOLARIS_ICON_FOLDER,
+  SOLARIS_ICON_HEART,
+  SOLARIS_ICON_HOME,
+  SOLARIS_ICON_LOCK,
+  SOLARIS_ICON_NOTIFICATION,
+  SOLARIS_ICON_PLUS,
+  SOLARIS_ICON_RIGHT_ARROW,
+  SOLARIS_ICON_SEARCH,
+  SOLARIS_ICON_SECURITY,
+  SOLARIS_ICON_SETTINGS,
+  SOLARIS_ICON_TRASH,
+  SOLARIS_ICON_USER,
+  SOLARIS_ICON_X,
+} from '@educarehq/solaris-ui/icons';
+
+const PILOT_CURRENT_ICONS = [
+  SOLARIS_ICON_CALENDAR,
+  SOLARIS_ICON_CHECK,
+  SOLARIS_ICON_CHEVRON_DOWN,
+  SOLARIS_ICON_DOWNLOAD,
+  SOLARIS_ICON_FILE_TEXT,
+  SOLARIS_ICON_FOLDER,
+  SOLARIS_ICON_HEART,
+  SOLARIS_ICON_HOME,
+  SOLARIS_ICON_LOCK,
+  SOLARIS_ICON_NOTIFICATION,
+  SOLARIS_ICON_PLUS,
+  SOLARIS_ICON_RIGHT_ARROW,
+  SOLARIS_ICON_SEARCH,
+  SOLARIS_ICON_SECURITY,
+  SOLARIS_ICON_SETTINGS,
+  SOLARIS_ICON_TRASH,
+  SOLARIS_ICON_USER,
+  SOLARIS_ICON_X,
+];
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { LAB_TRANSLATIONS } from '../../../translation';
@@ -68,7 +108,7 @@ describe('IconographyStudy', () => {
     await TestBed.configureTestingModule({
       imports: [IconographyStudy],
       providers: [
-        provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET }),
+        provideSolarisIcons({ icons: PILOT_CURRENT_ICONS }),
         provideSolarisTesting({
           theme: { density: 'compact' },
           translate: {
@@ -223,7 +263,7 @@ describe('IconCandidateCard', () => {
       await TestBed.configureTestingModule({
         imports: [IconCandidateCard, IconographyStudy],
         providers: [
-          provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET }),
+          provideSolarisIcons({ icons: PILOT_CURRENT_ICONS }),
           provideSolarisTesting({
             translate: {
               locale: 'en-US',
