@@ -3,12 +3,26 @@ import type { Page, Locator } from '@playwright/test';
 export class IconsPageObject {
   constructor(private readonly page: Page) {}
 
+  get pageInstance(): Page {
+    return this.page;
+  }
+
   searchInput(): Locator {
     return this.page.getByRole('searchbox', { name: 'Search icons' });
   }
 
-  category(category: string): Locator {
-    return this.page.getByRole('tab', { name: category });
+  reviewFilter(name: string): Locator {
+    return this.page
+      .locator('.icons-showcase__toolbar solaris-tabs')
+      .nth(0)
+      .getByRole('tab', { name, exact: false });
+  }
+
+  availabilityFilter(name: string): Locator {
+    return this.page
+      .locator('.icons-showcase__toolbar solaris-tabs')
+      .nth(1)
+      .getByRole('tab', { name, exact: false });
   }
 
   iconItem(name: string): Locator {
@@ -17,6 +31,10 @@ export class IconsPageObject {
 
   gridItems(): Locator {
     return this.page.locator('.icons-showcase__item');
+  }
+
+  fallbackItems(): Locator {
+    return this.page.locator('.icons-showcase__item--fallback');
   }
 
   resultCount(): Locator {
@@ -45,8 +63,7 @@ export class IconsPageObject {
 
   copyButtonIcon(): Locator {
     return this.page
-      .locator('.icon-usage-sheet__copy')
-      .first()
+      .locator('.icon-usage-sheet__code .icon-usage-sheet__copy')
       .locator('solaris-icon');
   }
 
@@ -66,16 +83,8 @@ export class IconsPageObject {
     return this.page.locator('.icon-usage-sheet__code code').first();
   }
 
-  svgSnippet(): Locator {
-    return this.page.locator('.icon-usage-sheet__code code').nth(1);
-  }
-
   copyButton(): Locator {
-    return this.page.locator('.icon-usage-sheet__copy').first();
-  }
-
-  copySvgButton(): Locator {
-    return this.page.locator('.icon-usage-sheet__copy').nth(1);
+    return this.page.locator('.icon-usage-sheet__code .icon-usage-sheet__copy');
   }
 
   variantTab(name: string): Locator {
@@ -107,7 +116,11 @@ export class IconsPageObject {
   }
 
   colorPicker(): Locator {
-    return this.page.locator('.icons-showcase__customizer-picker');
+    return this.page.locator('.icons-showcase__customizer-picker').nth(0);
+  }
+
+  secondaryPicker(): Locator {
+    return this.page.locator('.icons-showcase__customizer-picker').nth(1);
   }
 
   colorHexInput(): Locator {

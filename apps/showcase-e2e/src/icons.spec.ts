@@ -12,17 +12,30 @@ test.describe('Icons', () => {
     icons = new IconsPageObject(page);
   });
 
-  test('lists all built-in icons', async () => {
+  test('lists reviewed icons by default', async () => {
+    await expect(icons.gridItems()).toHaveCount(18);
+  });
+
+  test('lists all built-in icons with the All review filter', async () => {
+    await icons.reviewFilter('All').click();
     await expect(icons.gridItems()).toHaveCount(227);
   });
 
+  test('filters legacy icons by review state', async () => {
+    await icons.reviewFilter('Legacy').click();
+    await expect(icons.gridItems()).toHaveCount(209);
+    await expect(icons.iconItem('bookmark')).toBeVisible();
+  });
+
   test('filters icons by search', async () => {
+    await icons.reviewFilter('All').click();
     await icons.search('bookmark');
     await expect(icons.gridItems()).toHaveCount(2);
     await expect(icons.iconItem('bookmark')).toBeVisible();
   });
 
   test('finds icons by keyword in another language', async () => {
+    await icons.reviewFilter('All').click();
     await icons.search('save');
     await expect(icons.gridItems()).toHaveCount(2);
     await expect(icons.iconItem('bookmark')).toBeVisible();
@@ -32,30 +45,25 @@ test.describe('Icons', () => {
   test('shows empty state when no icon matches', async () => {
     await icons.search('nonexistent-icon');
     await expect(icons.gridItems()).toHaveCount(0);
-    await expect(icons.page.locator('.icons-showcase__empty')).toBeVisible();
+    await expect(
+      icons.pageInstance.locator('.icons-showcase__empty'),
+    ).toBeVisible();
   });
 
-  test('filters icons by category', async () => {
-    await icons.category('Theme').click();
-    await expect(icons.gridItems()).toHaveCount(3);
-    await expect(icons.iconItem('sun')).toBeVisible();
-    await expect(icons.iconItem('monitor')).toBeVisible();
+  test('restricts dedicated-only availability under Solid', async () => {
+    await icons.reviewFilter('All').click();
+    await icons.variantTab('Solid').click();
+    await expect(icons.gridItems()).toHaveCount(227);
+    await icons.availabilityFilter('Dedicated only').click();
+    await expect(icons.gridItems()).toHaveCount(176);
+    await expect(icons.iconItem('heart')).toBeVisible();
   });
 
-  test('filters icons by new communication category', async () => {
-    await icons.category('Communication').click();
-    await expect(icons.gridItems()).toHaveCount(12);
-    await expect(icons.iconItem('mail')).toBeVisible();
-    await expect(icons.iconItem('inbox')).toBeVisible();
-    await expect(icons.iconItem('message-square')).toBeVisible();
-  });
-
-  test('filters icons by brands category', async () => {
-    await icons.category('Brands').click();
-    await expect(icons.gridItems()).toHaveCount(7);
-    await expect(icons.iconItem('google')).toBeVisible();
-    await expect(icons.iconItem('microsoft')).toBeVisible();
-    await expect(icons.iconItem('github')).toBeVisible();
+  test('keeps outline icons visible without fallback badges', async () => {
+    await icons.reviewFilter('All').click();
+    await icons.variantTab('Outline').click();
+    await expect(icons.fallbackItems()).toHaveCount(0);
+    await expect(icons.iconItem('check')).toBeVisible();
   });
 
   test('customizer changes width for all icons', async () => {
@@ -123,7 +131,7 @@ test.describe('Icons', () => {
     await icons.iconItem('check').click();
     await expect(icons.usageSection()).toBeVisible();
     await expect(icons.usageSnippet()).toHaveText(
-      '<solaris-icon name="check" />',
+      '<solaris-icon name="check" variant="outline" />',
     );
 
     if (browserName === 'chromium') {
@@ -140,8 +148,33 @@ test.describe('Icons', () => {
       const clipboard = await page.evaluate(() =>
         navigator.clipboard.readText(),
       );
-      expect(clipboard).toBe('<solaris-icon name="check" />');
+      expect(clipboard).toBe('<solaris-icon name="check" variant="outline" />');
     }
+  });
+
+  test('usage snippet pins the effective variant', async () => {
+    await icons.variantTab('Solid').click();
+    await icons.iconItem('heart').click();
+    await expect(icons.usageSnippet()).toHaveText(
+      '<solaris-icon name="heart" variant="solid" />',
+    );
+  });
+
+  test('usage snippet reproduces the primary color', async () => {
+    await icons.colorSwatch('Primary').click();
+    await icons.iconItem('check').click();
+    const snippet = await icons.usageSnippet().textContent();
+    expect(snippet).toContain('variant="outline"');
+    expect(snippet).toContain('style="color: var(--solaris-primary-solid)"');
+  });
+
+  test('switching to Solid flags outline-only icons as fallback', async () => {
+    await icons.reviewFilter('All').click();
+    await icons.variantTab('Solid').click();
+    await expect(icons.iconItem('check')).toBeVisible();
+    await expect(
+      icons.iconItem('check').locator('.icons-showcase__item-badge'),
+    ).toHaveText('Outline fallback');
   });
 
   test('usage sheet copy button reverts to copy icon after a delay', async ({
@@ -173,7 +206,7 @@ test.describe('Icons', () => {
     expect(box).not.toBeNull();
     expect(box!.width).toBeLessThanOrEqual(720);
 
-    const viewport = await icons.page.viewportSize();
+    const viewport = await icons.pageInstance.viewportSize();
     expect(box!.x).toBeGreaterThan(0);
     expect(box!.x + box!.width).toBeLessThanOrEqual(viewport!.width);
   });
@@ -187,9 +220,9 @@ test.describe('Icons', () => {
   test('usage sheet shows a square preview beside the title', async () => {
     await icons.iconItem('check').click();
 
-    const main = icons.page.locator('.icon-usage-sheet__main');
-    const preview = icons.page.locator('.icon-usage-sheet__preview');
-    const info = icons.page.locator('.icon-usage-sheet__info');
+    const main = icons.pageInstance.locator('.icon-usage-sheet__main');
+    const preview = icons.pageInstance.locator('.icon-usage-sheet__preview');
+    const info = icons.pageInstance.locator('.icon-usage-sheet__info');
 
     await expect(main).toBeVisible();
     await expect(preview).toBeVisible();
@@ -218,49 +251,40 @@ test.describe('Icons', () => {
     await icons.iconItem('check').click();
     await expect(icons.usageSheet()).toBeVisible();
 
-    await icons.page.evaluate(() => window.scrollBy(0, 200));
-    const scrollY = await icons.page.evaluate(() => window.scrollY);
+    await icons.pageInstance.evaluate(() => window.scrollBy(0, 200));
+    const scrollY = await icons.pageInstance.evaluate(() => window.scrollY);
     expect(scrollY).toBe(0);
   });
 
   test('selecting another icon updates the single usage sheet', async () => {
-    await icons.iconItem('chevron-down').click();
+    await icons.iconItem('check').click();
     await expect(icons.usageSnippet()).toHaveText(
-      '<solaris-icon name="chevron-down" />',
+      '<solaris-icon name="check" variant="outline" />',
     );
 
     await icons.usageCloseButton().click();
+    await icons.reviewFilter('All').click();
     await icons.iconItem('chevron-right').click();
 
     await expect(icons.usageSheet()).toHaveCount(1);
     await expect(icons.usageSnippet()).toHaveText(
-      '<solaris-icon name="chevron-right" />',
+      '<solaris-icon name="chevron-right" variant="outline" />',
     );
   });
 
-  test('switching variant keeps all icons visible without badges', async () => {
-    await icons.variantTab('Solid').click();
-    await expect(icons.iconItem('bookmark')).toBeVisible();
-    await expect(icons.iconItem('chart-spline')).toBeVisible();
-
-    await icons.variantTab('Outline').click();
-    await expect(icons.iconItem('bookmark')).toBeVisible();
+  test('opens the usage sheet from the keyboard', async () => {
+    await icons.iconItem('check').focus();
+    await expect(icons.iconItem('check')).toBeFocused();
+    await icons.pageInstance.keyboard.press('Enter');
+    await expect(icons.usageSheet()).toBeVisible();
+    await expect(icons.usageSnippet()).toHaveText(
+      '<solaris-icon name="check" variant="outline" />',
+    );
   });
 
   test('stroke customizer changes stroke width', async () => {
     await icons.strokeSlider().fill('3');
 
     await expect(icons.itemSvg('check')).toHaveAttribute('stroke-width', '3');
-  });
-
-  test('usage dialog offers angular and svg snippets', async () => {
-    await icons.iconItem('check').click();
-
-    await expect(icons.usageSnippet()).toHaveText(
-      '<solaris-icon name="check" />',
-    );
-    const svg = await icons.svgSnippet().textContent();
-    expect(svg).toContain('<svg');
-    expect(svg).toContain('viewBox="0 0 24 24"');
   });
 });
