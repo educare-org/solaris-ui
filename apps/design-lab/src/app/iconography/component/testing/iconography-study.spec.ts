@@ -1,8 +1,10 @@
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import {
+  provideSolarisIcons,
   provideSolarisTesting,
   SolarisTranslateService,
 } from '@solaris-ui/angular';
+import { SOLARIS_FULL_ICON_SET } from '@educarehq/solaris-ui/icons';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { LAB_TRANSLATIONS } from '../../../translation';
@@ -66,6 +68,7 @@ describe('IconographyStudy', () => {
     await TestBed.configureTestingModule({
       imports: [IconographyStudy],
       providers: [
+        provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET }),
         provideSolarisTesting({
           theme: { density: 'compact' },
           translate: {
@@ -220,6 +223,7 @@ describe('IconCandidateCard', () => {
       await TestBed.configureTestingModule({
         imports: [IconCandidateCard, IconographyStudy],
         providers: [
+          provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET }),
           provideSolarisTesting({
             translate: {
               locale: 'en-US',

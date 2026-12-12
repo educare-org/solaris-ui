@@ -4,9 +4,11 @@ import {
   SOLARIS_THEME_CONFIG,
   SOLARIS_TRANSLATE_CONFIG,
   SolarisTranslateService,
+  provideSolarisIcons,
   type SolarisThemeConfig,
   type SolarisTranslateConfig,
 } from '@solaris-ui/angular';
+import { SOLARIS_FULL_ICON_SET } from '@educarehq/solaris-ui/icons';
 import { DesignLab } from './app/component/design-lab';
 import { LAB_TRANSLATIONS } from './app/translation';
 import { LabBrowserService } from './app/service/lab-browser.service';
@@ -37,5 +39,6 @@ bootstrapApplication(DesignLab, {
         browser.initialPreferences.locale,
       );
     }),
+    provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET }),
   ],
 }).catch((error: unknown) => console.error(error));
