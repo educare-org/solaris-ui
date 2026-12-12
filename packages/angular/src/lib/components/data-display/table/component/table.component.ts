@@ -127,9 +127,13 @@ import {
   SolarisTableToolbarDirective,
 } from '../directives/table-cell.directive';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_TABLE_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-table',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_TABLE_ICONS)],
   imports: [
     NgTemplateOutlet,
     SolarisCheckboxComponent,

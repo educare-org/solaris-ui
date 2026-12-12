@@ -3,13 +3,13 @@
   "generator": "tools/icons/build-icons.mjs",
   "concepts": 227,
   "dedicatedArtworks": 582,
-  "syntheticSolid": 2,
-  "syntheticDuotone": 1,
+  "syntheticSolid": 0,
+  "syntheticDuotone": 0,
   "files": [
     {
       "path": "packages/icons/src/generated/solaris-icons.compiled.json",
-      "sha256": "801cbe3fad1625dc0c2beada2ea25b0967e86a08633fb0d9c1ea9c92102a0a12",
-      "bytes": 823880
+      "sha256": "a4b084384eee14eba282158f2ee6b1200c9e1608f54fc75de83ddd68d4825f9a",
+      "bytes": 823871
     },
     {
       "path": "packages/icons/src/generated/solaris-icons.metadata.json",
@@ -18,8 +18,8 @@
     },
     {
       "path": "packages/icons/src/generated/solaris-icons.review.json",
-      "sha256": "4c2033e4f6e1c71296fb2e31c5fac77b67ffc8ffed427fff8d0b7e6451ca5c69",
-      "bytes": 144227
+      "sha256": "f731f37e0e69a080c05e7801abbbedf897e092d00412a6fd5187db507eba61fb",
+      "bytes": 144218
     },
     {
       "path": "packages/icons/src/generated/solaris-icons.search.en-US.json",
@@ -38,8 +38,8 @@
     },
     {
       "path": "packages/icons/src/generated/solaris-icons.variants.json",
-      "sha256": "947650f1e3b11d334be45e1266f45256706581a4462268bcf1c51277d444f599",
-      "bytes": 56287
+      "sha256": "430fce6288cf62d9af09b44ed31ecc4fe2aac24ddac555d23ec1aa744e0f5bb5",
+      "bytes": 56225
     }
   ]
 }

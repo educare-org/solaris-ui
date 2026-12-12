@@ -17,14 +17,15 @@ import { SolarisTranslatePipe } from '../../../../../services/translation';
 import {
   SOLARIS_DIALOG_DATA,
   SOLARIS_DIALOG_REF,
-} from '../../../../overlay/dialog/token/dialog-data.token';
-import type { SolarisDialogRef } from '../../../../overlay/dialog/service/dialog-ref';
-import { SOLARIS_EVENT_EDITOR_CURATED_TIME_ZONES } from '../model/event-editor.constants';
-import { resolveTimeZoneChoices } from '../model/event-editor.utils';
-import {
   SolarisDialogContentComponent,
   SolarisDialogFooterComponent,
 } from '../../../../overlay/dialog';
+import type { SolarisDialogRef } from '../../../../overlay/dialog';
+import { SOLARIS_EVENT_EDITOR_CURATED_TIME_ZONES } from '../model/event-editor.constants';
+import { resolveTimeZoneChoices } from '../model/event-editor.utils';
+
+import { provideSolarisIconSet } from '../../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_EVENT_EDITOR_TIMEZONE_ICONS } from '@educarehq/solaris-ui/icons';
 
 export interface SolarisEventEditorTimezoneData {
   readonly current: string;
@@ -42,6 +43,7 @@ export interface SolarisEventEditorTimezoneResult {
 @Component({
   selector: 'solaris-event-editor-timezone-dialog',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_EVENT_EDITOR_TIMEZONE_ICONS)],
   imports: [
     FormsModule,
     SolarisButtonDirective,

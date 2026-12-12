@@ -1,5 +1,6 @@
 {
   "icons": {
+    "absolute-stroke": "Espessura constante ao escalar",
     "animated": {
       "menu-toggle": {
         "closed": "Menu fechado",
@@ -8,6 +9,20 @@
         "title": "Menu / Fechar"
       },
       "title": "Controles animados"
+    },
+    "aria": {
+      "color-hex": "Cor hexadecimal do ícone",
+      "color-picker": "Seletor de cor do ícone",
+      "secondary-opacity": "Opacidade secundária",
+      "secondary-picker": "Seletor de cor secundária",
+      "stroke": "Espessura do traço do ícone",
+      "width": "Largura do ícone"
+    },
+    "authored": "Autoral",
+    "availability": {
+      "all": "Todas as variantes",
+      "dedicated-only": "Somente dedicadas",
+      "label": "Disponibilidade"
     },
     "categories": "Categorias",
     "category": {
@@ -25,8 +40,10 @@
       "status": "Status",
       "theme": "Tema"
     },
+    "clear-filters": "Limpar filtros",
     "close": "Fechar painel de uso",
     "color": {
+      "accent": "Destaque",
       "danger": "Perigo",
       "info": "Info",
       "inherit": "Padrão",
@@ -34,21 +51,41 @@
       "orange": "Laranja",
       "primary": "Primária",
       "success": "Sucesso",
+      "violet": "Violeta",
       "warning": "Aviso"
     },
     "copied": "Copiado!",
     "copy": "Copiar",
     "copy-angular": "Copiar Angular",
+    "copy-name": "Copiar nome",
     "copy-svg": "Copiar SVG",
     "customizer": "Personalizar",
     "customizer-note": "Ajuste a variante, a largura, a espessura e a cor aplicadas a todos os ícones renderizados nesta página.",
-    "description": "Explore todos os ícones nativos. Use a busca ou os filtros de categoria para encontrar um ícone e clique nele para ver como usar.",
+    "description": "Explore todos os ícones nativos. Use a busca ou os filtros de revisão para encontrar um ícone e clique nele para ver como usar.",
     "edit-in-studio": "Editar no studio",
     "explore": "Explorar ícones",
+    "fallback": "Fallback Outline",
+    "filter": {
+      "all": "Todos",
+      "animated": "Animados",
+      "label": "Revisão",
+      "legacy": "Legado",
+      "review-required": "Revisão requerida",
+      "reviewed": "Revisados",
+      "unreviewed": "Não revisados"
+    },
     "no-results": "Nenhum ícone corresponde à sua busca.",
+    "restore": "Restaurar autoral",
+    "restore-presentation": "Restaurar apresentação autoral",
     "result-count": "{{count}} ícones",
     "search-label": "Busca",
     "search-placeholder": "Buscar ícones por nome ou palavra-chave",
+    "secondary": {
+      "label": "Camada secundária",
+      "note": "Aplica-se apenas a secundárias Duotone autorais. Ignorado em arte legacy-unconfirmed e marcas.",
+      "unavailable": "A personalização secundária aplica-se apenas a secundárias Duotone autorais."
+    },
+    "secondary-opacity": "Opacidade secundária",
     "stroke": "Espessura",
     "title": "Ícones",
     "usage": "Como usar",

@@ -92,6 +92,9 @@ import {
   SOLARIS_RICH_TEXT_BLOCK_BOUNDARY_TAG_NAMES,
   SOLARIS_RICH_TEXT_INLINE_TAG_NAMES,
 } from '../functions/rich-text-editor.dom';
+
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_RICH_TEXT_EDITOR_ICONS } from '@educarehq/solaris-ui/icons';
 import type {
   SolarisRichTextActiveMark,
   SolarisRichTextAppearance,
@@ -143,6 +146,7 @@ import {
   styleUrls: ['./rich-text-editor.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
+    ...provideSolarisIconSet(SOLARIS_RICH_TEXT_EDITOR_ICONS),
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => SolarisRichTextEditorComponent),

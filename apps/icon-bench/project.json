@@ -1,0 +1,51 @@
+{
+  "name": "icon-bench",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "bench",
+  "sourceRoot": "apps/icon-bench/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/icon-bench/b0",
+        "browser": "apps/icon-bench/src/b0.main.ts",
+        "tsConfig": "apps/icon-bench/tsconfig.app.json",
+        "index": "apps/icon-bench/src/index.html",
+        "inlineStyleLanguage": "scss",
+        "stylePreprocessorOptions": {
+          "includePaths": ["packages/angular/src/styles"]
+        }
+      },
+      "configurations": {
+        "production": {},
+        "b0": {
+          "outputPath": "dist/apps/icon-bench/b0",
+          "browser": "apps/icon-bench/src/b0.main.ts"
+        },
+        "b1": {
+          "outputPath": "dist/apps/icon-bench/b1",
+          "browser": "apps/icon-bench/src/b1.main.ts"
+        },
+        "b15": {
+          "outputPath": "dist/apps/icon-bench/b15",
+          "browser": "apps/icon-bench/src/b15.main.ts"
+        },
+        "bc": {
+          "outputPath": "dist/apps/icon-bench/bc",
+          "browser": "apps/icon-bench/src/bc.main.ts"
+        },
+        "ba": {
+          "outputPath": "dist/apps/icon-bench/ba",
+          "browser": "apps/icon-bench/src/ba.main.ts"
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

@@ -12,6 +12,7 @@ import {
 } from '@angular/platform-server';
 import {
   SolarisIconComponent,
+  provideSolaris,
   provideSolarisTesting,
 } from '@educarehq/solaris-ui';
 
@@ -27,6 +28,7 @@ import {
     <solaris-icon name="check" variant="duotone" />
     <solaris-icon name="heart" variant="duotone" />
     <solaris-icon name="settings" variant="duotone" />
+    <solaris-icon name="cancel" variant="solid" />
     <solaris-icon name="google" />
     <solaris-icon name="info" [decorative]="false" ariaLabel="Information" />
     <solaris-icon name="check" [absoluteStrokeWidth]="true" />
@@ -43,6 +45,7 @@ async function renderIcons(): Promise<string> {
           providers: [
             provideClientHydration(),
             provideServerRendering(),
+            provideSolaris(),
             provideSolarisTesting(),
           ],
         },
@@ -69,24 +72,28 @@ describe('SolarisIconComponent SSR (Domino, no innerHTML)', () => {
     expect(html).toContain('viewBox="0 0 24 24"');
   });
 
-  it('should render dedicated solid art without a mask fallback', async () => {
+  it('should render dedicated solid art without geometric fallbacks', async () => {
     const html = await renderIcons();
     expect(html).toContain('data-variant="solid"');
-    expect(html).toContain(
-      'd="M19 21l-7-4-7 4V5a2 2 0 012-2h10a2 2 0 012 2v16z"',
-    );
+    expect(html).not.toContain('solaris-check-1-75-mask');
   });
 
-  it('should render the knockout mask fallback for stroke-only solid icons', async () => {
+  it('should resolve missing solid art to outline on the server', async () => {
+    const html = await renderIcons();
+    expect(html).toContain('data-effective-variant="outline"');
+  });
+
+  it('should render dedicated mask artwork with namespaced local references', async () => {
     const html = await renderIcons();
     expect(html).toContain('<mask');
-    expect(html).toContain('mask="url(#solaris-check-1-75-mask)"');
+    expect(html).toMatch(
+      /mask="url\(#solaris-icon-[A-Za-z0-9_-]+-cancel-solid-mask\)"/,
+    );
   });
 
   it('should render duotone layers on the server', async () => {
     const html = await renderIcons();
     expect(html).toContain('data-variant="duotone"');
-    expect(html).toContain('opacity="0.25"');
     expect(html).toContain('opacity="0.2"');
   });
 

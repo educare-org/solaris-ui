@@ -17,11 +17,15 @@ import { SOLARIS_DROPDOWN_NAVIGABLE_ITEM } from '../model/dropdown-menu-navigati
 import { SolarisDropdownSubmenuComponent } from './dropdown-submenu.component';
 import { SolarisTranslateService } from '../../../../services/translation';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_DROPDOWN_SUBMENU_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-dropdown-submenu-trigger',
   standalone: true,
   imports: [SolarisIconComponent],
   providers: [
+    ...provideSolarisIconSet(SOLARIS_DROPDOWN_SUBMENU_ICONS),
     {
       provide: SOLARIS_DROPDOWN_NAVIGABLE_ITEM,
       useExisting: forwardRef(() => SolarisDropdownSubmenuTriggerComponent),

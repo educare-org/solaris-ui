@@ -1,5 +1,6 @@
 {
   "icons": {
+    "absolute-stroke": "Grosor constante al escalar",
     "animated": {
       "menu-toggle": {
         "closed": "Menú cerrado",
@@ -8,6 +9,20 @@
         "title": "Menú / cerrar"
       },
       "title": "Controles animados"
+    },
+    "aria": {
+      "color-hex": "Color hexadecimal del icono",
+      "color-picker": "Selector de color del icono",
+      "secondary-opacity": "Opacidad secundaria",
+      "secondary-picker": "Selector de color secundaria",
+      "stroke": "Grosor del trazo del icono",
+      "width": "Ancho del icono"
+    },
+    "authored": "Autoral",
+    "availability": {
+      "all": "Todas las variantes",
+      "dedicated-only": "Solo dedicadas",
+      "label": "Disponibilidad"
     },
     "categories": "Categorías",
     "category": {
@@ -25,8 +40,10 @@
       "status": "Status",
       "theme": "Tema"
     },
+    "clear-filters": "Limpiar filtros",
     "close": "Cerrar panel de uso",
     "color": {
+      "accent": "Acento",
       "danger": "Peligro",
       "info": "Info",
       "inherit": "Heredar",
@@ -34,21 +51,41 @@
       "orange": "Naranja",
       "primary": "Primario",
       "success": "Éxito",
+      "violet": "Violeta",
       "warning": "Advertencia"
     },
     "copied": "¡Copiado!",
     "copy": "Copiar",
     "copy-angular": "Copiar Angular",
+    "copy-name": "Copiar nombre",
     "copy-svg": "Copiar SVG",
     "customizer": "Personalizador",
     "customizer-note": "Ajusta la variante, el ancho, el grosor y el color aplicados a cada icono mostrado en esta página.",
-    "description": "Explora todos los iconos integrados. Usa el cuadro de búsqueda o los filtros de categoría para encontrar un icono y haz clic en él para ver cómo usarlo.",
+    "description": "Explora todos los iconos integrados. Usa el cuadro de búsqueda o los filtros de revisión para encontrar un icono y haz clic en él para ver cómo usarlo.",
     "edit-in-studio": "Editar en el studio",
     "explore": "Explorar iconos",
+    "fallback": "Fallback Outline",
+    "filter": {
+      "all": "Todos",
+      "animated": "Animado",
+      "label": "Revisión",
+      "legacy": "Legado",
+      "review-required": "Revisión requerida",
+      "reviewed": "Revisados",
+      "unreviewed": "No revisados"
+    },
     "no-results": "Ningún icono coincide con tu búsqueda.",
+    "restore": "Restaurar autoral",
+    "restore-presentation": "Restaurar presentación autoral",
     "result-count": "{{count}} iconos",
     "search-label": "Buscar",
     "search-placeholder": "Buscar iconos por nombre o palabra clave",
+    "secondary": {
+      "label": "Capa secundaria",
+      "note": "Aplica solo a secundarias Duotone autorales. Ignorado en arte legacy-unconfirmed y marcas.",
+      "unavailable": "La personalización secundaria aplica solo a secundarias Duotone autorales."
+    },
+    "secondary-opacity": "Opacidad secundaria",
     "stroke": "Grosor",
     "title": "Iconos",
     "usage": "Uso",

@@ -112,9 +112,7 @@ describe('independent artifacts', () => {
     for (const icon of compiled.icons) {
       expect(icon.availability.outline).toBe('dedicated');
       for (const variant of ['solid', 'duotone']) {
-        expect(['dedicated', 'synthetic', 'absent']).toContain(
-          icon.availability[variant],
-        );
+        expect(['dedicated', 'absent']).toContain(icon.availability[variant]);
       }
       for (const [variant, artwork] of Object.entries(icon.artworks)) {
         dedicated += 1;
@@ -135,12 +133,12 @@ describe('independent artifacts', () => {
     );
     expect(byName.get('bookmark').availability).toEqual({
       outline: 'dedicated',
-      solid: 'synthetic',
-      duotone: 'synthetic',
+      solid: 'absent',
+      duotone: 'absent',
     });
     expect(byName.get('contrast').availability).toEqual({
       outline: 'dedicated',
-      solid: 'synthetic',
+      solid: 'absent',
       duotone: 'dedicated',
     });
     expect(byName.get('google').availability).toEqual({
@@ -162,11 +160,7 @@ describe('independent artifacts', () => {
     const byName = new Map(
       variants.icons.map(/** @param {any} icon */ (icon) => [icon.name, icon]),
     );
-    expect(byName.get('bookmark').effectiveVariants).toEqual([
-      'outline',
-      'solid',
-      'duotone',
-    ]);
+    expect(byName.get('bookmark').effectiveVariants).toEqual(['outline']);
     expect(byName.get('check').effectiveVariants).toEqual(['outline']);
     expect(byName.get('google').effectiveVariants).toEqual(['outline']);
     for (const icon of variants.icons) {
@@ -255,8 +249,8 @@ describe('independent artifacts', () => {
     );
     expect(manifest.concepts).toBe(227);
     expect(manifest.dedicatedArtworks).toBe(582);
-    expect(manifest.syntheticSolid).toBe(2);
-    expect(manifest.syntheticDuotone).toBe(1);
+    expect(manifest.syntheticSolid).toBe(0);
+    expect(manifest.syntheticDuotone).toBe(0);
     expect(manifest.files).toHaveLength(6);
     for (const record of manifest.files) {
       const content = files.get(record.path);

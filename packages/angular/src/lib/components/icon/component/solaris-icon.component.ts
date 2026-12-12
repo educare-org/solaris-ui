@@ -1,41 +1,44 @@
 import {
   Component,
+  computed,
   inject,
   input,
-  computed,
+  isDevMode,
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 
+import { SOLARIS_ICONS_CONFIG } from '../../../services/icon/token/solaris-icon.tokens';
 import {
-  SolarisIconRegistryService,
-  SOLARIS_ICONS_CONFIG,
-  SOLARIS_SOLID_SVG,
-  SOLARIS_DUOTONE_SVG,
-  iconElementsToNodes,
-  sanitizedInnerToNodes,
-  type SolarisIconSvgNode,
-  SolarisIconVariant,
-  SvgElement,
-} from '../../../services/icon';
+  SOLARIS_ICON_DIAGNOSTICS,
+  SOLARIS_ICON_STRICT_RESOLUTION,
+} from '../../../services/icon/token/solaris-icon-consumption.tokens';
+import type { SolarisIconRenderConcept } from '../../../services/icon/model/solaris-icon-render.types';
+import type { SolarisIconSvgNode } from '../../../services/icon/service/solaris-icon-nodes';
+import type { SolarisIconVariant } from '../../../services/icon/model/solaris-icon-variant.types';
+import { SolarisIconRegistryService } from '../../../services/icon/service/solaris-icon-registry.service';
+import {
+  resolveSolarisIconVariant,
+  resolveSolarisRegisteredIcon,
+  type SolarisIconResolution,
+  type SolarisIconResolutionDiagnostic,
+} from '../../../services/icon/service/solaris-icon-resolution';
+import {
+  buildRenderView,
+  detectOwnColors,
+} from '../../../services/icon/service/solaris-icon-render';
+import { SolarisIconInstanceIds } from '../../../services/icon/service/solaris-icon-id';
+import { SOLARIS_ICON_DEFINITIONS } from '../../../services/icon/token/solaris-icon-definitions.tokens';
 
 interface IconViewModel {
   viewBox: string;
   fill: string | null;
   stroke: string | null;
-  strokeWidth: number | null;
+  strokeWidth: string | number | null;
   linecap: string;
   linejoin: string;
   variant: SolarisIconVariant;
   nodes: SolarisIconSvgNode[];
-}
-
-function parseViewBoxSize(viewBox: string): { w: number; h: number } {
-  const parts = viewBox.trim().split(/\s+/).map(Number);
-  if (parts.length === 4 && parts.every((n) => Number.isFinite(n))) {
-    return { w: parts[2], h: parts[3] };
-  }
-  return { w: 24, h: 24 };
 }
 
 const NO_VARIANT_ICONS = new Set([
@@ -46,10 +49,6 @@ const NO_VARIANT_ICONS = new Set([
   'ellipsis-vertical',
   'grip-vertical',
 ]);
-
-const VECTOR_EFFECT_ATTRS: Record<string, string> = {
-  'vector-effect': 'non-scaling-stroke',
-};
 
 @Component({
   selector: 'solaris-icon',
@@ -62,67 +61,71 @@ const VECTOR_EFFECT_ATTRS: Record<string, string> = {
     '[style.width]': 'sizeCss()',
     '[style.height]': 'sizeCss()',
     '[attr.data-variant]': 'resolvedVariant()',
+    '[attr.data-effective-variant]': 'effectiveVariant()',
+    '[attr.data-unavailable]': 'isUnavailable() ? "" : null',
   },
 })
 export class SolarisIconComponent {
   private readonly registry = inject(SolarisIconRegistryService);
   private readonly config = inject(SOLARIS_ICONS_CONFIG, { optional: true });
+  private readonly strictResolution =
+    inject(SOLARIS_ICON_STRICT_RESOLUTION, { optional: true }) ?? false;
+  private readonly diagnosticsHandler = inject(SOLARIS_ICON_DIAGNOSTICS, {
+    optional: true,
+  });
+  private readonly instanceIds = inject(SolarisIconInstanceIds);
+  private readonly idPrefix = `${this.instanceIds.next()}`;
+  private readonly warnedDiagnostics = new Set<string>();
+  // Shared immutable provisioned definitions for this injector. The arrays
+  // and concepts are frozen at provision time and shared by reference across
+  // component instances; this component never copies, re-freezes, or merges
+  // the full collection, it only scans for its own name with local priority.
+  private readonly definitionSets =
+    inject(SOLARIS_ICON_DEFINITIONS, { optional: true }) ?? [];
 
   readonly name = input.required<string>();
   readonly variant = input<SolarisIconVariant>();
   readonly size = input<number | string>();
   readonly strokeWidth = input<number>();
   readonly absoluteStrokeWidth = input(false);
+  readonly secondaryColor = input<string>();
+  readonly secondaryOpacity = input<number>();
   readonly ariaLabel = input<string>();
   readonly decorative = input(true);
   readonly inheritColor = input<boolean>(true);
 
-  protected readonly definition = computed(() =>
-    this.registry.getIcon(this.name()),
-  );
+  protected readonly renderConcept = computed<
+    SolarisIconRenderConcept | undefined
+  >(() => {
+    const iconName = this.name();
+    return (
+      this.findLocalConcept(iconName) ??
+      this.registry.getRenderConcept(iconName)
+    );
+  });
 
   readonly resolvedVariant = computed<SolarisIconVariant>(
     () => this.variant() ?? this.config?.defaultVariant ?? 'outline',
   );
 
+  readonly effectiveVariant = computed<SolarisIconVariant | null>(
+    () => this.resolution().resolved,
+  );
+
+  readonly isFallback = computed(() => {
+    const resolution = this.resolution();
+    return resolution.fallback && resolution.available;
+  });
+
+  readonly isUnavailable = computed(() => !this.resolution().available);
+
   protected readonly sizeCss = computed<string | null>(() => {
     const size = this.size() ?? this.config?.defaultSize ?? null;
     if (size === null || size === undefined) return null;
+    // Exception: arbitrary CSS values are forbidden by default — icon size
+    // accepts developer-provided strings and relies on Angular's style
+    // sanitization, which drops unsafe values instead of executing them.
     return typeof size === 'number' ? `${size}px` : size;
-  });
-
-  protected readonly resolvedStrokeWidth = computed(
-    () =>
-      this.strokeWidth() ??
-      this.config?.defaultStrokeWidth ??
-      this.definition()?.strokeWidth ??
-      2,
-  );
-
-  protected readonly hasOwnColors = computed(() => {
-    const icon = this.definition();
-    if (!icon) return false;
-    if (icon.fill && icon.fill !== 'none') {
-      return true;
-    }
-    const elements = icon.elements ?? [];
-    if (elements.length === 0) return false;
-    return elements.every(
-      (el: SvgElement) =>
-        'fill' in el &&
-        !!(el as { fill?: string }).fill &&
-        (el as { fill?: string }).fill !== 'none',
-    );
-  });
-
-  readonly isFallback = computed(() => {
-    const icon = this.definition();
-    if (!icon || this.hasOwnColors()) return false;
-    if (NO_VARIANT_ICONS.has(icon.name)) return false;
-    const requested = this.resolvedVariant();
-    if (requested === 'outline') return false;
-    if (requested === 'solid') return !(icon.name in SOLARIS_SOLID_SVG);
-    return !(icon.name in SOLARIS_DUOTONE_SVG);
   });
 
   protected readonly isHidden = computed(() => this.decorative());
@@ -132,211 +135,113 @@ export class SolarisIconComponent {
   );
 
   protected readonly viewModel = computed<IconViewModel | undefined>(() => {
-    const icon = this.definition();
-    if (!icon) return undefined;
-    const requested = this.resolvedVariant();
-    const variant = NO_VARIANT_ICONS.has(icon.name) ? 'outline' : requested;
-    const strokeWidth = this.resolvedStrokeWidth();
-    const linecap = icon.strokeLinecap ?? 'round';
-    const linejoin = icon.strokeLinejoin ?? 'round';
-    const elementNodes = iconElementsToNodes(icon.elements);
-    const withVectorEffect =
-      this.absoluteStrokeWidth() &&
-      variant === 'outline' &&
-      !this.hasOwnColors();
-
-    if (this.hasOwnColors()) {
-      return {
-        viewBox: icon.viewBox,
-        fill: icon.fill ?? null,
-        stroke: 'none',
-        strokeWidth: 0,
-        linecap,
-        linejoin,
-        variant,
-        nodes: elementNodes,
-      };
+    const concept = this.renderConcept();
+    const resolution = this.resolution();
+    if (!concept || !resolution.available || resolution.resolved === null) {
+      return undefined;
     }
-
-    if (variant === 'solid') {
-      const solidInner = SOLARIS_SOLID_SVG[icon.name];
-      if (solidInner !== undefined) {
-        return {
-          viewBox: icon.viewBox,
-          fill: 'currentColor',
-          stroke: 'currentColor',
-          strokeWidth,
-          linecap,
-          linejoin,
-          variant,
-          nodes: sanitizedInnerToNodes(solidInner),
-        };
-      }
-      return {
-        viewBox: icon.viewBox,
-        fill: null,
-        stroke: null,
-        strokeWidth: null,
-        linecap,
-        linejoin,
-        variant,
-        nodes: this.knockoutNodes(
-          icon.name,
-          icon.viewBox,
-          elementNodes,
-          strokeWidth,
-        ),
-      };
-    }
-
-    if (variant === 'duotone') {
-      const duotoneInner = SOLARIS_DUOTONE_SVG[icon.name];
-      if (duotoneInner !== undefined) {
-        // Exception: explanatory-comments - dedicated Duotone inners rely on inherited root paint for bare primary repaints; without it they fall back to SVG black fill.
-        const stroke = this.inheritColor()
-          ? (icon.stroke ?? 'currentColor')
-          : 'none';
-        return {
-          viewBox: icon.viewBox,
-          fill: icon.fill ?? 'none',
-          stroke,
-          strokeWidth: stroke === 'none' ? 0 : strokeWidth,
-          linecap,
-          linejoin,
-          variant,
-          nodes: sanitizedInnerToNodes(duotoneInner),
-        };
-      }
-      return {
-        viewBox: icon.viewBox,
-        fill: null,
-        stroke: null,
-        strokeWidth: null,
-        linecap,
-        linejoin,
-        variant,
-        nodes: this.duotoneFallbackNodes(
-          icon.viewBox,
-          elementNodes,
-          strokeWidth,
-        ),
-      };
-    }
-
-    const nodes =
-      withVectorEffect && elementNodes.length > 0
-        ? [
-            {
-              tag: 'g' as const,
-              attrs: { ...VECTOR_EFFECT_ATTRS },
-              children: elementNodes,
-            },
-          ]
-        : elementNodes;
-    const stroke = this.inheritColor()
-      ? (icon.stroke ?? 'currentColor')
-      : 'none';
+    const artwork = concept.artworks[resolution.resolved];
+    if (!artwork) return undefined;
+    const view = buildRenderView({
+      artwork,
+      strokeWidth: this.strokeWidth(),
+      defaultStrokeWidth: this.config?.defaultStrokeWidth,
+      inheritColor: this.inheritColor(),
+      vectorEffectWrap:
+        this.absoluteStrokeWidth() &&
+        resolution.resolved === 'outline' &&
+        !this.hasOwnColors(),
+      secondaryColor: this.secondaryColor(),
+      secondaryOpacity: this.secondaryOpacity(),
+      idPrefix: this.idPrefix,
+    });
     return {
-      viewBox: icon.viewBox,
-      fill: icon.fill ?? 'none',
-      stroke,
-      strokeWidth: stroke === 'none' ? 0 : strokeWidth,
-      linecap,
-      linejoin,
-      variant,
-      nodes,
+      viewBox: view.viewBox,
+      fill: view.root['fill'] ?? null,
+      stroke: view.root['stroke'] ?? null,
+      strokeWidth: view.root['stroke-width'] ?? null,
+      linecap: view.root['stroke-linecap'] ?? 'round',
+      linejoin: view.root['stroke-linejoin'] ?? 'round',
+      variant: resolution.resolved,
+      nodes: view.nodes as unknown as SolarisIconSvgNode[],
     };
   });
 
-  private knockoutNodes(
-    name: string,
-    viewBox: string,
-    lineNodes: SolarisIconSvgNode[],
-    strokeWidth: number,
-  ): SolarisIconSvgNode[] {
-    const { w, h } = parseViewBoxSize(viewBox);
-    const rx = Math.round((Math.min(w, h) / 6) * 100) / 100;
-    const id = `solaris-${name.replace(/[^a-z0-9-]/gi, '')}-${String(strokeWidth).replace('.', '-')}-mask`;
-    const size = { w: String(w), h: String(h), rx: String(rx) };
-    // SOLARIS_TOKEN_EXCEPTION: mask constants (#fff visible, #000 hidden) are luminance values required by SVG mask semantics, not theme colors.
-    return [
-      {
-        tag: 'mask',
-        attrs: { id },
-        children: [
-          {
-            tag: 'rect',
-            attrs: {
-              x: '0',
-              y: '0',
-              width: size.w,
-              height: size.h,
-              rx: size.rx,
-              fill: '#fff',
-            },
-            children: [],
-          },
-          {
-            tag: 'g',
-            attrs: {
-              fill: 'none',
-              stroke: '#000',
-              'stroke-width': String(strokeWidth),
-              'stroke-linecap': 'round',
-              'stroke-linejoin': 'round',
-            },
-            children: lineNodes,
-          },
-        ],
-      },
-      {
-        tag: 'rect',
-        attrs: {
-          x: '0',
-          y: '0',
-          width: size.w,
-          height: size.h,
-          rx: size.rx,
-          fill: 'currentColor',
-          mask: `url(#${id})`,
-        },
-        children: [],
-      },
-    ];
+  protected readonly hasOwnColors = computed(() => {
+    const concept = this.renderConcept();
+    const resolution = this.resolution();
+    const artwork =
+      concept?.artworks[resolution.resolved ?? 'outline'] ??
+      concept?.artworks['outline'];
+    if (!artwork) return false;
+    return detectOwnColors(artwork.nodes, artwork.root);
+  });
+
+  private findLocalConcept(name: string): SolarisIconRenderConcept | undefined {
+    for (const set of this.definitionSets) {
+      for (const concept of set) {
+        if (concept.name === name) return concept;
+      }
+    }
+    return undefined;
   }
 
-  private duotoneFallbackNodes(
-    viewBox: string,
-    lineNodes: SolarisIconSvgNode[],
-    strokeWidth: number,
-  ): SolarisIconSvgNode[] {
-    const { w, h } = parseViewBoxSize(viewBox);
-    const rx = Math.round((Math.min(w, h) / 6) * 100) / 100;
-    const lineAttrs: Record<string, string> = {
-      fill: 'none',
-      stroke: 'currentColor',
-      'stroke-width': String(strokeWidth),
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round',
-    };
-    if (this.absoluteStrokeWidth()) {
-      Object.assign(lineAttrs, VECTOR_EFFECT_ATTRS);
-    }
-    return [
-      {
-        tag: 'rect',
-        attrs: {
-          x: '0',
-          y: '0',
-          width: String(w),
-          height: String(h),
-          rx: String(rx),
-          fill: 'currentColor',
-          opacity: '0.2',
+  private readonly resolution = computed<SolarisIconResolution>(() => {
+    const iconName = this.name();
+    const requested = NO_VARIANT_ICONS.has(iconName)
+      ? 'outline'
+      : this.resolvedVariant();
+    const local = this.findLocalConcept(iconName);
+    if (local !== undefined) {
+      const resolution = resolveSolarisIconVariant(
+        local.availability,
+        requested,
+        {
+          strict: this.strictResolution,
         },
-        children: [],
-      },
-      { tag: 'g', attrs: lineAttrs, children: lineNodes },
-    ];
+      );
+      if (resolution.reason === 'fallback-outline') {
+        this.emitDiagnostic({
+          code: 'solaris.icon.variant-fallback',
+          concept: iconName,
+          requested,
+          resolved: resolution.resolved,
+          strict: this.strictResolution,
+        });
+      } else if (resolution.reason === 'strict-unavailable') {
+        this.emitDiagnostic({
+          code: 'solaris.icon.variant-unavailable',
+          concept: iconName,
+          requested,
+          resolved: null,
+          strict: this.strictResolution,
+        });
+      }
+      return resolution;
+    }
+    return resolveSolarisRegisteredIcon({
+      knownNames: this.registry.knownNames,
+      availabilityByName: this.registry.availabilityByName,
+      name: iconName,
+      requested,
+      options: { strict: this.strictResolution },
+      onDiagnostic: (event) => this.emitDiagnostic(event),
+    });
+  });
+
+  private emitDiagnostic(event: SolarisIconResolutionDiagnostic): void {
+    if (this.diagnosticsHandler) {
+      this.diagnosticsHandler(event);
+      return;
+    }
+    if (!isDevMode()) return;
+    const key = `${event.code}:${event.concept}:${String(event.requested)}`;
+    if (this.warnedDiagnostics.has(key)) return;
+    this.warnedDiagnostics.add(key);
+    const shown =
+      event.resolved === null ? 'unavailable' : `showing "${event.resolved}"`;
+    console.warn(
+      `[solaris-icon] ${event.code}: "${event.concept}" requested "${String(event.requested)}", ${shown}.`,
+    );
   }
 }

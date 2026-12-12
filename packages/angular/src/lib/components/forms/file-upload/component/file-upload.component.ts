@@ -63,6 +63,9 @@ import { SolarisIconComponent } from '../../../icon';
 
 import { SolarisFileListComponent } from './file-list.component';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_FILE_UPLOAD_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-file-upload',
   standalone: true,
@@ -77,6 +80,7 @@ import { SolarisFileListComponent } from './file-list.component';
     SolarisFormSuffixActionDirective,
   ],
   providers: [
+    ...provideSolarisIconSet(SOLARIS_FILE_UPLOAD_ICONS),
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => SolarisFileUploadComponent),

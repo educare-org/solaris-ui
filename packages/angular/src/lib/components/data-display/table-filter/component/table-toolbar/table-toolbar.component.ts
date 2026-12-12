@@ -140,6 +140,9 @@ import {
 } from './table-toolbar-slots.directive';
 import { SolarisTableToolbarSheetComponent } from '../table-toolbar-sheet/table-toolbar-sheet.component';
 
+import { provideSolarisIconSet } from '../../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_TABLE_TOOLBAR_ICONS } from '@educarehq/solaris-ui/icons';
+
 interface PersistedToolbarState {
   readonly filter?: Partial<SolarisTableFilterState>;
   readonly selectedViewId?: string | null;
@@ -148,6 +151,7 @@ interface PersistedToolbarState {
 @Component({
   selector: 'solaris-table-toolbar',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_TABLE_TOOLBAR_ICONS)],
   imports: [
     NgTemplateOutlet,
     SolarisIconComponent,

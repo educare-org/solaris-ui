@@ -14,9 +14,13 @@ import { formatFileSize } from '../model/upload-state';
 
 import type { SolarisFileUploadItem } from '../model/file-upload.types';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_FILE_LIST_ITEM_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-file-list-item',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_FILE_LIST_ITEM_ICONS)],
   imports: [SolarisProgressComponent, SolarisIconComponent],
   templateUrl: './file-list-item.component.html',
   styleUrls: ['./file-list-item.component.scss'],

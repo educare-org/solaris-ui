@@ -32,9 +32,13 @@ import {
   SolarisOptionTrailingDirective,
 } from '../directives/option-slots.directive';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_OPTION_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-option',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_OPTION_ICONS)],
   imports: [SolarisIconComponent],
   templateUrl: './option.component.html',
   styleUrls: ['./option.component.scss'],

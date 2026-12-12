@@ -32,7 +32,7 @@
             step="4"
             [value]="iconWidth()"
             (input)="onWidthChange($event)"
-            aria-label="Icon width"
+            [attr.aria-label]="'icons.aria.width' | translate"
           />
           <code class="icons-showcase__customizer-value"
             >{{ iconWidthCss() }}</code
@@ -69,13 +69,34 @@
             min="1"
             max="3"
             step="0.25"
-            [value]="iconStrokeWidth()"
+            [value]="iconStrokeWidth() ?? 1.75"
             (input)="onStrokeChange($event)"
-            aria-label="Icon stroke width"
+            [attr.aria-label]="'icons.aria.stroke' | translate"
           />
           <code class="icons-showcase__customizer-value"
-            >{{ iconStrokeWidth() }}</code
+            >{{ iconStrokeWidth() === undefined ? ('icons.authored' | translate)
+            : iconStrokeWidth() }}</code
           >
+        </div>
+        <div class="icons-showcase__customizer-row">
+          <label class="icons-showcase__customizer-check">
+            <input
+              type="checkbox"
+              [checked]="absoluteStrokeWidth()"
+              (change)="onAbsoluteChange($event)"
+            />
+            {{ 'icons.absolute-stroke' | translate }}
+          </label>
+          <button
+            type="button"
+            solaris-button
+            appearance="ghost"
+            size="sm"
+            (click)="restoreStroke()"
+            [disabled]="iconStrokeWidth() === undefined"
+          >
+            {{ 'icons.restore' | translate }}
+          </button>
         </div>
       </div>
 
@@ -115,17 +136,99 @@
             [value]="colorHex()"
             [style.background]="colorHex()"
             (input)="onColorPicker($event)"
-            aria-label="Icon color picker"
+            [attr.aria-label]="'icons.aria.color-picker' | translate"
           />
           <input
             solaris-input
             density="compact"
             [value]="colorHex()"
-            aria-label="Icon color hex"
+            [attr.aria-label]="'icons.aria.color-hex' | translate"
             (change)="onHexChange($event)"
             class="icons-showcase__customizer-hex"
           />
         </div>
+      </div>
+
+      <div class="icons-showcase__customizer-field">
+        <span
+          class="icons-showcase__customizer-label"
+          id="icons-secondary-label"
+        >
+          {{ 'icons.secondary.label' | translate }}
+        </span>
+        <p class="icons-showcase__customizer-note">
+          {{ 'icons.secondary.note' | translate }}
+        </p>
+        <div class="icons-showcase__customizer-row">
+          <input
+            type="color"
+            class="icons-showcase__customizer-picker"
+            [value]="secondaryHex()"
+            [disabled]="!isSecondaryGloballyApplicable()"
+            (input)="onSecondaryPicker($event)"
+            [attr.aria-label]="'icons.aria.secondary-picker' | translate"
+          />
+          <button
+            type="button"
+            solaris-button
+            appearance="ghost"
+            size="sm"
+            (click)="selectSecondaryColor(undefined)"
+            [disabled]="secondaryColor() === undefined"
+          >
+            {{ 'icons.authored' | translate }}
+          </button>
+        </div>
+        <label
+          class="icons-showcase__customizer-label"
+          for="icons-secondary-opacity"
+        >
+          {{ 'icons.secondary-opacity' | translate }}
+        </label>
+        <div class="icons-showcase__customizer-range">
+          <input
+            id="icons-secondary-opacity"
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            [value]="secondaryOpacity() ?? 0.2"
+            [disabled]="!isSecondaryGloballyApplicable()"
+            (input)="onSecondaryOpacityChange($event)"
+            [attr.aria-label]="'icons.aria.secondary-opacity' | translate"
+          />
+          <code class="icons-showcase__customizer-value"
+            >{{ secondaryOpacity() === undefined ? ('icons.authored' |
+            translate) : secondaryOpacity() }}</code
+          >
+        </div>
+        <div class="icons-showcase__customizer-row">
+          <button
+            type="button"
+            solaris-button
+            appearance="ghost"
+            size="sm"
+            (click)="restoreSecondary()"
+            [disabled]="
+              secondaryColor() === undefined &&
+              secondaryOpacity() === undefined
+            "
+          >
+            {{ 'icons.restore' | translate }}
+          </button>
+        </div>
+      </div>
+
+      <div class="icons-showcase__customizer-field">
+        <button
+          type="button"
+          solaris-button
+          appearance="tonal"
+          size="sm"
+          (click)="restorePresentation()"
+        >
+          {{ 'icons.restore-presentation' | translate }}
+        </button>
       </div>
     </aside>
     }
@@ -148,6 +251,7 @@
             type="search"
             solaris-input
             density="compact"
+            [value]="query()"
             (input)="onSearch($event)"
             [placeholder]="'icons.search-placeholder' | translate"
             [attr.aria-label]="'icons.search-placeholder' | translate"
@@ -157,22 +261,73 @@
 
         <solaris-tabs
           appearance="pills"
-          [(value)]="selectedCategory"
-          [ariaLabel]="'icons.categories' | translate"
+          [(value)]="activeFilter"
+          [ariaLabel]="'icons.filter.label' | translate"
         >
-          <solaris-tab value="all" [labelKey]="'icons.category.all'">
-          </solaris-tab>
-          @for (category of categories; track category.id) {
           <solaris-tab
-            [value]="category.id"
-            [labelKey]="'icons.category.' + category.id"
+            value="all"
+            [label]="
+              ('icons.filter.all' | translate) + ' (' + iconCounts.total + ')'
+            "
           ></solaris-tab>
-          }
           <solaris-tab
-            [value]="animatedCategory"
-            labelKey="icons.category.animated"
+            value="reviewed"
+            [label]="
+              ('icons.filter.reviewed' | translate) +
+              ' (' +
+              iconCounts.reviewed +
+              ')'
+            "
+          ></solaris-tab>
+          <solaris-tab
+            value="legacy"
+            [label]="
+              ('icons.filter.legacy' | translate) +
+              ' (' +
+              iconCounts.legacy +
+              ')'
+            "
+          ></solaris-tab>
+          <solaris-tab
+            value="unreviewed"
+            [label]="
+              ('icons.filter.unreviewed' | translate) +
+              ' (' +
+              iconCounts.unreviewed +
+              ')'
+            "
+          ></solaris-tab>
+          <solaris-tab
+            value="review-required"
+            [label]="
+              ('icons.filter.review-required' | translate) +
+              ' (' +
+              iconCounts.reviewRequired +
+              ')'
+            "
+          ></solaris-tab>
+          <solaris-tab
+            value="animated"
+            [label]="'icons.filter.animated' | translate"
           ></solaris-tab>
         </solaris-tabs>
+
+        @if (!isAnimatedCategory()) {
+        <solaris-tabs
+          appearance="pills"
+          [(value)]="availabilityFilter"
+          [ariaLabel]="'icons.availability.label' | translate"
+        >
+          <solaris-tab
+            value="all"
+            [label]="'icons.availability.all' | translate"
+          ></solaris-tab>
+          <solaris-tab
+            value="dedicated-only"
+            [label]="'icons.availability.dedicated-only' | translate"
+          ></solaris-tab>
+        </solaris-tabs>
+        }
       </div>
 
       @if (isAnimatedCategory()) {
@@ -231,29 +386,63 @@
           solaris-button
           appearance="tonal"
           class="icons-showcase__item"
+          [class.icons-showcase__item--fallback]="isFallback(icon)"
           [attr.aria-pressed]="selectedIcon() === icon.name"
           [attr.aria-label]="icon.name"
+          [attr.title]="icon.name"
           (click)="selectIcon(icon.name)"
         >
           <solaris-icon
             [name]="icon.name"
             [variant]="selectedVariant()"
+            [size]="iconWidth()"
             [strokeWidth]="iconStrokeWidth()"
+            [absoluteStrokeWidth]="absoluteStrokeWidth()"
+            [secondaryColor]="secondaryColor()"
+            [secondaryOpacity]="secondaryOpacity()"
             [decorative]="true"
             class="icons-showcase__item-icon"
-            [style.width]="iconWidthCss()"
-            [style.height]="iconWidthCss()"
             [style.color]="iconColor() ?? null"
           />
           <code class="icons-showcase__item-name">{{ icon.name }}</code>
+          @if (isFallback(icon)) {
+          <span class="icons-showcase__item-badge"
+            >{{ 'icons.fallback' | translate }}</span
+          >
+          } @else {
+          <span class="icons-showcase__item-badge"
+            >{{ effectiveVariant(icon) }}</span
+          >
+          }
         </button>
         } @empty {
-        <p class="icons-showcase__empty">
-          {{ 'icons.no-results' | translate }}
-        </p>
+        <div class="icons-showcase__empty">
+          <p>{{ 'icons.no-results' | translate }}</p>
+          <button
+            type="button"
+            solaris-button
+            appearance="tonal"
+            size="sm"
+            (click)="clearFilters()"
+          >
+            {{ 'icons.clear-filters' | translate }}
+          </button>
+        </div>
         }
       </div>
-      }
+      @if (hasActiveFilters() && icons().length > 0) {
+      <div class="icons-showcase__clear">
+        <button
+          type="button"
+          solaris-button
+          appearance="ghost"
+          size="sm"
+          (click)="clearFilters()"
+        >
+          {{ 'icons.clear-filters' | translate }}
+        </button>
+      </div>
+      } }
     </section>
   </div>
 </div>

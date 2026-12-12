@@ -8,6 +8,8 @@ export type {
   SolarisIconConcept,
   SolarisIconVariantArtwork,
 } from './icon-compiled.types';
+export type { SolarisIconRenderConcept } from './icon-render-concept.types';
+export { toRenderConcept } from './icon-render-concept.types';
 export type {
   SolarisIconRootPresentation,
   SolarisIconSvgAttributes,

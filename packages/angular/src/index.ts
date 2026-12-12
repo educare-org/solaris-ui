@@ -14,6 +14,7 @@ export type {
 } from './lib/services/translation/model/solaris-translation.types';
 
 export { provideSolarisAccessibilityTesting } from './lib/services/accessibility/testing/solaris-accessibility-testing.provider';
+export { provideSolarisAccessibility } from './lib/services/accessibility/provider/provide-solaris-accessibility';
 export type { SolarisAccessibilityConfig } from './lib/services/accessibility/model/solaris-accessibility-config.interface';
 export { SolarisVisuallyHiddenDirective } from './lib/services/accessibility/directives/visually-hidden.directive';
 export { SolarisAccessibilityService } from './lib/services/accessibility/service/solaris-accessibility.service';
@@ -21,6 +22,7 @@ export type { SolarisReducedMotionState } from './lib/services/accessibility/mod
 export { SOLARIS_ACCESSIBILITY_CONFIG } from './lib/services/accessibility/token/solaris-accessibility.tokens';
 
 export { provideSolarisThemeTesting } from './lib/services/theme/testing/solaris-theme-testing.provider';
+export { provideSolarisTheme } from './lib/services/theme/provider/provide-solaris-theme';
 export type { SolarisThemeConfig } from './lib/services/theme/model/solaris-theme-config.interface';
 export type {
   SolarisColorScheme,
@@ -38,6 +40,10 @@ export { SolarisAnimatedIconComponent } from './lib/components/icon/component/so
 export type { SolarisAnimatedIconName } from './lib/components/icon/model/icon.types';
 export { SolarisIconRegistryService } from './lib/services/icon/service/solaris-icon-registry.service';
 export {
+  isValidSolarisIconDefinition,
+  renderConceptToLegacyDefinition,
+} from './lib/services/icon/service/solaris-icon-registry.service';
+export {
   sanitizeIconSvgInner,
   isSafeIconSvgInner,
 } from './lib/services/icon/service/solaris-icon-sanitizer';
@@ -51,6 +57,38 @@ export type {
   SolarisIconSvgNodeTag,
 } from './lib/services/icon/service/solaris-icon-nodes';
 export { SOLARIS_ICONS_CONFIG } from './lib/services/icon/token/solaris-icon.tokens';
+export {
+  SOLARIS_ICON_DIAGNOSTICS,
+  SOLARIS_ICON_STRICT_RESOLUTION,
+} from './lib/services/icon/token/solaris-icon-consumption.tokens';
+export type { SolarisIconConsumptionConfig } from './lib/services/icon/token/solaris-icon-consumption.tokens';
+export { provideSolarisIconConsumption } from './lib/services/icon/provider/provide-solaris-icon-consumption';
+export { provideSolarisIcons } from './lib/services/icon/provider/provide-solaris-icons';
+export { provideSolarisIconSet } from './lib/services/icon/provider/provide-solaris-icon-set';
+export {
+  SOLARIS_ICON_CATALOG,
+  SOLARIS_ICON_DEFINITIONS,
+} from './lib/services/icon/token/solaris-icon-definitions.tokens';
+export {
+  resolveSolarisIconVariant,
+  resolveSolarisRegisteredIcon,
+} from './lib/services/icon/service/solaris-icon-resolution';
+export {
+  isKnownConceptName,
+  resolveIconVariant,
+  resolveRegisteredIcon,
+} from './lib/services/icon/service/solaris-icon-resolution';
+export type {
+  SolarisAngularResolutionInput,
+  SolarisIconDiagnosticCode,
+  SolarisIconDiagnosticHandler,
+  SolarisIconResolution,
+  SolarisIconResolutionDiagnostic,
+  SolarisIconResolutionOptions,
+  SolarisIconResolutionProvenance,
+  SolarisIconResolutionReason,
+  SolarisIconVariantAvailability,
+} from './lib/services/icon/service/solaris-icon-resolution';
 export { SOLARIS_BUILT_IN_ICONS } from './lib/services/icon/icons/solaris-built-in-icons';
 export { SOLARIS_ICONS_METADATA } from './lib/services/icon/icons/generated/solaris-icons-metadata';
 export { SOLARIS_SOLID_SVG } from './lib/services/icon/icons/generated/solaris-icons-solid-svg';
@@ -70,6 +108,15 @@ export type {
   SolarisIconName,
   SolarisBuiltInIcon,
 } from './lib/services/icon/model/solaris-icon.types';
+export type {
+  SolarisIconRenderArtwork,
+  SolarisIconRenderConcept,
+  SolarisIconRenderConceptAvailability,
+  SolarisIconRenderNode,
+  SolarisIconRenderNodeSemantics,
+  SolarisIconRenderNodeTag,
+  SolarisIconRenderSemanticsProvenance,
+} from './lib/services/icon/model/solaris-icon-render.types';
 export type {
   SolarisIconVariant,
   SolarisIconClass,

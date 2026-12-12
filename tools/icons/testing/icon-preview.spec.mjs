@@ -165,12 +165,12 @@ describe('interactive preview', () => {
     }
   });
 
-  it('differentiates dedicated, synthetic, and absent without fallbacks', () => {
+  it('differentiates dedicated and absent without fallbacks or synthesis', () => {
     const bookmark = buildPreviewModel(REAL_COLLECTION, 'bookmark');
     expect(bookmark.variants['outline']?.status).toBe('dedicated');
-    expect(bookmark.variants['solid']?.status).toBe('synthetic');
+    expect(bookmark.variants['solid']?.status).toBe('absent');
     const html = buildPreviewHtml(bookmark);
-    expect(html).toContain('synthetic');
+    expect(html).not.toMatch(/synthetic/i);
     expect(html).not.toMatch(/fallback/i);
     expect(html).not.toMatch(/runtime substitute/i);
     const check = buildPreviewModel(REAL_COLLECTION, 'check');

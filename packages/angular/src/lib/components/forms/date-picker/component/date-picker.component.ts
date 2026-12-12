@@ -52,6 +52,9 @@ import type {
 } from '../model/date-picker.types';
 import { SolarisIconButtonDirective } from '../../../actions/icon-button';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_DATE_PICKER_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-date-picker',
   standalone: true,
@@ -67,6 +70,7 @@ import { SolarisIconButtonDirective } from '../../../actions/icon-button';
     SolarisIconButtonDirective,
   ],
   providers: [
+    ...provideSolarisIconSet(SOLARIS_DATE_PICKER_ICONS),
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => SolarisDatePickerComponent),

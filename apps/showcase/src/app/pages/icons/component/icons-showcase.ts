@@ -19,14 +19,19 @@ import {
   SolarisTabComponent,
   SolarisTabsComponent,
   SolarisTranslatePipe,
-  SOLARIS_BUILT_IN_ICONS,
-  SOLARIS_ICONS_METADATA,
   SolarisFormPrefixDirective,
   type SolarisIconVariant,
 } from '@solaris-ui/angular';
 
-import { ICON_CATEGORIES } from '../model/icons-category';
-import { matchesIconQuery } from '../model/icon-search';
+import {
+  SHOWCASE_ICON_CATALOG,
+  SHOWCASE_ICON_COUNTS,
+  isVariantDedicated,
+  matchesCatalogQuery,
+  type ShowcaseIconAvailabilityFilter,
+  type ShowcaseIconEntry,
+  type ShowcaseIconReviewFilter,
+} from '../model/icons-catalog';
 import {
   IconUsageSheetComponent,
   type IconUsageSheetData,
@@ -37,12 +42,18 @@ interface IconColorSwatch {
   value: string;
 }
 
-export interface ShowcaseIconEntry {
-  name: string;
-  keywords: string[];
-}
+export type ShowcaseIconFilter = ShowcaseIconReviewFilter | 'all' | 'animated';
 
 const ICON_VARIANTS: SolarisIconVariant[] = ['outline', 'solid', 'duotone'];
+
+const REVIEW_FILTERS: ShowcaseIconFilter[] = [
+  'all',
+  'reviewed',
+  'legacy',
+  'unreviewed',
+  'review-required',
+  'animated',
+];
 
 @Component({
   standalone: true,
@@ -67,20 +78,24 @@ export class IconsShowcasePage {
   private readonly dialogService = inject(SolarisDialogService);
   private usageDialogRef: SolarisDialogRef | null = null;
 
-  protected readonly allCategory = 'all';
-  protected readonly animatedCategory = 'animated';
-  protected readonly categories = ICON_CATEGORIES;
+  protected readonly reviewFilters = REVIEW_FILTERS;
   protected readonly iconVariants = ICON_VARIANTS;
+  protected readonly iconCounts = SHOWCASE_ICON_COUNTS;
 
   protected readonly query = signal('');
-  protected selectedCategory = signal<string | number>(this.allCategory);
+  protected readonly activeFilter = signal<ShowcaseIconFilter>('reviewed');
   protected readonly selectedVariant = signal<SolarisIconVariant>('outline');
+  protected readonly availabilityFilter =
+    signal<ShowcaseIconAvailabilityFilter>('all');
   protected readonly selectedIcon = signal<string | null>(null);
   protected readonly menuToggleOpen = signal(false);
 
   protected readonly iconWidth = signal(24);
-  protected readonly iconStrokeWidth = signal(2);
+  protected readonly iconStrokeWidth = signal<number | undefined>(undefined);
+  protected readonly absoluteStrokeWidth = signal(false);
   protected readonly iconColor = signal<string | null>(null);
+  protected readonly secondaryColor = signal<string | undefined>(undefined);
+  protected readonly secondaryOpacity = signal<number | undefined>(undefined);
 
   protected readonly colorSwatches: IconColorSwatch[] = [
     { label: 'primary', value: 'var(--solaris-primary-solid)' },
@@ -94,7 +109,11 @@ export class IconsShowcasePage {
 
   protected readonly iconWidthCss = computed(() => `${this.iconWidth()}px`);
   protected readonly isAnimatedCategory = computed(
-    () => this.selectedCategory() === this.animatedCategory,
+    () => this.activeFilter() === 'animated',
+  );
+
+  protected readonly isSecondaryGloballyApplicable = computed(
+    () => this.selectedVariant() === 'duotone',
   );
 
   protected readonly colorHex = computed(() => {
@@ -108,7 +127,22 @@ export class IconsShowcasePage {
     return color;
   });
 
+  protected readonly secondaryHex = computed(() => {
+    const color = this.secondaryColor();
+    if (!color) return '#000000';
+    if (color.startsWith('var(')) {
+      return this.resolveTokenHex(color.slice(4, -1));
+    }
+    return color;
+  });
+
   private resolveTokenHex(token: string): string {
+    if (
+      typeof document === 'undefined' ||
+      typeof getComputedStyle === 'undefined'
+    ) {
+      return '#000000';
+    }
     return (
       getComputedStyle(document.documentElement)
         .getPropertyValue(token)
@@ -117,36 +151,73 @@ export class IconsShowcasePage {
   }
 
   protected readonly icons = computed<ShowcaseIconEntry[]>(() => {
+    if (this.activeFilter() === 'animated') return [];
     const query = this.query();
-    const category = this.selectedCategory();
-
-    return SOLARIS_BUILT_IN_ICONS.filter((icon) => {
-      const matchesCategory =
-        category === this.allCategory ||
-        this.categories
-          .find((item) => item.id === category)
-          ?.names.includes(icon.name);
-      if (!matchesCategory) return false;
-      const meta = SOLARIS_ICONS_METADATA[icon.name];
-      return matchesIconQuery(
-        {
-          name: icon.name,
-          keywords: meta?.keywords ?? [],
-          aliases: meta?.aliases ?? [],
-        },
-        query,
-      );
-    }).map((icon) => {
-      const meta = SOLARIS_ICONS_METADATA[icon.name];
-      return {
-        name: icon.name,
-        keywords: meta?.keywords ?? [],
-      };
-    });
+    const review = this.activeFilter();
+    const variant = this.selectedVariant();
+    const availability = this.availabilityFilter();
+    const result: ShowcaseIconEntry[] = [];
+    for (const entry of SHOWCASE_ICON_CATALOG) {
+      if (review !== 'all' && entry.reviewState !== review) continue;
+      if (
+        availability === 'dedicated-only' &&
+        !isVariantDedicated(entry, variant)
+      ) {
+        continue;
+      }
+      if (!matchesCatalogQuery(entry, query)) continue;
+      result.push(entry);
+    }
+    return result;
   });
+
+  protected readonly hasActiveFilters = computed(() => {
+    return (
+      this.query().trim() !== '' ||
+      this.activeFilter() !== 'reviewed' ||
+      this.availabilityFilter() !== 'all'
+    );
+  });
+
+  protected isFallback(entry: ShowcaseIconEntry): boolean {
+    return !isVariantDedicated(entry, this.selectedVariant());
+  }
+
+  protected effectiveVariant(entry: ShowcaseIconEntry): SolarisIconVariant {
+    return isVariantDedicated(entry, this.selectedVariant())
+      ? this.selectedVariant()
+      : 'outline';
+  }
 
   onSearch(event: Event): void {
     this.query.set((event.target as HTMLInputElement).value);
+  }
+
+  selectFilter(filter: ShowcaseIconFilter): void {
+    this.activeFilter.set(filter);
+  }
+
+  selectVariant(variant: SolarisIconVariant): void {
+    this.selectedVariant.set(variant);
+  }
+
+  selectAvailability(filter: ShowcaseIconAvailabilityFilter): void {
+    this.availabilityFilter.set(filter);
+  }
+
+  clearFilters(): void {
+    this.query.set('');
+    this.activeFilter.set('reviewed');
+    this.availabilityFilter.set('all');
+  }
+
+  restorePresentation(): void {
+    this.iconWidth.set(24);
+    this.iconStrokeWidth.set(undefined);
+    this.absoluteStrokeWidth.set(false);
+    this.iconColor.set(null);
+    this.secondaryColor.set(undefined);
+    this.secondaryOpacity.set(undefined);
   }
 
   selectIcon(name: string): void {
@@ -159,7 +230,10 @@ export class IconsShowcasePage {
       variant: this.selectedVariant,
       width: this.iconWidth,
       strokeWidth: this.iconStrokeWidth,
+      absoluteStrokeWidth: this.absoluteStrokeWidth,
       color: this.iconColor,
+      secondaryColor: this.secondaryColor,
+      secondaryOpacity: this.secondaryOpacity,
     };
 
     this.usageDialogRef = this.dialogService.openComponent(
@@ -182,7 +256,16 @@ export class IconsShowcasePage {
   }
 
   onStrokeChange(event: Event): void {
-    this.iconStrokeWidth.set(Number((event.target as HTMLInputElement).value));
+    const raw = Number((event.target as HTMLInputElement).value);
+    this.iconStrokeWidth.set(Number.isFinite(raw) ? raw : undefined);
+  }
+
+  restoreStroke(): void {
+    this.iconStrokeWidth.set(undefined);
+  }
+
+  onAbsoluteChange(event: Event): void {
+    this.absoluteStrokeWidth.set((event.target as HTMLInputElement).checked);
   }
 
   selectColor(color: string | null): void {
@@ -198,5 +281,35 @@ export class IconsShowcasePage {
     if (/^#[0-9a-f]{6}$/i.test(hex)) {
       this.iconColor.set(hex);
     }
+  }
+
+  selectSecondaryColor(color: string | undefined): void {
+    this.secondaryColor.set(color);
+  }
+
+  onSecondaryPicker(event: Event): void {
+    this.secondaryColor.set((event.target as HTMLInputElement).value);
+  }
+
+  onSecondaryOpacityChange(event: Event): void {
+    const raw = Number((event.target as HTMLInputElement).value);
+    if (!Number.isFinite(raw)) {
+      this.secondaryOpacity.set(undefined);
+      return;
+    }
+    if (raw <= 0) {
+      this.secondaryOpacity.set(0);
+      return;
+    }
+    if (raw >= 1) {
+      this.secondaryOpacity.set(1);
+      return;
+    }
+    this.secondaryOpacity.set(raw);
+  }
+
+  restoreSecondary(): void {
+    this.secondaryColor.set(undefined);
+    this.secondaryOpacity.set(undefined);
   }
 }

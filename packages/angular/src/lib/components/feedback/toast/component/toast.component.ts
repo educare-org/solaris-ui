@@ -23,9 +23,13 @@ import { SolarisButtonDirective } from '../../../actions/button';
 import { SolarisToastService } from '../service/toast.service';
 import { SolarisIconComponent } from '../../../icon';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_TOAST_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-toast',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_TOAST_ICONS)],
   imports: [SolarisIconComponent, SolarisButtonDirective],
   templateUrl: './toast.component.html',
   styleUrls: ['./toast.component.scss'],

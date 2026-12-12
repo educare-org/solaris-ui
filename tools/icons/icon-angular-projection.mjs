@@ -35,7 +35,7 @@ export function stripAuthoringAttributes(inner) {
  * @returns {string}
  */
 export function extractInner(raw, label) {
-  const match = raw.match(/<svg([^<>]*)>([\s\S]*)<\/\s*svg\s*>/i);
+  const match = new RegExp(/<svg([^<>]*)>([\s\S]*)<\/\s*svg\s*>/i).exec(raw);
   if (!match) {
     throw new Error(`${label}: root <svg> element not found`);
   }
@@ -147,45 +147,12 @@ export function projectLegacyMetadata(concept) {
 }
 
 /**
- * Shared synthetic Solid derivation: the fillable outline reused verbatim.
- * Single source with the transitional behavior, without authoring an SVG.
- *
- * @param {string} outlineInner
- * @returns {string}
- */
-export function synthesizeSolidInner(outlineInner) {
-  return outlineInner;
-}
-
-/**
- * Shared synthetic Duotone derivation: background fill layer plus the
- * outline repainted at full opacity. Defaults match the transitional
- * pipeline (`stroke-width` 2, round finish) when the outline root omits
- * them.
- *
- * @param {string} outlineInner
- * @param {{ strokeWidth?: string | number, strokeLinecap?: string, strokeLinejoin?: string }} rootPresentation
- * @returns {string}
- */
-export function synthesizeDuotoneInner(outlineInner, rootPresentation) {
-  const strokeWidth = String(rootPresentation['strokeWidth'] ?? '2');
-  const linecap = rootPresentation['strokeLinecap'] ?? 'round';
-  const linejoin = rootPresentation['strokeLinejoin'] ?? 'round';
-  return (
-    `<g fill="currentColor" opacity="0.25">${outlineInner}</g>` +
-    `<g fill="none" stroke="currentColor" stroke-width="${strokeWidth}" ` +
-    `stroke-linecap="${linecap}" stroke-linejoin="${linejoin}">${outlineInner}</g>`
-  );
-}
-
-/**
- * Projects compiled concepts to the four legacy-compatible Angular
+ * Projects compiled concepts to the legacy-compatible Angular
  * artifacts. Dedicated variant markup is the verified source inner
  * markup, reused byte-identically except for authoring-only `data-layer` /
  * `data-treatment` attributes, which are stripped here and preserved in the
- * canonical SVGs and the independent compiled model; the three synthetic
- * geometries (bookmark solid, bookmark duotone, contrast solid) come from
- * the shared synthesis above and are never authored as SVGs.
+ * canonical SVGs and the independent compiled model. Variants without
+ * authored art are absent: no synthetic geometry is generated.
  *
  * @param {readonly IconConcept[]} concepts
  * @param {Record<string, { outline: string, solid?: string, duotone?: string }>} sources
@@ -206,12 +173,7 @@ export function projectAngularArtifacts(concepts, sources) {
     if (!source) {
       throw new Error(`${concept.name}: missing verified sources`);
     }
-    const outlineInner = extractInner(
-      source.outline,
-      `${concept.name}/outline.svg`,
-    );
-    const outlineArtwork = concept.artworks['outline'];
-    if (!outlineArtwork) {
+    if (!concept.artworks['outline']) {
       throw new Error(`${concept.name}: missing outline artwork`);
     }
 
@@ -219,30 +181,11 @@ export function projectAngularArtifacts(concepts, sources) {
       solids[concept.name] = stripAuthoringAttributes(
         extractInner(source.solid, `${concept.name}/solid.svg`),
       );
-    } else if (concept.metadata.legacy.class === 'fillable') {
-      solids[concept.name] = synthesizeSolidInner(outlineInner);
     }
     if (source.duotone !== undefined) {
       duotones[concept.name] = stripAuthoringAttributes(
         extractInner(source.duotone, `${concept.name}/duotone.svg`),
       );
-    } else if (concept.metadata.legacy.class === 'fillable') {
-      const presentation = /** @type {Record<string, string | number>} */ (
-        /** @type {unknown} */ (outlineArtwork.rootPresentation)
-      );
-      duotones[concept.name] = synthesizeDuotoneInner(outlineInner, {
-        strokeWidth: /** @type {string | number | undefined} */ (
-          presentation['strokeWidth']
-        ),
-        strokeLinecap:
-          presentation['strokeLinecap'] === undefined
-            ? undefined
-            : String(presentation['strokeLinecap']),
-        strokeLinejoin:
-          presentation['strokeLinejoin'] === undefined
-            ? undefined
-            : String(presentation['strokeLinejoin']),
-      });
     }
 
     definitions.push(projectDefinition(concept));

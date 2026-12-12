@@ -8,8 +8,6 @@ import {
   projectAngularArtifacts,
   projectDefinition,
   stripAuthoringAttributes,
-  synthesizeDuotoneInner,
-  synthesizeSolidInner,
 } from '../icon-angular-projection.mjs';
 import { compileCollectionWithSources } from '../icon-compiler.mjs';
 
@@ -48,8 +46,8 @@ describe('angular projection parity', () => {
     expect(result.concepts).toHaveLength(227);
     expect(projected.definitions).toHaveLength(227);
     expect(Object.keys(projected.metadata)).toHaveLength(227);
-    expect(Object.keys(projected.solids)).toHaveLength(178);
-    expect(Object.keys(projected.duotones)).toHaveLength(180);
+    expect(Object.keys(projected.solids)).toHaveLength(176);
+    expect(Object.keys(projected.duotones)).toHaveLength(179);
     for (const concept of result.concepts) {
       expect(projected.metadata[concept.name]).toBeDefined();
       expect(
@@ -119,7 +117,7 @@ describe('angular projection parity', () => {
     expect(stripAuthoringAttributes(raw)).toBe(home);
   });
 
-  it('derives the three synthetic geometries from shared logic only', () => {
+  it('omits variants without authored art instead of synthesizing', () => {
     const { result, sources } = compileCollectionWithSources(COLLECTION_DIR);
     const projected = projectAngularArtifacts(result.concepts, sources);
     for (const name of ['bookmark', 'contrast']) {
@@ -130,52 +128,19 @@ describe('angular projection parity', () => {
     expect(
       fs.existsSync(path.join(COLLECTION_DIR, 'bookmark', 'duotone.svg')),
     ).toBe(false);
-    const bookmarkOutline = extractInner(
-      sources['bookmark']?.outline ?? '',
-      'bookmark/outline.svg',
-    );
-    expect(projected.solids['bookmark']).toBe(
-      synthesizeSolidInner(bookmarkOutline),
-    );
-    expect(projected.solids['contrast']).toBe(
-      synthesizeSolidInner(
-        extractInner(
-          sources['contrast']?.outline ?? '',
-          'contrast/outline.svg',
-        ),
-      ),
-    );
-    const bookmarkArtwork = result.concepts.find(
-      (item) => item.name === 'bookmark',
-    )?.artworks['outline'];
-    expect(bookmarkArtwork).toBeDefined();
-    expect(projected.duotones['bookmark']).toBe(
-      synthesizeDuotoneInner(bookmarkOutline, {
-        strokeWidth: /** @type {number | undefined} */ (
-          /** @type {any} */ (bookmarkArtwork?.rootPresentation['strokeWidth'])
-        ),
-      }),
-    );
-    expect(result.stats.syntheticSolid).toBe(2);
-    expect(result.stats.syntheticDuotone).toBe(1);
-  });
-
-  it('keeps synthetic duotone derivation consistent with the legacy formula', () => {
-    const outlineInner = '<circle cx="11" cy="11" r="8"/>';
-    expect(synthesizeDuotoneInner(outlineInner, {})).toBe(
-      `<g fill="currentColor" opacity="0.25">${outlineInner}</g>` +
-        `<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${outlineInner}</g>`,
-    );
-    expect(
-      synthesizeDuotoneInner(outlineInner, {
-        strokeWidth: 1.5,
-        strokeLinecap: 'butt',
-        strokeLinejoin: 'bevel',
-      }),
-    ).toBe(
-      `<g fill="currentColor" opacity="0.25">${outlineInner}</g>` +
-        `<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="bevel">${outlineInner}</g>`,
-    );
+    expect(projected.solids['bookmark']).toBeUndefined();
+    expect(projected.solids['contrast']).toBeUndefined();
+    expect(projected.duotones['bookmark']).toBeUndefined();
+    expect(projected.duotones['contrast']).toBeDefined();
+    expect(projected.metadata['bookmark']?.availableVariants).toEqual([
+      'outline',
+    ]);
+    expect(projected.metadata['contrast']?.availableVariants).toEqual([
+      'outline',
+      'duotone',
+    ]);
+    expect(result.stats.syntheticSolid).toBe(0);
+    expect(result.stats.syntheticDuotone).toBe(0);
   });
 
   it('normalizes the four caret roots without changing rendered output', () => {

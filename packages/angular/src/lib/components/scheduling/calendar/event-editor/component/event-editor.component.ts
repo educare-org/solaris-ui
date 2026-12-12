@@ -84,6 +84,9 @@ import {
 import { SolarisIconButtonDirective } from '../../../../actions/icon-button';
 import { SolarisIconComponent } from '../../../../icon';
 
+import { provideSolarisIconSet } from '../../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_EVENT_EDITOR_ICONS } from '@educarehq/solaris-ui/icons';
+
 function parseAttendeeEmails(value: string): { email: string }[] {
   const seen = new Set<string>();
   const output: { email: string }[] = [];
@@ -113,6 +116,7 @@ function parseResourceIds(value: string): string[] {
 @Component({
   selector: 'solaris-calendar-event-editor',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_EVENT_EDITOR_ICONS)],
   imports: [
     FormsModule,
     SolarisButtonDirective,

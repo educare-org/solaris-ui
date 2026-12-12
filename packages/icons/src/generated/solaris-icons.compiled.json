@@ -1793,8 +1793,8 @@
       "name": "bookmark",
       "availability": {
         "outline": "dedicated",
-        "solid": "synthetic",
-        "duotone": "synthetic"
+        "solid": "absent",
+        "duotone": "absent"
       },
       "artworks": {
         "outline": {
@@ -5304,7 +5304,7 @@
       "name": "contrast",
       "availability": {
         "outline": "dedicated",
-        "solid": "synthetic",
+        "solid": "absent",
         "duotone": "dedicated"
       },
       "artworks": {

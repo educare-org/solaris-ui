@@ -13,9 +13,13 @@ import {
   type SolarisTooltipPanelData,
 } from '../token/tooltip.tokens';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_TOOLTIP_PANEL_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-tooltip-panel',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_TOOLTIP_PANEL_ICONS)],
   imports: [NgTemplateOutlet, SolarisIconComponent],
   templateUrl: './tooltip-panel.component.html',
   styleUrls: ['./tooltip-panel.component.scss'],

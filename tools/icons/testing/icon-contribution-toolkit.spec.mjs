@@ -576,7 +576,7 @@ describe('icon contribution toolkit', () => {
         inspection.variants[
           /** @type {'outline' | 'solid' | 'duotone'} */ (variant)
         ]?.status;
-      expect(['dedicated', 'synthetic', 'absent']).toContain(status);
+      expect(['dedicated', 'absent']).toContain(status);
       expect(status).not.toBe('fallback');
     }
     expect(inspection.effectiveVariants).toContain('outline');

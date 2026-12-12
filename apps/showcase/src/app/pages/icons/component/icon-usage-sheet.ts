@@ -14,22 +14,26 @@ import {
   SOLARIS_DIALOG_DATA,
   SolarisButtonDirective,
   SolarisIconRegistryService,
-  SOLARIS_ICONS_METADATA,
-  iconElementsToInner,
+  SolarisTranslateService,
   type SolarisIconVariant,
 } from '@solaris-ui/angular';
 
-import { ICON_CATEGORIES } from '../model/icons-category';
+import {
+  SHOWCASE_ICON_CATALOG,
+  describeIcon,
+  isVariantDedicated,
+} from '../model/icons-catalog';
 
 export interface IconUsageSheetData {
   name: string;
   variant: Signal<SolarisIconVariant>;
   width: Signal<number>;
-  strokeWidth: Signal<number>;
+  strokeWidth: Signal<number | undefined>;
+  absoluteStrokeWidth: Signal<boolean>;
   color: Signal<string | null>;
+  secondaryColor: Signal<string | undefined>;
+  secondaryOpacity: Signal<number | undefined>;
 }
-
-const MAX_VISIBLE_KEYWORDS = 5;
 
 @Component({
   standalone: true,
@@ -41,60 +45,92 @@ const MAX_VISIBLE_KEYWORDS = 5;
 export class IconUsageSheetComponent {
   private readonly destroyRef = inject(DestroyRef);
   private readonly registry = inject(SolarisIconRegistryService);
+  private readonly translateService = inject(SolarisTranslateService);
 
   protected readonly data = inject<IconUsageSheetData>(SOLARIS_DIALOG_DATA);
 
-  protected readonly copiedSvg = signal(false);
+  protected readonly copiedName = signal(false);
   protected readonly copiedAngular = signal(false);
 
   protected readonly widthCss = computed(() => `${this.data.width()}px`);
   protected readonly color = computed(() => this.data.color());
-  protected readonly variant = computed(() => this.data.variant());
-  protected readonly strokeWidth = computed(() => this.data.strokeWidth());
+  protected readonly requestedVariant = computed(() => this.data.variant());
 
-  protected readonly meta = computed(
-    () => SOLARIS_ICONS_METADATA[this.data.name],
+  protected readonly entry = computed(() =>
+    SHOWCASE_ICON_CATALOG.find((item) => item.name === this.data.name),
   );
 
-  protected readonly categoryId = computed(() => {
-    const name = this.data.name;
-    return (
-      ICON_CATEGORIES.find((category) => category.names.includes(name))?.id ??
-      null
-    );
+  protected readonly effectiveVariant = computed<SolarisIconVariant>(() => {
+    const current = this.entry();
+    const requested = this.data.variant();
+    if (current && isVariantDedicated(current, requested)) return requested;
+    return 'outline';
   });
 
-  protected readonly visibleKeywords = computed(() =>
-    (this.meta()?.keywords ?? []).slice(0, MAX_VISIBLE_KEYWORDS),
+  protected readonly isFallback = computed(() => {
+    const current = this.entry();
+    if (!current) return false;
+    return !isVariantDedicated(current, this.data.variant());
+  });
+
+  protected readonly description = computed(() => {
+    const current = this.entry();
+    if (!current) return '';
+    return describeIcon(current, this.translateService.locale());
+  });
+
+  protected readonly reviewState = computed(
+    () => this.entry()?.reviewState ?? '',
   );
 
-  protected readonly hiddenKeywordCount = computed(() =>
-    Math.max(0, (this.meta()?.keywords ?? []).length - MAX_VISIBLE_KEYWORDS),
-  );
+  protected readonly availabilityLabel = computed(() => {
+    const current = this.entry();
+    if (!current) return '';
+    const requested = this.data.variant();
+    return current.availability[requested];
+  });
+
+  protected readonly isSecondaryApplicable = computed(() => {
+    const current = this.entry();
+    if (!current) return false;
+    if (!isVariantDedicated(current, 'duotone')) return false;
+    if (this.effectiveVariant() !== 'duotone') return false;
+    const concept = this.registry.getRenderConcept(current.name);
+    const artwork =
+      concept?.artworks['duotone'] ?? concept?.artworks['outline'];
+    if (!artwork || artwork.semanticsProvenance !== 'authored') return false;
+    const stack = [...artwork.nodes];
+    while (stack.length > 0) {
+      const node = stack.pop();
+      if (!node) continue;
+      if (node.semantics?.role === 'secondary') return true;
+      for (const child of node.children) stack.push(child);
+    }
+    return false;
+  });
 
   protected readonly angularSnippet = computed(() => {
+    const effective = this.effectiveVariant();
     const attrs: string[] = [`name="${this.data.name}"`];
-    if (this.variant() !== 'outline') attrs.push(`variant="${this.variant()}"`);
+    if (effective !== 'outline') attrs.push(`variant="${effective}"`);
     if (this.data.width() !== 24) attrs.push(`[size]="${this.data.width()}"`);
-    if (this.data.strokeWidth() !== 2)
-      attrs.push(`[strokeWidth]="${this.data.strokeWidth()}"`);
+    const stroke = this.data.strokeWidth();
+    if (stroke !== undefined) attrs.push(`[strokeWidth]="${stroke}"`);
+    if (this.data.absoluteStrokeWidth())
+      attrs.push(`[absoluteStrokeWidth]="true"`);
+    if (this.isSecondaryApplicable()) {
+      const secondaryColor = this.data.secondaryColor();
+      if (secondaryColor !== undefined)
+        attrs.push(`secondaryColor="${secondaryColor}"`);
+      const secondaryOpacity = this.data.secondaryOpacity();
+      if (secondaryOpacity !== undefined)
+        attrs.push(`[secondaryOpacity]="${secondaryOpacity}"`);
+    }
     return `<solaris-icon ${attrs.join(' ')} />`;
   });
 
-  protected readonly svgSnippet = computed(() => {
-    const icon = this.registry.getIcon(this.data.name);
-    if (!icon) return '';
-    const inner = iconElementsToInner(icon.elements);
-    return (
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${this.data.width()}" height="${this.data.width()}" ` +
-      `viewBox="${icon.viewBox}" fill="${icon.fill ?? 'none'}" stroke="currentColor" ` +
-      `stroke-width="${this.data.strokeWidth()}" stroke-linecap="${icon.strokeLinecap ?? 'round'}" ` +
-      `stroke-linejoin="${icon.strokeLinejoin ?? 'round'}">${inner}</svg>`
-    );
-  });
-
-  copySvg(): void {
-    this.copy(this.svgSnippet(), this.copiedSvg);
+  copyName(): void {
+    this.copy(this.data.name, this.copiedName);
   }
 
   copyAngular(): void {
@@ -102,6 +138,9 @@ export class IconUsageSheetComponent {
   }
 
   private copy(text: string, flag: ReturnType<typeof signal<boolean>>): void {
+    if (typeof navigator === 'undefined' || !navigator.clipboard?.writeText) {
+      return;
+    }
     void navigator.clipboard.writeText(text).then(() => {
       flag.set(true);
       const timer = setTimeout(() => flag.set(false), 2000);

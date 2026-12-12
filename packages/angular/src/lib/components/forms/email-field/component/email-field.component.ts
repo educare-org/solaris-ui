@@ -45,6 +45,9 @@ import { SolarisInputDirective } from '../../input';
 import { SolarisIconComponent } from '../../../icon';
 import { SolarisThemeService } from '../../../../services/theme';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_EMAIL_FIELD_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-email-field',
   standalone: true,
@@ -56,6 +59,7 @@ import { SolarisThemeService } from '../../../../services/theme';
     SolarisIconComponent,
   ],
   providers: [
+    ...provideSolarisIconSet(SOLARIS_EMAIL_FIELD_ICONS),
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => SolarisEmailFieldComponent),

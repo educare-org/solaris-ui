@@ -176,14 +176,7 @@ export function queryReview(collectionDir, name, registryPath) {
     'duotone',
   ])) {
     const status = concept.availability[variant];
-    if (status === 'absent') continue;
-    if (status === 'synthetic' || concept.artworks[variant] === undefined) {
-      variants[variant] = {
-        artwork: 'synthetic',
-        identity: null,
-        approved: false,
-        fingerprint: null,
-      };
+    if (status === 'absent' || concept.artworks[variant] === undefined) {
       continue;
     }
     const identity = /** @type {string} */ (identities[variant]);

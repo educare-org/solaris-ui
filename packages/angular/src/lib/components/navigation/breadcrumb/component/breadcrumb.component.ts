@@ -30,9 +30,13 @@ import type {
   SolarisBreadcrumbVisibleSlot,
 } from '../model/breadcrumb.types';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_BREADCRUMB_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-breadcrumb',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_BREADCRUMB_ICONS)],
   imports: [
     SolarisIconComponent,
     SolarisDropdownMenuComponent,

@@ -42,6 +42,9 @@ import {
 } from '../../model/filter-state';
 import type { SolarisTableDensity } from '../../../table/model/table.types';
 
+import { provideSolarisIconSet } from '../../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_COLUMN_MANAGER_ICONS } from '@educarehq/solaris-ui/icons';
+
 export interface SolarisColumnManagerSave {
   readonly order: readonly string[];
   readonly visibility: Readonly<Record<string, boolean>>;
@@ -50,6 +53,7 @@ export interface SolarisColumnManagerSave {
 @Component({
   selector: 'solaris-column-manager',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_COLUMN_MANAGER_ICONS)],
   imports: [
     SolarisCheckboxComponent,
     SolarisIconComponent,

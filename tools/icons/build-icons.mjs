@@ -5,6 +5,12 @@ import { fileURLToPath } from 'node:url';
 import { buildIndependentArtifacts } from './icon-artifacts.mjs';
 import { projectAngularArtifacts } from './icon-angular-projection.mjs';
 import {
+  projectRenderCatalog,
+  projectRenderConceptBarrel,
+  projectRenderConceptModule,
+  projectRenderDataIndex,
+} from './icon-render-projection.mjs';
+import {
   IconCompileError,
   compileCollectionWithSources,
 } from './icon-compiler.mjs';
@@ -33,6 +39,14 @@ const angularOutDir = path.join(
   'services',
   'icon',
   'icons',
+  'generated',
+);
+const iconsSecondaryOutDir = path.join(
+  workspaceRoot,
+  'packages',
+  'angular',
+  'icons',
+  'src',
   'generated',
 );
 const independentOutDir = path.join(
@@ -92,6 +106,31 @@ try {
     `${header}import type { SolarisIconDefinition } from '../../model/solaris-icon-definition.interface';\n\n` +
       'export const SOLARIS_GENERATED_ICONS: SolarisIconDefinition[] = ' +
       `${JSON.stringify(projected.definitions, null, 2)};\n`,
+  );
+  const granularOutDir = path.join(iconsSecondaryOutDir, 'icons');
+  fs.mkdirSync(granularOutDir, { recursive: true });
+  const granularModules = [];
+  for (const concept of concepts) {
+    const module = projectRenderConceptModule(concept);
+    fs.writeFileSync(
+      path.join(granularOutDir, module.fileName),
+      module.content,
+    );
+    granularModules.push(module);
+  }
+  fs.writeFileSync(
+    path.join(granularOutDir, 'index.ts'),
+    projectRenderConceptBarrel(granularModules),
+  );
+  fs.writeFileSync(
+    path.join(iconsSecondaryOutDir, 'solaris-icons-render.ts'),
+    projectRenderDataIndex(),
+  );
+  const catalog = projectRenderCatalog(concepts);
+  fs.writeFileSync(
+    path.join(iconsSecondaryOutDir, 'solaris-icons-catalog.ts'),
+    `${header}export const SOLARIS_ICON_CATALOG: readonly string[] = ` +
+      `${JSON.stringify(catalog)};\n`,
   );
 
   const independent = buildIndependentArtifacts(concepts, stats, review);

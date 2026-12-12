@@ -135,8 +135,8 @@ export function buildCompiledArtifact(concepts) {
 
 /**
  * Lightweight identifier and variant manifest for consumers that do not
- * need geometry. Availability distinguishes `dedicated`, `synthetic`, and
- * `absent`; runtime fallbacks are resolution behavior and never appear
+ * need geometry. Availability distinguishes `dedicated` and `absent`;
+ * runtime fallbacks are resolution behavior and never appear
  * here.
  *
  * @param {readonly IconConcept[]} concepts

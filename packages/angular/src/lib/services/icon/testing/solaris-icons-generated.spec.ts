@@ -29,10 +29,10 @@ describe('solaris-icons-generated', () => {
     expect(SOLARIS_ICONS_METADATA['chart-spline'].class).toBe('stroke-only');
   });
 
-  it('should derive solid and duotone art for fillable icons only', () => {
-    expect(SOLARIS_ICONS_METADATA['bookmark'].availableVariants).toEqual(
-      expect.arrayContaining(['outline', 'solid', 'duotone']),
-    );
+  it('should resolve missing variants to outline without synthetic art', () => {
+    expect(SOLARIS_ICONS_METADATA['bookmark'].availableVariants).toEqual([
+      'outline',
+    ]);
     expect(SOLARIS_ICONS_METADATA['check'].availableVariants).toEqual([
       'outline',
     ]);
@@ -164,7 +164,6 @@ describe('solaris-icons-generated', () => {
     }
     expect(SOLARIS_ICONS_METADATA['contrast'].availableVariants).toEqual([
       'outline',
-      'solid',
       'duotone',
     ]);
     expect(SOLARIS_ICONS_METADATA['download'].availableVariants).toEqual([

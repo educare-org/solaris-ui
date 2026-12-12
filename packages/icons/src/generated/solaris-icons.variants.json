@@ -204,13 +204,11 @@
       "name": "bookmark",
       "availability": {
         "outline": "dedicated",
-        "solid": "synthetic",
-        "duotone": "synthetic"
+        "solid": "absent",
+        "duotone": "absent"
       },
       "effectiveVariants": [
-        "outline",
-        "solid",
-        "duotone"
+        "outline"
       ]
     },
     {
@@ -634,12 +632,11 @@
       "name": "contrast",
       "availability": {
         "outline": "dedicated",
-        "solid": "synthetic",
+        "solid": "absent",
         "duotone": "dedicated"
       },
       "effectiveVariants": [
         "outline",
-        "solid",
         "duotone"
       ]
     },

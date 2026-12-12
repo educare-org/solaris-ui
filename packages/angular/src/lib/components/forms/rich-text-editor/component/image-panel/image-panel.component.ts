@@ -21,9 +21,13 @@ import { SolarisTranslatePipe } from '../../../../../services/translation';
 import type { SolarisRichTextImagePreset } from '../../model/rich-text-editor.types';
 import type { SolarisRichTextAlign } from '../../functions/rich-text-editor.utils';
 
+import { provideSolarisIconSet } from '../../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_IMAGE_PANEL_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-rich-text-image-panel',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_IMAGE_PANEL_ICONS)],
   imports: [
     SolarisButtonGroupComponent,
     SolarisIconButtonDirective,

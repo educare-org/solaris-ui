@@ -356,11 +356,11 @@
           "approved": false
         },
         "solid": {
-          "artwork": "synthetic",
+          "artwork": "absent",
           "approved": false
         },
         "duotone": {
-          "artwork": "synthetic",
+          "artwork": "absent",
           "approved": false
         }
       }
@@ -1098,7 +1098,7 @@
           "approved": false
         },
         "solid": {
-          "artwork": "synthetic",
+          "artwork": "absent",
           "approved": false
         },
         "duotone": {

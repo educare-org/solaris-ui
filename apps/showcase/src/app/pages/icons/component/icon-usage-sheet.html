@@ -2,12 +2,31 @@
   <div class="icon-usage-sheet__header">
     <div class="icon-usage-sheet__title-wrap">
       <h2 class="icon-usage-sheet__title">{{ data.name }}</h2>
-      @if (categoryId(); as category) {
-      <span class="icon-usage-sheet__badge"
-        >{{ 'icons.category.' + category | translate }}</span
+      <span class="icon-usage-sheet__badge">{{ effectiveVariant() }}</span>
+      @if (isFallback()) {
+      <span class="icon-usage-sheet__badge icon-usage-sheet__badge--fallback"
+        >{{ 'icons.fallback' | translate }}</span
       >
+      } @if (reviewState()) {
+      <span class="icon-usage-sheet__badge">{{ reviewState() }}</span>
       }
-      <span class="icon-usage-sheet__badge">{{ variant() }}</span>
+      <button
+        type="button"
+        solaris-button
+        size="sm"
+        appearance="ghost"
+        class="icon-usage-sheet__copy"
+        [attr.data-copied]="copiedName() ? 'true' : 'false'"
+        [attr.aria-label]="
+          copiedName()
+            ? ('icons.copied' | translate)
+            : ('icons.copy-name' | translate)
+        "
+        (click)="copyName()"
+      >
+        {{ copiedName() ? ('icons.copied' | translate) : ('icons.copy-name' |
+        translate) }}
+      </button>
     </div>
   </div>
 
@@ -15,27 +34,26 @@
     <div class="icon-usage-sheet__preview">
       <solaris-icon
         [name]="data.name"
-        [variant]="variant()"
-        [strokeWidth]="strokeWidth()"
+        [variant]="requestedVariant()"
+        [size]="data.width()"
+        [strokeWidth]="data.strokeWidth()"
+        [absoluteStrokeWidth]="data.absoluteStrokeWidth()"
+        [secondaryColor]="data.secondaryColor()"
+        [secondaryOpacity]="data.secondaryOpacity()"
         [decorative]="true"
         class="icon-usage-sheet__preview-icon"
-        [style.width]="widthCss()"
-        [style.height]="widthCss()"
         [style.color]="color() ?? null"
       />
     </div>
     <div class="icon-usage-sheet__info">
-      <p class="icon-usage-sheet__note">{{ 'icons.usage-note' | translate }}</p>
-      @if (visibleKeywords().length > 0) {
-      <div class="icon-usage-sheet__keywords">
-        @for (keyword of visibleKeywords(); track keyword) {
-        <span class="icon-usage-sheet__keyword">{{ keyword }}</span>
-        } @if (hiddenKeywordCount() > 0) {
-        <span class="icon-usage-sheet__keyword"
-          >+{{ hiddenKeywordCount() }}</span
-        >
-        }
-      </div>
+      <p class="icon-usage-sheet__note">{{ description() }}</p>
+      <p class="icon-usage-sheet__note">
+        {{ 'icons.availability.label' | translate }}: {{ availabilityLabel() }}
+      </p>
+      @if (!isSecondaryApplicable()) {
+      <p class="icon-usage-sheet__note">
+        {{ 'icons.secondary.unavailable' | translate }}
+      </p>
       }
     </div>
   </div>
@@ -57,38 +75,6 @@
       (click)="copyAngular()"
     >
       @if (copiedAngular()) {
-      <solaris-icon
-        name="check"
-        [decorative]="true"
-        class="icon-usage-sheet__copy-icon"
-      />
-      } @else {
-      <solaris-icon
-        name="copy"
-        [decorative]="true"
-        class="icon-usage-sheet__copy-icon"
-      />
-      }
-    </button>
-  </div>
-
-  <div class="icon-usage-sheet__code">
-    <pre><code>{{ svgSnippet() }}</code></pre>
-    <button
-      type="button"
-      solaris-button
-      size="lg"
-      appearance="ghost"
-      class="icon-usage-sheet__copy"
-      [attr.data-copied]="copiedSvg() ? 'true' : 'false'"
-      [attr.aria-label]="
-        copiedSvg()
-          ? ('icons.copied' | translate)
-          : ('icons.copy-svg' | translate)
-      "
-      (click)="copySvg()"
-    >
-      @if (copiedSvg()) {
       <solaris-icon
         name="check"
         [decorative]="true"

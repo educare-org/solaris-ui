@@ -68,6 +68,13 @@ import {
   runHighlight,
 } from '../helper/code-block.functions';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import {
+  SOLARIS_CODE_BLOCK_ICONS,
+  SOLARIS_CODE_BLOCK_LANGUAGE_ICONS,
+} from '@educarehq/solaris-ui/icons';
+import { SOLARIS_ICON_DEFINITIONS } from '../../../../services/icon/token/solaris-icon-definitions.tokens';
+
 let nextCodeBlockId = 0;
 
 const VIEWPORT_ANIMATING_CLASS = 'solaris-code-block__viewport--animating';
@@ -76,6 +83,10 @@ const CONTENT_SWAP_CLASS = 'solaris-code-block__pre--swap';
 @Component({
   selector: 'solaris-code-block',
   standalone: true,
+  providers: [
+    provideSolarisIconSet(SOLARIS_CODE_BLOCK_ICONS),
+    provideSolarisIconSet(SOLARIS_CODE_BLOCK_LANGUAGE_ICONS),
+  ],
   imports: [
     SolarisIconComponent,
     SolarisSegmentedControlComponent,
@@ -108,6 +119,9 @@ export class SolarisCodeBlockComponent implements OnDestroy {
     optional: true,
   });
   private readonly iconRegistry = inject(SolarisIconRegistryService);
+  private readonly localIconSets = inject(SOLARIS_ICON_DEFINITIONS, {
+    optional: true,
+  });
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
   private readonly themeService = inject(SolarisThemeService);
   private readonly platformId = inject(PLATFORM_ID);
@@ -408,8 +422,16 @@ export class SolarisCodeBlockComponent implements OnDestroy {
     const key = normalizeCodeBlockLanguage(
       command?.icon ?? command?.language ?? this.visibleLanguage(),
     );
+    if (this.hasLocalIcon(key)) return key;
     return this.iconRegistry.hasIcon(key) ? key : null;
   });
+
+  private hasLocalIcon(name: string): boolean {
+    for (const set of this.localIconSets ?? []) {
+      if (set.some((concept) => concept.name === name)) return true;
+    }
+    return false;
+  }
 
   constructor() {
     this.setupSelectedCommandSync();

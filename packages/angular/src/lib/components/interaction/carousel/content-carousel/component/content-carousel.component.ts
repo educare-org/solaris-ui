@@ -30,6 +30,9 @@ import { SolarisCarouselSlideDirective } from '../directives/carousel-slide.dire
 
 import type { SolarisContentCarouselAlign } from '../model/content-carousel-align';
 import type { SolarisContentCarouselNavigation } from '../model/content-carousel-navigation';
+
+import { provideSolarisIconSet } from '../../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_CAROUSEL_ICONS } from '@educarehq/solaris-ui/icons';
 import {
   CONTENT_CAROUSEL_EMPTY_TEXT,
   CONTENT_CAROUSEL_EMPTY_TEXT_KEY,
@@ -65,6 +68,7 @@ import {
 @Component({
   selector: 'solaris-content-carousel',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_CAROUSEL_ICONS)],
   imports: [NgTemplateOutlet, SolarisIconComponent],
   templateUrl: './content-carousel.component.html',
   styleUrls: ['./content-carousel.component.scss'],

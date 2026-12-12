@@ -16,9 +16,13 @@ import type {
   SolarisCountryCode,
 } from '../model/country.types';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_COUNTRY_LIST_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-phone-country-list',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_COUNTRY_LIST_ICONS)],
   imports: [SolarisIconComponent, SolarisSafeHtmlPipe],
   templateUrl: './country-list.component.html',
   styleUrls: ['./country-list.component.scss'],

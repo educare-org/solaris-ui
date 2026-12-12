@@ -52,6 +52,9 @@ import type {
 } from '../model/select.types';
 import type { SolarisIconName } from '../../../../services/icon';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_SELECT_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-select',
   standalone: true,
@@ -63,6 +66,7 @@ import type { SolarisIconName } from '../../../../services/icon';
     SolarisPopoverTriggerDirective,
   ],
   providers: [
+    ...provideSolarisIconSet(SOLARIS_SELECT_ICONS),
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => SolarisSelectComponent),

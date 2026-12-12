@@ -47,25 +47,28 @@ Temporary compatibility (do not extend):
 - `legacy`: `{ class, viewBox, availableVariants, keywords }`. Verbatim
   record of the pre-A.3 metadata, required by the current pipeline.
   `availableVariants` is the declared record; effective availability is
-  inferred from shipped SVG files. Synthetic `fillable` derivation is
-  pipeline behavior, never authored art.
+  inferred from shipped SVG files (dedicated art only).
 
 ## Projection to the Angular bundle
 
 `tools/icons/build-icons.mjs` compiles the collection once with
-`icon-compiler.mjs` and projects only the legacy-compatible subset into
-the four Angular artifacts (`SOLARIS_ICONS_METADATA`,
-`SOLARIS_GENERATED_ICONS`, solid/duotone maps):
+`icon-compiler.mjs` and projects it into Angular artifacts:
 
-- `categories`, `legacy.keywords` (+ name tokens), `aliases ?? []`,
-  `legacy.class`, outline `viewBox`, computed effective availability.
+- Legacy-compatible subset (`SOLARIS_ICONS_METADATA`,
+  `SOLARIS_GENERATED_ICONS`, solid/duotone maps): `categories`,
+  `legacy.keywords` (+ name tokens), `aliases ?? []`, `legacy.class`,
+  outline `viewBox`, computed effective availability (dedicated art only —
+  no synthetic geometry is generated).
+- Render records (`SOLARIS_ICON_RENDER_DATA` from
+  `tools/icons/icon-render-projection.mjs`): per-variant `viewBox`,
+  root presentation, ordered node tree with layer semantics, and
+  dedicated-only availability. This is the renderer's data source; it
+  carries no metadata, search, or review state.
 - Dedicated variant markup is the verified source inner markup, reused
-  byte-identically. The three synthetic geometries (bookmark solid,
-  bookmark duotone, contrast solid) come from shared synthesis in
-  `icon-angular-projection.mjs` and are never authored as SVGs.
+  byte-identically.
 - New translations and descriptions stay authoring-only; they are not
-  auto-included in the bundle. The public contract is unchanged. No
-  trilingual metadata or independent artifact is bundled into Angular.
+  auto-included in the bundle. No trilingual metadata or independent
+  artifact is bundled into Angular.
 
 `pnpm icons:build` regenerates deterministically (legacy filename ordering
 preserved); `node tools/scripts/check-generated.mjs` gates synchronization
@@ -116,13 +119,12 @@ runtime, no Angular, no DOM, no browser globals):
   `error | warning | human-review`, `rule`, `concept`, optional
   `variant`/`file`, `detail`).
 - `icon-legacy.types.ts`: temporary compatibility (verbatim `legacy`
-  record, synthetic `fillable` derivations, runtime fallbacks, variant
-  resolution provenance). Do not extend.
+  record, runtime fallbacks, variant resolution provenance). Do not extend.
 
 Three planes stay separate: persisted collection metadata (as stored),
 normalized compiled representation (as projected), and availability (single
-source). Dedicated files, legacy synthetic derivations, and runtime
-fallbacks are distinguished by provenance, never conflated. Trilingual
+source). Dedicated files and runtime fallbacks are distinguished by
+provenance, never conflated. Trilingual
 search data stays per locale; per-locale search data lives in
 `src/generated/solaris-icons.search.<locale>.json`.
 
@@ -396,8 +398,8 @@ pnpm icons:review home --approve --variant duotone --identity <fingerprint>
 
 `icons:preview` renders a self-contained offline page for one concept
 from validated compiler output only: per-variant presentation, geometry,
-hierarchy, compensations, and paint order are preserved; dedicated,
-synthetic, and absent variants are labeled as such and fallbacks are
+hierarchy, compensations, and paint order are preserved; dedicated
+and absent variants are labeled as such and fallbacks are
 never presented as art. No drawing is reconstructed by hand.
 
 ```sh

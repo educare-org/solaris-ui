@@ -23,9 +23,13 @@ import type {
   SolarisAlertTextPosition,
 } from '../model/alert.types';
 
+import { provideSolarisIconSet } from '../../../../services/icon';
+import { SOLARIS_ALERT_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-alert',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_ALERT_ICONS)],
   imports: [SolarisIconComponent],
   templateUrl: './alert.component.html',
   styleUrls: ['./alert.component.scss'],

@@ -29,12 +29,12 @@ Flags:
 Behavior:
   - Never modifies files or regenerates artifacts.
   - Reports identifier and aliases, categories, per-locale metadata,
-    dedicated/synthetic/absent variant availability, per-variant viewBox
+    dedicated/absent variant availability, per-variant viewBox
     and root presentation, duotone semantics provenance, artwork provenance,
     and the derived review state (legacy | unreviewed | reviewed |
     review-required) with per-variant approval flags when a review registry
     governs the collection.
-  - Availability reflects authored art only (dedicated | synthetic | absent).
+  - Availability reflects authored art only (dedicated | absent).
     Runtime fallbacks are resolution behavior and are never presented as art.
   - Review state derives from the versioned registry next to the
     collection (src/review/): approved art identities are compared

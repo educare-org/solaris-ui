@@ -17,6 +17,14 @@ const ANGULAR_OUT_DIR = path.join(
   'icons',
   'generated',
 );
+const ICONS_SECONDARY_OUT_DIR = path.join(
+  workspaceRoot,
+  'packages',
+  'angular',
+  'icons',
+  'src',
+  'generated',
+);
 const INDEPENDENT_OUT_DIR = path.join(
   workspaceRoot,
   'packages',
@@ -55,6 +63,14 @@ try {
   projection = await import('../icons/icon-angular-projection.mjs');
 } catch (error) {
   errors.push(`Cannot load Angular projection: ${String(error)}`);
+  fail();
+}
+
+let renderProjection;
+try {
+  renderProjection = await import('../icons/icon-render-projection.mjs');
+} catch (error) {
+  errors.push(`Cannot load render projection: ${String(error)}`);
   fail();
 }
 
@@ -129,6 +145,28 @@ try {
       'export const SOLARIS_GENERATED_ICONS: SolarisIconDefinition[] = ' +
       `${JSON.stringify(projected.definitions, null, 2)};\n`,
   );
+  const granularModules = [];
+  for (const concept of result.concepts) {
+    const module = renderProjection.projectRenderConceptModule(concept);
+    expected.set(
+      path.join(ICONS_SECONDARY_OUT_DIR, 'icons', module.fileName),
+      module.content,
+    );
+    granularModules.push(module);
+  }
+  expected.set(
+    path.join(ICONS_SECONDARY_OUT_DIR, 'solaris-icons-render.ts'),
+    renderProjection.projectRenderDataIndex(),
+  );
+  expected.set(
+    path.join(ICONS_SECONDARY_OUT_DIR, 'solaris-icons-catalog.ts'),
+    `${ANGULAR_HEADER}export const SOLARIS_ICON_CATALOG: readonly string[] = ` +
+      `${JSON.stringify(renderProjection.projectRenderCatalog(result.concepts))};\n`,
+  );
+  expected.set(
+    path.join(ICONS_SECONDARY_OUT_DIR, 'icons', 'index.ts'),
+    renderProjection.projectRenderConceptBarrel(granularModules),
+  );
   for (const [relativePath, content] of artifacts.buildIndependentArtifacts(
     result.concepts,
     result.stats,
@@ -170,9 +208,10 @@ for (const [absolutePath, content] of expected) {
   }
 }
 
-for (const [dir, label] of [
-  [ANGULAR_OUT_DIR, 'Angular'],
-  [INDEPENDENT_OUT_DIR, 'independent'],
+for (const [dir, label, recursive] of [
+  [ANGULAR_OUT_DIR, 'Angular', false],
+  [INDEPENDENT_OUT_DIR, 'independent', false],
+  [ICONS_SECONDARY_OUT_DIR, 'icons secondary', true],
 ]) {
   let entries;
   try {
@@ -183,9 +222,36 @@ for (const [dir, label] of [
   }
   for (const entry of entries) {
     if (entry.isDirectory()) {
-      errors.push(
-        `Unexpected entry in ${label} generated dir: ${rel(path.join(dir, entry.name))}.`,
-      );
+      if (!recursive || entry.name !== 'icons') {
+        errors.push(
+          `Unexpected entry in ${label} generated dir: ${rel(path.join(dir, entry.name))}.`,
+        );
+        continue;
+      }
+      let nested;
+      try {
+        nested = fs.readdirSync(path.join(dir, entry.name), {
+          withFileTypes: true,
+        });
+      } catch {
+        errors.push(
+          `Generated dir missing: ${rel(path.join(dir, entry.name))} — run "pnpm icons:build".`,
+        );
+        continue;
+      }
+      for (const child of nested) {
+        if (child.isDirectory()) {
+          errors.push(
+            `Unexpected entry in ${label} generated dir: ${rel(path.join(dir, entry.name, child.name))}.`,
+          );
+          continue;
+        }
+        if (!expected.has(path.join(dir, entry.name, child.name))) {
+          errors.push(
+            `Obsolete generated file: ${rel(path.join(dir, entry.name, child.name))} — run "pnpm icons:build".`,
+          );
+        }
+      }
       continue;
     }
     if (!expected.has(path.join(dir, entry.name))) {

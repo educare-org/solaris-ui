@@ -27,9 +27,13 @@ import { SOLARIS_ACCORDION } from '../../accordion/model/accordion.tokens';
 import { SolarisDialogService } from '../../../overlay/dialog';
 import { SolarisCollapsibleAddDialogComponent } from '../dialog/component/collapsible-add-dialog.component';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_COLLAPSIBLE_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-collapsible',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_COLLAPSIBLE_ICONS)],
   imports: [SolarisIconComponent, NgTemplateOutlet],
   templateUrl: './collapsible.component.html',
   styleUrls: ['./collapsible.component.scss'],

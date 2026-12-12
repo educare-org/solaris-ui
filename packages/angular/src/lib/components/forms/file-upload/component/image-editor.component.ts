@@ -66,6 +66,9 @@ import { validateSourceDimensions } from '../model/upload-state';
 import { SolarisButtonDirective } from '../../../actions/button';
 import { SolarisIconButtonDirective } from '../../../actions/icon-button';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_IMAGE_EDITOR_ICONS } from '@educarehq/solaris-ui/icons';
+
 interface SolarisPanGesture {
   readonly pointerId: number;
   readonly startX: number;
@@ -76,6 +79,7 @@ interface SolarisPanGesture {
 @Component({
   selector: 'solaris-image-editor',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_IMAGE_EDITOR_ICONS)],
   imports: [
     SolarisIconComponent,
     SolarisBadgeComponent,

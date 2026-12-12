@@ -43,4 +43,37 @@ describe('icon-search', () => {
   it('should reject unrelated queries', () => {
     expect(matchesIconQuery(bookmark, 'truck')).toBe(false);
   });
+
+  it('should require every term to match (multi-term AND)', () => {
+    expect(matchesIconQuery(bookmark, 'save favorite')).toBe(true);
+    expect(matchesIconQuery(bookmark, 'salvar favorito')).toBe(true);
+    expect(matchesIconQuery(bookmark, 'save truck')).toBe(false);
+    expect(matchesIconQuery(bookmark, 'bookmark truck')).toBe(false);
+  });
+
+  it('should match trilingual heart terms ignoring case and accents', () => {
+    const heart = {
+      name: 'heart',
+      keywords: [
+        'like',
+        'love',
+        'favorite',
+        'coração',
+        'curtir',
+        'amor',
+        'corazón',
+        'gustar',
+      ],
+      aliases: [],
+    };
+    expect(matchesIconQuery(heart, 'coracao')).toBe(true);
+    expect(matchesIconQuery(heart, 'coração')).toBe(true);
+    expect(matchesIconQuery(heart, 'CORAÇÃO')).toBe(true);
+    expect(matchesIconQuery(heart, 'corazon')).toBe(true);
+    expect(matchesIconQuery(heart, 'corazón')).toBe(true);
+    expect(matchesIconQuery(heart, 'Corazón')).toBe(true);
+    expect(matchesIconQuery(heart, 'cora')).toBe(true);
+    expect(matchesIconQuery(heart, 'heart amor')).toBe(true);
+    expect(matchesIconQuery(heart, 'heart truck')).toBe(false);
+  });
 });

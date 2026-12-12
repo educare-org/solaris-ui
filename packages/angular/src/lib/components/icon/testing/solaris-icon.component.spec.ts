@@ -2,6 +2,7 @@ import { TestBed, type ComponentFixture } from '@angular/core/testing';
 
 import { SolarisIconComponent } from '../component/solaris-icon.component';
 import { provideSolaris } from '../../../providers/provide-solaris';
+import { provideSolarisIconConsumption } from '../../../services/icon/provider/provide-solaris-icon-consumption';
 describe('SolarisIconComponent', () => {
   let fixture: ComponentFixture<SolarisIconComponent>;
 
@@ -178,49 +179,19 @@ describe('SolarisIconComponent', () => {
     expect(svg.getAttribute('stroke-width')).toBe('1');
   });
 
-  it('should fill bookmark in solid variant without fallback', () => {
+  it('should resolve missing solid art to outline and flag fallback', () => {
     configureTesting();
     fixture.componentRef.setInput('name', 'bookmark');
     fixture.componentRef.setInput('variant', 'solid');
     fixture.detectChanges();
 
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.getAttribute('data-variant')).toBe('solid');
+    expect(host.getAttribute('data-effective-variant')).toBe('outline');
     const svg = fixture.nativeElement.querySelector('svg');
-    expect(svg.getAttribute('fill')).toBe('currentColor');
-    expect(svg.getAttribute('stroke')).toBe('currentColor');
-    expect(svg.getAttribute('data-variant')).toBe('solid');
-    expect(fixture.componentInstance.isFallback()).toBe(false);
-  });
-
-  it('should render knockout fallback for stroke-only icons in solid', () => {
-    configureTesting();
-    fixture.componentRef.setInput('name', 'check');
-    fixture.componentRef.setInput('variant', 'solid');
-    fixture.detectChanges();
-
-    expect(fixture.nativeElement.querySelector('mask')).toBeTruthy();
+    expect(svg.getAttribute('fill')).toBe('none');
     expect(fixture.componentInstance.isFallback()).toBe(true);
-  });
-
-  it('should render duotone fallback with secondary layer', () => {
-    configureTesting();
-    fixture.componentRef.setInput('name', 'check');
-    fixture.componentRef.setInput('variant', 'duotone');
-    fixture.detectChanges();
-
-    const layer = fixture.nativeElement.querySelector('rect[opacity="0.2"]');
-    expect(layer).toBeTruthy();
-    expect(fixture.componentInstance.isFallback()).toBe(true);
-  });
-
-  it('should render dedicated duotone art for fillable icons', () => {
-    configureTesting();
-    fixture.componentRef.setInput('name', 'bookmark');
-    fixture.componentRef.setInput('variant', 'duotone');
-    fixture.detectChanges();
-
-    const layer = fixture.nativeElement.querySelector('g[opacity="0.25"]');
-    expect(layer).toBeTruthy();
-    expect(fixture.componentInstance.isFallback()).toBe(false);
+    expect(fixture.nativeElement.querySelector('mask')).toBeNull();
   });
 
   it('should carry root paint for bare Duotone primary repaints', () => {
@@ -288,5 +259,301 @@ describe('SolarisIconComponent', () => {
       expect(fixture.componentInstance.isFallback()).toBe(false);
       expect(fixture.nativeElement.querySelector('mask')).toBeNull();
     }
+  });
+
+  it('should mark effective graphic elements for absolute stroke width', () => {
+    configureTesting();
+    fixture.componentRef.setInput('name', 'check');
+    fixture.componentRef.setInput('absoluteStrokeWidth', true);
+    fixture.detectChanges();
+
+    const shaped = fixture.nativeElement.querySelector(
+      'svg path[vector-effect="non-scaling-stroke"]',
+    );
+    expect(shaped).toBeTruthy();
+    expect(
+      fixture.nativeElement.querySelector(
+        'svg > g[vector-effect="non-scaling-stroke"]',
+      ),
+    ).toBeNull();
+  });
+
+  it('should skip absolute scaling for own-color art', () => {
+    configureTesting();
+    fixture.componentRef.setInput('name', 'google');
+    fixture.componentRef.setInput('absoluteStrokeWidth', true);
+    fixture.detectChanges();
+
+    expect(
+      fixture.nativeElement.querySelector('svg [vector-effect]'),
+    ).toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('svg path')?.getAttribute('fill'),
+    ).toBe('#4285F4');
+  });
+
+  it('should render dedicated solid art with hierarchy and own viewBox', () => {
+    configureTesting();
+    fixture.componentRef.setInput('name', 'cancel');
+    fixture.componentRef.setInput('variant', 'solid');
+    fixture.detectChanges();
+
+    const svg = fixture.nativeElement.querySelector('svg');
+    expect(svg.getAttribute('viewBox')).toBe('0 0 24 24');
+    expect(
+      (fixture.nativeElement as HTMLElement).getAttribute(
+        'data-effective-variant',
+      ),
+    ).toBe('solid');
+    expect(fixture.componentInstance.isFallback()).toBe(false);
+    const mask = fixture.nativeElement.querySelector('mask');
+    expect(mask).toBeTruthy();
+    const maskId = mask.getAttribute('id');
+    expect(maskId).toContain('cancel-solid-mask');
+    const painted = fixture.nativeElement.querySelector(
+      'circle[mask^="url(#"]',
+    );
+    expect(painted?.getAttribute('mask')).toBe(`url(#${maskId})`);
+  });
+
+  it('should namespace local ids per instance', () => {
+    TestBed.configureTestingModule({
+      providers: [provideSolaris()],
+    });
+    const first = TestBed.createComponent(SolarisIconComponent);
+    first.componentRef.setInput('name', 'cancel');
+    first.componentRef.setInput('variant', 'solid');
+    first.detectChanges();
+    const second = TestBed.createComponent(SolarisIconComponent);
+    second.componentRef.setInput('name', 'cancel');
+    second.componentRef.setInput('variant', 'solid');
+    second.detectChanges();
+
+    const firstId = first.nativeElement
+      .querySelector('mask')
+      ?.getAttribute('id');
+    const secondId = second.nativeElement
+      .querySelector('mask')
+      ?.getAttribute('id');
+    expect(firstId).toBeTruthy();
+    expect(secondId).toBeTruthy();
+    expect(firstId).not.toBe(secondId);
+    expect(
+      first.nativeElement
+        .querySelector('circle[mask^="url(#"]')
+        ?.getAttribute('mask'),
+    ).toBe(`url(#${firstId})`);
+  });
+
+  it('should preserve non-standard viewBoxes verbatim', () => {
+    configureTesting();
+    fixture.componentRef.setInput('name', 'contrast');
+    fixture.detectChanges();
+
+    expect(
+      fixture.nativeElement.querySelector('svg').getAttribute('viewBox'),
+    ).toBe('0 0 122.88 122.88');
+  });
+
+  it('should scale optical compensations proportionally to the variant base', () => {
+    configureTesting();
+    fixture.componentRef.setInput('name', 'search');
+    fixture.componentRef.setInput('strokeWidth', 2);
+    fixture.detectChanges();
+
+    const svg = fixture.nativeElement.querySelector('svg');
+    expect(svg.getAttribute('stroke-width')).toBe('2');
+    const handle = Array.from<Element>(
+      fixture.nativeElement.querySelectorAll('svg path'),
+    ).find((path) => path.getAttribute('stroke-width') !== null);
+    expect(handle?.getAttribute('stroke-width')).toBe('2.57');
+  });
+
+  it('should ignore stroke overrides without a valid variant base', () => {
+    configureTesting();
+    fixture.componentRef.setInput('name', 'heart');
+    fixture.componentRef.setInput('variant', 'solid');
+    fixture.componentRef.setInput('strokeWidth', 3);
+    fixture.detectChanges();
+
+    const svg = fixture.nativeElement.querySelector('svg');
+    expect(svg.getAttribute('stroke-width')).toBe('0');
+    expect(svg.getAttribute('fill')).toBe('currentColor');
+    expect(fixture.componentInstance.isFallback()).toBe(false);
+  });
+
+  it('should keep brand paint untouched by stroke overrides', () => {
+    configureTesting();
+    fixture.componentRef.setInput('name', 'google');
+    fixture.componentRef.setInput('strokeWidth', 5);
+    fixture.detectChanges();
+
+    const svg = fixture.nativeElement.querySelector('svg');
+    expect(svg.getAttribute('stroke')).toBe('none');
+    expect(svg.getAttribute('stroke-width')).toBe('0');
+    const fills = Array.from<Element>(
+      fixture.nativeElement.querySelectorAll('svg path'),
+    ).map((path) => path.getAttribute('fill'));
+    expect(fills).toContain('#4285F4');
+  });
+
+  it('should customize authored fill secondaries without touching primaries', () => {
+    configureTesting();
+    fixture.componentRef.setInput('name', 'home');
+    fixture.componentRef.setInput('variant', 'duotone');
+    fixture.componentRef.setInput('secondaryColor', '#ff0000');
+    fixture.componentRef.setInput('secondaryOpacity', 0.5);
+    fixture.detectChanges();
+
+    const layers = Array.from<Element>(
+      fixture.nativeElement.querySelectorAll('svg path'),
+    );
+    expect(layers[0]?.getAttribute('fill')).toBe('#ff0000');
+    expect(layers[0]?.getAttribute('fill-opacity')).toBe('0.5');
+    expect(layers[1]?.getAttribute('fill')).toBeFalsy();
+  });
+
+  it('should customize dim secondaries through inherited stroke', () => {
+    configureTesting();
+    fixture.componentRef.setInput('name', 'download');
+    fixture.componentRef.setInput('variant', 'duotone');
+    fixture.componentRef.setInput('secondaryColor', '#00ff00');
+    fixture.componentRef.setInput('secondaryOpacity', 0);
+    fixture.detectChanges();
+
+    const tray = fixture.nativeElement.querySelector('svg path[opacity="0"]');
+    expect(tray).toBeTruthy();
+    expect(tray?.getAttribute('stroke')).toBe('#00ff00');
+    const arrow = Array.from<Element>(
+      fixture.nativeElement.querySelectorAll('svg polyline'),
+    );
+    expect(arrow.length).toBeGreaterThan(0);
+    expect(arrow[0]?.getAttribute('stroke')).toBeFalsy();
+  });
+
+  it('should ignore customization on legacy-unconfirmed art', () => {
+    configureTesting();
+    fixture.componentRef.setInput('name', 'check');
+    fixture.componentRef.setInput('secondaryColor', '#ff0000');
+    fixture.componentRef.setInput('secondaryOpacity', 0.5);
+    fixture.detectChanges();
+
+    const svg = fixture.nativeElement.querySelector('svg');
+    expect(svg.getAttribute('stroke')).toBe('currentColor');
+    expect(
+      fixture.nativeElement.querySelector('svg path[stroke="#ff0000"]'),
+    ).toBeNull();
+  });
+
+  it('should ignore unsafe secondary colors predictably', () => {
+    configureTesting();
+    fixture.componentRef.setInput('name', 'home');
+    fixture.componentRef.setInput('variant', 'duotone');
+    fixture.componentRef.setInput('secondaryColor', 'javascript:alert(1)');
+    fixture.detectChanges();
+
+    const layers = Array.from<Element>(
+      fixture.nativeElement.querySelectorAll('svg path'),
+    );
+    expect(layers[0]?.getAttribute('fill')).toBe('currentColor');
+  });
+
+  it('should render nothing with an unavailable marker in strict mode', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideSolaris(),
+        provideSolarisIconConsumption({ strict: true }),
+      ],
+    });
+    const strictFixture = TestBed.createComponent(SolarisIconComponent);
+    strictFixture.componentRef.setInput('name', 'bookmark');
+    strictFixture.componentRef.setInput('variant', 'solid');
+    strictFixture.detectChanges();
+
+    expect(strictFixture.nativeElement.querySelector('svg')).toBeNull();
+    expect(
+      (strictFixture.nativeElement as HTMLElement).getAttribute(
+        'data-unavailable',
+      ),
+    ).toBe('');
+    expect(strictFixture.componentInstance.isFallback()).toBe(false);
+  });
+
+  it('should emit fallback diagnostics to a custom handler', () => {
+    const events: unknown[] = [];
+    TestBed.configureTestingModule({
+      providers: [
+        provideSolaris(),
+        provideSolarisIconConsumption({
+          onDiagnostic: (event) => events.push(event),
+        }),
+      ],
+    });
+    const diagnosticFixture = TestBed.createComponent(SolarisIconComponent);
+    diagnosticFixture.componentRef.setInput('name', 'bookmark');
+    diagnosticFixture.componentRef.setInput('variant', 'solid');
+    diagnosticFixture.detectChanges();
+
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({
+      code: 'solaris.icon.variant-fallback',
+      concept: 'bookmark',
+      requested: 'solid',
+      resolved: 'outline',
+    });
+  });
+
+  it('should warn once per instance in development by default', () => {
+    const warnings: unknown[][] = [];
+    const original = console.warn;
+    console.warn = (...args: unknown[]) => {
+      warnings.push(args);
+    };
+    try {
+      configureTesting();
+      fixture.componentRef.setInput('name', 'bookmark');
+      fixture.componentRef.setInput('variant', 'solid');
+      fixture.detectChanges();
+      fixture.detectChanges();
+    } finally {
+      console.warn = original;
+    }
+    expect(warnings).toHaveLength(1);
+    expect(String(warnings[0]?.[0])).toContain('solaris.icon.variant-fallback');
+  });
+
+  it('should render registered custom icons without refusing unknown catalog names', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideSolaris({
+          icons: {
+            extraIcons: [
+              {
+                name: 'custom-star',
+                viewBox: '0 0 24 24',
+                strokeWidth: 2,
+                elements: [
+                  {
+                    type: 'path',
+                    d: 'M12 2l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z',
+                  },
+                ],
+              },
+            ],
+          },
+        }),
+      ],
+    });
+    const customFixture = TestBed.createComponent(SolarisIconComponent);
+    customFixture.componentRef.setInput('name', 'custom-star');
+    customFixture.detectChanges();
+
+    const svg = customFixture.nativeElement.querySelector('svg');
+    expect(svg?.getAttribute('viewBox')).toBe('0 0 24 24');
+    expect(svg?.getAttribute('stroke-width')).toBe('2');
+    expect(
+      customFixture.nativeElement.querySelector('path')?.getAttribute('d'),
+    ).toContain('M12 2');
+    expect(customFixture.componentInstance.isFallback()).toBe(false);
   });
 });

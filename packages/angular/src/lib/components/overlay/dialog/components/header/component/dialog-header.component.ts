@@ -24,9 +24,13 @@ import { SolarisThemeService } from '../../../../../../services/theme';
 import { SolarisIconComponent } from '../../../../../icon';
 import { nextIdFor } from '../../../../../../core';
 
+import { provideSolarisIconSet } from '../../../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_DIALOG_HEADER_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-dialog-header',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_DIALOG_HEADER_ICONS)],
   imports: [SolarisIconComponent],
   templateUrl: './dialog-header.component.html',
   styleUrls: ['./dialog-header.component.scss'],

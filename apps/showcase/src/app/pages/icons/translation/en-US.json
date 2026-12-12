@@ -1,5 +1,6 @@
 {
   "icons": {
+    "absolute-stroke": "Constant stroke when scaling",
     "animated": {
       "menu-toggle": {
         "closed": "Menu closed",
@@ -8,6 +9,20 @@
         "title": "Menu / close"
       },
       "title": "Animated controls"
+    },
+    "aria": {
+      "color-hex": "Icon color hex",
+      "color-picker": "Icon color picker",
+      "secondary-opacity": "Secondary opacity",
+      "secondary-picker": "Secondary color picker",
+      "stroke": "Icon stroke width",
+      "width": "Icon width"
+    },
+    "authored": "Authored",
+    "availability": {
+      "all": "All variants",
+      "dedicated-only": "Dedicated only",
+      "label": "Availability"
     },
     "categories": "Categories",
     "category": {
@@ -25,8 +40,10 @@
       "status": "Status",
       "theme": "Theme"
     },
+    "clear-filters": "Clear filters",
     "close": "Close usage panel",
     "color": {
+      "accent": "Accent",
       "danger": "Danger",
       "info": "Info",
       "inherit": "Inherit",
@@ -34,21 +51,41 @@
       "orange": "Orange",
       "primary": "Primary",
       "success": "Success",
+      "violet": "Violet",
       "warning": "Warning"
     },
     "copied": "Copied!",
     "copy": "Copy",
     "copy-angular": "Copy Angular",
+    "copy-name": "Copy name",
     "copy-svg": "Copy SVG",
     "customizer": "Customizer",
     "customizer-note": "Adjust the variant, width, stroke and color applied to every icon rendered on this page.",
-    "description": "Browse all built-in icons. Use the search box or category filters to find an icon, then click it to see how to use it.",
+    "description": "Browse all built-in icons. Use the search box or review filters to find an icon, then click it to see how to use it.",
     "edit-in-studio": "Edit in studio",
     "explore": "Explore icons",
+    "fallback": "Outline fallback",
+    "filter": {
+      "all": "All",
+      "animated": "Animated",
+      "label": "Review",
+      "legacy": "Legacy",
+      "review-required": "Review required",
+      "reviewed": "Reviewed",
+      "unreviewed": "Unreviewed"
+    },
     "no-results": "No icons match your search.",
+    "restore": "Restore authored",
+    "restore-presentation": "Restore authored presentation",
     "result-count": "{{count}} icons",
     "search-label": "Search",
     "search-placeholder": "Search icons by name or keyword",
+    "secondary": {
+      "label": "Secondary layer",
+      "note": "Applies only to authored Duotone secondaries. Ignored on legacy-unconfirmed and brand art.",
+      "unavailable": "Secondary customization applies only to authored Duotone secondaries."
+    },
+    "secondary-opacity": "Secondary opacity",
     "stroke": "Stroke",
     "title": "Icons",
     "usage": "Usage",

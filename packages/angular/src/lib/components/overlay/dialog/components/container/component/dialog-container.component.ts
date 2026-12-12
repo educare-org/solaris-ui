@@ -42,9 +42,13 @@ import { SolarisDialogRef } from '../../../service/dialog-ref';
 import { SolarisDialogService } from '../../../service/dialog.service';
 import { SolarisIconComponent } from '../../../../../icon';
 
+import { provideSolarisIconSet } from '../../../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_DIALOG_CONTAINER_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-dialog-container',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_DIALOG_CONTAINER_ICONS)],
   imports: [
     CdkTrapFocus,
     SolarisDialogComponent,

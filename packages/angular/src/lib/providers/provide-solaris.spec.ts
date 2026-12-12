@@ -106,6 +106,8 @@ describe('provideSolaris', () => {
 
     expect(TestBed.inject(SOLARIS_THEME_CONFIG)).toEqual({});
     expect(TestBed.inject(SOLARIS_ACCESSIBILITY_CONFIG)).toEqual({});
-    expect(TestBed.inject(SOLARIS_ICONS_CONFIG)).toEqual({});
+    expect(TestBed.inject(SOLARIS_ICONS_CONFIG)).toEqual({
+      extraIcons: [],
+    });
   });
 });

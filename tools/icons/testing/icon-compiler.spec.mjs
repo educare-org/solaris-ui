@@ -98,10 +98,10 @@ describe('icon compiler', () => {
     expect(stats.dedicatedArtworks).toBe(582);
   });
 
-  it('derives dedicated and synthetic availability without inventing art', () => {
+  it('derives dedicated availability without inventing art', () => {
     const { concepts, stats } = compileCollection(COLLECTION_DIR);
-    expect(stats.syntheticSolid).toBe(2);
-    expect(stats.syntheticDuotone).toBe(1);
+    expect(stats.syntheticSolid).toBe(0);
+    expect(stats.syntheticDuotone).toBe(0);
 
     for (const concept of concepts) {
       for (const variant of /** @type {Array<'solid' | 'duotone'>} */ ([
@@ -125,12 +125,12 @@ describe('icon compiler', () => {
     const byName = new Map(concepts.map((concept) => [concept.name, concept]));
     expect(byName.get('bookmark')?.availability).toEqual({
       outline: 'dedicated',
-      solid: 'synthetic',
-      duotone: 'synthetic',
+      solid: 'absent',
+      duotone: 'absent',
     });
     expect(byName.get('contrast')?.availability).toEqual({
       outline: 'dedicated',
-      solid: 'synthetic',
+      solid: 'absent',
       duotone: 'dedicated',
     });
     expect(byName.get('google')?.availability).toEqual({

@@ -32,6 +32,9 @@ import {
 import { SolarisDividerComponent } from '../../../data-display/divider';
 import { SolarisIconComponent } from '../../../icon';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_EDITABLE_TABS_ICONS } from '@educarehq/solaris-ui/icons';
+
 import type {
   SolarisEditableTabData,
   SolarisEditableTabAction,
@@ -56,6 +59,7 @@ import type {
 @Component({
   selector: 'solaris-editable-tabs',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_EDITABLE_TABS_ICONS)],
   imports: [
     SolarisTabsComponent,
     SolarisTabComponent,
@@ -373,8 +377,7 @@ export class SolarisEditableTabsComponent {
     if (this.isRenaming(tab)) return false;
     if (tab.locked && tab.movable !== true) return false;
     if (tab.movable === false) return false;
-    if (tab.disabled) return false;
-    return true;
+    return !tab.disabled;
   }
 
   protected onTabDragStart(
@@ -444,14 +447,11 @@ export class SolarisEditableTabsComponent {
     if (!draggedTab || !this.isDragReorderEnabled(draggedTab)) return;
 
     const vertical = this.orientation() === 'vertical';
+    const forwardDirection = vertical ? 'down' : 'right';
+    const backwardDirection = vertical ? 'up' : 'left';
+
     const direction: SolarisEditableTabMoveDirection =
-      nextIndex > draggingIndex
-        ? vertical
-          ? 'down'
-          : 'right'
-        : vertical
-          ? 'up'
-          : 'left';
+      nextIndex > draggingIndex ? forwardDirection : backwardDirection;
 
     const moveEvent: SolarisEditableTabMoveEvent = {
       value: draggedTab.value,

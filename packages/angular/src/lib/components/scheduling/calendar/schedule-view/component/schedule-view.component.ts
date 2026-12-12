@@ -50,9 +50,13 @@ import {
   validScheduleAnchor,
 } from '../model/schedule-view.utils';
 
+import { provideSolarisIconSet } from '../../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_SCHEDULE_VIEW_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-calendar-schedule-view',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_SCHEDULE_VIEW_ICONS)],
   imports: [
     SolarisButtonDirective,
     SolarisIconButtonDirective,

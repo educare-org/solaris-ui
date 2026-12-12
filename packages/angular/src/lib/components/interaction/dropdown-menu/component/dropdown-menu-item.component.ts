@@ -20,11 +20,15 @@ import type {
 } from '../model/dropdown-menu.types';
 import { SOLARIS_DROPDOWN_NAVIGABLE_ITEM } from '../model/dropdown-menu-navigation';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_DROPDOWN_ITEM_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-dropdown-menu-item',
   standalone: true,
   imports: [SolarisIconComponent],
   providers: [
+    ...provideSolarisIconSet(SOLARIS_DROPDOWN_ITEM_ICONS),
     {
       provide: SOLARIS_DROPDOWN_NAVIGABLE_ITEM,
       useExisting: forwardRef(() => SolarisDropdownMenuItemComponent),

@@ -34,6 +34,9 @@ import type { SolarisMediaCarouselObjectFit } from '../model/media-carousel-obje
 import type { SolarisMediaCarouselPreviewPosition } from '../model/media-carousel-preview-position';
 import type { SolarisMediaCarouselRadius } from '../model/media-carousel-radius';
 import type { SolarisMediaCarouselVisibleCount } from '../model/media-carousel-visible-count';
+
+import { provideSolarisIconSet } from '../../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_CAROUSEL_ICONS } from '@educarehq/solaris-ui/icons';
 import {
   DEFAULT_MEDIA_CAROUSEL_ACTIVE_INDEX,
   DEFAULT_MEDIA_CAROUSEL_ASPECT_RATIO,
@@ -81,6 +84,7 @@ import {
 @Component({
   selector: 'solaris-media-carousel',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_CAROUSEL_ICONS)],
   imports: [NgTemplateOutlet, SolarisIconComponent],
   templateUrl: './media-carousel.component.html',
   styleUrls: ['./media-carousel.component.scss'],

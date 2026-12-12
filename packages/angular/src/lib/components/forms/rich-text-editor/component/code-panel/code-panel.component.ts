@@ -26,9 +26,13 @@ import type {
   SolarisRichTextCodeLanguageOption,
 } from '../../model/rich-text-editor.types';
 
+import { provideSolarisIconSet } from '../../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_CODE_PANEL_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-rich-text-code-panel',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_CODE_PANEL_ICONS)],
   imports: [
     SolarisButtonDirective,
     SolarisIconButtonDirective,

@@ -3,11 +3,15 @@ import { TestBed } from '@angular/core/testing';
 import { SolarisIconRegistryService } from '../service/solaris-icon-registry.service';
 import type { SolarisIconDefinition } from '../model/solaris-icon-definition.interface';
 import { provideSolarisIcons } from '../provider/provide-solaris-icons';
+import { provideSolarisIconSet } from '../provider/provide-solaris-icon-set';
+import { SOLARIS_FULL_ICON_SET } from '@educarehq/solaris-ui/icons';
+import { SOLARIS_ICON_CHECK } from '@educarehq/solaris-ui/icons';
+import { SOLARIS_ICON_X } from '@educarehq/solaris-ui/icons';
 
 describe('SolarisIconRegistryService', () => {
   it('should have built-in icons registered by default', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -28,7 +32,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should have the new built-in icons registered by default', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -58,7 +62,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should have institutional domain icons registered by default', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -82,7 +86,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should have people icons registered by default', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -109,7 +113,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should have document icons registered by default', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -133,7 +137,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should have the new domain and data-viz icons registered by default', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -154,7 +158,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should have commerce icons registered by default', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -174,7 +178,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should have the cookie icon registered by default', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -185,7 +189,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should have brand icons registered by default', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -199,7 +203,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should expose per-element fills on multicolor brand icons', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -214,7 +218,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should have language icons registered by default', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -240,7 +244,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should have theme icons registered by default', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -253,7 +257,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should return undefined for unregistered icons', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -264,7 +268,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should retrieve a built-in icon definition', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -300,7 +304,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should register icons dynamically', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -316,7 +320,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should register multiple icons at once', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -340,7 +344,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should not overwrite existing icons', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -359,7 +363,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should have table sort icons registered by default', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -377,13 +381,15 @@ describe('SolarisIconRegistryService', () => {
     expect(service.getIcon('sort-desc')?.elements.length).toBe(2);
   });
 
-  it('should be injectable without provideSolarisIcons', () => {
+  it('should stay empty without provisioned definitions', () => {
     TestBed.configureTestingModule({});
 
     const service = TestBed.inject(SolarisIconRegistryService);
 
-    expect(service.hasIcon('check')).toBe(true);
-    expect(service.hasIcon('x')).toBe(true);
+    expect(service.hasIcon('check')).toBe(false);
+    expect(service.hasIcon('x')).toBe(false);
+    expect(service.getIcon('check')).toBeUndefined();
+    expect(service.getRenderConcept('check')).toBeUndefined();
   });
 
   it('should reject extraIcons with invalid names', () => {
@@ -408,7 +414,7 @@ describe('SolarisIconRegistryService', () => {
 
   it('should reject icons with unsafe element values', () => {
     TestBed.configureTestingModule({
-      providers: [provideSolarisIcons()],
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
     });
 
     const service = TestBed.inject(SolarisIconRegistryService);
@@ -419,5 +425,168 @@ describe('SolarisIconRegistryService', () => {
     });
 
     expect(service.hasIcon('unsafe-icon')).toBe(false);
+  });
+
+  it('should reject external paint references in custom icons', () => {
+    TestBed.configureTestingModule({
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
+    });
+
+    const service = TestBed.inject(SolarisIconRegistryService);
+    service.registerIcon({
+      name: 'external-paint',
+      viewBox: '0 0 24 24',
+      elements: [
+        { type: 'path', d: 'M0 0h24v24H0z', fill: 'url(https://evil/x#y)' },
+      ],
+    });
+    service.registerIcon({
+      name: 'data-paint',
+      viewBox: '0 0 24 24',
+      elements: [
+        { type: 'path', d: 'M0 0h24v24H0z', fill: 'data:image/svg+xml,x' },
+      ],
+    });
+
+    expect(service.hasIcon('external-paint')).toBe(false);
+    expect(service.hasIcon('data-paint')).toBe(false);
+  });
+
+  it('should consume only the provisioned selective definitions', () => {
+    TestBed.configureTestingModule({
+      providers: [provideSolarisIcons({ icons: [SOLARIS_ICON_CHECK] })],
+    });
+
+    const service = TestBed.inject(SolarisIconRegistryService);
+
+    expect(service.hasIcon('check')).toBe(true);
+    expect(service.hasIcon('x')).toBe(false);
+    expect(service.getRenderConcept('check')?.name).toBe('check');
+    expect(service.getRenderConcept('bookmark')).toBeUndefined();
+    expect(service.getIcon('check')?.elements.length).toBeGreaterThan(0);
+  });
+
+  it('should compose icon sets from multiple providers with deduplication', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideSolarisIconSet([SOLARIS_ICON_CHECK]),
+        provideSolarisIconSet([SOLARIS_ICON_CHECK, SOLARIS_ICON_X]),
+      ],
+    });
+
+    const service = TestBed.inject(SolarisIconRegistryService);
+
+    expect(service.hasIcon('check')).toBe(true);
+    expect(service.hasIcon('x')).toBe(true);
+    expect(service.hasIcon('bookmark')).toBe(false);
+  });
+
+  it('should never overwrite a provisioned definition with custom art', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideSolarisIcons({
+          icons: [SOLARIS_ICON_CHECK],
+          extraIcons: [
+            {
+              name: 'check',
+              viewBox: '0 0 48 48',
+              elements: [{ type: 'path', d: 'M0 0h48v48H0z' }],
+            },
+          ],
+        }),
+      ],
+    });
+
+    const service = TestBed.inject(SolarisIconRegistryService);
+
+    expect(
+      service.getRenderConcept('check')?.artworks['outline'],
+    ).toBeDefined();
+    expect(service.getIcon('check')?.viewBox).toBe('0 0 24 24');
+  });
+
+  it('should freeze provisioned definitions against external mutation', () => {
+    TestBed.configureTestingModule({
+      providers: [provideSolarisIcons({ icons: [SOLARIS_ICON_CHECK] })],
+    });
+
+    const service = TestBed.inject(SolarisIconRegistryService);
+    const concept = service.getRenderConcept('check');
+
+    expect(concept).toBeDefined();
+    expect(Object.isFrozen(concept)).toBe(true);
+    expect(Object.isFrozen(concept?.artworks['outline'])).toBe(true);
+    const viewBox = concept?.artworks['outline']?.viewBox;
+    try {
+      (concept as { name?: string }).name = 'mutated';
+    } catch {
+      // frozen objects reject assignment in strict mode
+    }
+    expect(service.getRenderConcept('check')?.name).toBe('check');
+    expect(
+      service.getRenderConcept('check')?.artworks['outline']?.viewBox,
+    ).toBe(viewBox);
+  });
+
+  it('should keep availability, artwork, and declared variant consistent', () => {
+    TestBed.configureTestingModule({
+      providers: [provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })],
+    });
+
+    const service = TestBed.inject(SolarisIconRegistryService);
+    const availability = service.availabilityByName;
+
+    expect(availability.size).toBeGreaterThan(200);
+    for (const [name, available] of availability) {
+      const concept = service.getRenderConcept(name);
+      expect(concept?.name).toBe(name);
+      expect(concept?.availability).toEqual(available);
+      expect(concept?.artworks['outline']).toBeDefined();
+      for (const variant of ['solid', 'duotone'] as const) {
+        if (available[variant] === 'dedicated') {
+          expect(concept?.artworks[variant]).toBeDefined();
+        } else {
+          expect(concept?.artworks[variant]).toBeUndefined();
+        }
+      }
+    }
+  });
+
+  it('should expose the full catalog for unknown-concept diagnostics', () => {
+    TestBed.configureTestingModule({
+      providers: [provideSolarisIcons({ icons: [SOLARIS_ICON_CHECK] })],
+    });
+
+    const service = TestBed.inject(SolarisIconRegistryService);
+
+    expect(service.knownNames.has('check')).toBe(true);
+    expect(service.knownNames.has('bookmark')).toBe(true);
+    expect(service.knownNames.has('not-a-real-icon')).toBe(false);
+    expect(service.availabilityByName.has('check')).toBe(true);
+    expect(service.availabilityByName.has('bookmark')).toBe(false);
+  });
+
+  it('should expose custom definitions as effective render concepts', () => {
+    const customIcon: SolarisIconDefinition = {
+      name: 'custom-star',
+      viewBox: '0 0 24 24',
+      elements: [
+        { type: 'path', d: 'M12 2l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z' },
+      ],
+    };
+    TestBed.configureTestingModule({
+      providers: [provideSolarisIcons({ extraIcons: [customIcon] })],
+    });
+
+    const service = TestBed.inject(SolarisIconRegistryService);
+    const concept = service.getRenderConcept('custom-star');
+
+    expect(concept?.name).toBe('custom-star');
+    expect(concept?.availability).toEqual({
+      outline: 'dedicated',
+      solid: 'absent',
+      duotone: 'absent',
+    });
+    expect(concept?.artworks['outline']?.nodes.length).toBe(1);
   });
 });

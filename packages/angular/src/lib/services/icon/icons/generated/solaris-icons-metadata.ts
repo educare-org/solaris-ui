@@ -289,9 +289,7 @@ export const SOLARIS_ICONS_METADATA: Record<string, SolarisIconMetadata> = {
     "aliases": [],
     "class": "fillable",
     "availableVariants": [
-      "outline",
-      "solid",
-      "duotone"
+      "outline"
     ]
   },
   "building": {
@@ -880,7 +878,6 @@ export const SOLARIS_ICONS_METADATA: Record<string, SolarisIconMetadata> = {
     "class": "fillable",
     "availableVariants": [
       "outline",
-      "solid",
       "duotone"
     ]
   },

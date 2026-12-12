@@ -60,9 +60,13 @@ import {
   SOLARIS_RICH_TEXT_VERY_NARROW_MAX_WIDTH_PX,
 } from '../../model/rich-text-editor.defaults';
 
+import { provideSolarisIconSet } from '../../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_RICH_TEXT_TOOLBAR_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-rich-text-toolbar',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_RICH_TEXT_TOOLBAR_ICONS)],
   imports: [
     SolarisIconComponent,
     SolarisTooltipDirective,

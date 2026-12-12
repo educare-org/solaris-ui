@@ -50,9 +50,13 @@ import type {
   SolarisPaginationDensity,
 } from '../model/pagination.types';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_PAGINATION_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-pagination',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_PAGINATION_ICONS)],
   imports: [
     NgTemplateOutlet,
     SolarisSelectComponent,

@@ -5,10 +5,12 @@ import { describe, expect, it } from 'vitest';
 import type {
   SolarisIconClass,
   SolarisIconConcept,
+  SolarisIconRenderConcept,
   SolarisIconSvgTag,
   SolarisIconVariant,
   SolarisIconVariantArtwork,
 } from '../index';
+import { toRenderConcept } from '../index';
 
 // Fixtures below are grounded in shipped production files to exercise the
 // model contracts (paint order, Fill vs Dim, masks, legacy viewBoxes). They
@@ -1056,5 +1058,20 @@ describe('icon domain model', () => {
       sanitizerSource.split('ALLOWED_TAGS = new Set([')[1]?.split('])')[0] ??
       '';
     expect(quotedLiterals(tagsBlock).sort()).toEqual([...expectedTags].sort());
+  });
+});
+
+describe('render concept shaping', () => {
+  it('strips metadata while keeping name, availability, and artworks', () => {
+    const render: SolarisIconRenderConcept = toRenderConcept(
+      searchConcept as SolarisIconConcept,
+    );
+    expect(render).not.toHaveProperty('metadata');
+    expect(Object.keys(render).sort()).toEqual(
+      ['artworks', 'availability', 'name'].sort(),
+    );
+    expect(render.name).toBe('search');
+    expect(render.availability).toEqual(searchConcept.availability);
+    expect(render.artworks).toBe(searchConcept.artworks);
   });
 });

@@ -31,9 +31,13 @@ import type {
   SolarisDialogNavStepChange,
 } from '../model/dialog-nav.types';
 
+import { provideSolarisIconSet } from '../../../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_DIALOG_NAV_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-dialog-nav',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_DIALOG_NAV_ICONS)],
   imports: [
     NgTemplateOutlet,
     SolarisIconComponent,

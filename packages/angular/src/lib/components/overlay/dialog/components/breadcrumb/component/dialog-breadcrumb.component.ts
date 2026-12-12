@@ -25,9 +25,13 @@ import type {
   SolarisDialogBreadcrumbStepChange,
 } from '../model/dialog-breadcrumb.types';
 
+import { provideSolarisIconSet } from '../../../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_DIALOG_BREADCRUMB_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-dialog-breadcrumb',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_DIALOG_BREADCRUMB_ICONS)],
   imports: [SolarisIconComponent, SolarisVisuallyHiddenDirective],
   templateUrl: './dialog-breadcrumb.component.html',
   styleUrls: ['./dialog-breadcrumb.component.scss'],

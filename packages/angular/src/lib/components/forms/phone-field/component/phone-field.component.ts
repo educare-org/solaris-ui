@@ -83,6 +83,9 @@ import type {
   SolarisPhoneInitialCountryResolver,
 } from '../model/country.types';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_PHONE_FIELD_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-phone-field',
   standalone: true,
@@ -100,6 +103,7 @@ import type {
     SolarisVisuallyHiddenDirective,
   ],
   providers: [
+    ...provideSolarisIconSet(SOLARIS_PHONE_FIELD_ICONS),
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => SolarisPhoneFieldComponent),

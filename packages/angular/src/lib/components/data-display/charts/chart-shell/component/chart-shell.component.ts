@@ -97,9 +97,13 @@ import type {
   SolarisChartShellViewOption,
 } from '../model/chart-shell.types';
 
+import { provideSolarisIconSet } from '../../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_CHART_SHELL_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-chart-shell',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_CHART_SHELL_ICONS)],
   imports: [
     SolarisBadgeComponent,
     SolarisBadgeIconDirective,

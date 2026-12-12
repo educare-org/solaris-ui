@@ -29,8 +29,7 @@ import { SolarisFormControl } from '../../form-field/model/form-control.contract
 import { SolarisTranslateService } from '../../../../services/translation';
 import { SolarisThemeService } from '../../../../services/theme';
 import { SolarisOptionGroupComponent } from '../../option-group';
-import { SolarisOptionComponent } from '../../option';
-import { SOLARIS_OPTION_PARENT } from '../../option/token/option.tokens';
+import { SolarisOptionComponent, SOLARIS_OPTION_PARENT } from '../../option';
 import { SolarisIconComponent } from '../../../icon';
 import {
   SolarisPopoverDirective,
@@ -54,6 +53,9 @@ import type {
 } from '../model/multi-select.types';
 import type { SolarisIconName } from '../../../../services/icon';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_MULTI_SELECT_ICONS } from '@educarehq/solaris-ui/icons';
+
 function normalizeArray(value: unknown): unknown[] {
   if (value === null || value === undefined) return [];
   if (Array.isArray(value)) return value;
@@ -72,6 +74,7 @@ function normalizeArray(value: unknown): unknown[] {
     SolarisTooltipDirective,
   ],
   providers: [
+    ...provideSolarisIconSet(SOLARIS_MULTI_SELECT_ICONS),
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => SolarisMultiSelectComponent),

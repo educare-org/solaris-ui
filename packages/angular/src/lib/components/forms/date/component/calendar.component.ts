@@ -24,9 +24,13 @@ import type {
   SolarisWeekStartsOn,
 } from '../model/date.types';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_CALENDAR_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-date-calendar',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_CALENDAR_ICONS)],
   imports: [SolarisIconComponent],
   templateUrl: './calendar.component.html',
   styleUrls: ['./calendar.component.scss'],

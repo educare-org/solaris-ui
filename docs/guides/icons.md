@@ -14,16 +14,18 @@
 
 ## Inputs
 
-| Input                 | Type                          | Default     | Description                                                |
-| --------------------- | ----------------------------- | ----------- | ---------------------------------------------------------- |
-| `name`                | `string`                      | required    | Icon name from the registry                                |
-| `variant`             | `outline \| solid \| duotone` | `outline`   | Render variant, with fallback when no dedicated art exists |
-| `size`                | `number \| string`            | `undefined` | Host width/height (number is px)                           |
-| `strokeWidth`         | `number`                      | `2`         | Stroke width for line-based variants                       |
-| `absoluteStrokeWidth` | `boolean`                     | `false`     | Keeps stroke width constant when scaling                   |
-| `decorative`          | `boolean`                     | `true`      | Hides icon from screen readers                             |
-| `ariaLabel`           | `string`                      | —           | Accessible label when not decorative                       |
-| `inheritColor`        | `boolean`                     | `true`      | Whether the icon inherits `currentColor`                   |
+| Input                 | Type                          | Default     | Description                                                                                          |
+| --------------------- | ----------------------------- | ----------- | ---------------------------------------------------------------------------------------------------- |
+| `name`                | `string`                      | required    | Icon name from the registry                                                                          |
+| `variant`             | `outline \| solid \| duotone` | `outline`   | Render variant, resolving to Outline when not authored                                               |
+| `size`                | `number \| string`            | `undefined` | Host width/height (number is px)                                                                     |
+| `strokeWidth`         | `number`                      | `undefined` | Overrides the authored variant weight, scaling explicit compensations proportionally                 |
+| `absoluteStrokeWidth` | `boolean`                     | `false`     | Keeps stroke width constant when scaling                                                             |
+| `secondaryColor`      | `string`                      | `undefined` | Overrides authored secondary layers only (Fill and Dim); ignored on legacy-unconfirmed and brand art |
+| `secondaryOpacity`    | `number`                      | `undefined` | Secondary-layer opacity 0–1 (clamped); ignored on legacy-unconfirmed art                             |
+| `decorative`          | `boolean`                     | `true`      | Hides icon from screen readers                                                                       |
+| `ariaLabel`           | `string`                      | —           | Accessible label when not decorative                                                                 |
+| `inheritColor`        | `boolean`                     | `true`      | Whether the icon inherits `currentColor`                                                             |
 
 ## Accessibility
 
@@ -72,18 +74,98 @@ export const appConfig = {
 <solaris-icon name="custom-star" />
 ```
 
+## Selective distribution
+
+The renderer consumes only the definitions provisioned through dependency
+injection. `provideSolaris()` keeps the full collection for compatibility.
+Selective applications provision exactly the concepts they render:
+
+```typescript
+import { provideSolarisAccessibility, provideSolarisTheme, provideSolarisIcons } from '@educarehq/solaris-ui';
+import { SOLARIS_ICON_CHECK, SOLARIS_ICON_X } from '@educarehq/solaris-ui/icons';
+```
+
+Granular per-concept definitions are generated deterministically by
+`pnpm icons:build` from the compiler output (one module per concept, same
+bytes as the matching monolithic record plus the concept name), and are
+distributed through the `@educarehq/solaris-ui/icons` secondary
+entrypoint — no second package is published. Provision them with
+`provideSolarisIcons({ icons: [...] })` or compose sets with
+`provideSolarisIconSet([...])`; contributions from multiple providers
+compose with first-wins deduplication and are frozen against external
+mutation. Concepts known to the catalog but absent from the registry
+resolve as unregistered; unknown names resolve as unknown concepts.
+
+Fixed internal icon dependencies ship with the components that render
+them: using a Solaris component automatically provisions its fixed icons,
+without manual registration. Dynamic consumer-provided names (for example
+slider edges, switch thumbs, table header icons, dialog icons, code-block
+languages) follow the application registry contract and must be
+provisioned by the application.
+
+Migration from the compatibility setup:
+
+```typescript
+// Before (full collection, unchanged behavior):
+providers: [provideSolaris()];
+
+// After (selective: shell providers plus exactly the needed icons):
+providers: [...provideSolarisTheme(), ...provideSolarisAccessibility(), ...provideSolarisIcons({ icons: [SOLARIS_ICON_CHECK, SOLARIS_ICON_X] })];
+```
+
+Note: `provideSolaris()` always provisions the full collection, even when
+explicit icons are passed through it, because its compatibility default
+references the full set. True selective bundles compose the domain
+providers directly as shown above.
+
+Compatibility: `provideSolarisIcons()` without `icons` provisions only
+custom `extraIcons` (possibly empty) plus the resolution catalog. It does
+not provision the full collection. This preserves tree-shaking: importing
+`SOLARIS_FULL_ICON_SET` restores the full set explicitly via
+`provideSolarisIcons({ icons: SOLARIS_FULL_ICON_SET })` or via
+`provideSolaris()`. Concepts known to the catalog but absent from the
+registry resolve as unregistered and render nothing; unknown names resolve
+as unknown concepts.
+
+Multiple Angular applications sharing one document must configure a
+distinct `APP_ID` per application (standard Angular practice); instance
+identifiers combine the application ID with a per-injector counter, so
+repeated instances stay isolated within and across applications.
+
+Dynamic consumer-provided names used inside components (for example
+table `column.icon` values) also follow the registry contract: with a
+selective setup, provision every name the application may render, or
+those cells resolve as unregistered and render nothing.
+
 ## Variants
 
 - `outline`: line art with `currentColor`.
-- `solid`: `currentColor` fill for icons with dedicated art (ex: `bookmark`, `mail`, `mic`, `share` dots); otherwise rounded-square knockout fallback (`isFallback() === true`). Outer stroke is always kept.
-- `duotone`: `currentColor` layer at 20% opacity behind line art, or dedicated art when available (ex: `rss`, `mail`, `mic`, `link` halves).
+- `solid`: intentionally authored `currentColor` mass where dedicated art exists (ex: `heart`, `home`, `user`, `notification`); otherwise resolves to Outline.
+- `duotone`: authored secondary layer at its original opacity behind line art where dedicated art exists (ex: `search`, `home`, `settings`); otherwise resolves to Outline.
+
+A requested variant without authored art resolves to Outline by default
+(`isFallback() === true`, host carries the requested `data-variant` and the
+effective `data-effective-variant`). Opt into strict resolution with
+`provideSolarisIconConsumption({ strict: true })` to render nothing instead,
+marked with `data-unavailable`; development diagnostics are emitted once per
+instance through the optional `onDiagnostic` handler (console warning by
+default, silent in production).
+
+Stroke weight follows the authored variant by default: `strokeWidth` input,
+then `defaultStrokeWidth` config, then the authored root weight (ex: `1.75`
+for the approved Outline pattern, with optical compensations such as the
+`search` handle at `2.25`). An explicit override scales explicitly authored
+per-element weights proportionally to the variant base; variants without a
+valid stroke base keep their authored presentation verbatim. `secondaryColor`
+and `secondaryOpacity` apply exclusively to authored secondary layers
+(Fill sets fill paint and fill opacity, Dim sets stroke paint and opacity),
+preserving primaries, brand colors, and legacy-unconfirmed art.
 
 Global defaults via `SOLARIS_ICONS_CONFIG` (`defaultVariant`, `defaultStrokeWidth`, `defaultSize`).
 
-Fallbacks below (rounded-square knockout, background duotone layer) are
-current implementation behavior for missing art. They are not approved
-artwork and must not be presented as variant coverage; intentional variant
-availability is governed by `docs/standards/icon-design-standard.md`.
+Intentional variant availability is governed by
+`docs/standards/icon-design-standard.md`; `availableVariants` reflects
+authored art only.
 
 ## Built-in icons
 
@@ -95,13 +177,13 @@ from `packages/icons/src/collection/*/outline.svg` plus dedicated
 coverage varies by icon — check `SOLARIS_ICONS_METADATA` or the registry
 for a specific name instead of relying on counts.
 
-Icons without dedicated art use a rounded-square fallback (rx ≈ 4px in 24px)
-that preserves outer stroke. Search by name, keywords, or aliases
+Icons without dedicated Solid or Duotone art resolve to Outline
+(`isFallback() === true`). Search by name, keywords, or aliases
 (ex: `save` → `bookmark`).
 
-No-mod icons (`loader`, `dot`, `slash`, `ellipsis`, `ellipsis-vertical`) render outline in every variant, without fallback. Brand icons render own colors in every variant.
+No-mod icons (`loader`, `dot`, `slash`, `ellipsis`, `ellipsis-vertical`, `grip-vertical`) render outline in every variant, without fallback. Brand icons render own colors in every variant.
 
-Detail icons (eye, file, files, filter, gear, layers, columns, folder, star, sun, moon, mic, share, link, etc.) use interior art instead of background squares: dots, pupils, document bodies, funnel, gear ring, top layer diamond, grid cells, cursor arrow, chain halves with secondary opacity.
+Detail icons (eye, file, files, filter, gear, layers, columns, folder, star, sun, moon, mic, share, link, etc.) use authored interior art: dots, pupils, document bodies, funnel, gear ring, top layer diamond, grid cells, cursor arrow, chain halves with secondary opacity.
 
 Legacy `groups/*.ts` sources were removed; `SOLARIS_BUILT_IN_ICONS` is generated from `solaris-icons-generated.ts`. `SOLARIS_OUTLINE_SVG` is no longer exported; outline markup comes from the registry via `iconElementsToInner`.
 

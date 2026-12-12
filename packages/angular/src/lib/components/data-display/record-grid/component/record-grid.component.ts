@@ -70,6 +70,9 @@ import type {
   SolarisRecordGridSpanCell,
 } from '../model/record-grid.types';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_RECORD_GRID_ICONS } from '@educarehq/solaris-ui/icons';
+
 import {
   RECORD_GRID_ARIA_LABEL_FALLBACK,
   RECORD_GRID_ARIA_LABEL_FALLBACK_KEY,
@@ -102,6 +105,7 @@ import {
 @Component({
   selector: 'solaris-record-grid',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_RECORD_GRID_ICONS)],
   imports: [
     NgTemplateOutlet,
     GradebookAutofocusDirective,

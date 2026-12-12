@@ -293,7 +293,7 @@ function parseNodes(inner, label) {
         throw new IconCompileError(label, `malformed closing tag </${tag}>`);
       }
       const open = stack.pop();
-      if (!open || open.tag !== tag) {
+      if (open?.tag !== tag) {
         throw new IconCompileError(label, `mismatched closing tag </${tag}>`);
       }
       const node = buildNode(
@@ -314,14 +314,13 @@ function parseNodes(inner, label) {
     if (!ALLOWED_TAGS.has(tag)) {
       throw new IconCompileError(label, `disallowed tag <${tag}>`);
     }
-    // Sound: ALLOWED_TAGS is the single source mirrored by SolarisIconSvgTag.
     const nodeTag = /** @type {IconNode['tag']} */ (tag);
     const { attrs, semantics } = parseAttributes(rawAttrs, label, true, false);
     const container = CONTAINER_TAGS.has(nodeTag);
     if (selfClosing || !container) {
       const node = buildNode([], nodeTag, attrs, semantics);
       if (stack.length > 0) {
-        const parent = stack[stack.length - 1];
+        const parent = stack.at(-1);
         if (parent) parent.children.push(node);
       } else {
         root.push(node);
@@ -373,8 +372,8 @@ function parseVariantSvg(source, label) {
     throw new IconCompileError(label, 'unsafe SVG content detected');
   }
   const withoutComments = source.replace(COMMENT_RE, '');
-  const svgMatch = withoutComments.match(
-    /<svg([^<>]*)>([\s\S]*)<\/\s*svg\s*>/i,
+  const svgMatch = RegExp(/<svg([^<>]*)>([\s\S]*)<\/\s*svg\s*>/i).exec(
+    withoutComments,
   );
   if (!svgMatch) {
     throw new IconCompileError(label, 'root <svg> element not found');
@@ -430,13 +429,16 @@ function parseVariantSvg(source, label) {
 }
 
 /**
+ * Availability with no synthetic derivation: a variant exists only with
+ * authored art. Former transitional `fillable` synthesis (bookmark solid /
+ * duotone, contrast solid) was removed in D.2; missing variants are
+ * `absent` and resolve to Outline at consumption time.
+ *
  * @param {boolean} hasFile
- * @param {string} legacyClass
  * @returns {import('../../packages/icons/src/model/index.js').SolarisIconArtworkAvailability}
  */
-function availabilityForVariant(hasFile, legacyClass) {
+function availabilityForVariant(hasFile) {
   if (hasFile) return 'dedicated';
-  if (legacyClass === 'fillable') return 'synthetic';
   return 'absent';
 }
 
@@ -546,7 +548,7 @@ function canonicalKey(node) {
     /** @type {unknown} */ (node.attrs)
   );
   const entries = Object.keys(record)
-    .sort()
+    .sort((a, b) => a.localeCompare(b))
     .map((key) => `${key}=${String(record[key])}`);
   const semantics =
     node.semantics === undefined
@@ -688,14 +690,8 @@ export function compileConcept(name, metadata, sources, options) {
   /** @type {IconAvailability} */
   const availability = {
     outline: 'dedicated',
-    solid: availabilityForVariant(
-      sources.solid !== undefined,
-      metadata.legacy.class,
-    ),
-    duotone: availabilityForVariant(
-      sources.duotone !== undefined,
-      metadata.legacy.class,
-    ),
+    solid: availabilityForVariant(sources.solid !== undefined),
+    duotone: availabilityForVariant(sources.duotone !== undefined),
   };
 
   /** @type {IconConcept} */

@@ -351,11 +351,7 @@ function variantCard(model, variant) {
     `<h2>${safeVariant} <span class="badge">${escapeHtml(info.status)}</span></h2>`,
   );
   if (info.status !== 'dedicated' || info.svg === null) {
-    parts.push(
-      info.status === 'synthetic'
-        ? '<p class="note">Synthetic derivation, not authored art: intentional coverage is governed by the Icon Design Standard. Anything not dedicated is never presented as available art.</p>'
-        : '<p class="note">Not authored for this concept.</p>',
-    );
+    parts.push('<p class="note">Not authored for this concept.</p>');
     parts.push('</section>');
     return parts.join('\n');
   }
@@ -754,19 +750,7 @@ export function buildPreviewModel(collectionDir, name) {
     'duotone',
   ])) {
     const status = concept.availability[variant];
-    if (status === 'absent') continue;
-    if (status === 'synthetic' || concept.artworks[variant] === undefined) {
-      variants[variant] = {
-        status: 'synthetic',
-        svg: null,
-        instances: null,
-        identity: null,
-        fingerprint: null,
-        viewBox: null,
-        rootPresentation: null,
-        semanticsProvenance: null,
-        approved: false,
-      };
+    if (status === 'absent' || concept.artworks[variant] === undefined) {
       continue;
     }
     const artwork = concept.artworks[variant];

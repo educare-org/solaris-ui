@@ -58,6 +58,9 @@ import type {
 } from '../model/date-range-picker.types';
 import { SolarisIconButtonDirective } from '../../../actions/icon-button';
 
+import { provideSolarisIconSet } from '../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_DATE_PICKER_ICONS } from '@educarehq/solaris-ui/icons';
+
 const EMPTY_RANGE: SolarisDateRange = { start: null, end: null };
 
 @Component({
@@ -77,6 +80,7 @@ const EMPTY_RANGE: SolarisDateRange = { start: null, end: null };
     SolarisIconButtonDirective,
   ],
   providers: [
+    ...provideSolarisIconSet(SOLARIS_DATE_PICKER_ICONS),
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => SolarisDateRangePickerComponent),

@@ -83,11 +83,15 @@ import {
   type SolarisCalendarView,
 } from '../model/shell.types';
 
+import { provideSolarisIconSet } from '../../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_CALENDAR_SHELL_ICONS } from '@educarehq/solaris-ui/icons';
+
 const MINI_WEEK_LENGTH = 7;
 
 @Component({
   selector: 'solaris-calendar',
   standalone: true,
+  providers: [provideSolarisIconSet(SOLARIS_CALENDAR_SHELL_ICONS)],
   imports: [
     SolarisCalendarMonthViewComponent,
     SolarisCalendarWeekViewComponent,

@@ -472,13 +472,7 @@ export function reviewViewForConcept(concept, name, registry, filesPresent) {
     'duotone',
   ])) {
     const status = concept.availability[variant];
-    if (status === 'absent') continue;
-    if (status === 'synthetic' || concept.artworks[variant] === undefined) {
-      variants[variant] = {
-        artwork: 'synthetic',
-        approved: false,
-        identity: null,
-      };
+    if (status === 'absent' || concept.artworks[variant] === undefined) {
       continue;
     }
     const identity = /** @type {string} */ (identities[variant]);

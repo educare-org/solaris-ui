@@ -30,6 +30,9 @@ import type {
   SolarisStepperBlockedEvent,
 } from '../model/stepper.types';
 
+import { provideSolarisIconSet } from '../../../../../../services/icon/provider/provide-solaris-icon-set';
+import { SOLARIS_STEPPER_ICONS } from '@educarehq/solaris-ui/icons';
+
 @Component({
   selector: 'solaris-stepper',
   standalone: true,
@@ -47,6 +50,7 @@ import type {
     '[attr.aria-label]': 'resolvedAriaLabel()',
   },
   providers: [
+    ...provideSolarisIconSet(SOLARIS_STEPPER_ICONS),
     {
       provide: SOLARIS_STEPPER,
       useExisting: SolarisStepperComponent,

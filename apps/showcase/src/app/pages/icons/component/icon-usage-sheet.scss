@@ -109,21 +109,8 @@
     var(--solaris-line-height-sm) var(--solaris-font-family-sans);
 }
 
-.icon-usage-sheet__keywords {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--solaris-spacing-1);
-  margin-top: var(--solaris-spacing-2);
-}
-
-.icon-usage-sheet__keyword {
-  white-space: nowrap;
-  color: var(--solaris-neutral-text-secondary);
-  background: var(--solaris-neutral-subtle);
-  border-radius: var(--solaris-radius-full);
-  padding: var(--solaris-spacing-1) var(--solaris-spacing-2);
-  font: var(--solaris-font-weight-regular) var(--solaris-font-size-xs) /
-    var(--solaris-line-height-sm) var(--solaris-font-family-mono, monospace);
+.icon-usage-sheet__badge--fallback {
+  border-style: dashed;
 }
 
 .icon-usage-sheet__actions {
