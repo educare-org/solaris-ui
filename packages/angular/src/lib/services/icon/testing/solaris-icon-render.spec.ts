@@ -236,6 +236,113 @@ describe('solaris icon render pipeline', () => {
       'url(#solaris-icon-9-cancel-solid-mask)',
     );
     expect(quoted[1]?.attrs['id']).toBe('solaris-icon-9-cancel-solid-mask');
+    const dangling = namespaceRenderIds(
+      [
+        {
+          tag: 'circle',
+          attrs: { cx: 1, cy: 1, r: 1, mask: 'url(#ghost)' },
+          children: [],
+        },
+      ],
+      'solaris-icon-9',
+    );
+    expect(dangling[0]?.attrs['mask']).toBe('url(#ghost)');
+  });
+
+  it('drops forbidden and undefined render attributes', () => {
+    const concept = customDefinitionToRenderConcept({
+      name: 'custom-forbidden',
+      viewBox: '0 0 24 24',
+      elements: [
+        {
+          type: 'path',
+          d: 'M0 0h1',
+          ['__proto__' as string]: 'polluted',
+          fill: undefined,
+        },
+      ] as unknown as SolarisIconDefinition['elements'],
+    });
+    const attrs = concept.artworks['outline']?.nodes[0]?.attrs ?? {};
+    expect(attrs['d']).toBe('M0 0h1');
+    expect(Object.hasOwn(attrs, '__proto__')).toBe(false);
+    expect(attrs['fill']).toBeUndefined();
+  });
+
+  it('walks nested monochrome nodes without flagging own colors', () => {
+    const nodes: SolarisIconRenderNode[] = [
+      {
+        tag: 'g',
+        attrs: {},
+        children: [
+          {
+            tag: 'g',
+            attrs: {},
+            children: [
+              {
+                tag: 'path',
+                attrs: { d: 'M0 0h1', fill: 'currentColor' },
+                children: [],
+              },
+            ],
+          },
+        ],
+      },
+    ];
+    expect(detectOwnColors(nodes)).toBe(false);
+    expect(detectOwnColors(nodes, { fill: 'none' })).toBe(false);
+  });
+
+  it('rejects non-finite and unparseable authored stroke bases', () => {
+    expect(resolveStrokeOverride({ 'stroke-width': NaN }, 2)).toBeNull();
+    expect(
+      resolveStrokeOverride({ 'stroke-width': 'not-a-number' }, 2),
+    ).toBeNull();
+    expect(resolveStrokeOverride({ 'stroke-width': Infinity }, 2)).toBeNull();
+  });
+
+  it('accepts named CSS colors as secondary paint', () => {
+    expect(sanitizeSecondaryColor('Navy')).toBe('Navy');
+    expect(sanitizeSecondaryColor('transparent')).toBe('transparent');
+  });
+
+  it('resolves annotated primary scopes without inheriting treatments', () => {
+    const artwork = outlineArtwork({
+      semanticsProvenance: 'authored',
+      nodes: [
+        {
+          tag: 'g',
+          attrs: {},
+          semantics: { role: 'primary' },
+          children: [
+            {
+              tag: 'path',
+              attrs: { d: 'M0 0h1', stroke: 'currentColor' },
+              children: [],
+            },
+          ],
+        },
+        {
+          tag: 'path',
+          attrs: { d: 'M1 1h1', fill: 'currentColor' },
+          semantics: { role: 'secondary', treatment: 'fill' },
+          children: [
+            {
+              tag: 'path',
+              attrs: { d: 'M2 2h1', fill: 'currentColor' },
+              children: [],
+            },
+          ],
+        },
+      ],
+    });
+    const customized = applyDuotoneCustomization(
+      artwork.nodes,
+      artwork.semanticsProvenance,
+      { color: '#ff0000', opacity: 0.5 },
+    );
+    expect(customized[0]?.children[0]?.attrs['stroke']).toBe('currentColor');
+    expect(customized[1]?.attrs['fill']).toBe('#ff0000');
+    expect(customized[1]?.children[0]?.attrs['fill']).toBe('currentColor');
   });
 
   it('applies duotone customization only to authored secondary layers', () => {

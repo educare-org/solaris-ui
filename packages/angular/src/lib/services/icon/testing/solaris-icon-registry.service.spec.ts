@@ -1,7 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 
-import { SolarisIconRegistryService } from '../service/solaris-icon-registry.service';
+import {
+  renderConceptToLegacyDefinition,
+  SolarisIconRegistryService,
+} from '../service/solaris-icon-registry.service';
 import type { SolarisIconDefinition } from '../model/solaris-icon-definition.interface';
+import type { SolarisIconRenderConcept } from '../model/solaris-icon-render.types';
 import { provideSolarisIcons } from '../provider/provide-solaris-icons';
 import { provideSolarisIconSet } from '../provider/provide-solaris-icon-set';
 import { SOLARIS_FULL_ICON_SET } from '@educarehq/solaris-ui/icons';
@@ -588,5 +592,60 @@ describe('SolarisIconRegistryService', () => {
       duotone: 'absent',
     });
     expect(concept?.artworks['outline']?.nodes.length).toBe(1);
+  });
+
+  it('should reject definitions with unsupported element types', () => {
+    TestBed.configureTestingModule({
+      providers: [provideSolarisIconSet([SOLARIS_ICON_CHECK])],
+    });
+
+    const service = TestBed.inject(SolarisIconRegistryService);
+    service.registerIcon({
+      name: 'masked',
+      viewBox: '0 0 24 24',
+      elements: [{ type: 'mask' as never, d: 'M0 0h24v24H0z' }],
+    });
+
+    expect(service.hasIcon('masked')).toBe(false);
+  });
+
+  it('should flatten containers when projecting to legacy definitions', () => {
+    const concept: SolarisIconRenderConcept = {
+      name: 'nested',
+      availability: {
+        outline: 'dedicated',
+        solid: 'absent',
+        duotone: 'absent',
+      },
+      artworks: {
+        outline: {
+          viewBox: '0 0 24 24',
+          root: {},
+          semanticsProvenance: 'legacy-unconfirmed',
+          nodes: [
+            {
+              tag: 'g',
+              attrs: {},
+              children: [
+                { tag: 'path', attrs: { d: 'M0 0h24' }, children: [] },
+              ],
+            },
+            {
+              tag: 'mask',
+              attrs: { id: 'nested-mask' },
+              children: [{ tag: 'rect', attrs: { width: '24' }, children: [] }],
+            },
+          ],
+        },
+      },
+    };
+
+    const legacy = renderConceptToLegacyDefinition(concept);
+
+    expect(legacy.name).toBe('nested');
+    expect(legacy.elements.map((element) => element.type)).toEqual([
+      'path',
+      'rect',
+    ]);
   });
 });
