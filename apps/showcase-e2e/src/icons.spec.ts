@@ -287,4 +287,12 @@ test.describe('Icons', () => {
 
     await expect(icons.itemSvg('check')).toHaveAttribute('stroke-width', '3');
   });
+
+  test('absolute-stroke limitation is explained', async () => {
+    await expect(
+      icons.pageInstance.getByText(
+        'Keeps painted thickness only on Outline without own colors',
+      ),
+    ).toBeVisible();
+  });
 });
