@@ -627,7 +627,17 @@ describe('SolarisIconRegistryService', () => {
               tag: 'g',
               attrs: {},
               children: [
-                { tag: 'path', attrs: { d: 'M0 0h24' }, children: [] },
+                {
+                  tag: 'path',
+                  attrs: { d: 'M0 0h24' },
+                  children: [
+                    {
+                      tag: 'circle',
+                      attrs: { cx: 1, cy: 1, r: 1 },
+                      children: [],
+                    },
+                  ],
+                },
               ],
             },
             {
@@ -645,6 +655,7 @@ describe('SolarisIconRegistryService', () => {
     expect(legacy.name).toBe('nested');
     expect(legacy.elements.map((element) => element.type)).toEqual([
       'path',
+      'circle',
       'rect',
     ]);
   });

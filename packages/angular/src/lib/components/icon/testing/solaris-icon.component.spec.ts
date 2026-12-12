@@ -3,6 +3,8 @@ import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { SolarisIconComponent } from '../component/solaris-icon.component';
 import { provideSolaris } from '../../../providers/provide-solaris';
 import { provideSolarisIconConsumption } from '../../../services/icon/provider/provide-solaris-icon-consumption';
+import { provideSolarisIconSet } from '../../../services/icon/provider/provide-solaris-icon-set';
+import type { SolarisIconRenderConcept } from '../../../services/icon/model/solaris-icon-render.types';
 describe('SolarisIconComponent', () => {
   let fixture: ComponentFixture<SolarisIconComponent>;
 
@@ -35,6 +37,26 @@ describe('SolarisIconComponent', () => {
 
     const svg = fixture.nativeElement.querySelector('svg');
     expect(svg).toBeFalsy();
+  });
+
+  it('should render nothing when a provisioned definition lacks artwork', () => {
+    const inconsistent: SolarisIconRenderConcept = {
+      name: 'broken',
+      availability: {
+        outline: 'dedicated',
+        solid: 'absent',
+        duotone: 'absent',
+      },
+      artworks: {},
+    } as unknown as SolarisIconRenderConcept;
+    TestBed.configureTestingModule({
+      providers: [provideSolarisIconSet([inconsistent])],
+    });
+    const brokenFixture = TestBed.createComponent(SolarisIconComponent);
+    brokenFixture.componentRef.setInput('name', 'broken');
+    brokenFixture.detectChanges();
+
+    expect(brokenFixture.nativeElement.querySelector('svg')).toBeNull();
   });
 
   it('should apply aria-hidden when decorative is true', () => {

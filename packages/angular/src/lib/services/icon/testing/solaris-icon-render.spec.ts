@@ -132,6 +132,10 @@ describe('solaris icon render pipeline', () => {
     expect(resolveStrokeOverride({ 'stroke-width': 'none' }, 2)).toBeNull();
     expect(resolveStrokeOverride({ 'stroke-width': 0 }, 2)).toBeNull();
     expect(resolveStrokeOverride({ 'stroke-width': 1.75 }, NaN)).toBeNull();
+    expect(resolveStrokeOverride({ 'stroke-width': '2' }, 3)).toMatchObject({
+      effectiveWidth: 3,
+    });
+    expect(resolveStrokeOverride({ 'stroke-width': '2px' }, 3)).toBeNull();
   });
 
   it('sanitizes secondary colors without allowing unsafe paint', () => {
@@ -290,6 +294,22 @@ describe('solaris icon render pipeline', () => {
     ];
     expect(detectOwnColors(nodes)).toBe(false);
     expect(detectOwnColors(nodes, { fill: 'none' })).toBe(false);
+    expect(detectOwnColors([], { fill: '#123456' })).toBe(true);
+    expect(
+      detectOwnColors([
+        {
+          tag: 'g',
+          attrs: {},
+          children: [
+            {
+              tag: 'path',
+              attrs: { d: 'M0 0h1', stroke: '#123456' },
+              children: [],
+            },
+          ],
+        },
+      ]),
+    ).toBe(true);
   });
 
   it('rejects non-finite and unparseable authored stroke bases', () => {
@@ -343,6 +363,29 @@ describe('solaris icon render pipeline', () => {
     expect(customized[0]?.children[0]?.attrs['stroke']).toBe('currentColor');
     expect(customized[1]?.attrs['fill']).toBe('#ff0000');
     expect(customized[1]?.children[0]?.attrs['fill']).toBe('currentColor');
+  });
+
+  it('keeps nodes with undeclared treatments verbatim', () => {
+    const artwork = outlineArtwork({
+      semanticsProvenance: 'authored',
+      nodes: [
+        {
+          tag: 'path',
+          attrs: { d: 'M0 0h1', fill: 'currentColor' },
+          semantics: { role: 'secondary' } as unknown as {
+            role: 'secondary';
+            treatment: 'fill';
+          },
+          children: [],
+        },
+      ],
+    });
+    const customized = applyDuotoneCustomization(
+      artwork.nodes,
+      artwork.semanticsProvenance,
+      { color: '#ff0000', opacity: null },
+    );
+    expect(customized[0]?.attrs['fill']).toBe('currentColor');
   });
 
   it('applies duotone customization only to authored secondary layers', () => {
