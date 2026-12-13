@@ -1,4 +1,7 @@
+import type { SolarisPreset } from './solaris-theme.types';
+
 export interface SolarisThemeConfig {
+  preset?: SolarisPreset;
   colorScheme?:
     | 'light'
     | 'dark'

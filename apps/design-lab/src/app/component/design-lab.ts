@@ -34,6 +34,7 @@ import { FOUNDATION_NAVIGATION, LAB_OPTIONS } from '../model/lab.model';
 import { EXPERIMENTAL_PRIMITIVES } from '../model/primitive.tokens';
 import { LabBrowserService } from '../service/lab-browser.service';
 import { FoundationSpecimen } from '../specimen/component/foundation-specimen';
+import { IntegrationSpecimen } from '../integration/component/integration-specimen';
 import { IconographyStudy } from '../iconography/component/iconography-study';
 import {
   appearanceTheme,
@@ -56,6 +57,7 @@ import {
     NgTemplateOutlet,
     CdkTrapFocus,
     FoundationSpecimen,
+    IntegrationSpecimen,
     IconographyStudy,
     SolarisButtonDirective,
     SolarisCheckboxComponent,

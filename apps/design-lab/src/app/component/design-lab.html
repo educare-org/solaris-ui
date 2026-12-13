@@ -232,6 +232,132 @@
       </div>
     </section>
 
+    <section id="integration" class="study" tabindex="-1">
+      <div class="study__heading">
+        <span class="study__index">07</span>
+        <h2>{{ t('integrationTitle') }}</h2>
+      </div>
+      <p class="study__note">{{ t('integrationNote') }}</p>
+      <div class="integration-grid">
+        <div class="integration-tile">
+          <div class="demo-caption">{{ t('obsidianLight') }}</div>
+          <div
+            class="integration-scope"
+            data-preset="obsidian"
+            data-theme="light"
+          >
+            <app-integration-specimen
+              specimenId="integration-obsidian-light"
+              [density]="controlDensity()"
+            />
+          </div>
+        </div>
+        <div class="integration-tile">
+          <div class="demo-caption">{{ t('graphiteLight') }}</div>
+          <div
+            class="integration-scope"
+            data-preset="graphite"
+            data-theme="light"
+          >
+            <app-integration-specimen
+              specimenId="integration-graphite-light"
+              [density]="controlDensity()"
+            />
+          </div>
+        </div>
+        <div class="integration-tile">
+          <div class="demo-caption">{{ t('obsidianDark') }}</div>
+          <div
+            class="integration-scope"
+            data-preset="obsidian"
+            data-theme="dark"
+          >
+            <app-integration-specimen
+              specimenId="integration-obsidian-dark"
+              [density]="controlDensity()"
+            />
+          </div>
+        </div>
+        <div class="integration-tile">
+          <div class="demo-caption">{{ t('graphiteDark') }}</div>
+          <div
+            class="integration-scope"
+            data-preset="graphite"
+            data-theme="dark"
+          >
+            <app-integration-specimen
+              specimenId="integration-graphite-dark"
+              [density]="controlDensity()"
+            />
+          </div>
+        </div>
+        <div class="integration-tile">
+          <div class="demo-caption">{{ t('graphiteHighContrast') }}</div>
+          <div
+            class="integration-scope"
+            data-preset="graphite"
+            data-theme="high-contrast"
+          >
+            <app-integration-specimen
+              specimenId="integration-graphite-hc"
+              [density]="controlDensity()"
+            />
+          </div>
+        </div>
+        <div class="integration-tile">
+          <div class="demo-caption">{{ t('graphiteHighContrastDark') }}</div>
+          <div
+            class="integration-scope"
+            data-preset="graphite"
+            data-theme="high-contrast-dark"
+          >
+            <app-integration-specimen
+              specimenId="integration-graphite-hc-dark"
+              [density]="controlDensity()"
+            />
+          </div>
+        </div>
+        <div class="integration-tile">
+          <div class="demo-caption">{{ t('nestedObsidianInGraphite') }}</div>
+          <div
+            class="integration-scope"
+            data-preset="graphite"
+            data-theme="light"
+          >
+            <div
+              class="integration-nested"
+              data-preset="obsidian"
+              data-theme="light"
+            >
+              <app-integration-specimen
+                specimenId="integration-nested-obsidian"
+                [density]="controlDensity()"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="integration-tile">
+          <div class="demo-caption">{{ t('nestedGraphiteInObsidian') }}</div>
+          <div
+            class="integration-scope"
+            data-preset="obsidian"
+            data-theme="light"
+          >
+            <div
+              class="integration-nested"
+              data-preset="graphite"
+              data-theme="light"
+            >
+              <app-integration-specimen
+                specimenId="integration-nested-graphite"
+                [density]="controlDensity()"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div
       class="candidate-foundations"
       [ngStyle]="styles()"

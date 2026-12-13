@@ -949,3 +949,27 @@ footer {
 :host-context([data-reduced-motion='true']) .lab__main {
   scroll-behavior: auto;
 }
+
+.integration-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--solaris-lab-gap);
+}
+
+.integration-scope {
+  border-radius: var(--solaris-lab-radius);
+  padding: var(--solaris-lab-gap);
+  background: var(--solaris-neutral-page);
+  border: 1px solid var(--solaris-neutral-border-default);
+}
+
+.integration-scope[data-preset='graphite'] {
+  border-color: var(--solaris-neutral-border-strong);
+}
+
+.integration-nested {
+  border-radius: var(--solaris-lab-radius);
+  padding: var(--solaris-lab-gap);
+  background: var(--solaris-neutral-default);
+  border: 1px dashed var(--solaris-neutral-border-strong);
+}

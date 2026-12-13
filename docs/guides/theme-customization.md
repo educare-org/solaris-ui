@@ -24,6 +24,72 @@ except under `prefers-color-scheme: dark`, where dark tokens apply
 automatically. Set `data-theme` on a parent element to pin a scheme for
 all children.
 
+## Presets
+
+The visual identity is a preset, orthogonal to the appearance mode above.
+Obsidian is the default preset and stays implicit: elements without
+`data-preset` render Obsidian. Graphite is opt-in per scope and becomes
+the default only after the Button Pilot approval.
+
+Graphite keeps the public token names and the chromatic families
+(`success`, `warning`, `danger`, `info`, `accent`, `violet`, `cyan`,
+`pink`) unchanged. It replaces the neutral ramp with achromatic values
+and the primary family with a monochromatic scale; the focus treatment
+follows automatically through the existing focus tokens. Full font,
+geometry, and density migration belongs to a later task; the preset
+contracts are ready for it.
+
+### 1. Enable the Graphite styles
+
+```scss
+@use '@educarehq/solaris-ui/styles/preset-graphite';
+```
+
+Without this import, `data-preset` attributes have no Graphite effect and
+existing consumers ship byte-identical CSS.
+
+### 2. Apply a preset globally or locally
+
+```html
+<html data-preset="graphite" data-theme="dark"></html>
+```
+
+```html
+<section data-preset="graphite">
+  <!-- Graphite tokens here -->
+  <div data-preset="obsidian">
+    <!-- restored to Obsidian here -->
+  </div>
+</section>
+```
+
+Several presets coexist in the same document, including nested scopes.
+Overlays (dialog, tooltip, dropdown menu, popover, mega menu) preserve the
+origin preset and theme scope automatically; an overlay that declares its
+own scope keeps it.
+
+The `data-preset` attribute is the active mechanism: provider config and
+the theme default only resolve the SSR default and service value. Without
+the attribute in the DOM, no Graphite token applies — the same rule as the
+existing density default.
+
+### 3. Configure the SSR default
+
+```scss
+@include solaris.theme(
+  (
+    preset: graphite,
+    density: compact,
+  )
+);
+```
+
+This records `--solaris-preset-default` for server rendering. The client
+resolves the preset as explicit `SOLARIS_THEME_CONFIG` preset, then the
+`data-preset-default` attribute on `<html>`, then the CSS variable, then
+Obsidian. Graphite pairs with `compact` and Obsidian pairs with `normal`
+as configurable defaults.
+
 The `solaris.theme()` mixin accepts `color-scheme` (`light | dark |
 system | high-contrast | high-contrast-dark`), `density` (`compact |
 normal | comfortable`), `radius` (`none | sm | md | control | lg | dialog |

@@ -4,6 +4,7 @@
 @use '../../../packages/angular/src/styles/form-field';
 @use '../../../packages/angular/src/styles/textarea';
 @use '../../../packages/angular/src/styles/popover';
+@use '../../../packages/angular/src/styles/preset-graphite';
 @use './app/token/lab-shell';
 
 @include solaris-core.core();

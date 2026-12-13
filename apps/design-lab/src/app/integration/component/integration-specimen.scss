@@ -1,0 +1,95 @@
+:host {
+  display: block;
+  min-width: 0;
+  height: 100%;
+}
+
+.integration {
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--solaris-density-padding-xl);
+  background: var(--solaris-neutral-default);
+  color: var(--solaris-neutral-text-body);
+  border: 1px solid var(--solaris-neutral-border-default);
+  border-radius: var(--solaris-radius-md);
+  font-size: var(--solaris-font-size-xs);
+  line-height: var(--solaris-line-height-md);
+}
+
+h3 {
+  margin: var(--solaris-density-gap-sm) 0;
+  font-size: var(--solaris-font-size-xl);
+  font-weight: var(--solaris-font-weight-medium);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--solaris-neutral-text-heading);
+}
+
+.integration__context {
+  font-family: var(--solaris-font-family-mono);
+  font-size: var(--solaris-font-size-2xs);
+  font-weight: var(--solaris-font-weight-regular);
+  letter-spacing: var(--solaris-letter-spacing-wide);
+  color: var(--solaris-neutral-text-secondary);
+}
+
+.integration__description {
+  margin: 0 0 var(--solaris-density-padding-sm);
+  color: var(--solaris-neutral-text-secondary);
+  max-width: 32ch;
+}
+
+.integration__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--solaris-density-gap-sm);
+  margin-bottom: var(--solaris-density-padding-sm);
+}
+
+.integration__field {
+  display: grid;
+  gap: var(--solaris-density-gap-sm);
+  margin-bottom: var(--solaris-density-gap-sm);
+}
+
+.integration__field label {
+  font-weight: var(--solaris-font-weight-medium);
+  color: var(--solaris-neutral-text-heading);
+}
+
+.integration__field input {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  min-height: var(--solaris-density-min-height);
+  padding: 2px var(--solaris-density-gap-sm);
+  font: inherit;
+  color: var(--solaris-neutral-text-heading);
+  background: var(--solaris-neutral-default);
+  border: var(--solaris-border-width-sm) solid
+    var(--solaris-neutral-border-strong);
+  border-radius: var(--solaris-radius-md);
+}
+
+.integration__hint {
+  color: var(--solaris-neutral-text-secondary);
+  font-size: var(--solaris-font-size-xs);
+}
+
+@media (width <= 760px), (pointer: coarse) {
+  .integration__field input {
+    min-height: max(44px, var(--solaris-density-min-height));
+  }
+}
+
+.integration__actions {
+  display: flex;
+  gap: var(--solaris-density-gap-sm);
+  flex-wrap: wrap;
+  margin-top: var(--solaris-density-gap-sm);
+}
+
+.integration__status {
+  color: var(--solaris-success-foreground);
+  margin: var(--solaris-density-gap-sm) 0 0;
+}

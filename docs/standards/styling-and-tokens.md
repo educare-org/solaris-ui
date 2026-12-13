@@ -39,6 +39,7 @@ Consumers may customize Solaris through supported options only:
 colorScheme: light | dark | system
 density: compact | normal | comfortable
 radius: none | sm | md | control | lg | dialog | xl | 2xl | full
+preset: obsidian | graphite
 ```
 
 `radius: xl | full` is forbidden on textual inputs (input, textarea, select,
@@ -68,6 +69,24 @@ Required:
 - comfortable density.
 
 High contrast must be provisioned from the foundation.
+
+## Preset scoping
+
+The visual identity (preset) is orthogonal to the appearance mode
+(`data-theme`), density (`data-density`), radius, and motion. The default
+preset is Obsidian and stays implicit: no `data-preset` attribute means
+Obsidian. Graphite is opt-in per scope through `data-preset="graphite"`.
+
+Rules:
+
+- Preset scopes are global (on `<html>`) and local (on any element).
+- Multiple presets coexist in the same document; nested scopes restore
+  their own preset explicitly (`data-preset="obsidian"` inside Graphite
+  and vice versa).
+- Components consume only semantic and component tokens; they never
+  branch on the active preset.
+- Overlay content preserves the origin preset and theme scope; an overlay
+  that already declares its own scope is never overwritten.
 
 ## CSS rule
 

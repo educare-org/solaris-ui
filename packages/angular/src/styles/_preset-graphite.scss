@@ -1,0 +1,80 @@
+@use 'token/color/graphite' as graphite;
+@use 'token/color/light' as obsidian-light;
+@use 'token/color/dark' as obsidian-dark;
+@use 'token/color/high-contrast' as obsidian-high-contrast;
+
+[data-preset='graphite']:not([data-theme]),
+[data-preset='graphite'][data-theme='light'] {
+  color-scheme: light;
+  @include graphite.solaris-graphite-light-tokens;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-preset='graphite']:not([data-theme]) {
+    color-scheme: dark;
+    @include graphite.solaris-graphite-dark-tokens;
+  }
+}
+
+[data-theme='dark'] [data-preset='graphite']:not([data-theme]),
+[data-preset='graphite'][data-theme='dark'] {
+  color-scheme: dark;
+  @include graphite.solaris-graphite-dark-tokens;
+}
+
+[data-theme='high-contrast'] [data-preset='graphite']:not([data-theme]),
+[data-preset='graphite'][data-theme='high-contrast'] {
+  color-scheme: light;
+  @include graphite.solaris-graphite-high-contrast-tokens;
+}
+
+[data-theme='high-contrast-dark'] [data-preset='graphite']:not([data-theme]),
+[data-preset='graphite'][data-theme='high-contrast-dark'] {
+  color-scheme: dark;
+  @include graphite.solaris-graphite-high-contrast-dark-tokens;
+}
+
+@media (prefers-contrast: high) {
+  [data-preset='graphite']:not([data-theme]) {
+    color-scheme: light;
+    @include graphite.solaris-graphite-high-contrast-tokens;
+  }
+}
+
+[data-preset='obsidian']:not([data-theme]),
+[data-preset='obsidian'][data-theme='light'] {
+  color-scheme: light;
+  @include obsidian-light.solaris-light-tokens;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-preset='obsidian']:not([data-theme]) {
+    color-scheme: dark;
+    @include obsidian-dark.solaris-dark-tokens;
+  }
+}
+
+[data-theme='dark'] [data-preset='obsidian']:not([data-theme]),
+[data-preset='obsidian'][data-theme='dark'] {
+  color-scheme: dark;
+  @include obsidian-dark.solaris-dark-tokens;
+}
+
+[data-theme='high-contrast'] [data-preset='obsidian']:not([data-theme]),
+[data-preset='obsidian'][data-theme='high-contrast'] {
+  color-scheme: light;
+  @include obsidian-high-contrast.solaris-high-contrast-tokens;
+}
+
+[data-theme='high-contrast-dark'] [data-preset='obsidian']:not([data-theme]),
+[data-preset='obsidian'][data-theme='high-contrast-dark'] {
+  color-scheme: dark;
+  @include obsidian-high-contrast.solaris-high-contrast-dark-tokens;
+}
+
+@media (prefers-contrast: high) {
+  [data-preset='obsidian']:not([data-theme]) {
+    color-scheme: light;
+    @include obsidian-high-contrast.solaris-high-contrast-tokens;
+  }
+}

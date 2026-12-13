@@ -72,13 +72,14 @@ Consumers may edit supported options:
 colorScheme
 density
 radius
+preset
 typographyScale
 reducedMotion
 defaultLocale
 fallbackLocale
 ```
 
-Scope: `colorScheme/density/radius` are visual tokens governed by
+Scope: `colorScheme/density/radius/preset` are visual tokens governed by
 `docs/standards/styling-and-tokens.md` (`radius: xl | full` forbidden on
 textual inputs). `typographyScale/reducedMotion/defaultLocale/fallbackLocale`
 are provider/setup contracts (not token overrides) and remain valid here.

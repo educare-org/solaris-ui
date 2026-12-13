@@ -230,6 +230,23 @@ describe('SolarisDropdownMenuTriggerDirective', () => {
     expect(fixture.componentInstance.trigger).toBeTruthy();
   });
 
+  it('should preserve the origin preset scope on the menu overlay', () => {
+    const overlayContainer = TestBed.inject(OverlayContainer);
+    const trigger = fixture.nativeElement.querySelector(
+      '[solaris-dropdown-menu-trigger]',
+    ) as HTMLElement;
+    trigger.setAttribute('data-preset', 'graphite');
+    trigger.click();
+    fixture.detectChanges();
+
+    const pane = overlayContainer
+      .getContainerElement()
+      .querySelector('.solaris-dropdown-menu-overlay');
+    expect(pane?.getAttribute('data-preset')).toBe('graphite');
+
+    trigger.removeAttribute('data-preset');
+  });
+
   it('should set aria-haspopup="menu"', () => {
     const el = fixture.nativeElement.querySelector(
       '[solaris-dropdown-menu-trigger]',

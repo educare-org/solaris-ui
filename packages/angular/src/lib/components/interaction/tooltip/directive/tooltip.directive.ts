@@ -30,6 +30,7 @@ import { ComponentPortal } from '@angular/cdk/portal';
 import { Subscription } from 'rxjs';
 
 import { SolarisTranslateService } from '../../../../services/translation';
+import { SolarisThemeService } from '../../../../services/theme';
 
 import { SolarisTooltipPanelComponent } from '../component/tooltip-panel.component';
 import {
@@ -72,6 +73,9 @@ export class SolarisTooltipDirective implements AfterViewInit {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private readonly translate = inject(SolarisTranslateService);
+  private readonly themeService = inject(SolarisThemeService, {
+    optional: true,
+  });
   private readonly ngZone = inject(NgZone);
 
   protected readonly panelId = `solaris-tooltip-panel-${++nextPanelId}`;
@@ -451,6 +455,10 @@ export class SolarisTooltipDirective implements AfterViewInit {
     });
 
     this.overlayRef = this.overlay.create(config);
+    this.themeService?.applyOverlayThemeContext(
+      this.overlayRef.overlayElement,
+      this.elementRef.nativeElement,
+    );
   }
 
   private createPositionStrategy(): FlexibleConnectedPositionStrategy {

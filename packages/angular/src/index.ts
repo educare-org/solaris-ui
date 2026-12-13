@@ -27,11 +27,13 @@ export type { SolarisThemeConfig } from './lib/services/theme/model/solaris-them
 export type {
   SolarisColorScheme,
   SolarisDensity,
+  SolarisPreset,
   SolarisReducedMotionPreference,
 } from './lib/services/theme/model/solaris-theme.types';
 export {
   SolarisThemeService,
   SOLARIS_DENSITY_DEFAULT_ATTRIBUTE,
+  SOLARIS_PRESET_DEFAULT_ATTRIBUTE,
 } from './lib/services/theme/service/solaris-theme.service';
 export { SOLARIS_THEME_CONFIG } from './lib/services/theme/token/solaris-theme.tokens';
 

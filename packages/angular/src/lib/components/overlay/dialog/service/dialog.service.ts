@@ -28,6 +28,7 @@ import type {
   SolarisDialogPlacement,
 } from '../components/root/model/dialog.types';
 import { scheduleMotionClose } from '../../../../core/utils/motion-close';
+import { SolarisThemeService } from '../../../../services/theme';
 
 let nextDialogId = 0;
 
@@ -36,6 +37,9 @@ export class SolarisDialogService {
   private readonly injector = inject(Injector);
   private readonly overlay = inject(Overlay);
   private readonly document = inject(DOCUMENT);
+  private readonly themeService = inject(SolarisThemeService, {
+    optional: true,
+  });
 
   private readonly config: SolarisDialogConfig;
 
@@ -184,7 +188,7 @@ export class SolarisDialogService {
         break;
     }
 
-    return this.overlay.create({
+    const overlayRef = this.overlay.create({
       hasBackdrop: false,
       positionStrategy,
       scrollStrategy: backdrop
@@ -192,6 +196,11 @@ export class SolarisDialogService {
         : this.overlay.scrollStrategies.noop(),
       panelClass: 'solaris-dialog-overlay-panel',
     });
+    this.themeService?.applyOverlayThemeContext(
+      overlayRef.overlayElement,
+      this.document.activeElement,
+    );
+    return overlayRef;
   }
 
   private createInjector<T>(ref: SolarisDialogRef<T>, data: unknown): Injector {

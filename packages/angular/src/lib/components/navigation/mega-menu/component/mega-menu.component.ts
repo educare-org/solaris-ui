@@ -31,6 +31,7 @@ import {
   scheduleMotionClose,
   cancelMotionClose,
 } from '../../../../core/utils/motion-close';
+import { SolarisThemeService } from '../../../../services/theme';
 import { SolarisMegaMenuPanelDirective } from '../directives/mega-menu-panel.directive';
 import { getMegaMenuPanelWidth } from '../model/mega-menu-geometry';
 import {
@@ -74,6 +75,9 @@ export class SolarisMegaMenuComponent implements SolarisMegaMenuControl {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
   private readonly document = inject(DOCUMENT);
+  private readonly themeService = inject(SolarisThemeService, {
+    optional: true,
+  });
   private readonly group = inject<SolarisMegaMenuGroupControl>(
     SOLARIS_MEGA_MENU_GROUP,
     { optional: true },
@@ -348,6 +352,10 @@ export class SolarisMegaMenuComponent implements SolarisMegaMenuControl {
         : this.overlay.scrollStrategies.reposition(),
     });
     const overlayRef = this.overlay.create(config);
+    this.themeService?.applyOverlayThemeContext(
+      overlayRef.overlayElement,
+      this.hostElement.nativeElement,
+    );
 
     positionStrategy.positionChanges.subscribe(({ connectionPair }) => {
       const panel = overlayRef.overlayElement.querySelector<HTMLElement>(

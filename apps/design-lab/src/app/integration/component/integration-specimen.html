@@ -1,0 +1,56 @@
+<div class="integration">
+  <div class="integration__context">{{ t('context') }}</div>
+  <h3>{{ t('title') }}</h3>
+  <p class="integration__description">{{ t('description') }}</p>
+  <div class="integration__badges">
+    <solaris-badge color="primary" [density]="density()"
+      >{{ t('primary') }}</solaris-badge
+    >
+    <solaris-badge color="success" [density]="density()"
+      >{{ t('success') }}</solaris-badge
+    >
+    <solaris-badge color="warning" [density]="density()"
+      >{{ t('warning') }}</solaris-badge
+    >
+    <solaris-badge color="danger" [density]="density()"
+      >{{ t('danger') }}</solaris-badge
+    >
+  </div>
+  <div class="integration__field">
+    <label [for]="specimenId() + '-name'">{{ t('label') }}</label>
+    <input
+      [id]="specimenId() + '-name'"
+      [value]="t('value')"
+      [attr.aria-describedby]="specimenId() + '-hint'"
+    />
+    <span class="integration__hint" [id]="specimenId() + '-hint'"
+      >{{ t('hint') }}</span
+    >
+  </div>
+  <div class="integration__actions">
+    <button type="button" solaris-button [density]="density()">
+      {{ t('save') }}
+    </button>
+    <button
+      type="button"
+      solaris-button
+      appearance="outline"
+      [density]="density()"
+      [solarisTooltip]="t('tooltip')"
+    >
+      {{ t('secondary') }}
+    </button>
+    <button
+      type="button"
+      solaris-button
+      appearance="outline"
+      [density]="density()"
+      [disabled]="true"
+    >
+      {{ t('disabled') }}
+    </button>
+  </div>
+  <p class="integration__status">
+    <span aria-hidden="true">✓</span> {{ t('status') }}
+  </p>
+</div>

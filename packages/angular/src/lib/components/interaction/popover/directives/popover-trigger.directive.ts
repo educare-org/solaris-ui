@@ -41,6 +41,7 @@ import {
   resolvePopoverSize,
 } from '../functions/popover-size';
 import { scheduleMotionClose, cancelMotionClose } from '../../../../core';
+import { SolarisThemeService } from '../../../../services/theme';
 
 import type {
   SolarisPopoverPlacement,
@@ -70,6 +71,9 @@ export class SolarisPopoverTriggerDirective {
   private readonly injector = inject(Injector);
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly themeService = inject(SolarisThemeService, {
+    optional: true,
+  });
 
   protected readonly panelId = `solaris-popover-panel-${++nextPanelId}`;
   protected readonly isOpen = signal(false);
@@ -315,6 +319,10 @@ export class SolarisPopoverTriggerDirective {
     });
 
     this.overlayRef = this.overlay.create(config);
+    this.themeService?.applyOverlayThemeContext(
+      this.overlayRef.overlayElement,
+      this.elementRef.nativeElement,
+    );
 
     this.positionStrategy.positionChanges.subscribe((change) => {
       const pair = change.connectionPair;

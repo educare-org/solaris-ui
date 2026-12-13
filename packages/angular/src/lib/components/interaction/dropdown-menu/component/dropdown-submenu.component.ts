@@ -27,6 +27,7 @@ import {
   type SolarisPopoverPanelData,
 } from '../../popover/token/popover.tokens';
 import { scheduleMotionClose, cancelMotionClose } from '../../../../core';
+import { SolarisThemeService } from '../../../../services/theme';
 
 import { SolarisDropdownMenuComponent } from './dropdown-menu.component';
 import { SolarisDropdownSubmenuTriggerComponent } from './dropdown-submenu-trigger.component';
@@ -52,6 +53,9 @@ export class SolarisDropdownSubmenuComponent {
   private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
   private readonly overlay = inject(Overlay);
+  private readonly themeService = inject(SolarisThemeService, {
+    optional: true,
+  });
 
   readonly openMode = input<SolarisDropdownSubmenuOpenMode>('hover-click');
   readonly placement = input<SolarisDropdownSubmenuPlacement>('right-start');
@@ -284,6 +288,10 @@ export class SolarisDropdownSubmenuComponent {
     });
 
     this.overlayRef = this.overlay.create(config);
+    this.themeService?.applyOverlayThemeContext(
+      this.overlayRef.overlayElement,
+      this.elementRef.nativeElement,
+    );
   }
 
   private createPositionStrategy(): FlexibleConnectedPositionStrategy {

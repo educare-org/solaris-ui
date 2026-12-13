@@ -1,0 +1,77 @@
+@mixin solaris-graphite-light-tokens {
+  --solaris-neutral-sunken: #f2f2f2;
+  --solaris-neutral-text-heading: #141414;
+  --solaris-neutral-text-body: #404040;
+  --solaris-neutral-text-secondary: #616161;
+  --solaris-neutral-border-subtle: #d9d9d9;
+  --solaris-neutral-border-strong: #6e6e6e;
+  --solaris-button-group-separator-color: #d9d9d9;
+  --solaris-button-group-separator-on-solid: #a3a3a3;
+  --solaris-primary-solid: #000000;
+  --solaris-primary-solid-hover: #2e2e2e;
+  --solaris-primary-solid-active: #404040;
+  --solaris-primary-soft: #f2f2f2;
+  --solaris-primary-soft-hover: #e5e5e5;
+  --solaris-primary-soft-active: #d9d9d9;
+  --solaris-primary-border: #d9d9d9;
+  --solaris-primary-foreground: #141414;
+  --solaris-primary-on-solid: #ffffff;
+  --solaris-primary-light: #a3a3a3;
+  --solaris-primary-dark: #404040;
+  --solaris-focus-ring-color: #000000;
+}
+
+@mixin solaris-graphite-dark-tokens {
+  --solaris-neutral-page: #141414;
+  --solaris-neutral-default: #1f1f1f;
+  --solaris-neutral-sunken: #141414;
+  --solaris-neutral-overlay: #1f1f1f;
+  --solaris-neutral-text-heading: #fafafa;
+  --solaris-neutral-text-body: #f2f2f2;
+  --solaris-neutral-text-secondary: #b8b8b8;
+  --solaris-neutral-border-subtle: #2e2e2e;
+  --solaris-neutral-border-strong: #a3a3a3;
+  --solaris-button-group-separator-color: #2e2e2e;
+  --solaris-primary-solid: #ffffff;
+  --solaris-primary-solid-hover: #f2f2f2;
+  --solaris-primary-solid-active: #d9d9d9;
+  --solaris-primary-soft: #2e2e2e;
+  --solaris-primary-soft-hover: #404040;
+  --solaris-primary-soft-active: #616161;
+  --solaris-primary-border: #616161;
+  --solaris-primary-foreground: #fafafa;
+  --solaris-primary-on-solid: #000000;
+  --solaris-primary-light: #a3a3a3;
+  --solaris-primary-dark: #404040;
+  --solaris-focus-ring-color: #ffffff;
+}
+
+@mixin solaris-graphite-high-contrast-tokens {
+  --solaris-primary-solid: #000000;
+  --solaris-primary-solid-hover: #2e2e2e;
+  --solaris-primary-solid-active: #404040;
+  --solaris-primary-soft: #f2f2f2;
+  --solaris-primary-soft-hover: #e5e5e5;
+  --solaris-primary-soft-active: #d9d9d9;
+  --solaris-primary-border: #404040;
+  --solaris-primary-foreground: #000000;
+  --solaris-primary-on-solid: #ffffff;
+  --solaris-primary-light: #a3a3a3;
+  --solaris-primary-dark: #404040;
+  --solaris-focus-ring-color: #000000;
+}
+
+@mixin solaris-graphite-high-contrast-dark-tokens {
+  --solaris-primary-solid: #ffffff;
+  --solaris-primary-solid-hover: #f2f2f2;
+  --solaris-primary-solid-active: #d9d9d9;
+  --solaris-primary-soft: #2e2e2e;
+  --solaris-primary-soft-hover: #404040;
+  --solaris-primary-soft-active: #616161;
+  --solaris-primary-border: #b8b8b8;
+  --solaris-primary-foreground: #fafafa;
+  --solaris-primary-on-solid: #000000;
+  --solaris-primary-light: #a3a3a3;
+  --solaris-primary-dark: #404040;
+  --solaris-focus-ring-color: #ffffff;
+}

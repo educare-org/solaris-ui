@@ -20,6 +20,7 @@ $-default-config: (
   density: normal,
   radius: md,
   motion: auto,
+  preset: null,
 );
 
 @mixin theme($config: ()) {
@@ -29,6 +30,7 @@ $-default-config: (
   $density: map.get($merged, density);
   $radius: map.get($merged, radius);
   $motion: map.get($merged, motion);
+  $preset: map.get($merged, preset);
 
   @if $color-scheme == light {
     :root:not([data-theme]) {
@@ -65,6 +67,10 @@ $-default-config: (
       --solaris-density-default: comfortable;
     } @else {
       --solaris-density-default: normal;
+    }
+
+    @if $preset == graphite or $preset == obsidian {
+      --solaris-preset-default: #{$preset};
     }
 
     @if $radius ==

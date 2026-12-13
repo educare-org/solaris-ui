@@ -76,6 +76,19 @@ const hcTokens = parseDeclarations(
 const hcDarkTokens = parseDeclarations(
   splitMixin(highContrastSource, 'solaris-high-contrast-dark-tokens'),
 );
+const graphiteSource = readTokenFile('color/_graphite.scss');
+const graphiteLightTokens = parseDeclarations(
+  splitMixin(graphiteSource, 'solaris-graphite-light-tokens'),
+);
+const graphiteDarkTokens = parseDeclarations(
+  splitMixin(graphiteSource, 'solaris-graphite-dark-tokens'),
+);
+const graphiteHighContrastTokens = parseDeclarations(
+  splitMixin(graphiteSource, 'solaris-graphite-high-contrast-tokens'),
+);
+const graphiteHighContrastDarkTokens = parseDeclarations(
+  splitMixin(graphiteSource, 'solaris-graphite-high-contrast-dark-tokens'),
+);
 const focusSource = readTokenFile('focus/_focus.scss');
 const focusBase = parseDeclarations(
   focusSource.split("[data-theme='dark']")[0],
@@ -94,6 +107,28 @@ const THEMES = {
     ...focusOverrideSection(focusSource, 'high-contrast'),
   ]),
   'high-contrast-dark': new Map([...focusBase, ...hcDarkTokens]),
+  'graphite-light': new Map([
+    ...focusBase,
+    ...lightTokens,
+    ...graphiteLightTokens,
+  ]),
+  'graphite-dark': new Map([
+    ...focusBase,
+    ...darkTokens,
+    ...focusOverrideSection(focusSource, 'dark'),
+    ...graphiteDarkTokens,
+  ]),
+  'graphite-high-contrast': new Map([
+    ...focusBase,
+    ...hcTokens,
+    ...focusOverrideSection(focusSource, 'high-contrast'),
+    ...graphiteHighContrastTokens,
+  ]),
+  'graphite-high-contrast-dark': new Map([
+    ...focusBase,
+    ...hcDarkTokens,
+    ...graphiteHighContrastDarkTokens,
+  ]),
 };
 
 function resolveValue(theme, raw, depth = 0) {
@@ -357,13 +392,23 @@ for (const family of FAMILIES) {
 }
 
 // Documented pre-existing gaps in preserved families: visible, versioned
-// here, never silently recalibrated by a neutral rebuild.
+// here, never silently recalibrated by a neutral rebuild. Graphite inherits
+// the chromatic families unchanged, so the same gaps apply under the
+// graphite theme names through baseThemeName below.
 const PREEXISTING = new Set([
   'light|cyan-on-solid|cyan-solid',
   'dark|success-foreground|success-soft',
   'dark|violet-on-solid|violet-solid',
   'high-contrast|accent-on-solid|accent-solid',
 ]);
+
+function baseThemeName(themeName) {
+  if (themeName === 'graphite-light') return 'light';
+  if (themeName === 'graphite-dark') return 'dark';
+  if (themeName === 'graphite-high-contrast') return 'high-contrast';
+  if (themeName === 'graphite-high-contrast-dark') return 'high-contrast-dark';
+  return themeName;
+}
 
 let failures = 0;
 let warnings = 0;
@@ -386,10 +431,11 @@ for (const themeName of Object.keys(THEMES)) {
     }
     const ratio = contrastRatio(fgColor, bgColor);
     const key = `${themeName}|${pair.fg}|${pair.bg}`;
+    const baseKey = `${baseThemeName(themeName)}|${pair.fg}|${pair.bg}`;
     const status =
       ratio >= pair.min
         ? 'PASS'
-        : PREEXISTING.has(key)
+        : PREEXISTING.has(key) || PREEXISTING.has(baseKey)
           ? 'PREEXISTING'
           : pair.mode === 'require'
             ? 'FAIL'

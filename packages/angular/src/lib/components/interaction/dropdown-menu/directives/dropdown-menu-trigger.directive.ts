@@ -32,6 +32,7 @@ import {
   getFallbackPositions,
 } from '../../popover/model/popover-position';
 import { scheduleMotionClose, cancelMotionClose } from '../../../../core';
+import { SolarisThemeService } from '../../../../services/theme';
 
 import { SolarisDropdownMenuComponent } from '../component/dropdown-menu.component';
 
@@ -62,6 +63,9 @@ export class SolarisDropdownMenuTriggerDirective {
   private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
   private readonly overlay = inject(Overlay);
+  private readonly themeService = inject(SolarisThemeService, {
+    optional: true,
+  });
 
   readonly triggerId = `solaris-dropdown-menu-trigger-${++nextTriggerId}`;
 
@@ -236,6 +240,10 @@ export class SolarisDropdownMenuTriggerDirective {
     });
 
     this.overlayRef = this.overlay.create(config);
+    this.themeService?.applyOverlayThemeContext(
+      this.overlayRef.overlayElement,
+      this.elementRef.nativeElement,
+    );
   }
 
   private createPositionStrategy(): FlexibleConnectedPositionStrategy {

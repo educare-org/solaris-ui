@@ -146,6 +146,36 @@ describe('SolarisDialogService', () => {
     expect(spy2).toHaveBeenCalledTimes(1);
   });
 
+  it('should preserve the origin preset scope on the dialog overlay', () => {
+    const scope = document.createElement('div');
+    scope.setAttribute('data-preset', 'graphite');
+    scope.setAttribute('data-theme', 'dark');
+    const trigger = document.createElement('button');
+    scope.appendChild(trigger);
+    document.body.appendChild(scope);
+    trigger.focus();
+
+    service.open({ title: 'Scoped dialog' });
+
+    const panels = document.querySelectorAll('.solaris-dialog-overlay-panel');
+    const panel = panels[panels.length - 1];
+    expect(panel?.getAttribute('data-preset')).toBe('graphite');
+    expect(panel?.getAttribute('data-theme')).toBe('dark');
+
+    service.closeAll();
+    scope.remove();
+  });
+
+  it('should leave the dialog overlay untouched without a scoped origin', () => {
+    service.open({ title: 'Unscoped dialog' });
+
+    const panels = document.querySelectorAll('.solaris-dialog-overlay-panel');
+    const panel = panels[panels.length - 1];
+    expect(panel?.hasAttribute('data-preset')).toBe(false);
+
+    service.closeAll();
+  });
+
   it('should clean up overlay after close', () =>
     new Promise<void>((done) => {
       const ref = service.open({ title: 'Test' });
