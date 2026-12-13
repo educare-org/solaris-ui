@@ -1,4 +1,5 @@
 @use '../../../packages/angular/src/styles' as solaris;
+@use '../../../packages/angular/src/styles/preset-graphite';
 
 @include solaris.core();
 @include solaris.theme(

@@ -1,3 +1,5 @@
+import { buildShowcaseLocaleDictionary } from './translation-merge';
+
 import { INTRODUCTION_TRANSLATIONS } from '../pages/introduction/translation';
 import { INSTALLATION_TRANSLATIONS } from '../pages/installation/translation';
 import { SHELL_TRANSLATIONS } from '../shell/translation';
@@ -75,42 +77,6 @@ import { PAGINATION_TRANSLATIONS } from '../pages/navigation/pagination/translat
 import { ICONS_TRANSLATIONS } from '../pages/icons/translation';
 import { MEGA_MENU_TRANSLATIONS } from '../pages/navigation/mega-menu/translation';
 import { TRANSLATE_TRANSLATIONS } from '../pages/services/translate/translation';
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null;
-}
-
-function deepMergeTranslations(
-  target: Record<string, unknown>,
-  source: Record<string, unknown>,
-): Record<string, unknown> {
-  for (const [key, value] of Object.entries(source)) {
-    const current = target[key];
-    if (isRecord(value) && current !== undefined && isRecord(current)) {
-      target[key] = deepMergeTranslations({ ...current }, value);
-    } else {
-      target[key] = value;
-    }
-  }
-  return target;
-}
-
-function flattenTranslations(
-  tree: unknown,
-  prefix = '',
-  out: Record<string, string> = {},
-): Record<string, string> {
-  if (typeof tree === 'string') {
-    out[prefix] = tree;
-    return out;
-  }
-  if (isRecord(tree)) {
-    for (const [key, value] of Object.entries(tree)) {
-      flattenTranslations(value, prefix ? `${prefix}.${key}` : key, out);
-    }
-  }
-  return out;
-}
 
 const PAGE_MODULES = [
   SHELL_TRANSLATIONS,
@@ -195,12 +161,8 @@ const PAGE_MODULES = [
 export const SHOWCASE_TRANSLATIONS: Record<string, Record<string, string>> = {};
 
 for (const locale of ['en-US', 'pt-BR', 'es-419']) {
-  let merged: Record<string, unknown> = {};
-  for (const module of PAGE_MODULES) {
-    const tree = (module as Record<string, unknown>)[locale];
-    if (isRecord(tree)) {
-      merged = deepMergeTranslations(merged, tree);
-    }
-  }
-  SHOWCASE_TRANSLATIONS[locale] = flattenTranslations(merged);
+  SHOWCASE_TRANSLATIONS[locale] = buildShowcaseLocaleDictionary(
+    PAGE_MODULES,
+    locale,
+  );
 }

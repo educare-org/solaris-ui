@@ -21,6 +21,7 @@ import { ShowcaseDocsPageLayout } from '../../../../shell/docs-page-layout/docs-
 import { ShowcaseDocsSection } from '../../../../shell/docs-section/docs-section';
 
 import { createShowcasePageActions } from '../../../shared/showcase-page-utils';
+import { ensureShowcaseLocalePack } from '../../../../translations/showcase-locale';
 import {
   TRANSLATE_SHOWCASE_BREADCRUMBS,
   TRANSLATE_SHOWCASE_FALLBACK_CODE,
@@ -141,8 +142,12 @@ export class TranslateShowcasePage {
     });
   }
 
-  setLocale(locale: string): void {
-    this.translateService.setLocale(locale);
+  async setLocale(locale: string): Promise<void> {
+    const normalized = this.translateService.normalizeLocale(locale);
+    await ensureShowcaseLocalePack(normalized, (target, dictionary) =>
+      this.translateService.addTranslations(target, dictionary),
+    );
+    this.translateService.setLocale(normalized);
   }
 
   increment(): void {

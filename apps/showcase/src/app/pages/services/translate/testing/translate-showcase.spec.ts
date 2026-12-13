@@ -3,6 +3,7 @@ import { By } from '@angular/platform-browser';
 
 import { provideSolarisTranslateTesting } from '@solaris-ui/angular';
 
+import { markShowcaseLocaleLoaded } from '../../../../translations/showcase-locale';
 import { TranslateShowcasePage } from '../component/translate-showcase';
 
 describe('TranslateShowcasePage', () => {
@@ -36,6 +37,9 @@ describe('TranslateShowcasePage', () => {
   };
 
   beforeEach(async () => {
+    markShowcaseLocaleLoaded('en-US');
+    markShowcaseLocaleLoaded('pt-BR');
+    markShowcaseLocaleLoaded('es-419');
     await TestBed.configureTestingModule({
       imports: [TranslateShowcasePage],
       providers: [provideSolarisTranslateTesting({ translations })],
@@ -66,20 +70,22 @@ describe('TranslateShowcasePage', () => {
     expect(text('greeting')).toContain('Hello, Kaique!');
   });
 
-  it('re-renders translated text after setLocale without reload', () => {
+  it('re-renders translated text after setLocale without reload', async () => {
     fixture.debugElement
       .query(By.css('[data-testid="locale-pt-BR"]'))
       .nativeElement.click();
+    await fixture.whenStable();
     fixture.detectChanges();
 
     expect(title()).toBe('Serviço de translation');
     expect(text('greeting')).toContain('Olá, Kaique!');
   });
 
-  it('falls back to en-US for keys missing in the current locale', () => {
+  it('falls back to en-US for keys missing in the current locale', async () => {
     fixture.debugElement
       .query(By.css('[data-testid="locale-pt-BR"]'))
       .nativeElement.click();
+    await fixture.whenStable();
     fixture.detectChanges();
 
     expect(text('fallback-text')).toBe('This sentence only exists in en-US.');
