@@ -1,4 +1,4 @@
-import { execFileSync, execSync } from 'node:child_process';
+import { exec, execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { workspaceRoot } from './shared.mjs';
 
@@ -55,18 +55,34 @@ function runNode(script, scriptArgs = []) {
   }
 }
 
-function runPnpm(script) {
-  console.log(`\n▶ pnpm ${script}`);
-  try {
-    execSync(`pnpm ${script}`, {
-      stdio: 'inherit',
-      cwd: workspaceRoot,
-      shell: true,
-      timeout: 300000,
-    });
-  } catch {
-    failed = true;
-  }
+function runPnpmAsync(script) {
+  console.log(`\n▶ pnpm ${script} (parallel static check)`);
+  return new Promise((resolve) => {
+    exec(
+      `pnpm ${script}`,
+      {
+        cwd: workspaceRoot,
+        shell: true,
+        timeout: 300000,
+        maxBuffer: 64 * 1024 * 1024,
+      },
+      (error, stdout, stderr) => {
+        if (stdout) {
+          process.stdout.write(stdout);
+        }
+        if (stderr) {
+          process.stderr.write(stderr);
+        }
+        if (error) {
+          failed = true;
+          console.log(`\n  ❌ pnpm ${script} FAILED`);
+        } else {
+          console.log(`\n  ✅ pnpm ${script} passed`);
+        }
+        resolve();
+      },
+    );
+  });
 }
 
 for (const step of nodeSteps) {
@@ -89,9 +105,12 @@ if (!skip.has('check-vulnerabilities')) {
   runNode('check-vulnerabilities');
 }
 
-for (const step of pnpmSteps) {
-  if (skip.has(step)) continue;
-  runPnpm(step);
+const pendingPnpmSteps = pnpmSteps.filter((step) => !skip.has(step));
+if (pendingPnpmSteps.length > 0) {
+  // The static checks are independent (distinct tools and inputs), so they
+  // run concurrently; output is replayed per step and any failure still
+  // fails the suite. Timeouts and failure semantics are unchanged.
+  await Promise.all(pendingPnpmSteps.map((step) => runPnpmAsync(step)));
 }
 
 if (!skip.has('validate-component')) {

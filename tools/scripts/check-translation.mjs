@@ -156,6 +156,42 @@ if (translationDirs.length === 0) {
   }
 }
 
+const SHOWCASE_APP_PREFIX = path.normalize('apps/showcase/src/app/');
+const SHOWCASE_LOCALE_FILES = ['en-US', 'pt-BR', 'es-419'].map((locale) =>
+  path.join('apps/showcase/src/app/translations/locales', `${locale}.ts`),
+);
+const showcaseLocaleContents = new Map();
+for (const file of SHOWCASE_LOCALE_FILES) {
+  if (fileExists(file)) {
+    showcaseLocaleContents.set(file, readFileSafe(file));
+  }
+}
+if (showcaseLocaleContents.size === SHOWCASE_LOCALE_FILES.length) {
+  for (const dir of translationDirs) {
+    const normalized = path.normalize(dir);
+    if (!normalized.startsWith(SHOWCASE_APP_PREFIX)) {
+      continue;
+    }
+    const suffix = normalized
+      .slice(SHOWCASE_APP_PREFIX.length)
+      .split(path.sep)
+      .join('/');
+    for (const locale of REQUIRED_LOCALES) {
+      const expected = `${suffix}/${locale}.json`;
+      const file = path.join(
+        'apps/showcase/src/app/translations/locales',
+        `${locale}.ts`,
+      );
+      const content = showcaseLocaleContents.get(file) ?? '';
+      if (!content.includes(expected)) {
+        errors.push(
+          `${file} does not reference ${expected} — regenerate the showcase locale packs so the new dictionary ships.`,
+        );
+      }
+    }
+  }
+}
+
 for (const root of ['packages/angular/src/lib/services/translation']) {
   if (!fileExists(root)) continue;
   for (const file of collectFiles(root, /\.ts$/, {

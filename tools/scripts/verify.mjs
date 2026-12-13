@@ -61,7 +61,16 @@ runCommand('pnpm check', 'pnpm check', true);
 
 console.log('\n--- Tooling ---');
 runTooling('format:check');
-runTooling('test');
+// The Angular unit suite is covered once, with coverage (thresholds
+// enforced below). The plain `test` pass runs the remaining projects plus
+// the SSR/hydration matrix so the identical Angular suite is not executed
+// twice. All signals are preserved: unit (all projects, coverage on
+// Angular) + SSR/hydration matrix.
+runCommand(
+  'unit tests (showcase/design-lab) + SSR matrix',
+  'pnpm nx run-many -t test --exclude=angular && pnpm nx run-many -t test:ssr',
+  true,
+);
 runTooling('test:coverage', 600000);
 runTooling('build');
 runTooling('build:schematics');
