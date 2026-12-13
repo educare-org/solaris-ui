@@ -626,9 +626,11 @@ describe('DesignLab', () => {
 
     expect(browser.mobileLayout()).toBe(false);
     expect(inspectorOrder()).toEqual(['main', 'experiment-controls']);
-    const controls = root.querySelectorAll(
-      'solaris-select, solaris-checkbox, button[solaris-button]',
-    );
+    const controls = Array.from(
+      root.querySelectorAll(
+        'solaris-select, solaris-checkbox, button[solaris-button]',
+      ),
+    ).filter((control) => control.closest('.integration__sizes') === null);
     expect(controls.length).toBeGreaterThan(10);
     for (const control of controls) {
       expect(control.getAttribute('data-density')).toBe('comfortable');

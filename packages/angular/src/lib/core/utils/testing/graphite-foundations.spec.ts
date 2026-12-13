@@ -187,14 +187,12 @@ describe('Solaris graphite preset foundations', () => {
     for (const [mapName, deltasName, baseTokens] of cases) {
       const deltas = new Set(parseStringList(graphiteScss, deltasName));
       const total = parseTokenMap(graphiteScss, mapName);
-      expect(total.size).toBe(23);
+      expect(total.size).toBe(57);
       for (const [token, value] of total) {
         const short = token.replace('--solaris-', '');
         if (deltas.has(short)) {
           continue;
         }
-        // High-contrast has no primary-light/dark of its own: like Obsidian,
-        // it inherits the light values.
         const expected = baseTokens.get(token) ?? lightBase.get(token);
         expect(expected).toBeDefined();
         expect(value).toBe(expected);
@@ -230,17 +228,38 @@ describe('Solaris graphite preset foundations', () => {
     );
   });
 
-  it('preserves every chromatic family by inheriting instead of redefining', () => {
-    for (const family of [
-      'success',
-      'warning',
-      'danger',
-      'info',
-      'accent',
-      'violet',
-      'cyan',
-      'pink',
-    ]) {
+  it('drives the success, warning and danger families with graphite ramps', () => {
+    const light = parseTokenMap(graphiteScss, 'graphite-light-tokens');
+    expect(light.get('--solaris-success-solid')).toBe('#19734a');
+    expect(light.get('--solaris-success-solid-hover')).toBe('#155f3e');
+    expect(light.get('--solaris-success-solid-active')).toBe('#114e33');
+    expect(light.get('--solaris-success-soft')).toBe('#e7f4ec');
+    expect(light.get('--solaris-success-border')).toBe('#9ed4ae');
+    expect(light.get('--solaris-success-foreground')).toBe('#14532d');
+    expect(light.get('--solaris-success-on-solid')).toBe('#ffffff');
+    expect(light.get('--solaris-warning-solid')).toBe('#facc15');
+    expect(light.get('--solaris-warning-foreground')).toBe('#5f4d06');
+    expect(light.get('--solaris-warning-on-solid')).toBe('#141414');
+    expect(light.get('--solaris-danger-solid')).toBe('#b92b37');
+    expect(light.get('--solaris-danger-solid-deep')).toBe('#6e1420');
+    expect(light.get('--solaris-danger-foreground')).toBe('#8f1d24');
+    expect(light.get('--solaris-danger-on-solid')).toBe('#ffffff');
+
+    const dark = parseTokenMap(graphiteScss, 'graphite-dark-tokens');
+    expect(dark.get('--solaris-success-solid')).toBe('#4dd990');
+    expect(dark.get('--solaris-success-soft')).toBe('#123f1e');
+    expect(dark.get('--solaris-success-foreground')).toBe('#d9fbe3');
+    expect(dark.get('--solaris-warning-solid')).toBe('#f5bc3d');
+    expect(dark.get('--solaris-warning-foreground')).toBe('#fde9b8');
+    expect(dark.get('--solaris-warning-on-solid')).toBe('#1a1503');
+    expect(dark.get('--solaris-danger-solid')).toBe('#ff7885');
+    expect(dark.get('--solaris-danger-soft')).toBe('#4c0a0e');
+    expect(dark.get('--solaris-danger-foreground')).toBe('#ffc9c9');
+    expect(dark.get('--solaris-danger-on-solid')).toBe('#000000');
+  });
+
+  it('preserves the remaining chromatic families by inheriting instead of redefining', () => {
+    for (const family of ['info', 'accent', 'violet', 'cyan', 'pink']) {
       expect(lowered(graphiteScss)).not.toContain(`'${family}-solid'`);
       expect(lowered(prototypesScss)).not.toContain(`'${family}-solid'`);
       expect(lowered(presetScss)).not.toContain(`--solaris-${family}-solid`);
@@ -283,22 +302,26 @@ describe('Solaris graphite preset foundations', () => {
     expect(presetScss).not.toContain('preset-graphite');
   });
 
-  it('aliases every driven token per element so the closest theme wins', () => {
+  it('aliases every driven token on roots and theme scopes so the closest theme wins', () => {
     expect(prototypesScss).toContain('@mixin preset-aliases');
     expect(prototypesScss).toContain(
       '--solaris-#{$name}: var(--solaris-#{$preset}-#{$name})',
     );
     const aliasUses = presetScss.match(/preset-aliases\('/g) ?? [];
-    expect(aliasUses.length).toBe(6);
+    expect(aliasUses.length).toBe(4);
     expect(presetScss).toContain("[data-preset='graphite']");
     expect(presetScss).toContain("[data-preset='obsidian']");
     expect(presetScss).toContain(':where([data-preset=');
+    expect(presetScss).toContain('Plain descendants inherit');
     for (const token of [
       'neutral-page',
       'neutral-text-body',
       'primary-solid',
       'primary-soft',
       'focus-ring-color',
+      'success-solid',
+      'warning-solid',
+      'danger-solid',
     ]) {
       const graphite = parseTokenMap(graphiteScss, 'graphite-light-tokens');
       expect(graphite.has(`--solaris-${token}`)).toBe(true);
@@ -319,10 +342,7 @@ describe('Solaris graphite preset foundations', () => {
       ['obsidian-high-contrast', hcBase],
       ['obsidian-high-contrast-dark', hcDarkBase],
     ];
-    // The high-contrast base has no primary-light/dark of its own: like a
-    // real HC scope, it inherits the light values. Everywhere else the
-    // fallback below is dead by construction (base defines the token).
-    const fallbacks: Record<string, Record<string, string>> = {
+    const hcLightInheritedFallbacks: Record<string, Record<string, string>> = {
       'obsidian-light': {
         'primary-light': '#798eda',
         'primary-dark': '#2c418d',
@@ -334,6 +354,12 @@ describe('Solaris graphite preset foundations', () => {
       'obsidian-high-contrast': {
         'primary-light': '#798eda',
         'primary-dark': '#2c418d',
+        'success-light': '#70bf81',
+        'success-dark': '#247335',
+        'warning-light': '#f5de52',
+        'warning-dark': '#a99206',
+        'danger-light': '#e7666c',
+        'danger-dark': '#9a1a20',
       },
       'obsidian-high-contrast-dark': {
         'primary-light': '#b1c2ff',
@@ -348,7 +374,7 @@ describe('Solaris graphite preset foundations', () => {
     };
     for (const [mapName, baseTokens] of cases) {
       const prototypes = parseTokenMap(prototypesScss, mapName);
-      expect(prototypes.size).toBe(23);
+      expect(prototypes.size).toBe(57);
       for (const [token, value] of prototypes) {
         const baseName = token.replace('--solaris-obsidian-', '--solaris-');
         const short = baseName.replace('--solaris-', '');
@@ -357,7 +383,8 @@ describe('Solaris graphite preset foundations', () => {
           continue;
         }
         const expected =
-          baseTokens.get(baseName) ?? fallbacks[mapName]?.[short];
+          baseTokens.get(baseName) ??
+          hcLightInheritedFallbacks[mapName]?.[short];
         expect(expected).toBeDefined();
         expect(value).toBe(expected);
       }

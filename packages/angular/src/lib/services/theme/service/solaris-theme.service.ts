@@ -92,11 +92,9 @@ export class SolarisThemeService {
         scope?.closest?.(`[${attribute}]`)?.getAttribute(attribute) ?? null;
       const current = overlayElement.getAttribute(attribute);
       if (current !== null && previous[attribute] === undefined) {
-        // Exception: overlay-owned scope — an attribute present before any
-        // propagation is a static declaration and is never overwritten or
-        // removed, no matter how often the overlay is reused. Static
-        // identity is recorded once so a later origin carrying the same
-        // value cannot launder it into propagated state.
+        // Exception: overlay-owned scope — a pre-existing attribute is static.
+        // Exception: overlay-owned scope — static identity is never overwritten.
+        // Exception: overlay-owned scope — a matching origin value cannot launder it into propagated state.
         (statics ??= new Set()).add(attribute);
         this.staticScopes.set(overlayElement, statics);
       }

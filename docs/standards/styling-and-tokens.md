@@ -86,9 +86,11 @@ Rules:
 - The effective theme is always the closest ancestral `data-theme` (or the
   system default). Preset styles never re-encode the theme through ancestor
   selectors: each theme scope publishes `--solaris-<preset>-*` prototypes
-  and every element in a preset scope aliases the public tokens to its own
-  effective prototypes, so local-only theme changes and local-only preset
-  changes compose and distant ancestors never conflict.
+  and each preset scope aliases the public tokens to its own effective
+  prototypes, so local-only theme changes and local-only preset changes
+  compose and distant ancestors never conflict. Aliases live only on preset
+  roots and on theme-carrying descendants; plain descendants inherit, so an
+  intermediate `--solaris-*` customization keeps flowing to its children.
 - Components consume only semantic and component tokens; they never
   branch on the active preset.
 - Overlay content preserves the origin preset, theme, and density scope;

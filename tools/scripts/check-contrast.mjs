@@ -425,15 +425,26 @@ for (const family of FAMILIES) {
 }
 
 // Documented pre-existing gaps in preserved families: visible, versioned
-// here, never silently recalibrated by a neutral rebuild. Graphite inherits
-// the chromatic families unchanged, so the same gaps apply under the
-// graphite theme names through baseThemeName below.
+// here, never silently recalibrated by a neutral rebuild. Graphite drives
+// the success, warning and danger families with its own ramps, so those
+// families never inherit an Obsidian exception through the base theme name.
 const PREEXISTING = new Set([
   'light|cyan-on-solid|cyan-solid',
   'dark|success-foreground|success-soft',
   'dark|violet-on-solid|violet-solid',
   'high-contrast|accent-on-solid|accent-solid',
 ]);
+
+const GRAPHITE_MODIFIED_FAMILIES = new Set(['success', 'warning', 'danger']);
+
+function modifiedFamily(pair) {
+  for (const family of GRAPHITE_MODIFIED_FAMILIES) {
+    if (pair.fg.startsWith(`${family}-`) || pair.bg.startsWith(`${family}-`)) {
+      return true;
+    }
+  }
+  return false;
+}
 
 function baseThemeName(themeName) {
   if (themeName === 'graphite-light') return 'light';
@@ -465,10 +476,13 @@ for (const themeName of Object.keys(THEMES)) {
     const ratio = contrastRatio(fgColor, bgColor);
     const key = `${themeName}|${pair.fg}|${pair.bg}`;
     const baseKey = `${baseThemeName(themeName)}|${pair.fg}|${pair.bg}`;
+    const inheritsBaseException =
+      PREEXISTING.has(baseKey) &&
+      !(themeName.startsWith('graphite-') && modifiedFamily(pair));
     const status =
       ratio >= pair.min
         ? 'PASS'
-        : PREEXISTING.has(key) || PREEXISTING.has(baseKey)
+        : PREEXISTING.has(key) || inheritsBaseException
           ? 'PREEXISTING'
           : pair.mode === 'require'
             ? 'FAIL'

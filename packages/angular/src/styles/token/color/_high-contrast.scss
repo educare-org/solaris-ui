@@ -241,8 +241,14 @@
   @include solaris-high-contrast-dark-tokens;
 }
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   :root:not([data-theme]) {
     @include solaris-high-contrast-tokens;
+  }
+}
+
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root:not([data-theme]) {
+    @include solaris-high-contrast-dark-tokens;
   }
 }

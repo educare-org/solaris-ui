@@ -4,20 +4,24 @@
 /// `data-theme` (or the system default); the preset never encodes the theme
 /// through ancestor selectors. Each theme scope publishes `--solaris-*`
 /// prototype variables for both presets (see
-/// `token/color/_preset-prototypes.scss`), and every element inside a preset
-/// scope aliases the public tokens to its own effective prototypes through
-/// `var()`. Because each element resolves `var()` against its own inherited
-/// prototypes, the closest theme ancestor wins, local-only theme changes and
-/// local-only preset changes compose, and distant ancestors never conflict.
+/// `token/color/_preset-prototypes.scss`), and each preset scope aliases the
+/// public tokens to its own effective prototypes through `var()`. Aliases
+/// live only on preset roots and on theme-carrying descendants: plain
+/// descendants inherit, so an intermediate `--solaris-*` customization keeps
+/// flowing to its children. Because each themed element resolves `var()`
+/// against its own inherited prototypes, the closest theme ancestor wins,
+/// local-only theme changes and local-only preset changes compose, and
+/// distant ancestors never conflict.
 ///
 /// Specificity is intentional: preset roots are (0,1,0) so they win over the
 /// same-weight theme rule by source order (this entry loads after the base
 /// tokens); theme-carrying descendants are (0,1,0) for the same reason;
-/// plain descendants are (0,0,0) so explicit consumer overrides always win.
-/// System prototype rules are (0,2,0) (`:root` plus the `:not` argument) so a
-/// pinned `data-theme` always beats the OS default. Nested preset scopes are
-/// excluded from the outer scope, so the innermost scope restores its own
-/// prototypes explicitly.
+/// plain descendants carry no alias rule so explicit consumer overrides and
+/// intermediate customizations always win. System prototype rules are
+/// (0,2,0) (`:root` plus the `:not` argument) so a pinned `data-theme`
+/// always beats the OS default. Nested preset scopes are excluded from the
+/// outer scope, so the innermost scope restores its own prototypes
+/// explicitly.
 
 @use 'token/color/graphite' as graphite;
 @use 'token/color/preset-prototypes' as prototypes;
@@ -93,7 +97,8 @@
 
 /// Preset roots. Radius and typography are theme-independent literals, so
 /// plain inheritance restores them in nested scopes without per-element
-/// aliases. Chromatic families are inherited untouched by both presets.
+/// aliases. The remaining chromatic families are inherited untouched by
+/// both presets.
 [data-preset='graphite'] {
   @include prototypes.preset-aliases('graphite');
 
@@ -125,6 +130,8 @@
 /// effective prototypes, so a local-only theme change composes with the
 /// ancestral preset. (0,1,0): wins over the same-weight theme rule by source
 /// order; consumer stylesheets load after this entry and keep precedence.
+/// Plain descendants inherit without an alias rule, so intermediate
+/// `--solaris-*` customizations keep flowing to their children.
 [data-theme]:where([data-preset='graphite'] *):not(
     :where([data-preset]),
     :where([data-preset='graphite'] [data-preset] *)
@@ -136,21 +143,5 @@
     :where([data-preset]),
     :where([data-preset='obsidian'] [data-preset] *)
   ) {
-  @include prototypes.preset-aliases('obsidian');
-}
-
-/// Plain descendants resolve against their closest theme prototypes.
-/// (0,0,0): explicit consumer overrides always win.
-:where([data-preset='graphite'] *):not(
-  :where([data-preset]),
-  :where([data-preset='graphite'] [data-preset] *)
-) {
-  @include prototypes.preset-aliases('graphite');
-}
-
-:where([data-preset='obsidian'] *):not(
-  :where([data-preset]),
-  :where([data-preset='obsidian'] [data-preset] *)
-) {
   @include prototypes.preset-aliases('obsidian');
 }

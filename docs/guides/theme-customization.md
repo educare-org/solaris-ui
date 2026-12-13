@@ -21,8 +21,10 @@ Solaris uses CSS custom properties (tokens) for all visual properties. Themes ar
 
 The default is `system`: with no `data-theme` attribute, light tokens apply,
 except under `prefers-color-scheme: dark`, where dark tokens apply
-automatically. Set `data-theme` on a parent element to pin a scheme for
-all children.
+automatically. Under `prefers-contrast: more` the system default resolves
+to the high-contrast set, and dark plus increased contrast resolves to
+high-contrast-dark. Set `data-theme` on a parent element to pin a scheme
+for all children.
 
 ## Presets
 
@@ -31,11 +33,15 @@ Obsidian is the default preset and stays implicit: elements without
 `data-preset` render Obsidian. Graphite is opt-in per scope and becomes
 the default only after the Button Pilot approval.
 
-Graphite drives 23 token names and inherits the rest unchanged: the key
+Graphite drives 57 token names and inherits the rest unchanged: the key
 neutral ramp (page, default, sunken, overlay, heading/body/secondary text,
 subtle/strong borders, button-group separators) becomes achromatic, the
 primary family becomes monochromatic (with states and mono focus), and the
-chromatic families (`success`, `warning`, `danger`, `info`, `accent`,
+`success`, `warning` and `danger` families resolve to Graphite ramps
+anchored on the recovered reference bases (light/dark): success
+`#19734a`/`#4dd990`, warning `#facc15`/`#f5bc3d`, danger
+`#b92b37`/`#ff7885`, each with hover, active, soft, border, foreground and
+on-solid states. The remaining chromatic families (`info`, `accent`,
 `violet`, `cyan`, `pink`) keep their full states. The remaining neutrals
 (subtle backgrounds, hover/active/selected states, inverse, tertiary)
 intentionally inherit the Obsidian base so no new values are invented; the
@@ -45,11 +51,12 @@ family.
 
 ### Effective appearance contract
 
-Four layers resolve the effective appearance, from lowest to highest
+Four layers resolve the SSR and service defaults, from lowest to highest
 precedence:
 
 1. `SOLARIS_THEME_CONFIG` (DI): the server/customer default for `preset`,
-   `density` and `colorScheme`. Read on initialization; SSR-safe.
+   `density` and `colorScheme`. Read on initialization; SSR-safe. This is a
+   default, not the rendered appearance.
 2. `data-*-default` attributes on `<html>` (`data-preset-default`,
    `data-density-default`): per-request SSR overrides (cookie, profile).
    Beat the DI value and the CSS variable below.
@@ -64,6 +71,9 @@ rule as the existing density default. The effective theme is always the
 closest ancestral `data-theme` (or the system default); the preset never
 re-encodes it through ancestor selectors, so nested scopes with opposite
 themes and local-only theme or preset changes compose deterministically.
+Explicit `SOLARIS_THEME_CONFIG` values win over the SSR attribute and the
+CSS variable when resolving the service default; the attribute wins over
+the CSS variable.
 
 ### 1. Enable the Graphite styles
 
