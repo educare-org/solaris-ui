@@ -1,6 +1,5 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, PLATFORM_ID, DOCUMENT } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { PLATFORM_ID, DOCUMENT } from '@angular/core';
 
 import type {
   SolarisDensity,
@@ -19,13 +18,32 @@ const DENSITIES: ReadonlySet<string> = new Set([
 
 const PRESETS: ReadonlySet<string> = new Set(['obsidian', 'graphite']);
 
-const PRESET_CONTEXT_ATTRIBUTES = ['data-preset', 'data-theme'] as const;
+const PRESET_CONTEXT_ATTRIBUTES = [
+  'data-preset',
+  'data-theme',
+  'data-density',
+] as const;
+
+type PresetContextAttribute = (typeof PRESET_CONTEXT_ATTRIBUTES)[number];
+
+const PRESET_DENSITY_DEFAULT: Record<SolarisPreset, SolarisDensity> = {
+  graphite: 'compact',
+  obsidian: 'normal',
+};
 
 @Injectable({ providedIn: 'root' })
 export class SolarisThemeService {
   private readonly config = inject(SOLARIS_THEME_CONFIG, { optional: true });
   private readonly platformId = inject(PLATFORM_ID);
   private readonly document = inject(DOCUMENT);
+  private readonly propagated = new WeakMap<
+    HTMLElement,
+    Partial<Record<PresetContextAttribute, string | null>>
+  >();
+  private readonly staticScopes = new WeakMap<
+    HTMLElement,
+    Set<PresetContextAttribute>
+  >();
 
   get colorScheme(): string {
     return this.config?.colorScheme ?? 'system';
@@ -39,7 +57,7 @@ export class SolarisThemeService {
     return (
       this.readDensityDefaultAttribute() ??
       this.readDensityDefaultCss() ??
-      'normal'
+      PRESET_DENSITY_DEFAULT[this.preset]
     );
   }
 
@@ -64,15 +82,41 @@ export class SolarisThemeService {
     origin?: Element | null,
   ): void {
     const scope = origin ?? this.document.activeElement;
+    const previous = this.propagated.get(overlayElement) ?? {};
+    const next: Partial<Record<PresetContextAttribute, string | null>> = {
+      ...previous,
+    };
+    let statics = this.staticScopes.get(overlayElement);
     for (const attribute of PRESET_CONTEXT_ATTRIBUTES) {
-      if (overlayElement.hasAttribute(attribute)) {
+      const value =
+        scope?.closest?.(`[${attribute}]`)?.getAttribute(attribute) ?? null;
+      const current = overlayElement.getAttribute(attribute);
+      if (current !== null && previous[attribute] === undefined) {
+        // Exception: overlay-owned scope — an attribute present before any
+        // propagation is a static declaration and is never overwritten or
+        // removed, no matter how often the overlay is reused. Static
+        // identity is recorded once so a later origin carrying the same
+        // value cannot launder it into propagated state.
+        (statics ??= new Set()).add(attribute);
+        this.staticScopes.set(overlayElement, statics);
+      }
+      if (statics?.has(attribute)) {
+        next[attribute] = current;
         continue;
       }
-      const value = scope?.closest?.(`[${attribute}]`)?.getAttribute(attribute);
-      if (value) {
-        overlayElement.setAttribute(attribute, value);
+      if (value === null) {
+        if (previous[attribute] != null) {
+          overlayElement.removeAttribute(attribute);
+        }
+        next[attribute] = null;
+      } else {
+        if (current !== value) {
+          overlayElement.setAttribute(attribute, value);
+        }
+        next[attribute] = value;
       }
     }
+    this.propagated.set(overlayElement, next);
   }
 
   private readDensityDefaultAttribute(): SolarisDensity | null {

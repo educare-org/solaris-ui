@@ -83,10 +83,24 @@ Rules:
 - Multiple presets coexist in the same document; nested scopes restore
   their own preset explicitly (`data-preset="obsidian"` inside Graphite
   and vice versa).
+- The effective theme is always the closest ancestral `data-theme` (or the
+  system default). Preset styles never re-encode the theme through ancestor
+  selectors: each theme scope publishes `--solaris-<preset>-*` prototypes
+  and every element in a preset scope aliases the public tokens to its own
+  effective prototypes, so local-only theme changes and local-only preset
+  changes compose and distant ancestors never conflict.
 - Components consume only semantic and component tokens; they never
   branch on the active preset.
-- Overlay content preserves the origin preset and theme scope; an overlay
-  that already declares its own scope is never overwritten.
+- Overlay content preserves the origin preset, theme, and density scope;
+  an overlay that already declares its own scope is never overwritten, and
+  reused overlay elements re-resolve the origin on every open.
+- Density defaults follow the preset (`compact` under Graphite, `normal`
+  under Obsidian); explicit global, local, and per-instance settings keep
+  precedence.
+- Graphite adapts the `control` radius to 4px and the interface/technical
+  stacks to Instrument Sans / IBM Plex Mono; Obsidian keeps 6px and Geist.
+  Scales, borders, shadows, and the focus treatment (2px + 2px offset,
+  monochromatic; 3px in high contrast) are preserved.
 
 ## CSS rule
 

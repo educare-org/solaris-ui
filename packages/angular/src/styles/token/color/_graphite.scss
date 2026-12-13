@@ -1,77 +1,221 @@
+@use 'sass:map';
+
+/// Solaris UI — Graphite preset color deltas.
+///
+/// Single source: `$graphite-light-tokens`, `$graphite-dark-tokens`,
+/// `$graphite-high-contrast-tokens` and
+/// `$graphite-high-contrast-dark-tokens` hold the complete per-theme token
+/// sets (deltas merged over the Obsidian base values for the same theme).
+/// The `solaris-graphite-*-tokens` mixins emit the delta subset consumed by
+/// tooling (contrast guard) and keep their historical output byte-identical.
+/// `styles/_preset-graphite.scss` consumes the maps to publish per-theme
+/// `--solaris-graphite-*` prototype variables; it never duplicates literals
+
+$graphite-light-tokens: (
+  'neutral-page': #fafafa,
+  'neutral-default': #ffffff,
+  'neutral-sunken': #f2f2f2,
+  'neutral-overlay': #ffffff,
+  'neutral-text-heading': #141414,
+  'neutral-text-body': #404040,
+  'neutral-text-secondary': #616161,
+  'neutral-border-subtle': #d9d9d9,
+  'neutral-border-strong': #6e6e6e,
+  'button-group-separator-color': #d9d9d9,
+  'button-group-separator-on-solid': #a3a3a3,
+  'primary-solid': #000000,
+  'primary-solid-hover': #2e2e2e,
+  'primary-solid-active': #404040,
+  'primary-soft': #f2f2f2,
+  'primary-soft-hover': #e5e5e5,
+  'primary-soft-active': #d9d9d9,
+  'primary-border': #d9d9d9,
+  'primary-foreground': #141414,
+  'primary-on-solid': #ffffff,
+  'primary-light': #a3a3a3,
+  'primary-dark': #404040,
+  'focus-ring-color': #000000,
+);
+
+$graphite-dark-tokens: (
+  'neutral-page': #141414,
+  'neutral-default': #1f1f1f,
+  'neutral-sunken': #141414,
+  'neutral-overlay': #1f1f1f,
+  'neutral-text-heading': #fafafa,
+  'neutral-text-body': #f2f2f2,
+  'neutral-text-secondary': #b8b8b8,
+  'neutral-border-subtle': #2e2e2e,
+  'neutral-border-strong': #a3a3a3,
+  'button-group-separator-color': #2e2e2e,
+  'button-group-separator-on-solid': #d4d4d4,
+  'primary-solid': #ffffff,
+  'primary-solid-hover': #f2f2f2,
+  'primary-solid-active': #d9d9d9,
+  'primary-soft': #2e2e2e,
+  'primary-soft-hover': #404040,
+  'primary-soft-active': #616161,
+  'primary-border': #616161,
+  'primary-foreground': #fafafa,
+  'primary-on-solid': #000000,
+  'primary-light': #a3a3a3,
+  'primary-dark': #404040,
+  'focus-ring-color': #ffffff,
+);
+
+$graphite-high-contrast-tokens: (
+  'neutral-page': #ffffff,
+  'neutral-default': #ffffff,
+  'neutral-sunken': #e0e0e0,
+  'neutral-overlay': #ffffff,
+  'neutral-text-heading': #000000,
+  'neutral-text-body': #000000,
+  'neutral-text-secondary': #222222,
+  'neutral-border-subtle': #666666,
+  'neutral-border-strong': #000000,
+  'button-group-separator-color': #888888,
+  'button-group-separator-on-solid': #cccccc,
+  'primary-solid': #000000,
+  'primary-solid-hover': #2e2e2e,
+  'primary-solid-active': #404040,
+  'primary-soft': #f2f2f2,
+  'primary-soft-hover': #e5e5e5,
+  'primary-soft-active': #d9d9d9,
+  'primary-border': #404040,
+  'primary-foreground': #000000,
+  'primary-on-solid': #ffffff,
+  'primary-light': #a3a3a3,
+  'primary-dark': #404040,
+  'focus-ring-color': #000000,
+);
+
+$graphite-high-contrast-dark-tokens: (
+  'neutral-page': #000000,
+  'neutral-default': #000000,
+  'neutral-sunken': #2a2a2a,
+  'neutral-overlay': #0a0a0a,
+  'neutral-text-heading': #ffffff,
+  'neutral-text-body': #ffffff,
+  'neutral-text-secondary': #e8e8e8,
+  'neutral-border-subtle': #8a8a8a,
+  'neutral-border-strong': #ffffff,
+  'button-group-separator-color': #bdbdbd,
+  'button-group-separator-on-solid': #ffffff,
+  'primary-solid': #ffffff,
+  'primary-solid-hover': #f2f2f2,
+  'primary-solid-active': #d9d9d9,
+  'primary-soft': #2e2e2e,
+  'primary-soft-hover': #404040,
+  'primary-soft-active': #616161,
+  'primary-border': #b8b8b8,
+  'primary-foreground': #fafafa,
+  'primary-on-solid': #000000,
+  'primary-light': #a3a3a3,
+  'primary-dark': #404040,
+  'focus-ring-color': #ffffff,
+);
+
+/// Delta subsets that differ from the Obsidian base of the same theme.
+/// Consumed by the contrast guard; every other entry of the maps above
+/// intentionally repeats the base value so preset scopes stay total.
+$graphite-light-deltas: (
+  'neutral-sunken',
+  'neutral-text-heading',
+  'neutral-text-body',
+  'neutral-text-secondary',
+  'neutral-border-subtle',
+  'neutral-border-strong',
+  'button-group-separator-color',
+  'button-group-separator-on-solid',
+  'primary-solid',
+  'primary-solid-hover',
+  'primary-solid-active',
+  'primary-soft',
+  'primary-soft-hover',
+  'primary-soft-active',
+  'primary-border',
+  'primary-foreground',
+  'primary-on-solid',
+  'primary-light',
+  'primary-dark',
+  'focus-ring-color'
+);
+
+$graphite-dark-deltas: (
+  'neutral-page',
+  'neutral-default',
+  'neutral-sunken',
+  'neutral-overlay',
+  'neutral-text-heading',
+  'neutral-text-body',
+  'neutral-text-secondary',
+  'neutral-border-subtle',
+  'neutral-border-strong',
+  'button-group-separator-color',
+  'primary-solid',
+  'primary-solid-hover',
+  'primary-solid-active',
+  'primary-soft',
+  'primary-soft-hover',
+  'primary-soft-active',
+  'primary-border',
+  'primary-foreground',
+  'primary-on-solid',
+  'primary-light',
+  'primary-dark',
+  'focus-ring-color'
+);
+
+$graphite-high-contrast-deltas: (
+  'primary-solid',
+  'primary-solid-hover',
+  'primary-solid-active',
+  'primary-soft',
+  'primary-soft-hover',
+  'primary-soft-active',
+  'primary-border',
+  'primary-foreground',
+  'primary-on-solid',
+  'primary-light',
+  'primary-dark',
+  'focus-ring-color'
+);
+
+$graphite-high-contrast-dark-deltas: (
+  'primary-solid',
+  'primary-solid-hover',
+  'primary-solid-active',
+  'primary-soft',
+  'primary-soft-hover',
+  'primary-soft-active',
+  'primary-border',
+  'primary-foreground',
+  'primary-on-solid',
+  'primary-light',
+  'primary-dark',
+  'focus-ring-color'
+);
+
 @mixin solaris-graphite-light-tokens {
-  --solaris-neutral-sunken: #f2f2f2;
-  --solaris-neutral-text-heading: #141414;
-  --solaris-neutral-text-body: #404040;
-  --solaris-neutral-text-secondary: #616161;
-  --solaris-neutral-border-subtle: #d9d9d9;
-  --solaris-neutral-border-strong: #6e6e6e;
-  --solaris-button-group-separator-color: #d9d9d9;
-  --solaris-button-group-separator-on-solid: #a3a3a3;
-  --solaris-primary-solid: #000000;
-  --solaris-primary-solid-hover: #2e2e2e;
-  --solaris-primary-solid-active: #404040;
-  --solaris-primary-soft: #f2f2f2;
-  --solaris-primary-soft-hover: #e5e5e5;
-  --solaris-primary-soft-active: #d9d9d9;
-  --solaris-primary-border: #d9d9d9;
-  --solaris-primary-foreground: #141414;
-  --solaris-primary-on-solid: #ffffff;
-  --solaris-primary-light: #a3a3a3;
-  --solaris-primary-dark: #404040;
-  --solaris-focus-ring-color: #000000;
+  @each $name in $graphite-light-deltas {
+    --solaris-#{$name}: #{map.get($graphite-light-tokens, $name)};
+  }
 }
 
 @mixin solaris-graphite-dark-tokens {
-  --solaris-neutral-page: #141414;
-  --solaris-neutral-default: #1f1f1f;
-  --solaris-neutral-sunken: #141414;
-  --solaris-neutral-overlay: #1f1f1f;
-  --solaris-neutral-text-heading: #fafafa;
-  --solaris-neutral-text-body: #f2f2f2;
-  --solaris-neutral-text-secondary: #b8b8b8;
-  --solaris-neutral-border-subtle: #2e2e2e;
-  --solaris-neutral-border-strong: #a3a3a3;
-  --solaris-button-group-separator-color: #2e2e2e;
-  --solaris-primary-solid: #ffffff;
-  --solaris-primary-solid-hover: #f2f2f2;
-  --solaris-primary-solid-active: #d9d9d9;
-  --solaris-primary-soft: #2e2e2e;
-  --solaris-primary-soft-hover: #404040;
-  --solaris-primary-soft-active: #616161;
-  --solaris-primary-border: #616161;
-  --solaris-primary-foreground: #fafafa;
-  --solaris-primary-on-solid: #000000;
-  --solaris-primary-light: #a3a3a3;
-  --solaris-primary-dark: #404040;
-  --solaris-focus-ring-color: #ffffff;
+  @each $name in $graphite-dark-deltas {
+    --solaris-#{$name}: #{map.get($graphite-dark-tokens, $name)};
+  }
 }
 
 @mixin solaris-graphite-high-contrast-tokens {
-  --solaris-primary-solid: #000000;
-  --solaris-primary-solid-hover: #2e2e2e;
-  --solaris-primary-solid-active: #404040;
-  --solaris-primary-soft: #f2f2f2;
-  --solaris-primary-soft-hover: #e5e5e5;
-  --solaris-primary-soft-active: #d9d9d9;
-  --solaris-primary-border: #404040;
-  --solaris-primary-foreground: #000000;
-  --solaris-primary-on-solid: #ffffff;
-  --solaris-primary-light: #a3a3a3;
-  --solaris-primary-dark: #404040;
-  --solaris-focus-ring-color: #000000;
+  @each $name in $graphite-high-contrast-deltas {
+    --solaris-#{$name}: #{map.get($graphite-high-contrast-tokens, $name)};
+  }
 }
 
 @mixin solaris-graphite-high-contrast-dark-tokens {
-  --solaris-primary-solid: #ffffff;
-  --solaris-primary-solid-hover: #f2f2f2;
-  --solaris-primary-solid-active: #d9d9d9;
-  --solaris-primary-soft: #2e2e2e;
-  --solaris-primary-soft-hover: #404040;
-  --solaris-primary-soft-active: #616161;
-  --solaris-primary-border: #b8b8b8;
-  --solaris-primary-foreground: #fafafa;
-  --solaris-primary-on-solid: #000000;
-  --solaris-primary-light: #a3a3a3;
-  --solaris-primary-dark: #404040;
-  --solaris-focus-ring-color: #ffffff;
+  @each $name in $graphite-high-contrast-dark-deltas {
+    --solaris-#{$name}: #{map.get($graphite-high-contrast-dark-tokens, $name)};
+  }
 }

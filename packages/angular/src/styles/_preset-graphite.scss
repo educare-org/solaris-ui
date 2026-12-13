@@ -1,80 +1,156 @@
+/// Solaris UI — Graphite preset scope (opt-in).
+///
+/// Composition model: the effective theme is always the closest ancestral
+/// `data-theme` (or the system default); the preset never encodes the theme
+/// through ancestor selectors. Each theme scope publishes `--solaris-*`
+/// prototype variables for both presets (see
+/// `token/color/_preset-prototypes.scss`), and every element inside a preset
+/// scope aliases the public tokens to its own effective prototypes through
+/// `var()`. Because each element resolves `var()` against its own inherited
+/// prototypes, the closest theme ancestor wins, local-only theme changes and
+/// local-only preset changes compose, and distant ancestors never conflict.
+///
+/// Specificity is intentional: preset roots are (0,1,0) so they win over the
+/// same-weight theme rule by source order (this entry loads after the base
+/// tokens); theme-carrying descendants are (0,1,0) for the same reason;
+/// plain descendants are (0,0,0) so explicit consumer overrides always win.
+/// System prototype rules are (0,2,0) (`:root` plus the `:not` argument) so a
+/// pinned `data-theme` always beats the OS default. Nested preset scopes are
+/// excluded from the outer scope, so the innermost scope restores its own
+/// prototypes explicitly.
+
 @use 'token/color/graphite' as graphite;
-@use 'token/color/light' as obsidian-light;
-@use 'token/color/dark' as obsidian-dark;
-@use 'token/color/high-contrast' as obsidian-high-contrast;
+@use 'token/color/preset-prototypes' as prototypes;
 
-[data-preset='graphite']:not([data-theme]),
-[data-preset='graphite'][data-theme='light'] {
-  color-scheme: light;
-  @include graphite.solaris-graphite-light-tokens;
+:root,
+[data-theme='light'] {
+  @include prototypes.preset-prototypes(
+    graphite.$graphite-light-tokens,
+    prototypes.$obsidian-light
+  );
+}
+
+[data-theme='dark'] {
+  @include prototypes.preset-prototypes(
+    graphite.$graphite-dark-tokens,
+    prototypes.$obsidian-dark
+  );
+}
+
+[data-theme='high-contrast'] {
+  @include prototypes.preset-prototypes(
+    graphite.$graphite-high-contrast-tokens,
+    prototypes.$obsidian-high-contrast
+  );
+}
+
+[data-theme='high-contrast-dark'] {
+  @include prototypes.preset-prototypes(
+    graphite.$graphite-high-contrast-dark-tokens,
+    prototypes.$obsidian-high-contrast-dark
+  );
 }
 
 @media (prefers-color-scheme: dark) {
-  [data-preset='graphite']:not([data-theme]) {
-    color-scheme: dark;
-    @include graphite.solaris-graphite-dark-tokens;
+  :root:not([data-theme]) {
+    @include prototypes.preset-prototypes(
+      graphite.$graphite-dark-tokens,
+      prototypes.$obsidian-dark
+    );
   }
 }
 
-[data-theme='dark'] [data-preset='graphite']:not([data-theme]),
-[data-preset='graphite'][data-theme='dark'] {
-  color-scheme: dark;
-  @include graphite.solaris-graphite-dark-tokens;
+@media (prefers-contrast: more) {
+  :root:not([data-theme]) {
+    @include prototypes.preset-prototypes(
+      graphite.$graphite-high-contrast-tokens,
+      prototypes.$obsidian-high-contrast
+    );
+  }
 }
 
-[data-theme='high-contrast'] [data-preset='graphite']:not([data-theme]),
-[data-preset='graphite'][data-theme='high-contrast'] {
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root:not([data-theme]) {
+    @include prototypes.preset-prototypes(
+      graphite.$graphite-high-contrast-dark-tokens,
+      prototypes.$obsidian-high-contrast-dark
+    );
+  }
+}
+
+// Exception: nested color-scheme correctness — native controls, scrollbars
+// and `color-scheme`-aware UA styling inside a locally pinned theme scope
+// must follow that scope, not the root default.
+[data-theme='light'],
+[data-theme='high-contrast'] {
   color-scheme: light;
-  @include graphite.solaris-graphite-high-contrast-tokens;
 }
 
-[data-theme='high-contrast-dark'] [data-preset='graphite']:not([data-theme]),
-[data-preset='graphite'][data-theme='high-contrast-dark'] {
+[data-theme='dark'],
+[data-theme='high-contrast-dark'] {
   color-scheme: dark;
-  @include graphite.solaris-graphite-high-contrast-dark-tokens;
 }
 
-@media (prefers-contrast: high) {
-  [data-preset='graphite']:not([data-theme]) {
-    color-scheme: light;
-    @include graphite.solaris-graphite-high-contrast-tokens;
-  }
+/// Preset roots. Radius and typography are theme-independent literals, so
+/// plain inheritance restores them in nested scopes without per-element
+/// aliases. Chromatic families are inherited untouched by both presets.
+[data-preset='graphite'] {
+  @include prototypes.preset-aliases('graphite');
+
+  --solaris-radius-control: 4px;
+  --solaris-font-family-sans:
+    'Instrument Sans', 'Geist Sans', 'Geist', Inter, system-ui, sans-serif;
+  --solaris-font-family-display:
+    'Instrument Sans', 'Geist Sans', 'Space Grotesk', Inter, ui-sans-serif,
+    system-ui, sans-serif;
+  --solaris-font-family-mono:
+    'IBM Plex Mono', 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
 }
 
-[data-preset='obsidian']:not([data-theme]),
-[data-preset='obsidian'][data-theme='light'] {
-  color-scheme: light;
-  @include obsidian-light.solaris-light-tokens;
+[data-preset='obsidian'] {
+  @include prototypes.preset-aliases('obsidian');
+
+  --solaris-radius-control: 6px;
+  --solaris-font-family-sans:
+    'Geist Sans', 'Geist', Inter, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  --solaris-font-family-display:
+    'Geist Sans', 'Space Grotesk', Inter, ui-sans-serif, system-ui, sans-serif;
+  --solaris-font-family-mono:
+    'Geist Mono', 'JetBrains Mono', 'SFMono-Regular', Consolas,
+    'Liberation Mono', Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  [data-preset='obsidian']:not([data-theme]) {
-    color-scheme: dark;
-    @include obsidian-dark.solaris-dark-tokens;
-  }
+/// Theme-carrying elements inside a preset scope re-alias against their own
+/// effective prototypes, so a local-only theme change composes with the
+/// ancestral preset. (0,1,0): wins over the same-weight theme rule by source
+/// order; consumer stylesheets load after this entry and keep precedence.
+[data-theme]:where([data-preset='graphite'] *):not(
+    :where([data-preset]),
+    :where([data-preset='graphite'] [data-preset] *)
+  ) {
+  @include prototypes.preset-aliases('graphite');
 }
 
-[data-theme='dark'] [data-preset='obsidian']:not([data-theme]),
-[data-preset='obsidian'][data-theme='dark'] {
-  color-scheme: dark;
-  @include obsidian-dark.solaris-dark-tokens;
+[data-theme]:where([data-preset='obsidian'] *):not(
+    :where([data-preset]),
+    :where([data-preset='obsidian'] [data-preset] *)
+  ) {
+  @include prototypes.preset-aliases('obsidian');
 }
 
-[data-theme='high-contrast'] [data-preset='obsidian']:not([data-theme]),
-[data-preset='obsidian'][data-theme='high-contrast'] {
-  color-scheme: light;
-  @include obsidian-high-contrast.solaris-high-contrast-tokens;
+/// Plain descendants resolve against their closest theme prototypes.
+/// (0,0,0): explicit consumer overrides always win.
+:where([data-preset='graphite'] *):not(
+  :where([data-preset]),
+  :where([data-preset='graphite'] [data-preset] *)
+) {
+  @include prototypes.preset-aliases('graphite');
 }
 
-[data-theme='high-contrast-dark'] [data-preset='obsidian']:not([data-theme]),
-[data-preset='obsidian'][data-theme='high-contrast-dark'] {
-  color-scheme: dark;
-  @include obsidian-high-contrast.solaris-high-contrast-dark-tokens;
-}
-
-@media (prefers-contrast: high) {
-  [data-preset='obsidian']:not([data-theme]) {
-    color-scheme: light;
-    @include obsidian-high-contrast.solaris-high-contrast-tokens;
-  }
+:where([data-preset='obsidian'] *):not(
+  :where([data-preset]),
+  :where([data-preset='obsidian'] [data-preset] *)
+) {
+  @include prototypes.preset-aliases('obsidian');
 }

@@ -10,8 +10,9 @@
   padding: var(--solaris-density-padding-xl);
   background: var(--solaris-neutral-default);
   color: var(--solaris-neutral-text-body);
-  border: 1px solid var(--solaris-neutral-border-default);
+  border: 1px solid var(--solaris-neutral-border-subtle);
   border-radius: var(--solaris-radius-md);
+  font-family: var(--solaris-font-family-sans), system-ui, sans-serif;
   font-size: var(--solaris-font-size-xs);
   line-height: var(--solaris-line-height-md);
 }
@@ -87,6 +88,66 @@ h3 {
   gap: var(--solaris-density-gap-sm);
   flex-wrap: wrap;
   margin-top: var(--solaris-density-gap-sm);
+}
+
+.integration__type h4 {
+  margin: var(--solaris-density-gap-sm) 0;
+  font-size: var(--solaris-font-size-xs);
+  font-weight: var(--solaris-font-weight-medium);
+  line-height: var(--solaris-line-height-md);
+  letter-spacing: var(--solaris-letter-spacing-normal);
+  color: var(--solaris-neutral-text-heading);
+}
+
+.integration__body {
+  margin: 0 0 var(--solaris-density-gap-sm);
+  font-size: var(--solaris-font-size-xs);
+  line-height: var(--solaris-line-height-md);
+  color: var(--solaris-neutral-text-body);
+  max-width: 32ch;
+}
+
+.integration__caption {
+  margin: 0;
+  font-size: var(--solaris-font-size-2xs);
+  line-height: var(--solaris-line-height-sm);
+  color: var(--solaris-neutral-text-secondary);
+}
+
+.integration__caption code {
+  font-family: var(--solaris-font-family-mono);
+  font-size: var(--solaris-font-size-2xs);
+  color: var(--solaris-neutral-text-body);
+}
+
+.integration__sizes {
+  display: grid;
+  gap: var(--solaris-density-gap-sm);
+  margin-top: var(--solaris-density-gap-sm);
+  padding-top: var(--solaris-density-gap-sm);
+  border-top: 1px solid var(--solaris-neutral-border-subtle);
+}
+
+.integration__size-row {
+  display: grid;
+  grid-template-columns: minmax(88px, max-content) 1fr;
+  align-items: center;
+  gap: var(--solaris-density-gap-sm) var(--solaris-density-gap-md);
+}
+
+.integration__size-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--solaris-density-gap-md);
+  min-width: 0;
+}
+
+.integration__size-label {
+  font-family: var(--solaris-font-family-mono);
+  font-size: var(--solaris-font-size-2xs);
+  letter-spacing: var(--solaris-letter-spacing-wide);
+  color: var(--solaris-neutral-text-secondary);
+  min-width: 88px;
 }
 
 .integration__status {

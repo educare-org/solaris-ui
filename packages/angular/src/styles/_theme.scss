@@ -17,7 +17,7 @@
 
 $-default-config: (
   color-scheme: system,
-  density: normal,
+  density: null,
   radius: md,
   motion: auto,
   preset: null,
@@ -63,11 +63,15 @@ $-default-config: (
 
     @if $density == compact {
       --solaris-density-default: compact;
+    } @else if $density == normal {
+      --solaris-density-default: normal;
     } @else if $density == comfortable {
       --solaris-density-default: comfortable;
-    } @else {
-      --solaris-density-default: normal;
     }
+
+    // When density is null the variable is omitted and the preset default
+    // applies (compact under Graphite, normal under Obsidian); see
+    // SolarisThemeService.density and docs/guides/theme-customization.md.
 
     @if $preset == graphite or $preset == obsidian {
       --solaris-preset-default: #{$preset};

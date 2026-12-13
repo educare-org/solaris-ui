@@ -1,0 +1,51 @@
+/**
+ * Solaris UI — Graphite font faces (local files, opt-in).
+ *
+ * Shipped with the package under `styles/fonts/graphite/` (SIL Open Font
+ * License 1.1, see `OFL-InstrumentSans.txt` and `OFL-IBMPlexMono.txt`). URLs
+ * are relative to this file on purpose: the consumer build copies the files
+ * next to the bundled CSS, so the faces resolve with any deployment path,
+ * including subdirectory hosting. No CDN, no JavaScript, no base64.
+ *
+ * Wire it once in the application styles entry (same pattern as the Geist
+ * faces):
+ * `@educarehq/solaris-ui/styles/fonts/graphite/graphite-fonts.css`.
+ *
+ * Selective by design: the browser fetches only the families/weights a
+ * rendered page actually uses (`font-display: swap`). Instrument Sans ships
+ * as a variable face with a real 400–700 weight axis; weight 300 is not
+ * available upstream and must never be synthesized — Graphite titles use
+ * 400 where a lighter cut is wanted. IBM Plex Mono ships as static Regular
+ * (400) and Medium (500) cuts. Removing this entry disables the bundled
+ * faces; overriding `--solaris-font-family-*` substitutes any family.
+ *
+ * Source: unmodified upstream TrueType files from the google/fonts
+ * repository (see the Design Lab `apps/design-lab/public/fonts/SOURCES.md`
+ * for the pinned commits). These package copies are byte-identical to the
+ * Design Lab assets.
+ */
+
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url('./InstrumentSans-Variable.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./IBMPlexMono-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./IBMPlexMono-Medium.ttf') format('truetype');
+}

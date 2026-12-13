@@ -318,11 +318,55 @@
           </div>
         </div>
         <div class="integration-tile">
+          <div class="demo-caption">{{ t('obsidianHighContrast') }}</div>
+          <div
+            class="integration-scope"
+            data-preset="obsidian"
+            data-theme="high-contrast"
+          >
+            <app-integration-specimen
+              specimenId="integration-obsidian-hc"
+              [density]="controlDensity()"
+            />
+          </div>
+        </div>
+        <div class="integration-tile">
+          <div class="demo-caption">{{ t('obsidianHighContrastDark') }}</div>
+          <div
+            class="integration-scope"
+            data-preset="obsidian"
+            data-theme="high-contrast-dark"
+          >
+            <app-integration-specimen
+              specimenId="integration-obsidian-hc-dark"
+              [density]="controlDensity()"
+            />
+          </div>
+        </div>
+        <div class="integration-tile">
+          <div class="demo-caption">{{ t('obsidianSystem') }}</div>
+          <div class="integration-scope" data-preset="obsidian">
+            <app-integration-specimen
+              specimenId="integration-obsidian-system"
+              [density]="controlDensity()"
+            />
+          </div>
+        </div>
+        <div class="integration-tile">
+          <div class="demo-caption">{{ t('graphiteSystem') }}</div>
+          <div class="integration-scope" data-preset="graphite">
+            <app-integration-specimen
+              specimenId="integration-graphite-system"
+              [density]="controlDensity()"
+            />
+          </div>
+        </div>
+        <div class="integration-tile">
           <div class="demo-caption">{{ t('nestedObsidianInGraphite') }}</div>
           <div
             class="integration-scope"
             data-preset="graphite"
-            data-theme="light"
+            data-theme="dark"
           >
             <div
               class="integration-nested"
@@ -341,7 +385,7 @@
           <div
             class="integration-scope"
             data-preset="obsidian"
-            data-theme="light"
+            data-theme="dark"
           >
             <div
               class="integration-nested"

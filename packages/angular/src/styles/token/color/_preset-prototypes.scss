@@ -1,0 +1,160 @@
+@use 'sass:map';
+@use 'graphite' as graphite;
+
+/// Solaris UI — Preset prototype tokens.
+///
+/// Per-theme `--solaris-<preset>-*` prototype variables for the Graphite and
+/// Obsidian presets. Graphite values come from the single-source maps in
+/// `token/color/_graphite.scss`. Obsidian values repeat the base theme
+/// values token by token so a nested Obsidian scope restores a coherent
+/// semantic base before any delta; `graphite-foundations.spec.ts` enforces
+/// the equality against the base theme mixins.
+
+/// Public token names driven by the preset. Chromatic families
+/// (`success`, `warning`, `danger`, `info`, `accent`, `violet`, `cyan`,
+/// `pink`) are intentionally absent: Graphite inherits them unchanged.
+$preset-tokens: (
+  'neutral-page',
+  'neutral-default',
+  'neutral-sunken',
+  'neutral-overlay',
+  'neutral-text-heading',
+  'neutral-text-body',
+  'neutral-text-secondary',
+  'neutral-border-subtle',
+  'neutral-border-strong',
+  'button-group-separator-color',
+  'button-group-separator-on-solid',
+  'primary-solid',
+  'primary-solid-hover',
+  'primary-solid-active',
+  'primary-soft',
+  'primary-soft-hover',
+  'primary-soft-active',
+  'primary-border',
+  'primary-foreground',
+  'primary-on-solid',
+  'primary-light',
+  'primary-dark',
+  'focus-ring-color'
+);
+
+$obsidian-light: (
+  'neutral-page': #fafafa,
+  'neutral-default': #ffffff,
+  'neutral-sunken': #f5f5f5,
+  'neutral-overlay': #ffffff,
+  'neutral-text-heading': #171717,
+  'neutral-text-body': #333333,
+  'neutral-text-secondary': #666666,
+  'neutral-border-subtle': #e0e0e0,
+  'neutral-border-strong': #767676,
+  'button-group-separator-color': #d0d0d0,
+  'button-group-separator-on-solid': #474747,
+  'primary-solid': #3f5dca,
+  'primary-solid-hover': #3550b5,
+  'primary-solid-active': #2c4398,
+  'primary-soft': #d4d8fd,
+  'primary-soft-hover': #bfc7f6,
+  'primary-soft-active': #adb8f0,
+  'primary-border': #c9d2ff,
+  'primary-foreground': #23357a,
+  'primary-on-solid': #ffffff,
+  'primary-light': #798eda,
+  'primary-dark': #2c418d,
+  'focus-ring-color': #3f5dca,
+);
+
+$obsidian-dark: (
+  'neutral-page': #070808,
+  'neutral-default': #141414,
+  'neutral-sunken': #080808,
+  'neutral-overlay': #1b1b1b,
+  'neutral-text-heading': #f5f5f5,
+  'neutral-text-body': #e5e5e5,
+  'neutral-text-secondary': #a1a1a1,
+  'neutral-border-subtle': #2b2b2b,
+  'neutral-border-strong': #808080,
+  'button-group-separator-color': #383838,
+  'button-group-separator-on-solid': #d4d4d4,
+  'primary-solid': #4969d3,
+  'primary-solid-hover': #467ae3,
+  'primary-solid-active': #5280ed,
+  'primary-soft': #2b3b5a,
+  'primary-soft-hover': #354772,
+  'primary-soft-active': #3c5083,
+  'primary-border': #6b92c5,
+  'primary-foreground': #c9d8fa,
+  'primary-on-solid': #f2f5fb,
+  'primary-light': #8096e0,
+  'primary-dark': #334a94,
+  'focus-ring-color': #467ae3,
+);
+
+$obsidian-high-contrast: (
+  'neutral-page': #ffffff,
+  'neutral-default': #ffffff,
+  'neutral-sunken': #e0e0e0,
+  'neutral-overlay': #ffffff,
+  'neutral-text-heading': #000000,
+  'neutral-text-body': #000000,
+  'neutral-text-secondary': #222222,
+  'neutral-border-subtle': #666666,
+  'neutral-border-strong': #000000,
+  'button-group-separator-color': #888888,
+  'button-group-separator-on-solid': #cccccc,
+  'primary-solid': #0000cc,
+  'primary-solid-hover': #000099,
+  'primary-solid-active': #000066,
+  'primary-soft': #e6e6ff,
+  'primary-soft-hover': #c1c1f7,
+  'primary-soft-active': #a1a1f0,
+  'primary-border': #9999ff,
+  'primary-foreground': #0000aa,
+  'primary-on-solid': #ffffff,
+  'primary-light': #798eda,
+  'primary-dark': #2c418d,
+  'focus-ring-color': #000000,
+);
+
+$obsidian-high-contrast-dark: (
+  'neutral-page': #000000,
+  'neutral-default': #000000,
+  'neutral-sunken': #2a2a2a,
+  'neutral-overlay': #0a0a0a,
+  'neutral-text-heading': #ffffff,
+  'neutral-text-body': #ffffff,
+  'neutral-text-secondary': #e8e8e8,
+  'neutral-border-subtle': #8a8a8a,
+  'neutral-border-strong': #ffffff,
+  'button-group-separator-color': #bdbdbd,
+  'button-group-separator-on-solid': #ffffff,
+  'primary-solid': #8fa8ff,
+  'primary-solid-hover': #a9bcff,
+  'primary-solid-active': #c3cfff,
+  'primary-soft': #0a1440,
+  'primary-soft-hover': #253266,
+  'primary-soft-active': #3a4985,
+  'primary-border': #8fa8ff,
+  'primary-foreground': #dce6ff,
+  'primary-on-solid': #000000,
+  'primary-light': #b1c2ff,
+  'primary-dark': #6476b3,
+  'focus-ring-color': #ffffff,
+);
+
+/// Publish both preset prototypes for one theme.
+@mixin preset-prototypes($graphite-map, $obsidian-map) {
+  @each $name in $preset-tokens {
+    --solaris-graphite-#{$name}: #{map.get($graphite-map, $name)};
+    --solaris-obsidian-#{$name}: #{map.get($obsidian-map, $name)};
+  }
+}
+
+/// Alias the public tokens to one preset's prototypes. Each element resolves
+/// `var()` against its own effective (closest ancestor) theme.
+@mixin preset-aliases($preset) {
+  @each $name in $preset-tokens {
+    --solaris-#{$name}: var(--solaris-#{$preset}-#{$name});
+  }
+}

@@ -67,6 +67,35 @@ function focusOverrideSection(source, selector) {
   return parseDeclarations(section);
 }
 
+function parseTokenMap(source, mapName) {
+  const marker = `$${mapName}: (`;
+  const start = source.indexOf(marker);
+  if (start < 0) {
+    throw new Error(`map $${mapName} not found`);
+  }
+  const open = source.indexOf('(', start);
+  let depth = 0;
+  for (let index = open; index < source.length; index += 1) {
+    const character = source[index];
+    if (character === '(') {
+      depth += 1;
+    } else if (character === ')') {
+      depth -= 1;
+      if (depth === 0) {
+        const body = source.slice(open + 1, index);
+        const declarations = new Map();
+        const pattern = /'([\w-]+)'\s*:\s*([^,;]+)[,;]/g;
+        let match;
+        while ((match = pattern.exec(body)) !== null) {
+          declarations.set(`--solaris-${match[1]}`, match[2].trim());
+        }
+        return declarations;
+      }
+    }
+  }
+  throw new Error(`unbalanced map $${mapName}`);
+}
+
 const lightTokens = parseDeclarations(readTokenFile('color/_light.scss'));
 const darkTokens = parseDeclarations(readTokenFile('color/_dark.scss'));
 const highContrastSource = readTokenFile('color/_high-contrast.scss');
@@ -77,17 +106,21 @@ const hcDarkTokens = parseDeclarations(
   splitMixin(highContrastSource, 'solaris-high-contrast-dark-tokens'),
 );
 const graphiteSource = readTokenFile('color/_graphite.scss');
-const graphiteLightTokens = parseDeclarations(
-  splitMixin(graphiteSource, 'solaris-graphite-light-tokens'),
+const graphiteLightTokens = parseTokenMap(
+  graphiteSource,
+  'graphite-light-tokens',
 );
-const graphiteDarkTokens = parseDeclarations(
-  splitMixin(graphiteSource, 'solaris-graphite-dark-tokens'),
+const graphiteDarkTokens = parseTokenMap(
+  graphiteSource,
+  'graphite-dark-tokens',
 );
-const graphiteHighContrastTokens = parseDeclarations(
-  splitMixin(graphiteSource, 'solaris-graphite-high-contrast-tokens'),
+const graphiteHighContrastTokens = parseTokenMap(
+  graphiteSource,
+  'graphite-high-contrast-tokens',
 );
-const graphiteHighContrastDarkTokens = parseDeclarations(
-  splitMixin(graphiteSource, 'solaris-graphite-high-contrast-dark-tokens'),
+const graphiteHighContrastDarkTokens = parseTokenMap(
+  graphiteSource,
+  'graphite-high-contrast-dark-tokens',
 );
 const focusSource = readTokenFile('focus/_focus.scss');
 const focusBase = parseDeclarations(

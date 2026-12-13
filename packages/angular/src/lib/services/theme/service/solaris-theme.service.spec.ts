@@ -184,6 +184,80 @@ describe('SolarisThemeService', () => {
     document.documentElement.removeAttribute(SOLARIS_PRESET_DEFAULT_ATTRIBUTE);
   });
 
+  describe('preset-aware density default', () => {
+    it('should default to compact without configuration under graphite', () => {
+      document.documentElement.setAttribute(
+        SOLARIS_PRESET_DEFAULT_ATTRIBUTE,
+        'graphite',
+      );
+      TestBed.configureTestingModule({});
+
+      expect(TestBed.inject(SolarisThemeService).density).toBe('compact');
+      document.documentElement.removeAttribute(
+        SOLARIS_PRESET_DEFAULT_ATTRIBUTE,
+      );
+    });
+
+    it('should default to normal without configuration under obsidian', () => {
+      document.documentElement.setAttribute(
+        SOLARIS_PRESET_DEFAULT_ATTRIBUTE,
+        'obsidian',
+      );
+      TestBed.configureTestingModule({});
+
+      expect(TestBed.inject(SolarisThemeService).density).toBe('normal');
+      document.documentElement.removeAttribute(
+        SOLARIS_PRESET_DEFAULT_ATTRIBUTE,
+      );
+    });
+
+    it('should prefer the preset CSS variable for the density default', () => {
+      document.documentElement.style.setProperty(
+        '--solaris-preset-default',
+        'graphite',
+      );
+      TestBed.configureTestingModule({});
+
+      expect(TestBed.inject(SolarisThemeService).density).toBe('compact');
+      document.documentElement.style.removeProperty('--solaris-preset-default');
+    });
+
+    it('should prefer an explicit density over the preset default', () => {
+      document.documentElement.setAttribute(
+        SOLARIS_PRESET_DEFAULT_ATTRIBUTE,
+        'graphite',
+      );
+      TestBed.configureTestingModule({
+        providers: [provideSolarisTheme({ density: 'comfortable' })],
+      });
+
+      expect(TestBed.inject(SolarisThemeService).density).toBe('comfortable');
+      document.documentElement.removeAttribute(
+        SOLARIS_PRESET_DEFAULT_ATTRIBUTE,
+      );
+    });
+
+    it('should prefer the density attribute over the preset default', () => {
+      document.documentElement.setAttribute(
+        SOLARIS_PRESET_DEFAULT_ATTRIBUTE,
+        'graphite',
+      );
+      document.documentElement.setAttribute(
+        SOLARIS_DENSITY_DEFAULT_ATTRIBUTE,
+        'normal',
+      );
+      TestBed.configureTestingModule({});
+
+      expect(TestBed.inject(SolarisThemeService).density).toBe('normal');
+      document.documentElement.removeAttribute(
+        SOLARIS_DENSITY_DEFAULT_ATTRIBUTE,
+      );
+      document.documentElement.removeAttribute(
+        SOLARIS_PRESET_DEFAULT_ATTRIBUTE,
+      );
+    });
+  });
+
   describe('applyOverlayThemeContext', () => {
     it('should copy the origin preset and theme scope onto the overlay', () => {
       TestBed.configureTestingModule({});
@@ -247,6 +321,135 @@ describe('SolarisThemeService', () => {
       expect(overlay.hasAttribute('data-preset')).toBe(false);
       expect(overlay.hasAttribute('data-theme')).toBe(false);
       trigger.remove();
+    });
+
+    it('should update a reused overlay when the origin scope changes', () => {
+      TestBed.configureTestingModule({});
+      const service = TestBed.inject(SolarisThemeService);
+      const first = document.createElement('div');
+      first.setAttribute('data-preset', 'graphite');
+      first.setAttribute('data-theme', 'dark');
+      const second = document.createElement('div');
+      second.setAttribute('data-theme', 'light');
+      document.body.append(first, second);
+      const overlay = document.createElement('div');
+
+      service.applyOverlayThemeContext(overlay, first);
+
+      expect(overlay.getAttribute('data-preset')).toBe('graphite');
+      expect(overlay.getAttribute('data-theme')).toBe('dark');
+
+      service.applyOverlayThemeContext(overlay, second);
+
+      expect(overlay.hasAttribute('data-preset')).toBe(false);
+      expect(overlay.getAttribute('data-theme')).toBe('light');
+      first.remove();
+      second.remove();
+    });
+
+    it('should keep simultaneous overlays from distinct origins isolated', () => {
+      TestBed.configureTestingModule({});
+      const service = TestBed.inject(SolarisThemeService);
+      const graphiteOrigin = document.createElement('div');
+      graphiteOrigin.setAttribute('data-preset', 'graphite');
+      const obsidianOrigin = document.createElement('div');
+      obsidianOrigin.setAttribute('data-preset', 'obsidian');
+      obsidianOrigin.setAttribute('data-theme', 'dark');
+      document.body.append(graphiteOrigin, obsidianOrigin);
+      const firstOverlay = document.createElement('div');
+      const secondOverlay = document.createElement('div');
+
+      service.applyOverlayThemeContext(firstOverlay, graphiteOrigin);
+      service.applyOverlayThemeContext(secondOverlay, obsidianOrigin);
+
+      expect(firstOverlay.getAttribute('data-preset')).toBe('graphite');
+      expect(firstOverlay.hasAttribute('data-theme')).toBe(false);
+      expect(secondOverlay.getAttribute('data-preset')).toBe('obsidian');
+      expect(secondOverlay.getAttribute('data-theme')).toBe('dark');
+      graphiteOrigin.remove();
+      obsidianOrigin.remove();
+    });
+
+    it('should propagate the origin density scope onto the overlay', () => {
+      TestBed.configureTestingModule({});
+      const service = TestBed.inject(SolarisThemeService);
+      const origin = document.createElement('div');
+      origin.setAttribute('data-preset', 'graphite');
+      origin.setAttribute('data-density', 'compact');
+      document.body.appendChild(origin);
+      const overlay = document.createElement('div');
+
+      service.applyOverlayThemeContext(overlay, origin);
+
+      expect(overlay.getAttribute('data-preset')).toBe('graphite');
+      expect(overlay.getAttribute('data-density')).toBe('compact');
+      origin.remove();
+    });
+
+    it('should clear a stale propagated density when the origin has none', () => {
+      TestBed.configureTestingModule({});
+      const service = TestBed.inject(SolarisThemeService);
+      const dense = document.createElement('div');
+      dense.setAttribute('data-density', 'comfortable');
+      const plain = document.createElement('button');
+      document.body.append(dense, plain);
+      const overlay = document.createElement('div');
+
+      service.applyOverlayThemeContext(overlay, dense);
+
+      expect(overlay.getAttribute('data-density')).toBe('comfortable');
+
+      service.applyOverlayThemeContext(overlay, plain);
+
+      expect(overlay.hasAttribute('data-density')).toBe(false);
+      dense.remove();
+      plain.remove();
+    });
+
+    it('should preserve a static overlay scope across reuses from distinct origins', () => {
+      TestBed.configureTestingModule({});
+      const service = TestBed.inject(SolarisThemeService);
+      const first = document.createElement('div');
+      first.setAttribute('data-preset', 'graphite');
+      first.setAttribute('data-theme', 'dark');
+      const second = document.createElement('div');
+      second.setAttribute('data-preset', 'graphite');
+      second.setAttribute('data-theme', 'light');
+      document.body.append(first, second);
+      const overlay = document.createElement('div');
+      overlay.setAttribute('data-preset', 'obsidian');
+      overlay.setAttribute('data-theme', 'light');
+
+      service.applyOverlayThemeContext(overlay, first);
+
+      expect(overlay.getAttribute('data-preset')).toBe('obsidian');
+      expect(overlay.getAttribute('data-theme')).toBe('light');
+
+      service.applyOverlayThemeContext(overlay, second);
+
+      expect(overlay.getAttribute('data-preset')).toBe('obsidian');
+      expect(overlay.getAttribute('data-theme')).toBe('light');
+      first.remove();
+      second.remove();
+    });
+
+    it('should not launder a static value matching the first origin into propagated state', () => {
+      TestBed.configureTestingModule({});
+      const service = TestBed.inject(SolarisThemeService);
+      const first = document.createElement('div');
+      first.setAttribute('data-theme', 'dark');
+      const second = document.createElement('div');
+      second.setAttribute('data-theme', 'light');
+      document.body.append(first, second);
+      const overlay = document.createElement('div');
+      overlay.setAttribute('data-theme', 'dark');
+
+      service.applyOverlayThemeContext(overlay, first);
+      service.applyOverlayThemeContext(overlay, second);
+
+      expect(overlay.getAttribute('data-theme')).toBe('dark');
+      first.remove();
+      second.remove();
     });
   });
 });

@@ -62,7 +62,24 @@ describe('IntegrationSpecimen', () => {
     const buttons = Array.from(
       root.querySelectorAll<HTMLButtonElement>('button[solaris-button]'),
     );
-    expect(buttons).toHaveLength(3);
-    expect(buttons[1].textContent?.trim()).toBe('Preview');
+    expect(buttons.length).toBeGreaterThanOrEqual(3);
+    const preview = buttons.find(
+      (button) => button.textContent?.trim() === 'Preview',
+    );
+    expect(preview).toBeDefined();
+  });
+
+  it('renders the type hierarchy in preset stacks', () => {
+    expect(element('.integration__type h4').textContent).not.toBe('');
+    expect(element('.integration__body').textContent).not.toBe('');
+    expect(element('.integration__caption code').textContent).not.toBe('');
+  });
+
+  it('renders the control-size matrix for the three densities', () => {
+    const rows = Array.from(root.querySelectorAll('.integration__size-row'));
+    expect(rows).toHaveLength(3);
+    for (const row of rows) {
+      expect(row.querySelectorAll('button[solaris-button]')).toHaveLength(3);
+    }
   });
 });

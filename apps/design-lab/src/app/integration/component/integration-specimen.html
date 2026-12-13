@@ -27,6 +27,33 @@
       >{{ t('hint') }}</span
     >
   </div>
+  <div class="integration__type">
+    <h4>{{ t('typeTitle') }}</h4>
+    <p class="integration__body">{{ t('typeBody') }}</p>
+    <p class="integration__caption">
+      {{ t('typeCaption') }} <code>{{ t('typeMono') }}</code>
+    </p>
+  </div>
+  <div class="integration__sizes">
+    <span class="integration__context">{{ t('sizes') }} · {{ density() }}</span>
+    @for (row of sizeRows; track row.density) {
+    <div class="integration__size-row">
+      <span class="integration__size-label">{{ row.density }}</span>
+      <span class="integration__size-buttons">
+        <button type="button" solaris-button size="sm" [density]="row.density">
+          {{ row.heights[0] }}
+        </button>
+        <button type="button" solaris-button size="md" [density]="row.density">
+          {{ row.heights[1] }}
+        </button>
+        <button type="button" solaris-button size="lg" [density]="row.density">
+          {{ row.heights[2] }}
+        </button>
+      </span>
+    </div>
+    }
+    <span class="integration__hint">{{ t('sizeReference') }}</span>
+  </div>
   <div class="integration__actions">
     <button type="button" solaris-button [density]="density()">
       {{ t('save') }}
